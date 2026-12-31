@@ -65,8 +65,8 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 2.24	E	Goldener Balken schiebt sich herein: + ALMOST $28,000	B*	The plan sends you almost twenty-eight thousand.
 2.25	E	Ein Dollar von der Seite in drei Stücke geschnitten, ein Drittel rutscht in den Topf: ON TOP OF TODAY'S TAXES	B*	Out of every dollar you earn, a third goes back into the pot, on top of the taxes you pay now.
 2.26	E	− ABOUT $13,000	B	For you, that's about thirteen thousand.
-2.27	E	⇐ Alte Messingkasse, aus ihr kommt der Zettel: 10 % FOR EVERYONE, HIGH INCOMES PAY EXTRA	N	There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra.
-2.28	E	Aus der Kasse springt die Fahne STILL ABOUT $11,000	B*	When all of that is paid, you're still about eleven thousand dollars ahead.
+2.27	E	⇐ Kasse mit laufendem Band, Zettel +10 % an den Waren, Anzeige: TAX, +10 %, + EXTRA	N	There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra.
+2.28	E	Anzeige: PAID	B*	When all of that is paid, you're still about eleven thousand dollars ahead.
 2.29	E	⇐ Das Kassenpapier wird eine Treppe, auf einer Stufe steht das Paar	N	Not everybody is.
 2.30	E	Das Paar, zwei Aktentaschen: $120,000 A YEAR	B	Take a couple that makes a hundred and twenty thousand a year.
 2.31	E	Die Stufe unter ihnen sinkt ein Stück: ABOUT $4,800 LESS A YEAR · CLAUDE'S MATH	B*	By Claude's math, they end the year with about forty-eight hundred less than they would today.
@@ -468,40 +468,40 @@ S.38	S	Du setzt dich, der Schraubenzieher liegt auf dem Boden	B	My guess is, you
 S.39	S	⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM	N	I had to think of those two strangers at one in the morning, fighting about a shower door.
 S.40	E	Neben jedem Fenster ein leeres Lohntütchen	B	Nobody paid them for that.
 S.41	S	Ein Tropfen fällt von einer Duschtür, beide zeigen darauf	B*	It just drove them nuts that the thing leaks.
-S.42	S	⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas	N	Now imagine a company full of those two.
+S.42	S	⇐ der Tropfen wird die Glaskuppel, darunter arbeiten viele Paare an verschiedenen Dingen	N	Now imagine a company full of those two.
 S.43	S	⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00	N	The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you.
 S.44	W	⇐ das Gebäude von außen im Morgenlicht: Leute strömen von überall hinein, jeder aus eigener Richtung, keine Stechuhr; du trittst über die Schwelle	N*	Everybody in the building is there because they want to be, and you get to walk into that on a Monday morning.
-S.45	S	Du ziehst eine Wartenummer: 1	B	I'd apply tomorrow.
+S.45	S	Automat TAKE A NUMBER, Zettel NUMBER 1 TOMORROW; im Schwenk wird er zum Ausweis	B	I'd apply tomorrow.
 S.46	S	⇐ dieselbe Morgensonne auf der GLASTÜR	N	That morning again.
 S.47	S	Karte an den Leser, die Tür bleibt zu	B	You're at work, and your badge won't open the door.
 S.48	S	Noch einmal	B	You try it a second time.
 S.49	S	Das Lämpchen bleibt orange, sein Licht liegt auf deinen Fingern	B*	The light stays red.
-S.50	S	Dein Atem beschlägt das Glas	B	It's a horrible moment, even now.
+S.50	S	Von innen gesehen: Dein Atem beschlägt das Glas	B	It's a horrible moment, even now.
 S.51	S	⇐ hinter dem Glas trägt jemand einen Karton, darin deine Tasse	N	Somebody's going to bring your mug out in a box.
-S.52	E	⇐ dein Auto auf dem Parkplatz, die Finger zählen am Lenkrad; auf „don't“ sind die Finger wieder ruhig und der goldene Boden liegt unter den Reifen	N	But you don't sit in the car and count how many months you've got.
-S.53	S	⇐ die Heimfahrt im Seitenspiegel, der Büroturm wird klein	N	You drive home.
-S.54	S	Der Schlüssel dreht sich	B*	Your key still fits.
-S.55	S	⇐ deine Küche, 10:20 MONDAY, Sonne auf dem Tisch, die Jacke noch an, die Tasse aus dem Karton daneben; nichts wartet	N*	It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do.
+S.52	E	⇐ Auto von vorn, MAY JUNE JULY im Beschlag, die Wischer nehmen sie weg; goldene Dielen schieben sich darunter	N	But you don't sit in the car and count how many months you've got.
+S.53	S	⇐ Das Büro schrumpft hinter dem Auto, die Scheinwerfer gehen an	N	You drive home.
+S.54	S	Der Schlüssel ganz nah im Schloss, dann schwingt die Tür auf	B*	Your key still fits.
+S.55	S	⇐ deine Küche, Uhr 10:20, Tagesblatt MONDAY mit leeren Zeilen, die Jacke noch an, die Tasse aus dem Karton auf dem Tisch	N*	It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do.
 S.56	W	⇐ der Küchenboden ist das Plakat: Du stehst auf riesigen Buchstaben, die Wände klappen weg, Genf von oben (gezeichnet)	N*	I keep coming back to that poster in Geneva.
 S.57	E	Die zweite Hälfte der Frage ist aus Gold gelegt, die erste nur Umriss	B	This whole time, I've been working on the second half of it.
 S.58	E	“… if your income were taken care of?”	B	"If your income were taken care of."
-S.59	E	⇐ die goldene Hälfte liegt als Tasten eines Taschenrechners da	N	You can do that part with a calculator.
-S.60	E	Die Umrisse der ersten Hälfte: What would you do; keine Taste passt	B*	The first half, you can't.
+S.59	E	⇐ die sieben goldenen Wörter sind die Tasten eines Taschenrechners, die Anzeige hakt sie ab	N	You can do that part with a calculator.
+S.60	E	WHAT WOULD YOU DO nur als Umriss, prallt am Rechner ab, der Cursor blinkt	B*	The first half, you can't.
 S.61	S	⇐ du trittst in das O von „do“	N	So I tried it on myself.
 S.62	S	Aus dem O kommt sofort eine glänzende Antwort als Ballonbuchstaben	B	I had an answer right away, and it sounded great.
 S.63	S	Sie faltet sich zum Hochglanzprospekt mit Sonnenuntergang	B*	It sounded like a brochure.
 S.64	S	⇐ die zweite REALLY-Tür: Du hast die Hand an der Klinke, sie geht einen Spalt auf, warmes Licht, man sieht nicht hinein	N	Then I tried it again with Bergmann's second "really," and I'm still working on that one.
-S.65	E	⇐ aus dem Lichtspalt wird eine Wiese mit achtzig Bäumen in einer Reihe, einer je Jahr: ABOUT 80 YEARS	N*	I get about eighty years here.
-S.66	E	Unter dem letzten liegt ein ungeöffneter Zettel	B	I'd hate to find the answer in the last one.
-S.67	S	⇐ die Kamera dreht sich um und schaut zum Zuschauer: ein leerer Platz auf dem goldenen Boden im Morgenlicht	N	And you?
+S.65	E	⇐ eine Allee aus achtzig Bäumen in den Farben der Lebensalter: ABOUT 80 YEARS	N*	I get about eighty years here.
+S.66	E	Der letzte Baum, Schild 80, daneben ein ungeöffneter Brief	B	I'd hate to find the answer in the last one.
+S.67	S	⇐ der Schatten des Zuschauers fällt auf den goldenen Boden, ein Blatt RENT weht heran	N	And you?
 S.68	E	RENT · PAID liegt dort	B	Say your rent is paid.
 S.69	E	Die Dielen legen sich weiter bis zum Horizont: THIS MONTH · NEXT MONTH · FROM THEN ON	B*	This month, and next month, and from then on.
-S.70	S	Küchenlicht, 10:20	B	It's twenty past ten.
-S.71	E	⇐ die Frage als Plakat auf dem Boden, dieses Mal ganz in Gold: What would you do?	N*	What would you do?
+S.70	S	Der Schatten wird der Zeiger einer Uhr: 10:20	B	It's twenty past ten.
+S.71	E	⇐ die Frage in goldenen Buchstaben in der Wiese: What would you do?	N*	What would you do?
 S.72	E	REALLY, und noch einmal REALLY schieben sich hinein	B*	What would you really, really do?
-S.73	S	Du legst dich daneben ins Gras	B	No rush.
+S.73	S	Du legst dich daneben ins Gras, die Drachenschnur in der Hand	B	No rush.
 S.74	W	LEITBILD, Ende: Das ganze Land auf dem goldenen Boden, die Schollen sind heruntergekommen und angewachsen, der zerrissene Scheck weht als Drachen am Himmel, Cyan-Lichter arbeiten in der Ferne; EVERYONE GETS THE TIME	N*	I want superintelligence to go so well that everyone gets the time to answer that, and this channel is my part of it.
-S.75	E	Eine Diele vorn: SUBSCRIBE · WHILE YOU THINK IT OVER	B*	Could you subscribe while you think it over?
+S.75	E	Eine Diele kommt hoch: SUBSCRIBE · WHILE YOU THINK IT OVER	B*	Could you subscribe while you think it over?
 S.76	E	⇐ die Diele dreht sich, auf der Unterseite sind die Bleistiftlinien dieses Films	N	Want to learn how films like this are made?
 S.77	E	Die Linien werden Form, die Form bekommt Licht	B	I will share my knowledge soon.
 S.78	E	Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach Endbild: ruhiger goldener Boden im Morgenlicht mit Platz für zwei Kacheln	B	The waitlist is in the pinned comment.

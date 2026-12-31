@@ -73,6 +73,13 @@ const boardArt = (c) => { // the golden board from its edge, 1000 long
   form(c, rect(0, 0, 1000, 74), '#e0a94c', sh(0, 90, 0, 10, '#ffe9a8', 0.85));
   for (let i = 0; i < 5; i++) { c.strokeStyle = rgba('#8a5230', 0.4); c.lineWidth = 3; c.beginPath(); c.moveTo(0, 12 + i * 14); c.bezierCurveTo(300, 4 + i * 16, 640, 22 + i * 12, 1000, 12 + i * 14); c.stroke(); }
   form(c, rect(0, 74, 1000, 230), '#b9792e', sh(0, 70, 0, 130, '#f3c860', 0.8), sh(0, 300, 0, 150, '#5a2f4c', 0.85));
+  // the ends of its planks, one lighter, one darker: they show how fast we pass
+  for (let i = 0; i < 8; i++) {
+    const [x, tone] = [i * 125, i % 2 ? '#7a4632' : '#f0bc58'];
+    form(c, rect(x, 74, 125, 230), rgba(tone, 0.13));
+    form(c, rect(x, 74, 4, 230), rgba('#5a2f3c', 0.6));
+    form(c, [[x, 74], [x + 4, 74], [x + 34, 0], [x + 31, 0]], rgba('#8a5230', 0.5));
+  }
   form(c, rect(0, 0, 5, 304), rgba('#5a2f3c', 0.7));
   for (const y of [24, 52]) form(c, (q) => q.ellipse(26, y, 6, 3, 0, 0, 7), rgba('#5a2f3c', 0.7));
 };
@@ -86,7 +93,7 @@ export function rideShot(ctx, t, s) {
   const world = (depth, draw) => { ctx.save(); ctx.translate(960 - at * depth, 0); draw(ctx); ctx.restore(); };
   if (night < 1) ctx.drawImage(morning(), -100, -60);
   if (night > 0) { ctx.save(); ctx.globalAlpha *= night; ctx.drawImage(evening(), -100, -60); ctx.restore(); }
-  world(0.42, (c) => { stamp(c, 'fronts', 3700, 520, rowArt, -560, GROUND - 40 - 520, 1, 1); });
+  world(0.55, (c) => { stamp(c, 'fronts', 3700, 520, rowArt, -560, GROUND - 40 - 520, 1, 1); });
   if (night > 0) form(ctx, rect(0, 200, W, 620), rgba('#2b2a68', 0.62 * night));
   form(ctx, rect(0, GROUND - 50, W, 60), night > 0.5 ? '#5a4a80' : '#c7a9b4');
   world(1, (c) => {
@@ -158,6 +165,7 @@ function friends(c, t, s) {
   form(c, rect(x + 520, 90, 260, 300), '#232a68', sh(0, 400, 0, 160, '#6d5a9a', 0.8));
   form(c, rect(x + 642, 90, 12, 300), '#8a6a92'); form(c, rect(x + 520, 232, 260, 12), '#8a6a92');
   halo(c, x, 210, 900, P.amber, 0.7);
+  halo(c, x - 10, 210, 420, P.g1, 0.5);
   const guests = [[-640, 9], [-385, 15], [-130, 3], [140, null], [395, 7], [650, 12]];
   [...guests.entries()].reverse().forEach(([i, [dx, coat]]) => {
     const gx = x + dx;
@@ -180,7 +188,7 @@ function friends(c, t, s) {
   // the lamp over it
   const swing = 0.03 * Math.sin(t * 1.2);
   placed(c, x - 10, -40, 1, swing, (q) => { form(q, rect(-4, 0, 8, 130), INK); form(q, (z) => blob(z, [[-150, 200, 1], [-60, 136], [0, 126], [60, 136], [150, 200, 1]]), '#c9742e', orb(0, 220, 150, '#fff0b0', 0.95)); form(q, (z) => z.ellipse(0, 200, 150, 15, 0, 0, 7), '#fffbe2'); });
-  halo(c, x - 10, 210, 420, P.g1, 0.5);
+  halo(c, x - 10, 176, 190, P.g1, 0.45);
 }
 
 // ── 2.18 · the boat ──
@@ -250,7 +258,7 @@ export function boatShot(ctx, t, s) {
   // the sign on its chains
   const comes = s.w('pays') - 0.15;
   const down = xo(lin(comes - 0.3, comes + 0.35, t));
-  if (down > 0) placed(ctx, 450, -60 - 330 * (1 - down), 1, 0.05 * ring(t - comes, 0.9, 1.4) + 0.006 * Math.sin(t * 1.5), (c) => {
+  if (down > 0) placed(ctx, 540, -26 - 330 * (1 - down), 1, 0.05 * ring(t - comes, 0.9, 1.4) + 0.006 * Math.sin(t * 1.5), (c) => {
     for (const x of [-250, 250]) form(c, rect(x - 3, 0, 6, 150), '#33285c');
     form(c, rect(-340, 140, 680, 146), '#e8c08c', sh(360, 120, 0, 260, DAY.white, 0.85), sh(-360, 300, -80, 200, '#8a5a72', 0.7));
     words(c, t, [{ w: 'PAYS', t: comes }, { w: 'A', t: s.w('a little') }, { w: 'LITTLE', t: s.w('little less') }, { w: 'LESS', t: s.w('less') }], 0, 244, { size: 92, align: 'center', color: INK });

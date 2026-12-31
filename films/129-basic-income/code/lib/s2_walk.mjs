@@ -1,7 +1,7 @@
 // You go to work and are paid (2.11), the ice of paychecks everybody walks on (2.12), the form that nobody asks for (2.13).
 import { art, blob, form, glide, H, halo, lin, memo, mix, orb, osc, P, personF, personS, plate, q4, rgba, s2, sh, stage, STRIDE, type, W, words, xo, c3i } from '../../../../bausatz/index.mjs';
 import { chances, crowd, envelope, floorEye, lay, placed, stamp } from './signs.mjs';
-import { DAY, edges, INK, onFloor, rect } from './s2_parts.mjs';
+import { DAY, edges, INK, onFloor, rect, view } from './s2_parts.mjs';
 
 // ── 2.11 · the front door, seen from the mat ──
 const HALLWAY = stage({ x: 0.35, h: 0.86, d: 0, yh: 400, f: 1700 });
@@ -134,18 +134,22 @@ function crack(ctx, x, y, reach, seed, share) {
   }
 }
 /** Where they start, coat, height, speed, how far in front they walk */
-const WALKERS = [[-520, 4, 420, 176, 0.2], [-150, 12, 372, 158, 0.9], [300, 7, 436, 170, 0.35], [600, 15, 268, 170, 0.95], [905, 14, 452, 165, 0.6], [1370, 3, 392, 152, 0.1], [1640, 17, 424, 160, 0.8]];
+const WALKERS = [[-520, 4, 420, 176, 0.2], [-150, 12, 372, 158, 0.9], [300, 7, 436, 170, 0.35], [600, 15, 222, 170, 0.95], [905, 14, 452, 165, 0.6], [1370, 3, 392, 152, 0.1], [1640, 17, 424, 160, 0.8]];
 const SAFE = 4;
 export function iceShot(ctx, t, s) {
-  const { y, deep, lean, tile } = ICE;
   const move = 165 * (t - s.a); // the camera walks along
   const thin = s.w('live');
-  const k = glide(t, [[s.a - 0.6, 1.0], [s.w('safe') + 0.8, 1.05], [s.b + 0.8, 1.16]]);
-  const down = glide(t, [[s.a - 0.6, 40], [s.w('safe') + 0.8, 0], [thin, -30], [s.b + 0.8, -70]]);
+  // first close to their feet, so that we see how thin it is, then back, and there are many, and at the end close to the cracks
+  const because = s.w('because');
+  const sx = WALKERS[SAFE][0] + 60;
+  const cam = glide(t, [[s.a - 0.7, [1.72, sx - 170, 640]], [because - 0.55, [2.06, sx - 24, 640]], [because + 1.35, [1.1, 960, 505]], [thin, [1.13, 975, 512]], [s.b + 0.8, [1.25, 1000, 545]]]);
   ctx.save();
-  ctx.translate(960, 560 + down);
-  ctx.scale(k, k);
-  ctx.translate(-960, -560);
+  view(ctx, { size: cam[0], at: [cam[1], cam[2]], to: [960, 540] }, (c) => iceWorld(c, t, s, { move, sx }));
+  ctx.restore();
+  edges(ctx, 0.35);
+}
+function iceWorld(ctx, t, s, { move, sx }) {
+  const { y, deep, lean, tile } = ICE;
   ctx.drawImage(iceSky(), -50, -60);
   const drift = -move * 0.14;
   stamp(ctx, 'misty town', 2640, 340, townArt, -160 + drift, 236, 1, 1);
@@ -168,7 +172,7 @@ export function iceShot(ctx, t, s) {
     const x = i * tile - move;
     ctx.save();
     ctx.transform(1, 0, -lean / 200, deep / 200, x + lean, y);
-    stamp(ctx, 'check in the ice', 640, 200, tileArt, 0, 0, 1, 1);
+    stamp(ctx, 'check in the ice', 640, 200, tileArt, 0, 0, 1, 2);
     ctx.restore();
   }
   form(ctx, rect(-90, y + deep, 2100, 9), '#f4f8ff', sh(0, y + deep + 12, 0, y + deep, '#7f9bdc', 0.8));
@@ -186,10 +190,7 @@ export function iceShot(ctx, t, s) {
     const { look, hair } = crowd(coat);
     personS(ctx, x, foot + 3 * weigh, tall, { t: t + i, look, hair, ph: (speed * (t - s.a)) / (STRIDE * tall) + i * 0.29, amp: 1, l: 0.35, r: 1, front: 0.4, nod: [0, -0.4, 0.2, 0.5, 0, -0.5, 0.1][i] });
   });
-  const sx = WALKERS[SAFE][0] + 60;
-  words(ctx, t, [{ w: 'SAFE', t: s.w('safe') }, { w: 'JOB', t: s.w('safe') + 0.12 }], sx, y + deep + 86, { size: 78, align: 'center', color: '#ffffff' });
-  ctx.restore();
-  edges(ctx, 0.35);
+  words(ctx, t, [{ w: 'SAFE', t: s.w('safe') }, { w: 'JOB', t: s.w('safe') + 0.12 }], sx, y + deep + 74, { size: 78, align: 'center', color: '#ffffff' });
 }
 
 // ── 2.13 · the form ──

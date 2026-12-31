@@ -95,8 +95,8 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 2.24 | 3:41.0 | 2.8 | E | The plan sends you almost twenty-eight thousand. | Goldener Balken schiebt sich herein: + ALMOST $28,000 | B* |
 | 2.25 | 3:43.8 | 5.6 | E | Out of every dollar you earn, a third goes back into the pot, on top of the taxes you pay now. | Ein Dollar von der Seite in drei Stücke geschnitten, ein Drittel rutscht in den Topf: ON TOP OF TODAY'S TAXES | B* |
 | 2.26 | 3:49.4 | 2.5 | E | For you, that's about thirteen thousand. | − ABOUT $13,000 | B |
-| 2.27 | 3:51.9 | 5.7 | E | There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra. | ⇐ Alte Messingkasse, aus ihr kommt der Zettel: 10 % FOR EVERYONE, HIGH INCOMES PAY EXTRA | N |
-| 2.28 | 3:57.7 | 4.4 | E | When all of that is paid, you're still about eleven thousand dollars ahead. | Aus der Kasse springt die Fahne STILL ABOUT $11,000 | B* |
+| 2.27 | 3:51.9 | 5.7 | E | There's also a new sales tax, ten percent, for everyone, and people with high incomes pay extra. | ⇐ Kasse mit laufendem Band, Zettel +10 % an den Waren, Anzeige: TAX, +10 %, + EXTRA | N |
+| 2.28 | 3:57.7 | 4.4 | E | When all of that is paid, you're still about eleven thousand dollars ahead. | Anzeige: PAID | B* |
 | 2.29 | 4:02.1 | 1.7 | E | Not everybody is. | ⇐ Das Kassenpapier wird eine Treppe, auf einer Stufe steht das Paar | N |
 | 2.30 | 4:03.8 | 3.1 | E | Take a couple that makes a hundred and twenty thousand a year. | Das Paar, zwei Aktentaschen: $120,000 A YEAR | B |
 | 2.31 | 4:06.8 | 4.9 | E | By Claude's math, they end the year with about forty-eight hundred less than they would today. | Die Stufe unter ihnen sinkt ein Stück: ABOUT $4,800 LESS A YEAR · CLAUDE'S MATH | B* |
@@ -528,40 +528,40 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | S.39 | 24:46.2 | 4.6 | S | I had to think of those two strangers at one in the morning, fighting about a shower door. | ⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM | N |
 | S.40 | 24:50.8 | 1.6 | E | Nobody paid them for that. | Neben jedem Fenster ein leeres Lohntütchen | B |
 | S.41 | 24:52.5 | 3.0 | S | It just drove them nuts that the thing leaks. | Ein Tropfen fällt von einer Duschtür, beide zeigen darauf | B* |
-| S.42 | 24:55.4 | 2.9 | S | Now imagine a company full of those two. | ⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas | N |
+| S.42 | 24:55.4 | 2.9 | S | Now imagine a company full of those two. | ⇐ der Tropfen wird die Glaskuppel, darunter arbeiten viele Paare an verschiedenen Dingen | N |
 | S.43 | 24:58.4 | 5.9 | S | The woman at the next desk had an idea about the seal last night, and she's been waiting since seven to show you. | ⇐ die Frau am Nachbartisch (Türkisgrau) hält dir ein Dichtungsgummi wie einen Fund hin, die Sonne steht noch tief: SINCE 7:00 | N |
 | S.44 | 25:04.3 | 5.8 | W | Everybody in the building is there because they want to be, and you get to walk into that on a Monday morning. | ⇐ das Gebäude von außen im Morgenlicht: Leute strömen von überall hinein, jeder aus eigener Richtung, keine Stechuhr; du trittst über die Schwelle | N* |
-| S.45 | 25:10.1 | 2.6 | S | I'd apply tomorrow. | Du ziehst eine Wartenummer: 1 | B |
+| S.45 | 25:10.1 | 2.6 | S | I'd apply tomorrow. | Automat TAKE A NUMBER, Zettel NUMBER 1 TOMORROW; im Schwenk wird er zum Ausweis | B |
 | S.46 | 25:12.7 | 1.5 | S | That morning again. | ⇐ dieselbe Morgensonne auf der GLASTÜR | N |
 | S.47 | 25:14.2 | 3.1 | S | You're at work, and your badge won't open the door. | Karte an den Leser, die Tür bleibt zu | B |
 | S.48 | 25:17.4 | 1.7 | S | You try it a second time. | Noch einmal | B |
 | S.49 | 25:19.1 | 1.7 | S | The light stays red. | Das Lämpchen bleibt orange, sein Licht liegt auf deinen Fingern | B* |
-| S.50 | 25:20.8 | 2.7 | S | It's a horrible moment, even now. | Dein Atem beschlägt das Glas | B |
+| S.50 | 25:20.8 | 2.7 | S | It's a horrible moment, even now. | Von innen gesehen: Dein Atem beschlägt das Glas | B |
 | S.51 | 25:23.5 | 2.8 | S | Somebody's going to bring your mug out in a box. | ⇐ hinter dem Glas trägt jemand einen Karton, darin deine Tasse | N |
-| S.52 | 25:26.2 | 3.2 | E | But you don't sit in the car and count how many months you've got. | ⇐ dein Auto auf dem Parkplatz, die Finger zählen am Lenkrad; auf „don't“ sind die Finger wieder ruhig und der goldene Boden liegt unter den Reifen | N |
-| S.53 | 25:29.4 | 1.1 | S | You drive home. | ⇐ die Heimfahrt im Seitenspiegel, der Büroturm wird klein | N |
-| S.54 | 25:30.5 | 1.6 | S | Your key still fits. | Der Schlüssel dreht sich | B* |
-| S.55 | 25:32.1 | 5.3 | S | It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do. | ⇐ deine Küche, 10:20 MONDAY, Sonne auf dem Tisch, die Jacke noch an, die Tasse aus dem Karton daneben; nichts wartet | N* |
+| S.52 | 25:26.2 | 3.2 | E | But you don't sit in the car and count how many months you've got. | ⇐ Auto von vorn, MAY JUNE JULY im Beschlag, die Wischer nehmen sie weg; goldene Dielen schieben sich darunter | N |
+| S.53 | 25:29.4 | 1.1 | S | You drive home. | ⇐ Das Büro schrumpft hinter dem Auto, die Scheinwerfer gehen an | N |
+| S.54 | 25:30.5 | 1.6 | S | Your key still fits. | Der Schlüssel ganz nah im Schloss, dann schwingt die Tür auf | B* |
+| S.55 | 25:32.1 | 5.3 | S | It's twenty past ten on a Monday, you've got your jacket on, and there's nothing you have to do. | ⇐ deine Küche, Uhr 10:20, Tagesblatt MONDAY mit leeren Zeilen, die Jacke noch an, die Tasse aus dem Karton auf dem Tisch | N* |
 | S.56 | 25:37.4 | 2.8 | W | I keep coming back to that poster in Geneva. | ⇐ der Küchenboden ist das Plakat: Du stehst auf riesigen Buchstaben, die Wände klappen weg, Genf von oben (gezeichnet) | N* |
 | S.57 | 25:40.2 | 3.4 | E | This whole time, I've been working on the second half of it. | Die zweite Hälfte der Frage ist aus Gold gelegt, die erste nur Umriss | B |
 | S.58 | 25:43.5 | 2.3 | E | "If your income were taken care of." | “… if your income were taken care of?” | B |
-| S.59 | 25:45.8 | 1.9 | E | You can do that part with a calculator. | ⇐ die goldene Hälfte liegt als Tasten eines Taschenrechners da | N |
-| S.60 | 25:47.7 | 2.0 | E | The first half, you can't. | Die Umrisse der ersten Hälfte: What would you do; keine Taste passt | B* |
+| S.59 | 25:45.8 | 1.9 | E | You can do that part with a calculator. | ⇐ die sieben goldenen Wörter sind die Tasten eines Taschenrechners, die Anzeige hakt sie ab | N |
+| S.60 | 25:47.7 | 2.0 | E | The first half, you can't. | WHAT WOULD YOU DO nur als Umriss, prallt am Rechner ab, der Cursor blinkt | B* |
 | S.61 | 25:49.7 | 1.8 | S | So I tried it on myself. | ⇐ du trittst in das O von „do“ | N |
 | S.62 | 25:51.5 | 2.7 | S | I had an answer right away, and it sounded great. | Aus dem O kommt sofort eine glänzende Antwort als Ballonbuchstaben | B |
 | S.63 | 25:54.2 | 1.9 | S | It sounded like a brochure. | Sie faltet sich zum Hochglanzprospekt mit Sonnenuntergang | B* |
 | S.64 | 25:56.0 | 5.0 | S | Then I tried it again with Bergmann's second "really," and I'm still working on that one. | ⇐ die zweite REALLY-Tür: Du hast die Hand an der Klinke, sie geht einen Spalt auf, warmes Licht, man sieht nicht hinein | N |
-| S.65 | 26:01.0 | 1.9 | E | I get about eighty years here. | ⇐ aus dem Lichtspalt wird eine Wiese mit achtzig Bäumen in einer Reihe, einer je Jahr: ABOUT 80 YEARS | N* |
-| S.66 | 26:02.9 | 2.6 | E | I'd hate to find the answer in the last one. | Unter dem letzten liegt ein ungeöffneter Zettel | B |
-| S.67 | 26:05.5 | 0.9 | S | And you? | ⇐ die Kamera dreht sich um und schaut zum Zuschauer: ein leerer Platz auf dem goldenen Boden im Morgenlicht | N |
+| S.65 | 26:01.0 | 1.9 | E | I get about eighty years here. | ⇐ eine Allee aus achtzig Bäumen in den Farben der Lebensalter: ABOUT 80 YEARS | N* |
+| S.66 | 26:02.9 | 2.6 | E | I'd hate to find the answer in the last one. | Der letzte Baum, Schild 80, daneben ein ungeöffneter Brief | B |
+| S.67 | 26:05.5 | 0.9 | S | And you? | ⇐ der Schatten des Zuschauers fällt auf den goldenen Boden, ein Blatt RENT weht heran | N |
 | S.68 | 26:06.4 | 1.6 | E | Say your rent is paid. | RENT · PAID liegt dort | B |
 | S.69 | 26:08.0 | 3.5 | E | This month, and next month, and from then on. | Die Dielen legen sich weiter bis zum Horizont: THIS MONTH · NEXT MONTH · FROM THEN ON | B* |
-| S.70 | 26:11.5 | 1.6 | S | It's twenty past ten. | Küchenlicht, 10:20 | B |
-| S.71 | 26:13.1 | 2.2 | E | What would you do? | ⇐ die Frage als Plakat auf dem Boden, dieses Mal ganz in Gold: What would you do? | N* |
+| S.70 | 26:11.5 | 1.6 | S | It's twenty past ten. | Der Schatten wird der Zeiger einer Uhr: 10:20 | B |
+| S.71 | 26:13.1 | 2.2 | E | What would you do? | ⇐ die Frage in goldenen Buchstaben in der Wiese: What would you do? | N* |
 | S.72 | 26:15.3 | 3.4 | E | What would you really, really do? | REALLY, und noch einmal REALLY schieben sich hinein | B* |
-| S.73 | 26:18.8 | 1.0 | S | No rush. | Du legst dich daneben ins Gras | B |
+| S.73 | 26:18.8 | 1.0 | S | No rush. | Du legst dich daneben ins Gras, die Drachenschnur in der Hand | B |
 | S.74 | 26:19.8 | 7.3 | W | I want superintelligence to go so well that everyone gets the time to answer that, and this channel is my part of it. | LEITBILD, Ende: Das ganze Land auf dem goldenen Boden, die Schollen sind heruntergekommen und angewachsen, der zerrissene Scheck weht als Drachen am Himmel, Cyan-Lichter arbeiten in der Ferne; EVERYONE GETS THE TIME | N* |
-| S.75 | 26:27.1 | 2.5 | E | Could you subscribe while you think it over? | Eine Diele vorn: SUBSCRIBE · WHILE YOU THINK IT OVER | B* |
+| S.75 | 26:27.1 | 2.5 | E | Could you subscribe while you think it over? | Eine Diele kommt hoch: SUBSCRIBE · WHILE YOU THINK IT OVER | B* |
 | S.76 | 26:29.6 | 2.3 | E | Want to learn how films like this are made? | ⇐ die Diele dreht sich, auf der Unterseite sind die Bleistiftlinien dieses Films | N |
 | S.77 | 26:31.9 | 1.8 | E | I will share my knowledge soon. | Die Linien werden Form, die Form bekommt Licht | B |
 | S.78 | 26:33.7 | 2.7 | E | The waitlist is in the pinned comment. | Zettel mit Nadel: WAITLIST · PINNED COMMENT; danach Endbild: ruhiger goldener Boden im Morgenlicht mit Platz für zwei Kacheln | B |

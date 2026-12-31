@@ -14,8 +14,8 @@ const BAD = { col: 1, row: 2 }; // the card with the last paycheck
 const cam = (t, s) => {
   const flip = s.r('2.34');
   const [k, tilt, rot, ax, ay, px, py] = glide(t, [
-    [s.a - 0.8, [100, 0.62, 0.4, -8.2, 0.4, 820, 560]], [s.w('send') + 0.1, [92, 0.64, 0.38, -7.6, 0.4, 860, 540]], [s.w('collect'), [66, 0.7, 0.3, -1.4, 0, 960, 520]], [flip - 0.3, [62, 0.76, 0.26, -2.4, 0, 960, 520]],
-    [flip + 0.95, [166, 1.5707, -0.06, 2.6, 2.2, 960, 500]], [s.w('need') - 0.25, [172, 1.5707, -0.04, 2.7, 2.3, 960, 500]], [s.b + 0.6, [192, 1.5707, 0, 3.4, 2.45, 960, 480]],
+    [s.a - 0.8, [106, 0.62, 0.4, -8.6, 0.4, 820, 560]], [s.w('send') + 0.45, [98, 0.64, 0.38, -7.6, 0.4, 860, 540]], [s.w('collect'), [66, 0.7, 0.3, -1.4, 0, 960, 520]], [flip - 0.3, [62, 0.76, 0.26, -2.4, 0, 960, 520]],
+    [flip + 0.75, [166, 1.5707, -0.06, 2.6, 2.2, 960, 500]], [s.w('need') - 0.25, [172, 1.5707, -0.04, 2.7, 2.3, 960, 500]], [s.b + 0.6, [192, 1.5707, 0, 3.4, 2.45, 960, 480]],
   ]);
   return above({ k, tilt: Math.min(1.5707, tilt), rot, at: [ax, ay], px: [px, py] });
 };
@@ -190,7 +190,7 @@ export function loopShot(ctx, t, s) {
     const beat = cards.reduce((sum, { at }) => sum + Math.exp(-(((t - at) / 0.16) ** 2)), 0);
     const hx = mix(mix(a[0], b[0], u), c[0], v) + 700 * (1 - over) + 620 * off - 90 * beat;
     const hy = mix(mix(a[1], b[1], u), c[1], v) + 700 * (1 - over) + 620 * off - 40 * beat;
-    hand(ctx, hx + 90, hy + 130, 430, { pose: mixPose(POSE.pat, POSE.pinch3, Math.min(1, beat)), side: 'right', yaw: 180, roll: -34, look: LOOK.yellow, elbow: [hx + 900, hy + 1100], t, l: 0.8, r: 0.3, top: 0.5 });
+    hand(ctx, hx + 90, hy + 130, 430, { pose: mixPose(POSE.pat, POSE.pinch3, Math.min(1, beat)), side: 'right', yaw: 180, pitch: 2, roll: -34, look: LOOK.yellow, elbow: [hx + 900, hy + 1100], t, l: 0.8, r: 0.3, top: 0.5 });
   }
   dusk(ctx, 980, 480, 1400, 0.3);
 }

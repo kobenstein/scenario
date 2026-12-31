@@ -33,13 +33,13 @@ const tableArt = (c) => { form(c, rect(0, 0, 200, 16), '#e8b684', sh(210, -10, 9
 const shelfArt = (c) => { form(c, rect(0, 0, 130, 250), '#8a5a72', sh(140, 0, 50, 120, '#e8b89c', 0.7)); for (let r = 0; r < 3; r++) { form(c, rect(10, 12 + r * 80, 110, 66), '#4b3a78'); for (let i = 0; i < 6; i++) form(c, rect(16 + i * 16, 24 + r * 80 + 6 * ((i * r) % 3), 13, 54 - 6 * ((i * r) % 3)), ['#c98a7a', '#8fa3d8', '#eca426', '#7fb0a4'][(i + r) % 4]); } };
 
 /** The ball: it hangs from a point far above the picture. a = its angle, pulled back to the left */
-const PIVOT = [900, -900];
+const PIVOT = [958, -900];
 const LONG = 1492;
 const BALL = 138;
 const swing = (t, s) => {
   const [knock, now, living] = [s.w('knock'), s.w('do it now'), s.w('living')];
-  const back = kf(t, [[knock - 0.55, -0.02], [knock + 0.5, 0.15], [now - 0.1, 0.21], [living, 0.262], [living + 0.35, 0.275]]);
-  return t < living + 0.35 ? back : back - 0.3 * lin(living + 0.35, s.b + 0.75, t) ** 2.0 * 2;
+  const back = kf(t, [[knock - 0.55, -0.02], [knock + 0.5, 0.14], [now - 0.1, 0.19], [living, 0.232], [living + 0.35, 0.245]]);
+  return t < living + 0.35 ? back : back - 0.57 * lin(living + 0.35, s.b + 0.75, t) ** 2.0;
 };
 const ballAt = (t, s) => { const a = swing(t, s); return [PIVOT[0] - Math.sin(a) * LONG, PIVOT[1] + Math.cos(a) * LONG]; };
 /** The outline of the ball, for the way into the clock */
@@ -82,10 +82,10 @@ export function buildShot(ctx, t, s) {
   const walk = lin(s.w('knock') - 0.5, s.w('knock') + 0.4, t);
   const letGo = s.w('living') + 0.35;
   const freed = t > letGo;
-  const px = Math.min(bx - 330, mix(-120, 560, walk));
-  const stay = freed ? ballAt(s.w('living') + 0.35, s)[0] - 330 : px;
+  const px = Math.min(bx - 304, mix(-120, 560, walk));
+  const stay = freed ? ballAt(s.w('living') + 0.35, s)[0] - 304 : px;
   if (walk > 0) {
-    const x = freed ? stay - 30 * s2(lin(s.w('living') + 0.35, s.w('living') + 0.7, t)) : px;
+    const x = freed ? stay - 12 * s2(lin(s.w('living') + 0.35, s.w('living') + 0.7, t)) : px;
     form(ctx, [[x - 50, GROUND + 2], [x + 60, GROUND + 6], [x - 230, GROUND + 28], [x - 330, GROUND + 24]], rgba('#6a3f5c', 0.4));
     // the rod with which you pull. When you let go it sinks in your hand
     const hold = [x + 90, GROUND - 306];
@@ -140,7 +140,7 @@ const MINE = [950, 660, 440, 'open', null, 0, 4];
 /** One of these arms, painted once and then swaying from the elbow. up 0..1 */
 function raised(ctx, t, [x, y, size, pose, coat, , roll], i, up) {
   if (up <= 0) return;
-  const paintArm = (c) => hand(c, 400, 560, size, { pose: POSE[pose], side: i % 2 && coat ? 'left' : 'right', yaw: 180, roll, look: coat ? crowd(coat).look : LOOK.yellow, elbow: [400 - roll * 16, 1700], t: i, l: 0.35, r: 0.95, top: 0.75, shade: coat ? 0.8 : 1 });
+  const paintArm = (c) => hand(c, 400, 560, size, { pose: POSE[pose], side: i % 2 && coat ? 'left' : 'right', yaw: 180, pitch: 2, roll, look: coat ? crowd(coat).look : LOOK.yellow, elbow: [400 - roll * 16, 1700], t: i, l: 0.35, r: 0.95, top: 0.75, shade: coat ? 0.8 : 1 });
   placed(ctx, x, y + 740 * (1 - up) + 8 * Math.sin(t * 2.1 + i * 2) + 800, 1, 0.022 * Math.sin(t * 1.5 + i), (c) => stamp(c, `raised arm ${i}`, 800, 1240, paintArm, -400, -1360, 1));
 }
 export function showShot(ctx, t, s) {

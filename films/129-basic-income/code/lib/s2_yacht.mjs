@@ -1,5 +1,5 @@
 // The millionaire gets the money too, and pays all of it back (2.19 to 2.21): a yacht at your pier, a pipe through its hull, the pot under its end.
-import { castShadow, form, glide, halo, lin, memo, mix, orb, P, personF, plate, q4, rgba, ring, s2, sh, spline, stage, W } from '../../../../bausatz/index.mjs';
+import { blob, castShadow, dress, form, glide, halo, lin, memo, mix, mixHex, orb, P, personF, plate, q4, rgba, ring, s2, sh, spline, stage, W } from '../../../../bausatz/index.mjs';
 import { chances, envelope, pot, stamp } from './signs.mjs';
 import { DAY, edges, rect } from './s2_parts.mjs';
 
@@ -35,11 +35,12 @@ const boatShape = [[520, 700], [842, 676], [800, 786], [560, 792]];
 /** The boat you paint, small, beside the yacht: outline on the screen */
 export const littleBoat = () => boatShape;
 
+const RICH = dress(['#6a3a6a', '#ffe0c0', '#2f1c48'], 'light', { hair: '#cfd3e6' });
 export function yachtShot(ctx, t, s) {
   const lands = s.we('money') + 0.12;
   const pays = s.w('pays');
-  const cam = glide(t, [[s.a - 0.8, [1.0, 960]], [lands, [1.05, 1180]], [s.r('2.20') + 0.9, [1.0, 960]], [pays, [1.03, 900]], [s.b + 0.9, [1.14, 560]]]);
-  const bob = 4 * Math.sin(t * 0.9);
+  const cam = glide(t, [[s.a - 0.8, [1.0, 960]], [lands, [1.05, 1180]], [s.r('2.20') + 0.9, [1.0, 960]], [pays, [1.03, 900]], [s.b + 0.9, [1.1, 560]]]);
+  const bob = 8 * Math.sin(t * 1.05);
   ctx.save();
   ctx.translate(cam[1], 640); ctx.scale(cam[0], cam[0]); ctx.translate(-cam[1], -640);
   ctx.drawImage(sky(), -100, -50);
@@ -53,6 +54,16 @@ export function yachtShot(ctx, t, s) {
   ctx.save();
   ctx.translate(0, bob);
   stamp(ctx, 'yacht', 2200, 960, yachtArt, 0, 0, 1);
+  ctx.save(); // the water plays on the hull
+  ctx.globalCompositeOperation = 'screen';
+  ctx.lineCap = 'round';
+  for (let i = 0; i < 26; i++) {
+    const [x, y] = [560 + ((i * 263 + 34 * t) % 1560), 700 + 150 * random[i + 20]];
+    const glint = 0.5 + 0.5 * Math.sin(t * 2.1 + i * 1.7);
+    ctx.strokeStyle = rgba('#ffe6c8', 0.42 * glint); ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 46, y - 16 * Math.sin(t * 1.6 + i), x + 60 + 60 * random[i + 50], y); ctx.stroke();
+  }
+  ctx.restore();
   const inside = lin(pays - 0.05, s.w('back') + 0.12, t); // the envelope's way through the hull
   const seen = s2(lin(pays - 0.5, pays - 0.05, t));
   const ex = mix(HATCH, 470, inside);
@@ -67,25 +78,38 @@ export function yachtShot(ctx, t, s) {
     ctx.restore();
     if (near > 0.02) halo(ctx, x, 612, 150, P.g1, 0.9 * near * lin(0, 0.3, inside) * lin(1, 0.9, inside));
   }
+  form(ctx, rect(452, 236, 7, 210), '#dfe5f7'); // a pennant at the stern
+  form(ctx, (q) => blob(q, [[459, 240, 1], [510, 236 + 9 * Math.sin(t * 4)], [570, 256 + 14 * Math.sin(t * 4 - 1.2)], [630, 268 + 18 * Math.sin(t * 4 - 2.4), 1], [570, 286 + 14 * Math.sin(t * 4 - 1.2)], [510, 296 + 9 * Math.sin(t * 4)], [459, 304, 1]]), '#7a6ab4', sh(440, 230, 580, 290, '#ffd9c4', 0.8));
   // the end of the pipe sticks out at the stern
   form(ctx, [[300, 588], [470, 588], [470, 640], [336, 640], [336, 676], [284, 676], [284, 604]], '#d79f38', sh(0, 580, 0, 624, '#fff3c0', 0.9), sh(280, 680, 330, 640, '#7a4632', 0.6));
   form(ctx, (q) => q.ellipse(310, 676, 30, 9, 0, 0, 7), '#5a2f3c');
   // the hatch in the deck
-  const open = q4(lin(pays - 0.42, pays - 0.08, t)) * (1 - q4(lin(pays + 0.5, pays + 0.95, t)));
+  const open = q4(lin(pays - 0.75, pays - 0.3, t)) * (1 - q4(lin(pays + 0.5, pays + 0.95, t)));
   const deckY = DECK - 22;
-  form(ctx, [[HATCH - 124, deckY + 4], [HATCH + 124, deckY - 3], [HATCH + 110, deckY + 17], [HATCH - 134, deckY + 23]], open > 0.05 ? '#26316b' : '#8a5a4c');
+  form(ctx, [[HATCH - 124, deckY + 4], [HATCH + 124, deckY - 3], [HATCH + 110, deckY + 17], [HATCH - 134, deckY + 23]], mixHex('#8a5a4c', '#26316b', Math.round(12 * lin(0.02, 0.4, open)) / 12));
   form(ctx, [[HATCH + 124, deckY - 3], [HATCH + 110, deckY + 17], [mix(HATCH - 134, HATCH + 190, open), mix(deckY + 23, deckY - 150, open)], [mix(HATCH - 124, HATCH + 204, open), mix(deckY + 4, deckY - 166, open)]], '#d99f6c', sh(HATCH + 200, deckY - 160, HATCH, deckY, '#ffe8c0', 0.8));
-  // the envelope falls on the polished deck, lies there, and drops
+  // the millionaire on the deck: catches the envelope, is pleased with it, and throws it through the hatch in front of them
   const fall = lin(lands - 0.75, lands, t);
-  const drop = lin(pays - 0.22, pays - 0.02, t);
-  if (fall > 0 && drop < 1) {
-    const y = mix(-160, deckY - 58, fall ** 1.7) - 26 * Math.abs(ring(t - lands, 1.5, 5));
+  const drop = lin(pays - 0.42, pays - 0.02, t);
+  const [mx, my, tall] = [HATCH - 215, deckY + 14, 292];
+  const chest = my - 0.565 * tall;
+  const holds = s2(lin(lands - 0.5, lands + 0.02, t)) * (1 - s2(lin(pays - 0.3, pays + 0.4, t)));
+  const hop = 9 * Math.abs(ring(t - lands, 1.6, 2.6));
+  form(ctx, [[mx - 40, my - 4], [mx + 40, my + 2], [mx + 300, my + 8], [mx + 250, my - 4]], rgba('#33306c', 0.35));
+  personF(ctx, mx, my - hop, tall, {
+    t, look: RICH, hair: 'short', arms: 'carry', hold: holds, loadW: 330, lean: 14 * Math.sin((t - lands) * 2.1) * lin(lands, lands + 0.5, t) * (1 - lin(pays - 0.6, pays - 0.3, t)),
+    nod: mix(mix(0.9, -0.45, s2(lin(lands - 0.2, lands + 0.4, t))), -0.7, s2(lin(pays - 0.5, pays, t))), turn: 0.35 * Math.sin(t * 0.9), l: 1, r: 0.2,
+    load: fall >= 1 && drop <= 0 ? (c, x, y, w) => envelope(c, x, y + 62, w * 1.24, { rot: 0.05 * Math.sin(t * 3), glow: 0.35 }) : null,
+  });
+  if ((fall > 0 && fall < 1) || (drop > 0 && drop < 1)) {
     ctx.save();
-    ctx.beginPath(); ctx.rect(HATCH - 400, -400, 800, 400 + deckY + 12); ctx.clip();
-    envelope(ctx, HATCH + 60 * (1 - fall), y + 190 * drop * drop, 216, { rot: -0.12 + 0.5 * (1 - fall) * Math.sin(fall * 6), glow: 0.35 });
+    ctx.beginPath(); ctx.rect(HATCH - 700, -400, 1200, 400 + deckY + 12); ctx.clip();
+    const y = drop > 0 ? mix(chest, deckY + 90, drop * drop) - 210 * drop * (1 - drop) : mix(-190, chest, fall ** 1.4);
+    const x = drop > 0 ? mix(mx, HATCH, drop) : mx + 150 * (1 - fall) * Math.cos(fall * 5);
+    envelope(ctx, x, y, mix(230, 119, fall), { rot: drop > 0 ? 0.9 * drop : 0.5 * (1 - fall) * Math.sin(fall * 6), glow: 0.35 });
     ctx.restore();
-    if (fall >= 1 && drop <= 0) halo(ctx, HATCH, deckY - 40, 240, P.g1, 0.5 * Math.exp(-(t - lands) * 1.2) + 0.12);
   }
+  if (fall >= 1 && drop <= 0) halo(ctx, mx, chest + 20, 200, P.g1, 0.26 * s2(lin(lands, lands + 0.3, t)) * (1 - 0.7 * s2(lin(lands + 0.3, lands + 1.6, t))));
   ctx.restore();
   // the boat you painted lies beside it
   ctx.save();
