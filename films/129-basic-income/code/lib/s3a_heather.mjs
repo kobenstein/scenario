@@ -44,7 +44,7 @@ const leave = (ctx, u, [x, y], [bx, by], bow, draw) => {
   ctx.save(); ctx.globalAlpha *= s; placed(ctx, px, py, mix(1, 0.62, u), 0, draw); ctx.restore();
 };
 const CLOSED = 1;
-const roomCam = track((s) => [[s.a - 0.7, 640, 520, 1.34], [s.w('getting out') + 0.2, 900, 540, 1.1, (u) => u], [s.w('father') - 0.3, 1150, 520, 1.2, (u) => u], [s.w('job'), 1290, 520, 1.1, (u) => u], [s.w('If I') - 0.15, 1725, 582, 1.24], [s.b + 0.8, 1735, 600, 1.34, (u) => u]]);
+const roomCam = track((s) => [[s.a - 0.7, 640, 520, 1.34], [s.w('getting out') + 0.2, 900, 540, 1.1, (u) => u], [s.w('father') - 0.3, 1150, 520, 1.2, (u) => u], [s.w('job'), 1290, 520, 1.1, (u) => u], [s.w('If I') - 0.15, 1755, 540, 1.2], [s.b + 0.8, 1775, 556, 1.28, (u) => u]]);
 const QUOTE = [['“If I', 'If I'], ['hadn’t', 'hadn'], ['have', 'have had'], null, ['had that', 'had that'], ['money,”', 'money'], null, ['“I would’ve', 'I would'], ['lost my', 'lost my'], null, ['apartment.”', 'apartment']];
 const WEDGE = [[-150, 16], [-128, -34], [120, 6], [122, 18]];
 export const roomShot = filmed(roomCam, (ctx, t, s) => {
@@ -59,6 +59,12 @@ export const roomShot = filmed(roomCam, (ctx, t, s) => {
     rainStreaks(c, 432, 512, t, 385, 60);
   });
   form(ctx, rect(292, 100, 16, 540), '#c9cfe0'); form(ctx, rect(40, 640, 520, 26), '#dfe4ee', sh(0, 676, 0, 644, '#6f7ba6', 0.8));
+  // light of the street on the far wall, the rain runs through it
+  inside(ctx, [[2080, 210], [2420, 170], [2420, 640], [2080, 690]], (c) => {
+    form(c, rect(2060, 150, 380, 560), rgba('#b9c6de', 0.34), sh(2060, 0, 2420, 0, '#ffe9c8', 0.3));
+    c.save(); c.globalAlpha *= 0.55; c.translate(2080, 170); rainStreaks(c, 340, 520, t * 0.8, 386, 34, '#2a3166'); c.restore();
+    form(c, rect(2242, 150, 18, 560), '#3a4680'); form(c, [[2060, 440], [2440, 396], [2440, 414], [2060, 458]], '#3a4680');
+  });
   // boxes, half unpacked
   form(ctx, [[-60, 1010], [330, 1010], [640, 1080], [120, 1080]], rgba('#1d1f4e', 0.45));
   ctx.drawImage(boxArt('a', 330, 220, 60), -90, 740); ctx.drawImage(boxArt('b', 240, 170, 50), -40, 545);
@@ -103,7 +109,7 @@ export const roomShot = filmed(roomCam, (ctx, t, s) => {
     form(ctx, (q) => q.arc(40, 420, 15, 0, 7), P.g1, orb(36, 414, 14, P.g0, 1));
     const lines = [[]];
     QUOTE.forEach((entry) => (entry ? lines.at(-1).push({ w: entry[0], t: s.w(entry[1]) }) : lines.push([])));
-    lines.forEach((line, i) => words(ctx, t, line, w / 2 + 14, 178 + i * 92, { size: 66, align: 'center', color: '#fff6e6' }));
+    lines.forEach((line, i) => words(ctx, t, line, w / 2 + 14, 176 + i * 92, { size: 62, align: 'center', color: '#fff6e6' }));
     ctx.save(); ctx.globalAlpha *= settle(s.w('If I') - 0.35, s.w('If I') + 0.05, t); type(ctx, 'HEATHER', w / 2 + 14, 560, { size: 38, align: 'center', color: P.g0, font: 'sans', weight: 700, sp: 4 }); ctx.restore();
     ctx.restore();
     // the wedge
@@ -137,7 +143,7 @@ const LINES = [
   { y: 652, x: 330, list: [['and I learned', 'and I learned'], ['that there', 'that there'], ['are really', 'are really']] },
   { y: 792, x: 330, list: [['good people', 'good people'], ['in this world.”', 'in this world']] },
 ];
-const strand = (i) => spline(Array.from({ length: 13 }, (_, k) => [150 + k * 132, LINES[i].y + 40 + 11 * Math.sin(k * 1.35 + i * 1.7) + 0.00001 * (k - 6) ** 3]), 16);
+const strand = (i) => spline(Array.from({ length: 13 }, (_, k) => [150 + k * 132, LINES[i].y + 44 + 7 * Math.sin(k * 1.35 + i * 1.7) + 0.00001 * (k - 6) ** 3]), 16);
 const STRANDS = LINES.map((_, i) => strand(i));
 /** When the needle runs along which strand */
 const runs = (s) => [[s.a - 0.6, s.w('I learned a new') - 0.35], [s.w('I learned a new') - 0.12, s.w('and I learned') - 0.3], [s.w('and I learned') - 0.1, s.w('good people') - 0.75], [s.w('good people') - 0.5, s.w('good people') + 0.75]];
@@ -151,11 +157,13 @@ export const needleAt = (t, s) => {
   if (i < 3 && t > list[i][1]) { const u = settle(list[i][1], list[i + 1][0], t); const next = STRANDS[i + 1][0]; return { at: [mix(here[0], next[0], u), mix(here[1], next[1], u) - 60 * Math.sin(Math.PI * u)], lift: 1 }; }
   return { at: here, lift: 0 };
 };
-const vine = (ctx, i, share, t) => {
+const vine = (ctx, i, share, t, quiet = 0) => {
   if (share <= 0) return;
   const points = STRANDS[i];
   const n = Math.max(2, Math.floor(share * (points.length - 1)) + 1);
   const shown = [...points.slice(0, n), along(points, share)];
+  ctx.save();
+  ctx.globalAlpha *= 1 - 0.42 * quiet;
   ctx.save();
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.strokeStyle = '#3a2a6a'; ctx.lineWidth = 6;
@@ -168,12 +176,13 @@ const vine = (ctx, i, share, t) => {
     if (open <= 0) continue;
     const [x, y] = along(points, at);
     const dir = (k % 2 ? 1 : -1) * (0.75 + 0.3 * v[k]) + 0.04 * Math.sin(t * 1.3 + k);
-    const l = (k % 5 === 2 ? 20 : 34 + 14 * v[k + 25]) * open;
+    const l = (k % 5 === 2 ? 20 : 34 + 14 * v[k + 25]) * open * (1 - 0.3 * quiet);
     ctx.save(); ctx.translate(x, y); ctx.rotate(dir);
     if (k % 5 === 2) { ctx.strokeStyle = '#3a2a6a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(l * 1.2, 0); ctx.stroke(); for (let p = 0; p < 5; p++) form(ctx, (q) => q.ellipse(l * 1.4 + 8 * Math.cos(p * 1.257), 8 * Math.sin(p * 1.257), 7, 5, p * 1.257, 0, 7), '#8a5ac0'); form(ctx, (q) => q.arc(l * 1.4, 0, 4, 0, 7), P.g1); }
     else form(ctx, (q) => { q.moveTo(0, 0); q.quadraticCurveTo(l * 0.45, -l * 0.42, l, 0); q.quadraticCurveTo(l * 0.45, l * 0.42, 0, 0); }, '#4a3a80', sh(0, -l * 0.4, l * 0.5, l * 0.2, '#9a86cc', 0.7));
     ctx.restore();
   }
+  ctx.restore();
 };
 const machineArt = (c) => { // lies along x: the point of the needle at 20 / 200, 900 × 400
   form(c, [[20, 199], [130, 194], [130, 206], [20, 201]], '#dfe4f6');
@@ -211,8 +220,9 @@ const armCam = track((s) => {
 export const armShot = filmed(armCam, (ctx, t, s) => {
   ctx.drawImage(benchArt(), -500, -300);
   const shares = reach(t, s);
-  shares.forEach((share, i) => vine(ctx, i, share, t));
-  LINES.forEach(({ y, x, list }) => words(ctx, t, list.map(([w, at, nth]) => ({ w, t: s.w(at, nth) })), x, y, { size: 94, color: '#2c1f5a' }));
+  const quiet = settle(s.w('I survived') - 0.4, s.w('I survived') + 0.3, t);
+  shares.forEach((share, i) => vine(ctx, i, share, t, quiet));
+  LINES.forEach(({ y, x, list }) => words(ctx, t, list.map(([w, at, nth]) => ({ w, t: s.w(at, nth) })), x, y, { size: 92, color: '#231650' }));
   ctx.save(); ctx.globalAlpha *= settle(s.w('I survived') - 0.4, s.w('I survived'), t);
   type(ctx, 'HEATHER', 336, 272, { size: 40, color: '#7a3f5c', font: 'sans', weight: 700, sp: 4 });
   ctx.restore();

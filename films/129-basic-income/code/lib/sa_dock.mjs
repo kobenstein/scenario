@@ -3,7 +3,7 @@ import { art, form, halo, kf, lin, mix, orb, rgba, scrawl, sh, type, xo } from '
 import { glow, ground } from './s7_parts.mjs';
 import { beam, crate, motes, placed, rect, settle } from './sa_parts.mjs';
 import { ballpoint, beadChain, clipboard, WHO, writingHand } from './signs.mjs';
-import { cord, receiver, smallPrint } from './s5b_parts.mjs';
+import { becomes, cord, receiver, smallPrint } from './s5b_parts.mjs';
 import { dashed } from './s5c_parts.mjs';
 import { filmed, track } from './s4_parts.mjs';
 
@@ -30,16 +30,25 @@ const boxArt = () => art('129j wall phone', 340, 430, (c) => {
   form(c, (q) => q.arc(186, 236, 30, 0, 7), '#1d5a62', orb(192, 228, 30, '#b9f2e0', 0.6));
   for (const x of [60, 250]) form(c, (q) => q.roundRect(x, 70, 30, 56, 8), '#0f3444', sh(x + 34, 0, x + 6, 0, '#8fd6c2', 0.7));
 }, 1);
-/** What comes out of the receiver: jagged and loud. power 0..1 */
+/** What comes out of the receiver: jagged waves of sound that run over the dock, wider and thinner the further they get. x, y = the earpiece, power 0..1 */
+const WAVES = 6;
 function yell(ctx, x, y, power, t) {
   if (power <= 0.03) return;
   ctx.save();
   ctx.globalAlpha *= lin(0.03, 0.4, power);
-  const outline = (r, seed) => Array.from({ length: 34 }, (_, i) => { const a = (i / 34) * 2 * Math.PI; const q = r * (i % 2 ? 0.58 : 1) * (1 + 0.16 * Math.sin(i * 5.3 + seed) + 0.09 * Math.sin(t * 31 + i * 2.7)); return [x + 1.45 * q * Math.cos(a) + 0.62 * r, y + 0.86 * q * Math.sin(a)]; });
-  glow(ctx, x + 180, y, 760 * power, '#e08a3c', 0.6);
-  form(ctx, outline(430 * power, 1), rgba('#6a4428', 0.75));
-  form(ctx, outline(330 * power, 2), '#d9803a', orb(x + 60, y, 380 * power, '#ffd08c', 0.9));
-  form(ctx, outline(190 * power, 3), '#ffe3a4', orb(x + 60, y, 190 * power, '#fffaf0', 0.9));
+  glow(ctx, x + 60, y - 20, 520 * power, '#e08a3c', 0.6);
+  for (let n = WAVES - 1; n >= 0; n--) {
+    const run = Math.floor(t * 2.6 + n / WAVES);
+    const u = (t * 2.6 + n / WAVES) % 1;
+    const reach = 70 + 1010 * u ** 0.85 * (0.6 + 0.4 * power);
+    const thick = mix(46, 15, u) * power;
+    const teeth = 19;
+    const edge = (r) => Array.from({ length: teeth }, (_, i) => { const a = -0.95 + (1.45 * i) / (teeth - 1); const jag = (i % 2 ? 1 : -1) * mix(16, 44, u) * (0.75 + 0.35 * Math.sin(i * 2.3 + run * 1.7 + n)); return [x + (r + jag) * Math.cos(a), y + (r + jag) * Math.sin(a) * 0.86]; });
+    ctx.save();
+    ctx.globalAlpha *= Math.min(1, u * 9) * (1 - lin(0.55, 1, u)) ** 0.8;
+    form(ctx, [...edge(reach), ...edge(Math.max(6, reach - thick)).reverse()], u < 0.45 ? '#e8a04c' : '#b8683c', orb(x, y, reach * 1.02, u < 0.45 ? '#fff0c4' : '#f0b060', 0.85));
+    ctx.restore();
+  }
   ctx.restore();
 }
 /** The dashed outline of somebody who is not there: x, y = between the feet, h = height */
@@ -58,7 +67,7 @@ const hangs = (t, s) => {
   const swing = 0.5 * Math.exp(-0.42 * since) * Math.sin(since * 3.1 + 0.5) * (falls >= 1 ? 1 : 0);
   const [hx, hy] = [PHONE.x + 176, PHONE.y + 48];
   const long = 470;
-  return { falls, swing, x: mix(hx, hx + Math.sin(swing) * long, falls), y: mix(hy, hy + 60 + Math.cos(swing) * long, falls), rot: mix(0, Math.PI / 2 - swing * 1.2, falls), from: [PHONE.x + 60, PHONE.y + 388] };
+  return { falls, swing, x: mix(hx, hx + Math.sin(swing) * long, falls), y: mix(hy, hy + 60 + Math.cos(swing) * long, falls), rot: mix(0, -Math.PI / 2 - swing * 1.2, falls), from: [PHONE.x + 60, PHONE.y + 388] };
 };
 export const dockShot = filmed(track((s) => [
   [s.a - 0.6, 1330, 650, 0.9], [s.w('show up') + 0.2, 1300, 660, 0.92, (u) => u], [s.w('called') + 0.1, 1010, 650, 1.02], [s.w('yelled') + 0.4, 1060, 680, 1.08], [s.r('S.35') + 0.1, 960, 730, 1.16], [s.b + 0.6, 690, 830, 1.6],
@@ -66,19 +75,19 @@ export const dockShot = filmed(track((s) => [
   ctx.drawImage(dockArt(), 0, 0, WIDE, HIGH);
   beam(ctx, [[1220, 300], [2040, 300]], [[500, 1320], [2000, 1320]], { a: 0.22, colour: '#ffd08c' });
   const loud = kf(t, [[s.w('yelled') - 0.12, 0], [s.w('yelled') + 0.12, 1, xo], [s.w('yelled') + 0.3, 0.72], [s.w('you', 1) - 0.05, 0.72], [s.w('you', 1) + 0.15, 1.12, xo], [s.w('nobody') - 0.1, 0.9], [s.w('nobody') + 0.25, 0]]);
-  missing(ctx, 1560, 1180, 800, settle(s.w('show up') - 0.35, s.w('show up') + 0.1, t) * (1 - 0.75 * settle(s.w('nobody'), s.w('nobody') + 0.4, t)), t);
+  missing(ctx, 1590 + loud * (34 + 7 * Math.sin(t * 38)), 1112 + 4 * loud * Math.sin(t * 47), 760 - 26 * loud, settle(s.w('show up') - 0.35, s.w('show up') + 0.1, t) * (1 - 0.75 * settle(s.w('nobody'), s.w('nobody') + 0.4, t)), t);
   const ring = lin(s.w('somebody') - 0.25, s.w('somebody') - 0.15, t) * (1 - lin(s.w('called') + 0.1, s.w('called') + 0.14, t));
   const shake = ring * Math.sin(t * 60) * 7 * (Math.sin(t * 9) > -0.2 ? 1 : 0.2);
   const at = hangs(t, s);
   ctx.drawImage(boxArt(), PHONE.x + shake, PHONE.y);
   halo(ctx, PHONE.x + 170, PHONE.y + 200, 420, '#ffd08c', 0.5 * ring);
-  yell(ctx, at.x + 60, at.y + 40, loud, t);
   cord(ctx, at.from, [at.x - 10 * Math.cos(at.rot), at.y + mix(30, -150, at.falls)], mix(90, 60, at.falls), { turns: 24, size: 10, wide: 6 });
-  receiver(ctx, at.x + shake, at.y, 300, at.rot);
+  yell(ctx, at.x + 46 * Math.cos(at.swing) + 110 * Math.sin(at.swing), at.y + 113 * Math.cos(at.swing), loud, t);
+  if (!dockShot.gone) receiver(ctx, at.x + shake + 5 * loud * Math.sin(t * 52), at.y, 300, at.rot);
   motes(ctx, t, { x: 700, y: 200, w: 1400, h: 800, count: 22, seed: 71, a: 0.45 });
 }, (t, s) => [980, 540, 1420, 0.52, '#0f0c20']);
 /** The receiver as it hangs there */
-export const hangingReceiver = (t, s) => { const { x, y } = hangs(t, s); return dockShot.on(rect(x - 60, y - 150, 120, 300))(t, s); };
+export const hangingReceiver = (t, s) => { const { x, y } = hangs(t, s); return dockShot.on(rect(x - 5, y - 150, 10, 300))(t, s); };
 
 // ── S.36: the last line ──
 const PLAN = { x: 1000, y: 330, w: 1560 }; // the clipboard, larger than the picture
@@ -105,22 +114,35 @@ export const lineShot = filmed(track((s) => [[s.a - 0.6, 1850, 584, 1.5], [s.r('
   const written = lin(s.w('Flint') + 0.25, s.w('plan') + 0.05, t);
   const tip = scrawl(ctx, 'someone who asks', ...onPlan(LINE.x, LINE.y), LINE.xh * K, { u: written, color: '#2b46a8', lw: 0.17 });
   const start = written > 0 ? tip : onPlan(LINE.x, LINE.y);
-  const swing = 0.26 * Math.exp(-1.2 * Math.max(0, t - s.a)) * Math.sin(Math.max(0, t - s.a - 0.3) * 5);
+  const swing = 0.26 * Math.exp(-1.2 * Math.max(0, t - s.a)) * Math.sin(Math.max(0, t - s.a - 0.62) * 5);
   const hanging = [penX + 10 + Math.sin(swing) * 330, penY + 330];
   const clip = onPlan(985, 470);
   const away = settle(s.w('plan') + 0.2, s.w('plan') + 0.75, t);
   const at = [mix(hanging[0], start[0], goes) + 260 * away, mix(hanging[1], start[1], goes) + 90 * away];
-  const penTop = goes > 0 || takes >= 1 ? [at[0] + 0.98 * 430 * Math.cos(-0.62), at[1] + 0.98 * 430 * Math.sin(-0.62)] : [penX + Math.sin(swing) * 60, penY + 10];
+  const grip = settle(0.65, 1, takes); // the pen tips over into the hand, the chain stays on its end
+  const [penLong, penRot] = [mix(340, 430, grip), mix(-Math.PI / 2 - swing, -0.62, grip)];
+  const penTop = [at[0] + 0.98 * penLong * Math.cos(penRot), at[1] + 0.98 * penLong * Math.sin(penRot)];
   beadChain(ctx, clip, penTop, 70, 9);
-  if (takes < 1) placed(ctx, hanging[0], hanging[1], 1, 0, (c) => ballpoint(c, 0, 0, 340, -Math.PI / 2 - swing + 0.3 * takes));
+  if (takes < 1) placed(ctx, hanging[0], hanging[1], 1, 0, (c) => ballpoint(c, 0, 0, penLong, penRot));
   if (takes > 0) { ctx.save(); ctx.translate(620 * (1 - takes), 420 * (1 - takes)); writingHand(ctx, ...at, 430, { t, look: WHO.you.look, moving: written > 0 && written < 1 ? 1 : 0, lift: Math.max(1 - lin(0.9, 1, goes), away), pen: takes >= 1, l: 0.7, r: 0.5 }); ctx.restore(); }
 }, () => [980, 560, 1400, 0.46, '#0f0c20']);
 /** The pen on its chain, still at rest */
-export const hangingPen = lineShot.on(rect(penX - 20, penY - 10, 60, 340));
+export const hangingPen = lineShot.on(rect(penX + 5, penY - 10, 10, 340));
 /** The written line */
 export const writtenLine = lineShot.on([onPlan(LINE.x - 10, LINE.y - 76), onPlan(890, LINE.y - 76), onPlan(890, LINE.y + 34), onPlan(LINE.x - 10, LINE.y + 34)]);
-/** The receiver on its cord grows thin and becomes the pen on its chain */
-export function receiverToPen(ctx, { x, y, h }, share) {
-  ctx.save(); ctx.globalAlpha *= 1 - lin(0.35, 0.65, share); receiver(ctx, x, y, h, Math.PI / 2); ctx.restore();
-  ctx.save(); ctx.globalAlpha *= lin(0.35, 0.65, share); ballpoint(ctx, x, y + h / 2, h, -Math.PI / 2); ctx.restore();
-}
+/** The receiver turns on its cord until only its edge is left, and comes round as the pen on its chain. The one that turns is the only one */
+export const receiverToPen = (next, s) => {
+  let tilt = -Math.PI / 2;
+  const way = becomes({ from: hangingReceiver, to: hangingPen, fade: [0.48, 0.97], lead: 0.4, dur: 1.0, paint(ctx, { x, y, h }, share) {
+    const turn = Math.cos(Math.PI * share);
+    ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(0.05, Math.abs(turn)), 1);
+    if (turn > 0) receiver(ctx, 0, 0, h, mix(tilt, -Math.PI / 2, share)); else ballpoint(ctx, 0, h / 2, h, -Math.PI / 2);
+    ctx.restore();
+  } })(next, s);
+  return { ...way, fn(ctx, u, before, after, t, ...rest) {
+    tilt = hangs(t, s).rot;
+    dockShot.gone = u > 0.14;
+    way.fn(ctx, u, before, after, t, ...rest);
+    dockShot.gone = false;
+  } };
+};

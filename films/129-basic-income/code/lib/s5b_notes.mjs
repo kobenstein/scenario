@@ -1,5 +1,5 @@
 // My own part (5.52), the machine that is made of notes (5.53, 5.54), and the pay that goes back (5.55).
-import { art, clamp, form, halo, lin, mix, orb, P, personF, personS, personT, q4, rgba, ring, s2, scrawl, sh, STRIDE, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, halo, lin, mix, orb, P, personF, personS, personT, q4, rgba, ring, s2, script, scrawl, sh, STRIDE, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { booth, BOOTH, boothPoint, chances, crowd, machine, placed, WHO } from './signs.mjs';
 import { extra } from './s3b_parts.mjs';
 import { filmed, masked, rect, settle, sleeveArm, track } from './s4_parts.mjs';
@@ -48,10 +48,20 @@ export const curtainShot = filmed(track((s) => [[s.a - 0.7, 760, 520, 1.2], [s.w
 
 // ── 5.53 to 5.55 · what it is made of ──
 const M = { x: 960, y: 400, r: 330 };
-const TEXTS = ['hope this helps!', 'try this:', 'step 1', 'no idea', 'worked for me', 'thank you!!', 'use vinegar', 'call mom', 'my recipe', 'see page 4', 'turn it off', 'fixed it', 'how to knit', 'dear sir', 'good luck', 'like this:', 'ask a nurse', 'chapter one'];
+/** Only words that were said before, everything else is a small drawing */
+const TEXTS = ['how to fix a toilet', 'the answer', 'the bottom seal', 'manual', 'review', 'for nothing', 'deadline'];
 const PAPERS = ['#e9ddbd', '#f0e4c4', '#d5e6da', '#ecd3ac', '#dcd6ea', '#cfe2ea'];
 const INKS = ['#2b46a8', '#2a2146', '#7a3f2a', '#1f6a5c', '#5a3a8a'];
-/** The disc made of notes, `per` of them in a row: size px wide */
+/** What somebody drew on a note, 100 px high round the origin */
+const DOODLES = [
+  (c) => { c.rect(-24, -44, 48, 88); c.moveTo(12, -8); c.lineTo(12, 10); c.moveTo(-34, 52); c.lineTo(34, 52); }, // a shower door
+  (c) => { c.moveTo(0, -44); c.quadraticCurveTo(34, 4, 24, 22); c.arc(0, 20, 25, 0.1, Math.PI - 0.1); c.quadraticCurveTo(-34, 4, 0, -44); }, // a drop
+  (c) => { for (let n = 0; n <= 10; n++) { const a = -Math.PI / 2 + (n * Math.PI) / 5; const r = n % 2 ? 20 : 46; c.lineTo(r * Math.cos(a), r * Math.sin(a)); } }, // the one star
+  (c) => { c.moveTo(-50, -10); c.bezierCurveTo(-20, -30, 20, 10, 50, -10); c.moveTo(-50, 12); c.bezierCurveTo(-20, -8, 20, 32, 50, 12); c.moveTo(0, 26); c.lineTo(0, 50); }, // the seal
+  (c) => { c.moveTo(-50, 14); c.lineTo(34, 14); c.moveTo(10, -10); c.lineTo(38, 14); c.lineTo(10, 38); c.moveTo(-50, -26); c.lineTo(0, -26); }, // this way
+  (c) => { c.arc(-26, 0, 22, 0.6, 5.7); c.moveTo(-6, -9); c.lineTo(48, -9); c.lineTo(48, 9); c.lineTo(-6, 9); }, // a spanner
+];
+/** The disc made of notes, `per` of them in a column: size px wide. near = the notes can be read, so none lies on another one's writing */
 const mosaic = (key, size, per, near) => art(`129f notes ${key}`, size, size, (c) => {
   const step = size / per;
   const lane = 1.5; // a note is half as wide again as it is high
@@ -60,15 +70,24 @@ const mosaic = (key, size, per, near) => art(`129f notes ${key}`, size, size, (c
   let n = 0;
   for (let row = -1; row <= per; row++) for (let i = -1; i <= per; i++) {
     n++;
-    const [x, y] = [(i + 0.5 + 0.5 * (row % 2) + 0.12 * (v[n] - 0.5)) * step * lane, (row + 0.5 + 0.24 * (v[n + 1500] - 0.5)) * step];
-    const wide = step * lane * (1.0 + 0.06 * v[n + 700]);
-    placed(c, x, y, 1, (v[n + 900] - 0.5) * 0.24, (q) => {
-      q.fillStyle = rgba('#052036', 0.42); q.fillRect(-wide / 2 + step * 0.05, -step * 0.42, wide, step);
-      if (near) form(q, rect(-wide / 2, -step * 0.48, wide, step * 0.96), PAPERS[Math.floor(v[n + 300] * 6)], sh(-wide / 2, -step * 0.6, wide * 0.2, step * 0.3, '#fffaf0', 0.6), sh(wide * 0.6, step * 0.6, 0, 0, '#7f8fb0', 0.4));
-      else { q.fillStyle = PAPERS[Math.floor(v[n + 300] * 6)]; q.fillRect(-wide / 2, -step * 0.48, wide, step * 0.96); }
-      if (near) scrawl(q, TEXTS[n % 18], -wide * 0.42, -step * 0.08, step * 0.115, { color: INKS[Math.floor(v[n + 1100] * 5)], lw: 0.17 });
-      q.fillStyle = rgba(INKS[Math.floor(v[n + 1100] * 5)], near ? 0.55 : 0.75);
-      for (let l = 0; l < (near ? 2 : 3); l++) q.fillRect(-wide * 0.4, (near ? step * 0.12 : -step * 0.28) + l * step * 0.2, wide * (0.45 + 0.35 * v[(n * 3 + l) % 4000]), step * (near ? 0.022 : 0.06));
+    const slip = near ? 0.05 : 0.12;
+    const [x, y] = [(i + 0.5 + 0.5 * (row % 2) + slip * (v[n] - 0.5)) * step * lane, (row + 0.5 + (near ? 0.05 : 0.24) * (v[n + 1500] - 0.5)) * step];
+    if (x < -step * lane || x > size + step * lane) continue;
+    const wide = step * lane * (near ? 0.9 : 1.0 + 0.06 * v[n + 700]);
+    const high = step * (near ? 0.86 : 0.96);
+    placed(c, x, y, 1, (v[n + 900] - 0.5) * (near ? 0.1 : 0.24), (q) => {
+      q.fillStyle = rgba('#052036', 0.42); q.fillRect(-wide / 2 + step * 0.05, -high / 2 + step * 0.06, wide, high);
+      const paper = PAPERS[Math.floor(v[n + 300] * 6)];
+      const ink = INKS[Math.floor(v[n + 1100] * 5)];
+      if (near) form(q, rect(-wide / 2, -high / 2, wide, high), paper, sh(-wide / 2, -step * 0.6, wide * 0.2, step * 0.3, '#fffaf0', 0.6), sh(wide * 0.6, step * 0.6, 0, 0, '#7f8fb0', 0.4));
+      else { q.fillStyle = paper; q.fillRect(-wide / 2, -high / 2, wide, high); }
+      if (near) {
+        const pair = (row + i + 40) >> 1; // a word and a drawing take turns, and no word stands next to itself
+        if ((row + i + 40) % 2) { const text = TEXTS[(pair + row * 2 + 7) % 7]; const xh = Math.min(step * 0.17, (wide * 0.8) / script(text).w); scrawl(q, text, (-script(text).w * xh) / 2, step * 0.02, xh, { color: ink, lw: 0.16 }); }
+        else { q.save(); q.translate(0, -step * 0.1); q.scale(step / 200, step / 200); Object.assign(q, { strokeStyle: ink, lineWidth: 7, lineCap: 'round', lineJoin: 'round' }); q.beginPath(); DOODLES[(pair + row * 2 + 6) % 6](q); q.stroke(); q.restore(); }
+      }
+      q.fillStyle = rgba(ink, near ? 0.45 : 0.75);
+      for (let l = 0; l < (near ? 1 + (n % 2) : 3); l++) q.fillRect(-wide * 0.4, (near ? step * 0.24 : -step * 0.28) + l * step * (near ? 0.085 : 0.2), wide * (0.45 + 0.35 * v[(n * 3 + l) % 4000]), step * (near ? 0.022 : 0.06));
     });
   }
 }, 1);
@@ -76,8 +95,9 @@ const saucerArt = (c) => { // 400 × 110
   form(c, (q) => q.ellipse(200, 62, 190, 42, 0, 0, 7), '#8fb4b4', sh(0, 20, 220, 90, '#ffffff', 0.9), sh(400, 120, 240, 50, '#2b5a6a', 0.8));
   form(c, (q) => q.ellipse(200, 56, 128, 24, 0, 0, 7), '#5f8c92', sh(80, 90, 260, 40, '#e8fff4', 0.7));
 };
-const PEOPLE = Array.from({ length: 26 }, (_, i) => { const row = i % 2; return { i, x: 60 + i * 74 + 20 * Math.sin(i * 4), y: 1610 + row * 92, h: 400 + 40 * Math.sin(i * 2.6) + 40 * row }; }).sort((a, b) => a.y - b.y);
-export const notesShot = filmed(track((s) => [[s.a - 0.7, 880, 480, 1.0], [s.w('make good') + 0.1, 900, 480, 1.08, (u) => u], [s.w('but a') - 0.05, 940, 440, 1.16, (u) => u], [s.w('it can') + 0.3, 1040, 370, 5.2], [s.w('came from') + 0.4, 990, 400, 4.4, (u) => u], [s.w('never seen') + 0.1, 960, 520, 1.02], [s.w('a cent') + 0.25, 960, 600, 1.2, (u) => u], [s.w('goes back') + 0.25, 960, 890, 0.67], [s.w('back pay') + 0.2, 960, 905, 0.69], [s.b + 0.8, 960, 910, 0.72, (u) => u]]), (ctx, t, s) => {
+/** Everyone else: small groups at three distances, nobody in a row */
+const PEOPLE = Array.from({ length: 25 }, (_, i) => { const deep = i === 11 ? 2.6 : [2, 0, 1, 2, 1, 0, 2][i % 7]; const v = chances(560 + i, 3); return { i, deep, x: -20 + i * 82 + 46 * (v[0] - 0.5), y: 1604 + deep * 62 + 26 * v[1], h: 330 + deep * 62 + 56 * v[2] }; }).sort((a, b) => a.y - b.y);
+export const notesShot = filmed(track((s) => [[s.a - 0.7, 880, 480, 1.0], [s.w('make good') + 0.1, 900, 480, 1.08, (u) => u], [s.w('but a') - 0.05, 940, 440, 1.16, (u) => u], [s.w('it can') + 0.3, 1040, 370, 5.2], [s.w('came from') + 0.4, 990, 400, 4.4, (u) => u], [s.w('never seen') + 0.1, 960, 505, 1.0], [s.w('a cent') + 0.2, 960, 520, 1.09, (u) => u], [s.w('goes back') + 0.25, 960, 868, 0.64], [s.w('back pay') + 0.2, 960, 880, 0.655], [s.b + 0.8, 960, 884, 0.67, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(night('notes room', 3000, 2600, [[1500, 900, 620, 1.3, 0.5], [1500, 2050, 560, 1.8, 0.42]], { seed: 553, den: 0.5 }), -540, -500, 3000, 2600);
   const clear = lin(s.w('but a') - 0.1, s.w('of what') + 0.35, t);
   const { x, y, r } = M;

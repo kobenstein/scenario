@@ -19,7 +19,7 @@ const F = 1000;
 const HALF = 1.0; // half its width in metres, floor 1.32 below the eye, ceiling 1.2 above it
 const pt = (x, y, z) => [W / 2 + (x * F) / z, EYE + (y * F) / z];
 const endAt = (t, s) => kf(t, [[s.a - 0.6, 4.4], [s.w('screwdriver'), 5.2, (u) => u], [s.w('nothing left') + 0.1, 6], [s.w('scares'), 13, (u) => u ** 1.6], [s.w('taxes') + 0.2, 44, (u) => u], [s.b + 0.7, 74, (u) => u]]);
-const youIn = (t, s) => kf(t, [[s.a - 0.6, 2.05], [s.w('nothing left') + 0.1, 2.3], [s.w('scares'), 3.9, (u) => u ** 1.5], [s.w('taxes') + 0.2, 10.5, (u) => u], [s.b + 0.7, 17, (u) => u]]);
+const youIn = (t, s) => kf(t, [[s.a - 0.6, 2.36], [s.w('nothing left') + 0.1, 2.5], [s.w('scares'), 3.9, (u) => u ** 1.5], [s.w('taxes') + 0.2, 10.5, (u) => u], [s.b + 0.7, 17, (u) => u]]);
 const SHARES = Array.from({ length: 10 }, (_, i) => (i + 0.6) / 10.4);
 const PICTURES = ['#7a8490', '#8f8a88', '#6c7682', '#99948e'];
 export const longShot = (ctx, t, s) => {
@@ -72,13 +72,20 @@ export const longShot = (ctx, t, s) => {
     }
     ctx.restore();
   });
-  // you, with the screwdriver
+  // you, with the screwdriver. You step out of the last room, its door falls shut behind you
   const z = youIn(t, s);
-  const [x, y] = pt(-0.42, 1.32, z); // beside the middle: the door at the end stays in sight
+  const steps = settle(s.a + 0.12, s.a + 0.72, t);
+  const [x, y] = pt(mix(-1.3, -0.42, steps), 1.32, z); // beside the middle: the door at the end stays in sight
+  const wall = pt(-HALF, 0, z)[0];
+  const ajar = 1 - settle(s.a + 0.6, s.a + 1.1, t);
+  if (ajar > 0) { const [z0, z1] = [z - 0.33, z + mix(-0.33, 0.33, ajar)]; form(ctx, [pt(-HALF, -0.7, z0), pt(-HALF, -0.7, z1), pt(-HALF, 1.32, z1), pt(-HALF, 1.32, z0)], '#c98a5a', sh(pt(-HALF, 0, z0)[0], 0, pt(-HALF, 0, z1)[0], 0, '#ffdca4', 0.7)); }
+  ctx.save();
+  if (steps < 1) { ctx.beginPath(); ctx.rect(wall, -80, W, H + 200); ctx.clip(); }
   const h = 1720 / z;
   longShadow(ctx, x, y, h, 0.1, 0.26, GREY.ink, 0.5);
   const looks = settle(s.w('nothing left') - 0.2, s.w('nothing left') + 0.4, t);
-  personF(ctx, x, y, h, { t, ...WHO.you, arms: 'hold', raise: mix(0.35, 0.05, looks), turn: 0.75 * Math.sin((t - s.a) * 1.5) * (1 - 0.6 * looks), nod: mix(-0.35, 0.1, looks), thing: (c) => screwdriver(c, -10, -150, 300, Math.PI / 2 + 0.12), l: 0.75, r: 0.75, shade: 0.75 });
+  personF(ctx, x, y, h, { t, ...WHO.you, arms: 'hold', raise: mix(0.35, 0.05, looks), turn: 0.75 * Math.sin((t - s.a) * 1.5) * (1 - 0.6 * looks), nod: mix(-0.35, 0.1, looks), thing: (c) => screwdriver(c, -10, -150, 300, Math.PI / 2 + 0.12), ph: 1.1 * steps, amp: 0.8 * Math.sin(Math.PI * steps), l: 0.75, r: 0.75, shade: 0.75 });
+  ctx.restore();
   ctx.restore();
   nightfall(ctx, W / 2, EYE + 40, 1350, 0.62, GREY.ink);
 };
@@ -138,11 +145,11 @@ export const askShot = filmed(track((s) => [
   if (t > s.w('finds') - 0.6) {
     longShadow(ctx, x, FOOT, 700, -1.1, 0.06, GREY.ink, 0.45);
     ctx.save(); ctx.translate(x, FOOT);
-    held(ctx, '129j asker', t, 760, (c) => personS(c, 0, 0, 760, { t, ...WHO.crate, flip: true, sit: sits, ph: (2560 - x) / (STRIDE * 760), amp: walking, bow: 0.42 * Math.sin(Math.PI * down), arms: down < 1 ? 'carry' : sits > 0.5 ? 'open' : 'down', act: 0.4 + 0.25 * Math.sin((t - s.w('asks')) * 3), low: down, load: down < 1 ? both : null, nod: 0.1, l: 1, r: 0.35 }), 24);
+    held(ctx, '129j asker', t, 760, (c) => personS(c, 0, 0, 760, { t, ...WHO.crate, flip: true, sit: sits, ph: (2560 - x) / (STRIDE * 760), amp: walking, bow: 0.001 + 0.42 * Math.sin(Math.PI * down), arms: down < 1 ? 'carry' : sits > 0.5 ? 'open' : 'down', act: 0.4 + 0.25 * Math.sin((t - s.w('asks')) * 3), low: down, load: down < 1 ? both : null, nod: 0.1, l: 1, r: 0.35 }), 24);
     ctx.restore();
   }
   bubble(ctx, ASK.x, ASK.y, ASK.w, ASK.h, { dir: 1, grow: settle(s.w('asks') - 0.05, s.w('asks') + 0.35, t), full: settle(s.w('asks') + 0.1, s.w('asks') + 0.5, t), t, wide: 6 });
-  bubble(ctx, TELL.x, TELL.y, TELL.w, TELL.h, { dir: -1, grow: settle(s.w('guess') - 0.1, s.w('guess') + 0.3, t), full: settle(s.w('come up') - 0.1, s.w('something') + 0.2, t), t, wide: 6 });
+  bubble(ctx, TELL.x, TELL.y, TELL.w, TELL.h, { dir: -1, grow: settle(s.r('S.38') + 0.62, s.r('S.38') + 1.0, t), full: settle(s.w('come up') - 0.1, s.w('something') + 0.2, t), t, wide: 6 });
   // the screwdriver lies on the floor, close to us
   const lies = lin(s.r('S.38') - 0.02, s.r('S.38') + 0.3, t);
   if (lies > 0) { form(ctx, (c) => c.ellipse(1390, 1136, 170 * lies, 11, 0.03, 0, 7), rgba(GREY.ink, 0.5)); screwdriver(ctx, 1230, mix(1050, 1122, lies ** 2), 330, 0.05 + 0.5 * (1 - lies)); }

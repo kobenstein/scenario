@@ -2,7 +2,8 @@
 import { art, bk, dress, form, halo, lin, mix, orb, P, personF, personS, rgba, ring, s2, sh, STRIDE, type, xo } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, machine, placed, WHO } from './signs.mjs';
-import { filmed, rect, settle, track } from './s4_parts.mjs';
+import { filmed, gripArm, rect, settle, track } from './s4_parts.mjs';
+import { dashed } from './s5c_parts.mjs';
 import { air, APRICOT, folk, LAGOON, LILAC, mixHex, petals, SPRING, under } from './s6_parts.mjs';
 
 /** The boss of 6.07 and 6.08: a dark suit coat with a turquoise scarf */
@@ -40,8 +41,8 @@ const basketAt = (t, s) => { // pushed towards us, then pushed back
   const back = s2(lin(s.w("won't") - 0.06, s.w('do it') + 0.28, t));
   return COUNTER.x + mix(560, -40, come) + 640 * back;
 };
-export const bossShot = filmed(track((s) => [[s.a - 0.6, 800, 560, 1.12], [s.w('nice') - 0.05, 860, 560, 1.18], [s.r('6.08') + 0.35, 2240, 540, 1.0], [s.b + 0.6, 2330, 530, 1.06, (u) => u]]), (ctx, t, s) => {
-  ctx.drawImage(officeArt(), 0, -200, 3600, 1500);
+export const bossShot = filmed(track((s) => [[s.a - 0.6, 730, 560, 1.12], [s.w('nice') - 0.05, 800, 560, 1.14], [s.r('6.08') + 0.35, 2240, 540, 1.0], [s.b + 0.6, 2330, 530, 1.06, (u) => u]]), (ctx, t, s) => {
+  ctx.drawImage(officeArt(), -160, -200, 3600, 1500);
   const [x0, y0] = [DOOR.x - DOOR.w / 2, FLOOR - DOOR.h];
   // spring stands outside the door
   form(ctx, rect(x0 - 26, y0 - 26, DOOR.w + 52, DOOR.h + 26), SPRING.lav[1], sh(x0 - 40, y0 - 30, x0 + 240, y0 + 200, SPRING.lav[2], 0.8));
@@ -51,11 +52,11 @@ export const bossShot = filmed(track((s) => [[s.a - 0.6, 800, 560, 1.12], [s.w('
   const pace = 250;
   [0, 1, 2].forEach((i) => { const x = DOOR.x - 60 + pace * (t - s.a + 1.35 - 0.95 * i); if (x < DOOR.x - 190) return; const h = 560; under(ctx, x, FLOOR + 34, 80); ctx.save(); if (x < DOOR.x + 200) { ctx.beginPath(); ctx.rect(x0, y0 - 100, 1600, 1200); ctx.clip(); } personS(ctx, x, FLOOR + 34, h, { t: t + i, ...folk(3 + i * 4), ph: x / (STRIDE * h), amp: 1, turn: 0.75, l: 1, r: 0.4 }); ctx.restore(); });
   // the leaf of the door, he holds it
-  form(ctx, [[x0 + DOOR.w, y0], [x0 + DOOR.w + 150, y0 - 54], [x0 + DOOR.w + 150, FLOOR + 70], [x0 + DOOR.w, FLOOR]], SPRING.teal[1], sh(x0 + DOOR.w, 0, x0 + DOOR.w + 120, 0, SPRING.teal[2], 0.7), sh(x0 + DOOR.w + 170, 0, x0 + DOOR.w + 60, 0, SPRING.teal[0], 0.7));
-  const bow = 0.78 * Math.abs(Math.sin(Math.PI * lin(s.a - 0.6, s.w('Really nice') + 0.1, t) * 2)) ** 0.8;
-  const bx = x0 + DOOR.w + 330;
+  form(ctx, [[x0, y0], [x0 - 150, y0 - 54], [x0 - 150, FLOOR + 70], [x0, FLOOR]], SPRING.teal[1], sh(x0, 0, x0 - 120, 0, SPRING.teal[2], 0.7), sh(x0 - 170, 0, x0 - 60, 0, SPRING.teal[0], 0.7));
+  const bow = 0.86 * Math.abs(Math.sin(Math.PI * lin(s.a - 0.6, s.w('Really nice') + 0.1, t) * 2)) ** 0.8;
+  const bx = x0 - 316;
   under(ctx, bx, FLOOR + 66, 110);
-  personS(ctx, bx, FLOOR + 66, 640, { t, ...BOSS, flip: true, bow, arms: 'pull', nod: -0.4 * bow, l: 0.35, r: 1, front: 0.6 });
+  personS(ctx, bx, FLOOR + 66, 640, { t, ...BOSS, bow, arms: 'pull', nod: -0.4 * bow, l: 0.35, r: 1, front: 0.6 });
   // ── the counter
   const c = COUNTER;
   const basket = basketAt(t, s);
@@ -68,8 +69,8 @@ export const bossShot = filmed(track((s) => [[s.a - 0.6, 800, 560, 1.12], [s.w('
   // your hand has another opinion
   const out = xo(lin(s.w('basket') + 0.02, s.w("won't") - 0.04, t));
   const gone = s2(lin(s.w('do it') + 0.15, s.b + 0.3, t));
-  if (out > 0) { const tip = [mix(c.x - 1100, basket - 190, out) - 260 * gone, c.y - 150]; const size = 330; const how = { pose: POSE.open, yaw: 100, pitch: 0, roll: 62, look: WHO.you.look, t, l: 0.9, r: 0.4 }; const at = handAt(0, 0, size, how); hand(ctx, tip[0] - at.middle[0], tip[1] - at.middle[1], size, { ...how, elbow: [tip[0] - at.middle[0] - 900, tip[1] - at.middle[1] + 330] }); }
-}, () => [960, 480, 1500, 0.36, '#3a2a6e']);
+  if (out > 0) { const tip = [mix(c.x - 1100, basket - 196, out) - 260 * gone, c.y - 150 + 420 * (1 - out)]; const size = 440; const how = { pose: POSE.open, yaw: 100, pitch: 2, roll: 40, look: WHO.you.look, t, l: 0.9, r: 0.4 }; const at = handAt(0, 0, size, how); hand(ctx, tip[0] - at.middle[0], tip[1] - at.middle[1], size, { ...how, elbow: [tip[0] - at.middle[0] - 620, tip[1] - at.middle[1] + 640] }); }
+}, () => [960, 480, 1410, 0.45, '#3a2a6e']);
 export const basketOutline = bossShot.on((t, s) => { const x = basketAt(t, s); return rect(x - 170, COUNTER.y - 440, 340, 445); });
 
 // ── 6.09, 6.10 · the shadow over the desk ──
@@ -124,7 +125,7 @@ export const roarShot = filmed(track((s) => [[s.a - 0.6, 850, 540, 1.1], [s.w('b
   if (shut < 1) personF(ctx, px, foot, tall, { t, ...WHO.you, back: 1, arms: 'reach', raise: 0.55 + 0.35 * settle(bye - 0.15, bye + 0.1, t) + 0.12 * Math.sin((t - bye) * 17) * settle(bye - 0.1, bye, t), ph: (px - 1330) / (0.55 * tall), amp: Math.sin(Math.PI * go), l: 1, r: 0.6 });
   form(ctx, [[X + 300, 274], [X + 300 - 300 * (1 - swing), 274 - 70 * swing], [X + 300 - 300 * (1 - swing), 890 + 90 * swing], [X + 300, 890]].map(([a, b], i) => (i === 1 || i === 2 ? [X + 300 + mix(-300, 130, swing), b] : [a, b])), SPRING.teal[1], sh(X + 300, 0, X + 100, 0, SPRING.teal[2], 0.6), sh(0, 900, 0, 600, SPRING.teal[0], 0.7));
   if (shut >= 1) for (let i = 0; i < 6; i++) { const u = lin(bye + 0.52, bye + 0.95, t); form(ctx, (c) => c.arc(X + (i % 2 ? 330 : -30) + (i % 2 ? 60 : -60) * u, 330 + i * 95, 9 * (1 - u), 0, 7), rgba('#fff0cf', 0.7 * (1 - u))); }
-}, () => [900, 600, 1500, 0.38, '#3a2a6e']);
+}, () => [900, 600, 1410, 0.47, '#3a2a6e']);
 export const headOutline = roarShot.on(() => { const { x, y, w, h } = ROOM.head; return rect(x - w / 2, y - h / 2, w, h); });
 export const exitDoor = roarShot.on(() => rect(1560, 274, 300, 616));
 
@@ -148,8 +149,8 @@ const porchArt = () => art('129h porch', 2300, 1300, (c) => {
   for (let y = 70; y < 930; y += 74) { c.beginPath(); c.moveTo(0, y); c.lineTo(2300, y); c.stroke(); }
   form(c, rect(0, 950, 2300, 80), '#c98a8e', sh(0, 944, 0, 1000, '#ffe6c4', 0.9)); form(c, rect(0, 1030, 2300, 300), '#6a4a8c', sh(0, 1024, 0, 1200, '#c990a8', 0.6));
 }, 0.75);
-const PILE = [[960, 0, 1.0, 0], [1270, 1, 1.12, -0.35], [1130, 2, 0.98, -0.9]]; // x, tone, size, seconds before „boyfriend“
-export const bagsShot = filmed(track((s) => [[s.a - 0.6, 760, 560, 1.12], [s.w('kept'), 900, 560, 1.02], [s.b + 0.6, 960, 590, 1.08, (u) => u]]), (ctx, t, s) => {
+const PILE = [[920, 0, 1.0, 0], [1230, 1, 1.12, -0.35], [1090, 2, 0.98, -0.9]]; // x, tone, size, seconds before „boyfriend“
+export const bagsShot = filmed(track((s) => [[s.a - 0.6, 760, 560, 1.12], [s.w('kept'), 960, 560, 1.0], [s.b + 0.6, 1010, 585, 1.05, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(porchArt(), -190, -140, 2300, 1300);
   const X = 420;
   form(ctx, rect(X - 26, 150, 372, 690), SPRING.peach[1], sh(X - 40, 140, X + 200, 400, SPRING.peach[2], 0.9));
@@ -160,15 +161,15 @@ export const bagsShot = filmed(track((s) => [[s.a - 0.6, 760, 560, 1.12], [s.w('
   form(ctx, (c) => c.arc(X + w - 34, 520, 13, 0, 7), P.g2, orb(X + w - 38, 516, 12, P.g0, 1));
   petals(ctx, t, { count: 14, seed: 4, speed: 70, size: 8 });
   // he stands there
-  const he = 1660;
+  const he = 1590;
   under(ctx, he, 944, 110);
   personF(ctx, he, 940, 700, { t, ...folk(6), back: 1, turn: 0, arms: 'reach', raise: 0.66 + 0.05 * Math.sin(t * 13), away: 0.75, lean: -6, l: 1, r: 0.3 });
   for (const [x, tone, size, late] of PILE) { const hit = s.w('boyfriend') + late * 0.55 - 0.1; const u = lin(hit - 0.42, hit, t); if (u <= 0) continue; const squash = 0.12 * ring(t - hit, 3, 6); const gx = mix(X + 220, x, u); const gy = 960 - 420 * Math.sin(Math.PI * mix(0.35, 1, u)) * (1 - u * 0.2) * (u < 1 ? 1 : 0); if (u >= 1) under(ctx, x, 956, 180 * size, 0.35); ctx.save(); ctx.translate(gx, gy); ctx.rotate((1 - u) * -0.9); ctx.scale(size * (1 + squash), size * (1 - squash)); ctx.drawImage(bagArt(tone), -210, -402, 420, 420); ctx.restore(); }
   // on top his console, and the pad hangs down on its cable
   const land = s.w('kept') + 0.05;
   const u = lin(land - 0.42, land, t);
-  if (u > 0) { const [cx, cy] = [mix(X + 240, 1130, u), 606 - (u < 1 ? 330 * Math.sin(Math.PI * mix(0.3, 1, u)) : 0)]; const swing = 0.5 * Math.sin((t - land) * 4.4) * Math.exp(-0.7 * Math.max(0, t - land)) + 0.06 * Math.sin(t * 2); const [ax, ay] = [cx + 110, cy + 46]; const [bx, by] = [ax + 60 + 170 * Math.sin(swing), ay + 170 * Math.cos(swing)]; ctx.strokeStyle = '#3a2a6e'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(ax + 60, ay + 40, bx, by); ctx.stroke(); placed(ctx, bx, by + 30, 0.9, -swing * 0.6, (c) => c.drawImage(padArt(), -100, -40, 200, 140)); placed(ctx, cx, cy, 1.05, 0.05 * ring(t - land, 3, 5) + (1 - u) * 0.8, (c) => c.drawImage(consoleArt(), -160, -100, 360, 260)); }
-}, () => [900, 480, 1500, 0.36, '#3a2a6e']);
+  if (u > 0) { const [cx, cy] = [mix(X + 240, 1090, u), 606 - (u < 1 ? 330 * Math.sin(Math.PI * mix(0.3, 1, u)) : 0)]; const swing = 0.5 * Math.sin((t - land) * 4.4) * Math.exp(-0.7 * Math.max(0, t - land)) + 0.06 * Math.sin(t * 2); const [ax, ay] = [cx + 110, cy + 46]; const [bx, by] = [ax + 60 + 170 * Math.sin(swing), ay + 170 * Math.cos(swing)]; ctx.strokeStyle = '#3a2a6e'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.quadraticCurveTo(ax + 60, ay + 40, bx, by); ctx.stroke(); placed(ctx, bx, by + 30, 0.9, -swing * 0.6, (c) => c.drawImage(padArt(), -100, -40, 200, 140)); placed(ctx, cx, cy, 1.05, 0.05 * ring(t - land, 3, 5) + (1 - u) * 0.8, (c) => c.drawImage(consoleArt(), -160, -100, 360, 260)); }
+}, () => [900, 480, 1410, 0.45, '#3a2a6e']);
 export const doorOutside = bagsShot.on(() => rect(420, 176, 320, 664));
 export const bagOutline = bagsShot.on(() => { const [x, , size] = PILE[0]; return rect(x - 180 * size, 960 - 350 * size, 360 * size, 350 * size); });
 
@@ -228,13 +229,13 @@ export const scrubShot = filmed(track((s) => [[s.a - 0.6, 820, 580, 1.14], [s.w(
   if (take < 1) { const [hx, hy] = [grip[0] + 30 + 900 * take, grip[1] - 10 - 300 * take]; hand(ctx, hx, hy, size, { ...how, elbow: [hx + 900, hy - 60] }); }
   const [mx, my] = [mix(2300, grip[0] + 120, take) + 20 * Math.cos(a), mix(120, grip[1] - 120, take) + 10 * Math.sin(a)];
   if (take > 0) machine(ctx, mx, my, 150, { t, glow: 0.9, den: 1.5 });
-}, () => [900, 480, 1500, 0.36, '#14304f']);
+}, () => [900, 480, 1410, 0.45, '#14304f']);
 export const bucketOutline = scrubShot.on(() => rect(340, 565, 360, 385));
 export const paintBucket = (ctx, { x, y, w, h }, share) => { ctx.save(); ctx.translate(x, y); ctx.scale(w / 360, h / 385); ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.35, 0.65, share)); ctx.drawImage(bagArt(0), -205, -205, 410, 420); ctx.restore(); ctx.save(); ctx.globalAlpha *= s2(lin(0.3, 0.6, share)); ctx.drawImage(bucketArt(), -230, -262, 460, 480); ctx.restore(); ctx.restore(); };
 export const brushAt = (t, s) => { const { x, y } = scrubAt(t, s); return scrubShot.on([[x + 150, y - 90]])(t, s)[0]; };
 
 // ── 6.13, 6.14 · a week of four days ──
-const WALL = { y: 700, size: 520, xs: [330, 700, 1085, 1440], f: 1800 };
+const WALL = { y: 690, size: 0.84, xs: [230, 545, 875, 1185], f: 1752, hook: 1478 };
 export const F_SHAPE = [[-0.3, -1], [0.34, -1], [0.34, -0.8], [-0.06, -0.8], [-0.06, -0.58], [0.24, -0.58], [0.24, -0.39], [-0.06, -0.39], [-0.06, 0], [-0.3, 0]];
 /** The letter F as a thick board, foot in the middle at x, y, h px high */
 export function letterF(ctx, x, y, h, rot = 0) {
@@ -255,10 +256,13 @@ const carryF = (t, s) => {
   const x = mix(WALL.f + 30, WALL.f - 30, lift) - 640 * lin(take + 0.12, s.b + 0.6, t) ** 1.15 * 1.35;
   return { lift, x, walk: lin(take + 0.12, take + 0.5, t) };
 };
-export const weekShot = filmed(track((s) => [[s.a - 0.6, 960, 570, 1.02], [s.w('week') + 0.2, 1000, 570, 0.95, (u) => u], [s.b + 0.6, 990, 580, 0.99]]), (ctx, t, s) => {
+export const weekShot = filmed(track((s) => [[s.a - 0.6, 930, 560, 1.03], [s.w('week') + 0.2, 965, 560, 1.0, (u) => u], [s.b + 0.6, 990, 580, 1.04]]), (ctx, t, s) => {
   ctx.drawImage(weekArt(), -290, -110, 2700, 1300);
-  ['M', 'T', 'W', 'T'].forEach((letter, i) => { const start = s.a - 0.42 + 0.2 * i; const u = bk(lin(start, start + 0.3, t), 1.6); if (u > 0) { ctx.save(); ctx.translate(WALL.xs[i], WALL.y); ctx.scale(1, Math.max(0.01, u)); ctx.drawImage(dayArt(letter, i), -260, -524, 520, 620); ctx.restore(); } });
+  ['M', 'T', 'W', 'T'].forEach((letter, i) => { const start = s.a - 0.42 + 0.2 * i; const u = bk(lin(start, start + 0.3, t), 1.6); if (u > 0) { ctx.save(); ctx.translate(WALL.xs[i], WALL.y); ctx.scale(WALL.size, WALL.size * Math.max(0.01, u)); ctx.drawImage(dayArt(letter, i), -260, -524, 520, 620); ctx.restore(); } });
   const { lift, x, walk } = carryF(t, s);
+  // where the F hung there is only its outline now, and the hook
+  const gap = settle(0.1, 0.6, lift);
+  if (gap > 0) dashed(ctx, F_SHAPE.map(([px, py]) => [WALL.hook + 440 * px, WALL.y + 440 * py]), { a: gap, t, width: 7, color: '#fff1d6' });
   const h = 600;
   const f = bk(lin(s.a + 0.4, s.a + 0.65, t), 1.8);
   const fh = 440;
@@ -266,26 +270,16 @@ export const weekShot = filmed(track((s) => [[s.a - 0.6, 960, 570, 1.02], [s.w('
   under(ctx, x, 955, 130, 0.4);
   const you = (more) => personS(ctx, x, 950, h, { t, ...WHO.you, flip: true, ph, amp: walk, l: 0.5, r: 1, ...more });
   if (weekShot.gone) return you({ arms: 'pull' });
-  if (lift <= 0) { you({ arms: 'pull', nod: 0.2 }); if (f > 0) { ctx.save(); ctx.translate(WALL.f - 200, WALL.y); ctx.scale(1, f); letterF(ctx, 0, 0, fh); ctx.restore(); } return undefined; }
-  you({ arms: 'down' });
+  if (lift <= 0) { you({ arms: 'none', nod: 0.2 }); personArm(ctx, x, 950, h, 0); if (f > 0) { ctx.save(); ctx.translate(WALL.hook, WALL.y); ctx.scale(1, f); letterF(ctx, 0, 0, fh); ctx.restore(); } return undefined; }
+  you({ arms: 'none', nod: 0.2 * (1 - lift) });
   const spot = fAt(t, s);
   letterF(ctx, spot.x, spot.y, fh, spot.rot);
-  personArm(ctx, x, 950, h, spot, lift);
+  personArm(ctx, x, 950, h, lift);
   return undefined;
-}, () => [960, 480, 1500, 0.34, '#3a2a6e']);
+}, () => [960, 480, 1410, 0.43, '#3a2a6e']);
 /** The F under your arm: its foot, and how it lies */
-const fAt = (t, s) => { const { lift, x, walk } = carryF(t, s); return { x: mix(WALL.f - 200, x + 225, lift), y: mix(WALL.y, 655, lift) - 60 * Math.sin(Math.PI * lift) + 7 * Math.sin(x / 40) * walk, rot: -1.45 * lift }; };
-/** Your near arm lies over it */
-function personArm(ctx, x, y, h, spot, a) {
-  const k = h / 1000;
-  const [base, edge, dark] = WHO.you.look.coat;
-  const points = [[x + 8 * k, y - 760 * k], [x + 60 * k, y - 600 * k], [x - 40 * k, y - 470 * k]];
-  if (a < 0.5) return;
-  ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  form(ctx, (c) => c.arc(points[2][0] - 14 * k, points[2][1] + 4 * k, 30 * k, 0, 7), WHO.you.look.skin[0]);
-  for (const [w, colour] of [[96 * k, dark], [88 * k, base]]) { ctx.strokeStyle = colour; ctx.lineWidth = w; ctx.beginPath(); points.forEach((point) => ctx.lineTo(...point)); ctx.stroke(); }
-  ctx.strokeStyle = rgba(edge, 0.5); ctx.lineWidth = 14 * k; ctx.beginPath(); points.forEach(([px, py]) => ctx.lineTo(px - 24 * k, py - 14 * k)); ctx.stroke();
-  ctx.restore();
-}
+const fAt = (t, s) => { const { lift, x, walk } = carryF(t, s); return { x: mix(WALL.hook, x + 225, lift), y: mix(WALL.y, 655, lift) - 60 * Math.sin(Math.PI * lift) + 7 * Math.sin(x / 40) * walk, rot: -1.45 * lift }; };
+/** Your near arm reaches for it and then lies over it */
+const personArm = (ctx, x, y, h, a) => { const k = h / 1000; const at = (from, to) => [x + mix(from[0], to[0], a) * k, y + mix(from[1], to[1], a) * k]; gripArm(ctx, [[x + 8 * k, y - 762 * k], at([-70, -640], [62, -604]), at([-192, -680], [-66, -462])], h, WHO.you.look, { l: 0.8, r: 0.3, way: Math.PI }); };
 /** Outline of the F on the screen, ten corners, for the way into the bed */
 export const fOutline = weekShot.on((t, s) => { const { x, y, rot } = fAt(t, s); const [cos, sin] = [Math.cos(rot), Math.sin(rot)]; return F_SHAPE.map(([px, py]) => [x + 440 * (px * cos - py * sin), y + 440 * (px * sin + py * cos)]); });

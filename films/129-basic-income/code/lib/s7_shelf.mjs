@@ -51,7 +51,7 @@ const sheetArt = () => art('129i overlooked sheet', SHEET.w, SHEET.h, (c) => {
   smallPrint(c, 90, 92, SHEET.w - 180, 19, { step: 42, thick: 10, color: '#2a3a8a', a: 0.42, seed: 23 });
 }, 1);
 const READ = 12; // the overlooked line
-export const shelfShot = filmed(track((s) => [[s.a - 0.8, 860, 600, 1.12], [s.w('there') + 0.2, 1010, 590, 1.04], [s.r('7.31') + 0.2, 1000, 560, 1.0], [s.r('7.33') - 0.3, 985, 545, 1.05, (u) => u], [s.w('ready plans', 1) + 0.25, SLOT.x + 200, 690, 1.42], [s.b + 0.8, SLOT.x + 200, 700, 1.52, (u) => u]]), (ctx, t, s) => {
+export const shelfShot = filmed(track((s) => [[s.a - 0.8, 860, 600, 1.12], [s.w('there') + 0.2, 1010, 590, 1.04], [s.r('7.31') + 0.2, 985, 565, 0.98], [s.w('line') + 0.2, 1000, 556, 1.03, (u) => u], [s.r('7.33') - 0.3, 985, 545, 1.05, (u) => u], [s.w('ready plans', 1) + 0.25, SLOT.x + 200, 722, 1.42], [s.b + 0.8, SLOT.x + 200, 732, 1.52, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(shelfArt(), -190, -110);
   const v = chances(62, 30);
   // what stands there and is of no use for this
@@ -77,7 +77,7 @@ export const shelfShot = filmed(track((s) => [[s.a - 0.8, 860, 600, 1.12], [s.w(
   words(ctx, t, spoken(s.T, 'ready plans', undefined, s.r('7.33') - 0.2, { 0: 'READY', 1: 'PLANS' }), slot.x + 120, slot.y + 58, { size: 74, align: 'center', color: '#22307e' });
   // Claude sits in the shelf all the time
   const wake = settle(s.r('7.31') - 0.2, s.r('7.31') + 0.3, t);
-  ai(ctx, 'claude', 380, BOARDS[1] + 52, 360, { t, sit: 1, arms: wake > 0.5 ? 'hold' : 'pocket', raise: 0.3 + 0.4 * Math.abs(Math.sin(t * 2.2)) * wake, turn: 0.4 * wake, nod: 0.12 * Math.sin(t * 2.6), l: 0.4, r: 1 });
+  ai(ctx, 'claude', 380, BOARDS[1] + 52, 360, { t, sit: 1, arms: 'hold', raise: (0.3 + 0.4 * Math.abs(Math.sin(t * 2.2))) * wake, turn: 0.4 * wake, nod: 0.12 * Math.sin(t * 2.6), l: 0.4, r: 1 });
   // hands
   const there = s.w('there');
   grab(ctx, t, s.w('take') + 0.05, [560, BOARDS[1] - 60], torch, GRIP('torch', 'right', POSE.grip, [[-0.35, -1, 0.1], [0.1, 0.2, -1]], [700, 1300]), 1);
@@ -86,8 +86,8 @@ export const shelfShot = filmed(track((s) => [[s.a - 0.8, 860, 600, 1.12], [s.w(
   const close = q4(lin(there - 0.02, there + 0.85, t));
   const drop = s2(lin(s.r('7.33') - 0.55, s.r('7.33') + 0.12, t));
   if (drop < 1) {
-    const [cx, cy] = [mix(1050, 985, close), mix(BOARDS[1] - 150, 548, close)];
-    placed(ctx, cx, cy + 1250 * drop, mix(0.32, 1, close), mix(-0.14, 0.012 * Math.sin(t * 1.2) - 0.012, close) - 0.3 * drop, (c) => {
+    const [cx, cy] = [mix(1050, 1132, close), mix(BOARDS[1] - 150, 530, close)];
+    placed(ctx, cx, cy + 1250 * drop, mix(0.32, 1, close), mix(-0.14, 0.014 * Math.sin(t * 1.2) + 0.018, close) - 0.3 * drop, (c) => {
       c.translate(-SHEET.w / 2, -SHEET.h / 2);
       form(c, rect(26, 30, SHEET.w, SHEET.h), rgba('#04101c', 0.45));
       c.drawImage(sheetArt(), 0, 0);
@@ -104,10 +104,13 @@ export const shelfShot = filmed(track((s) => [[s.a - 0.8, 860, 600, 1.12], [s.w(
         words(c, t, spoken(s.T, 'In a', 'crisis', quote - 0.4, { 0: '“IN', 1: 'A', 2: 'CRISIS,' }), 88, 250, big);
         words(c, t, spoken(s.T, 'ready plans', undefined, quote - 0.4, { 0: 'READY', 1: 'PLANS' }), 112, 446, { ...big, color: P.g0 });
         words(c, t, spoken(s.T, 'pass fast', undefined, quote - 0.4, { 0: 'PASS', 1: 'FAST.”' }), 112, 642, big);
-        nameOf(c, 'claude', 118, 742, { size: 42, align: 'left', color: '#ffd9b0', a: lin(quote + 0.3, quote + 0.7, t) });
+        nameOf(c, 'claude', 118, 766, { size: 60, align: 'left', color: '#ffd9b0', a: lin(quote + 0.3, quote + 0.7, t) });
       }
     });
-    if (close < 0.35 || drop > 0) { const k = 1 - close; ctx.save(); ctx.globalAlpha *= drop > 0 ? 1 : 1; const reach = drop > 0 ? 1 : s2(lin(there - 0.34, there, t)); ctx.drawImage(GRIP('mine', 'right', POSE.pinch3, [[-0.3, -1, 0.1], [0.2, 0.2, -1]], [700, 1300]), mix(cx - 200, cx - 330, k) + 260 * (1 - reach), cy - 200 + 800 * (1 - reach) + 900 * close * (drop > 0 ? 0 : 1) + 1250 * drop + (drop > 0 ? 330 : 0), 900, 900); ctx.restore(); }
+    // my hand: it takes the small sheet from the shelf and holds the large one at its lower right corner
+    const reach = s2(lin(there - 0.34, there, t));
+    const [hx, hy] = [mix(cx + 60, cx + 470, close), mix(cy + 120, cy + 372, close)];
+    ctx.drawImage(GRIP('mine', 'right', POSE.pinch3, [[-0.3, -1, 0.1], [0.2, 0.2, -1]], [700, 1300]), hx - 450 + 260 * (1 - reach), hy - 330 + 800 * (1 - reach) + 1250 * drop, 900, 900);
   }
   for (let i = 0; i < 14; i++) form(ctx, (c) => c.arc(200 + v[i] * 1700 + 30 * Math.sin(t + i), 1000 - ((v[i + 14] * 900 + 30 * t) % 900), 2.5, 0, 7), rgba('#ffeec0', 0.4));
 }, (t, s) => { const u = lin(s.r('7.33') - 0.3, s.r('7.33') + 0.2, t); return [960, mix(500, 560, u), mix(1350, 1050, u), mix(0.4, 0.62, u)]; });
@@ -148,7 +151,7 @@ export function checkShot(ctx, t, s) {
   const start = [onCheck(S, 480, 300)[0] + 40 * Math.sin(t * 1.3), onCheck(S, 480, 300)[1] + 18 * Math.sin(t * 2)];
   const spot = [0, 1].map((i) => mix(mix(start[i], m0[i], go[0]), m1[i], go[1]));
   const reach = mix(240, 270, go[0]);
-  const me = { x: S.X(-1.5, -2.2), y: S.Y(0, -2.2), h: 1.75 * S.k(-2.2) };
+  const me = { x: S.X(-2.5, -2.2), y: S.Y(0, -2.2), h: 1.75 * S.k(-2.2) };
   const lamp = [me.x + 0.2 * me.h, me.y - 0.62 * me.h];
   const a = Math.atan2(spot[1] - lamp[1], spot[0] - lamp[0]);
   form(ctx, [[lamp[0], lamp[1]], [spot[0] + reach * 0.8 * Math.sin(a), spot[1] - reach * 0.8 * Math.cos(a)], [spot[0] - reach * 0.8 * Math.sin(a), spot[1] + reach * 0.8 * Math.cos(a)]], null, sh(...lamp, ...spot, '#ffeec0', 0.42));
@@ -158,7 +161,7 @@ export function checkShot(ctx, t, s) {
   personF(ctx, me.x, me.y, me.h, { t, look: WHO.you.look, back: 1, arms: 'hold', raise: 0.35 + 0.18 * go[0], away: 0.9, turn: 0.35 * go[0], nod: 0.2, l: 0.25, r: 0.7, shade: 0.85, thing: (c) => { form(c, (q) => q.roundRect(-16, -86, 32, 110, 10), '#3a4a7c', sh(-18, 0, 14, 0, '#dfe6ff', 0.8)); form(c, rect(-24, -100, 48, 22), P.g0); } });
   const v = chances(19, 90);
   for (let i = 0; i < 34; i++) { const [x, y] = [v[i] * 1920 + 40 * Math.sin(t * 0.6 + i), ((v[i + 30] * 1080 + t * 16) % 1080)]; form(ctx, (c) => c.arc(x, y, 1.5 + 2.5 * v[i + 60], 0, 7), rgba('#ffeec0', 0.18 + 0.5 * Math.exp(-(((x - spot[0]) ** 2 + (y - spot[1]) ** 2) / 90000)))); }
-  words(ctx, t, spoken(s.T, 'No amount', undefined, s.r('7.35') - 0.3, { 0: 'NO', 1: 'AMOUNT' }), 110, 210, { size: 150, color: P.cream });
-  words(ctx, t, spoken(s.T, 'no math', undefined, s.w('amount'), { 0: 'NO', 1: 'MATH' }), 110, 368, { size: 150, color: P.g1 });
+  words(ctx, t, spoken(s.T, 'No amount', undefined, s.r('7.35') - 0.3, { 0: 'NO', 1: 'AMOUNT' }), 120, 226, { size: 150, color: P.cream });
+  words(ctx, t, spoken(s.T, 'no math', undefined, s.w('amount'), { 0: 'NO', 1: 'MATH' }), 120, 384, { size: 150, color: P.g1 });
 }
 export const mathField = (t, s) => fieldOf(checkStage(t, s), PROMISE.math);

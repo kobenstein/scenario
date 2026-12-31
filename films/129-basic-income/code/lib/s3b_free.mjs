@@ -1,5 +1,5 @@
 // What people did with the time: a film crew looks for a great scene (3.55 to 3.57), and two hours in your pocket (3.58, 3.59).
-import { art, bk, blob, circlePts, clamp, flatLook, form, H, halo, kf, lin, LOOK, mix, orb, osc, P, personF, personS, plate, q4, rgba, s2, scaled, sh, type, W } from '../../../../bausatz/index.mjs';
+import { art, bk, blob, circlePts, clamp, flatLook, form, H, halo, kf, lin, LOOK, mix, orb, osc, P, personF, personS, plate, q4, rgba, s2, sh, type, W } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, crowd, placed, stamp, TONE } from './signs.mjs';
 import { cloud, line, rect, settle } from './s3b_parts.mjs';

@@ -26,7 +26,26 @@ const farStage = (t, s) => {
   const drift = lin(s.a - 0.6, s.w('three states'), t);
   const up = Math.sin(Math.PI * lin(0, 0.85, fly));
   const later = lin(s.w('do with') + 0.2, s.b + 0.7, t);
-  return stage({ x: mix(0.15, 0.55, fly), h: mix(1.35, 1.7, drift) + 2.6 * up, d: mix(6.3 - 0.4 * drift, -44.3, fly) - 0.5 * later, yh: mix(500, 470, fly) + 90 * up, f: 1500 });
+  return stage({ x: mix(0.15, 0.95, fly) + 1.6 * up * lin(0.3, 0, fly), h: mix(1.35, 1.6, drift) + 2.6 * up, d: mix(5.1 - 0.3 * drift, -44.3, fly) - 0.5 * later, yh: mix(500, 505, fly) + 90 * up, f: 1500 });
+};
+/** The house three states away: x, y = the middle of its front on the ground, k = px per metre there. The door stands open and its light lies on the grass */
+const home = (ctx, x, y, k, t) => {
+  form(ctx, [[x + 1.3 * k, y], [x + 2.3 * k, y - 0.2 * k], [x + 3.3 * k, y + 0.1 * k], [x + 1.6 * k, y + 0.34 * k]], rgba('#040a18', 0.45));
+  form(ctx, [[x - 0.98 * k, y], [x - 0.22 * k, y], [x + 0.1 * k, y + 0.95 * k], [x - 2.0 * k, y + 0.95 * k]], null, sh(0, y - 0.1 * k, 0, y + 0.95 * k, rgba('#ffe2a0', 0.85), 0.55));
+  form(ctx, [[x + 1.4 * k, y], [x + 2.1 * k, y - 0.2 * k], [x + 2.1 * k, y - 2.42 * k], [x + 1.4 * k, y - 2.5 * k]], '#5a3a44', sh(x + 1.3 * k, 0, x + 2.0 * k, 0, '#b87a5a', 0.55)); // its side in the shade
+  form(ctx, rect(x - 1.4 * k, y - 2.5 * k, 2.8 * k, 2.5 * k), '#b87a52', sh(x - 1.5 * k, y - 2.6 * k, x + 0.8 * k, y - 0.4 * k, '#ffe2a8', 0.75), sh(0, y + 0.1 * k, 0, y - 0.7 * k, '#5a3a44', 0.45));
+  for (let i = 1; i < 11; i++) form(ctx, rect(x - 1.4 * k, y - i * 0.23 * k, 2.8 * k, 0.014 * k), rgba('#4a2c34', 0.32));
+  form(ctx, [[x + 0.02 * k, y - 3.7 * k], [x + 0.75 * k, y - 3.55 * k], [x + 2.35 * k, y - 2.3 * k], [x + 1.75 * k, y - 2.4 * k]], '#3f2a3c');
+  form(ctx, [[x - 1.75 * k, y - 2.4 * k], [x + 1.75 * k, y - 2.4 * k], [x, y - 3.72 * k]], '#6b3f4a', sh(x - 2 * k, y - 3.6 * k, x, y - 2.6 * k, '#ffc98a', 0.7));
+  form(ctx, (q) => q.arc(x, y - 2.95 * k, 0.2 * k, 0, 7), P.g1, orb(x, y - 2.95 * k, 0.2 * k, P.g0, 0.9));
+  // the open door
+  form(ctx, rect(x - 1.03 * k, y - 2.03 * k, 0.88 * k, 2.03 * k), P.cream); form(ctx, rect(x - 0.95 * k, y - 1.95 * k, 0.72 * k, 1.95 * k), P.g1, orb(x - 0.6 * k, y - 1.2 * k, 1.1 * k, P.g0, 0.9));
+  form(ctx, rect(x - 1.1 * k, y - 0.05 * k, 1.02 * k, 0.12 * k), '#8fa3a0', sh(0, y - 0.06 * k, 0, y + 0.06 * k, '#fff2cc', 0.8));
+  // and your shower door, behind the bathroom window
+  form(ctx, rect(x + 0.12 * k, y - 1.75 * k, 0.95 * k, 0.85 * k), P.cream); form(ctx, rect(x + 0.19 * k, y - 1.68 * k, 0.81 * k, 0.71 * k), '#5fb0a4', sh(x, y - 1.7 * k, x + k, y - k, SEA.foam, 0.8)); for (let n = 0; n < 9; n++) form(ctx, rect(x + (0.21 + 0.09 * n) * k, y - 1.68 * k, 0.03 * k, 0.71 * k), rgba('#17565f', 0.4));
+  form(ctx, rect(x + 0.08 * k, y - 0.92 * k, 1.03 * k, 0.07 * k), '#8fa3a0', sh(0, y - 0.93 * k, 0, y - 0.85 * k, '#fff2cc', 0.7));
+  form(ctx, rect(x + 0.62 * k, y - 3.7 * k, 0.26 * k, 0.6 * k), '#7a4a48', sh(x + 0.58 * k, 0, x + 0.84 * k, 0, '#ffc98a', 0.7));
+  for (let i = 0; i < 4; i++) { const u = (i / 4 + t * 0.22) % 1; halo(ctx, x + (0.75 + 0.5 * u + 0.08 * Math.sin(t + i)) * k, y - (3.75 + 0.9 * u) * k, (0.16 + 0.3 * u) * k, '#dff5ea', 0.4 * Math.sin(Math.PI * u)); }
 };
 export const loanShot = (ctx, t, s) => {
   const S = farStage(t, s);
@@ -48,8 +67,7 @@ export const loanShot = (ctx, t, s) => {
     const [x, y] = S.pt(0.3, 0, there);
     const k = S.k(there);
     const [hx, hy] = S.pt(2.7, 0, there + 2.5);
-    form(ctx, rect(hx - 1.4 * k, hy - 2.5 * k, 2.8 * k, 2.5 * k), '#c98a5a', sh(hx - 1.5 * k, hy - 2.6 * k, hx + 0.8 * k, hy - 0.4 * k, '#ffe2a8', 0.75)); form(ctx, [[hx - 1.75 * k, hy - 2.4 * k], [hx + 1.75 * k, hy - 2.4 * k], [hx, hy - 3.7 * k]], '#6b3f4a', sh(hx - 2 * k, hy - 3.6 * k, hx, hy - 2.6 * k, '#ffc98a', 0.7));
-    form(ctx, rect(hx - 1.03 * k, hy - 2.03 * k, 0.88 * k, 2.03 * k), P.cream); form(ctx, rect(hx - 0.95 * k, hy - 1.95 * k, 0.72 * k, 1.95 * k), P.g1, orb(hx - 0.6 * k, hy - 1.2 * k, 1.1 * k, P.g0, 0.9)); form(ctx, rect(hx + 0.12 * k, hy - 1.75 * k, 0.95 * k, 0.85 * k), P.cream); form(ctx, rect(hx + 0.19 * k, hy - 1.68 * k, 0.81 * k, 0.71 * k), '#5fb0a4', sh(hx, hy - 1.7 * k, hx + k, hy - k, SEA.foam, 0.8)); for (let n = 0; n < 9; n++) form(ctx, rect(hx + (0.21 + 0.09 * n) * k, hy - 1.68 * k, 0.03 * k, 0.71 * k), rgba('#17565f', 0.4));
+    home(ctx, hx, hy, S.k(there + 2.5), t);
     under(ctx, x, y, 0.5 * k, 0.5);
     const robe = { ...WHO.neighbour.look, coat: ['#c9d8d6', '#ffffff', '#5f8a92'] };
     personF(ctx, x, y, 1.78 * k, { t, look: robe, hair: 'curl', arms: 'reach', raise: 0.8 + 0.16 * Math.sin(t * 8), turn: -0.2, lean: 12 * Math.sin(t * 4), l: 0.8, r: 0.4 });
@@ -152,7 +170,7 @@ const stoolArt = (c) => { // 500 × 700, feet at 250 / 660
   for (const [x, y, dx, dy] of [[-120, -380, 40, 90], [-40, -392, -14, 110], [60, -388, 30, 96], [130, -372, -20, 100]]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + dx * 0.2, y + dy * 0.5, x + dx, y + dy); c.stroke(); }
 };
 const pupil = (ctx, x, y, r) => { form(ctx, (q) => q.arc(x, y, r, 0, 7), '#04203c', orb(x - r * 0.24, y - r * 0.28, r * 1.2, '#0f5a86', 0.9)); form(ctx, (q) => q.arc(x, y, r * 0.52, 0, 7), '#010a1c'); form(ctx, (q) => q.ellipse(x - r * 0.28, y - r * 0.37, r * 0.17, r * 0.1, -0.6, 0, 7), rgba('#ffffff', 0.9)); };
-const eyeCam = track((s) => [[s.a - 0.7, 900, 530, 0.98], [s.w('shower door') - 0.4, 960, 510, 1.0, (u) => u], [s.w('door is'), 1000, 500, 1.02, (u) => u], [s.w('nobody at') + 0.5, 880, 500, 0.8], [s.b + 0.8, 1010, 520, 0.86, (u) => u]]);
+const eyeCam = track((s) => [[s.a - 0.7, 900, 530, 0.98], [s.w('shower door') - 0.4, 960, 510, 1.0, (u) => u], [s.w('door is'), 1000, 500, 1.02, (u) => u], [s.w('nobody at') + 0.5, 960, 520, 0.86], [s.b + 0.8, 1040, 530, 0.92, (u) => u]]);
 export const eyeShot = filmed(eyeCam, (ctx, t, s) => {
   ctx.drawImage(night('machine eye', 3400, 1500, [[900, 740, 620, 1.2, 0.34], [2660, 800, 420, 1.1, 0.5]], { stops: [[0, '#050a1c'], [0.35, '#0a2244'], [0.7, '#125a86'], [1, '#7fdcf4']], seed: 545, den: 0.75 }), -500, -220, 3400, 1500);
   machine(ctx, EYE.x, EYE.y, EYE.r, { t: t * 2, glow: 0.7, den: 2 });
@@ -189,6 +207,7 @@ export const eyeShot = filmed(eyeCam, (ctx, t, s) => {
     halo(c, 2250, 470, 470, P.g1, 0.4);
     form(c, [[2190, -400], [2310, -400], [2560, 850], [1940, 850]], null, sh(0, -300, 0, 900, rgba('#ffe8b0', 0.5), 0.35));
     under(c, 2250, 852, 300, 0.55, 0.12);
+    c.translate(2250, 852); c.scale(1.22, 1.22); c.translate(-2250, -852);
     c.drawImage(art('129f stool', 500, 700, stoolArt, 1.5), 2000, 190, 500, 700);
     form(c, (q) => { const sway = 14 * Math.sin(t * 2.1); q.moveTo(2370, 470); q.quadraticCurveTo(2396 + sway, 540, 2384 + 1.4 * sway, 620); q.lineTo(2404 + 1.4 * sway, 622); q.quadraticCurveTo(2424 + sway, 540, 2400, 466); }, rgba('#ffffff', 0.4)); // a corner of the foil moves
   });

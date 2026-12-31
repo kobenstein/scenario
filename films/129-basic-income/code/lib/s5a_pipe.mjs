@@ -1,7 +1,7 @@
 // A new line in the bill (5.11), a pipe out of the machine (5.12, 5.13), and who sits at its upper end (5.14, 5.15).
-import { art, blob, form, halo, limb, lin, mix, orb, osc, P, personF, plate, q4, rgba, ring, sh, words } from '../../../../bausatz/index.mjs';
+import { art, blob, form, halo, handShape, limb, lin, mix, osc, P, personF, plate, rgba, ring, sh, words } from '../../../../bausatz/index.mjs';
 import { aiFigure, clipboard, clipPoint, machine, placed, pot, potLevel, stamp, TONE, WHO } from './signs.mjs';
-import { filmed, ground, INK, inside, pool, rect, settle, track } from './s4_parts.mjs';
+import { elbowOf, filmed, gripArm, ground, INK, inside, pool, rect, settle, track } from './s4_parts.mjs';
 import { NIGHT } from './s5a_search.mjs';
 
 const brass = (ctx, x0, x1, y, r, more = []) => form(ctx, rect(x0, y - r, x1 - x0, 2 * r), '#a06d2c', sh(0, y - r - 6, 0, y - r * 0.1, '#ffe3a0', 0.95), sh(0, y + r + 8, 0, y + r * 0.1, '#3a2030', 0.9), ...more);
@@ -52,7 +52,12 @@ export const pipeOutline = billShot.on((t, s) => { const [, ly] = clipPoint(BILL
 
 // ── 5.12, 5.13 · in its own words ──
 const hallArt = () => ground('hall of the pipe', (x, y) => 0.06 + 0.3 * pool(900, 120, 520, 2)(x, y) + 0.34 * pool(1660, 800, 460, 1)(x, y), [[0, NIGHT.ink], [0.35, '#122148'], [0.7, '#35588a'], [1, '#8fb3c8']], { w: 2400, h: 1300, seed: 512 });
+const ribsArt = () => art('129e hall ribs', 2400, 1300, (c) => { // origin −240 / −110: iron columns and the floor
+  for (let i = 0; i < 7; i++) { const x = 60 + i * 370; form(c, rect(x, 0, 46, 1180), '#1a2c55', sh(x - 8, 0, x + 22, 0, '#6d90bd', 0.6), sh(0, 1200, 0, 700, NIGHT.ink, 0.6)); for (const y of [120, 820]) form(c, (q) => q.roundRect(x - 12, y, 70, 30, 6), '#22376a', sh(0, y - 6, 0, y + 20, '#86a8d0', 0.6)); }
+  form(c, rect(0, 1160, 2400, 160), '#14234a', sh(1900, 1150, 1800, 1250, '#7d8fb0', 0.55));
+}, 1);
 const PIPE = { y: 430, r: 212, end: 1560 };
+const PLATE = [-52, PIPE.y - 194, 1590, 280];
 const QUOTE = [['“If', 'a', 'machine', 'took', 'over', 'your', 'work,'], ['its', 'owner', 'pays', 'a', 'large', 'part', 'of', 'what'], ['it', 'earns', 'into', 'the', 'common', 'pot.”']];
 const pipeArt = () => art('129e quote pipe', 2000, 1000, (c) => { // origin −240 / 150
   c.translate(240, -150);
@@ -62,12 +67,18 @@ const pipeArt = () => art('129e quote pipe', 2000, 1000, (c) => { // origin −2
   for (const x of [-150, end]) flange(c, x, y, r + 22, 50);
   form(c, (q) => q.roundRect(end - 6, y + 236, 222, 40, 10), '#b98236', sh(0, y + 230, 0, y + 262, '#fff0c4', 0.9), sh(end + 220, 0, end + 120, 0, '#33182a', 0.8));
   // the engraved plate and, under it, a window on what flows
-  form(c, (q) => q.roundRect(-70, y - 176, end + 20, 268, 14), '#5d3a26', sh(0, y - 190, 0, y - 90, '#2a1626', 0.75));
-  form(c, (q) => q.roundRect(-64, y - 170, end + 8, 256, 12), '#6e4527', sh(-80, 0, 700, 0, '#96642f', 0.5));
+  form(c, (q) => q.roundRect(PLATE[0] - 12, PLATE[1] - 9, PLATE[2] + 24, PLATE[3] + 18, 18), '#7a4c24', sh(0, y - 210, 0, y + 20, '#fff0c4', 0.8));
+  form(c, (q) => q.roundRect(...PLATE, 12), '#1c2b66', sh(-80, y - 200, 500, y + 60, '#3d5bb0', 0.7), sh(0, y + 110, 0, y - 20, '#0c1238', 0.7));
+}, 1);
+const shutterArt = () => art('129e plate shutter', 1540, 300, (c) => { // a brass blind over the plate, slides away under the flange
+  brass(c, 0, 1540, 150, 170);
+  for (let x = 28; x < 1540; x += 56) form(c, rect(x, 0, 5, 300), rgba('#4a2a1e', 0.5));
+  form(c, (q) => q.roundRect(20, 120, 26, 60, 12), '#5d3a26', sh(18, 0, 34, 0, '#ffe3a0', 0.8));
 }, 1);
 const CROWD = [330, 610, 890, 1170, 1430];
-export const quoteShot = filmed(track((s) => [[s.a - 0.7, 800, 440, 1.22], [s.w('own words') + 0.4, 960, 510, 1.02], [s.w('common pot'), 985, 520, 1.03, (u) => u], [s.w('more work') + 0.2, 1000, 480, 0.97], [s.b + 0.7, 985, 490, 1.0, (u) => u]]), (ctx, t, s) => {
+export const quoteShot = filmed(track((s) => [[s.a - 0.7, 830, 560, 1.16], [s.w('own words') + 0.4, 950, 540, 1.01], [s.w('common pot'), 960, 540, 1.02, (u) => u], [s.w('more work') + 0.2, 985, 520, 0.97], [s.b + 0.7, 975, 526, 0.99, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(hallArt(), -240, -110);
+  ctx.drawImage(ribsArt(), -240, -110);
   const more = lin(s.w('The more') - 0.1, s.w('goes in') + 0.2, t);
   // every machine that comes has its own short pipe down into the big one
   const seats = CROWD.map((x, i) => (i === 0 ? 1 : settle(s.w('The more') + 0.33 * i - 0.3, s.w('The more') + 0.33 * i + 0.15, t)));
@@ -95,25 +106,29 @@ export const quoteShot = filmed(track((s) => [[s.a - 0.7, 800, 440, 1.22], [s.w(
   halo(ctx, POT.x, top, 300, P.amber, 0.3 + 0.4 * more);
   ctx.drawImage(pipeArt(), -240, 150, 2000, 1000);
   // the window in the pipe: gold runs through it
-  const slot = [-40, PIPE.y + 118, PIPE.end - 40, 52];
-  form(ctx, (q) => q.roundRect(...slot, 26), '#241229');
-  inside(ctx, (q) => q.roundRect(...slot, 26), (c) => {
+  const slot = [-40, PIPE.y + 104, PIPE.end - 40, 84];
+  form(ctx, (q) => q.roundRect(...slot, 36), '#241229');
+  inside(ctx, (q) => q.roundRect(...slot, 36), (c) => {
     const run = lin(s.w('owner pays') - 0.2, s.w('large') + 0.1, t);
-    const high = mix(20, 48, more);
+    const high = mix(34, 78, more);
     const front = mix(-60, PIPE.end, run);
-    if (run > 0) form(c, [...Array.from({ length: 41 }, (_, i) => { const x = mix(-60, front, i / 40); return [x, slot[1] + 52 - high + 3 * Math.sin(x * 0.03 - t * 11) + 2 * Math.sin(x * 0.011 - t * 7)]; }), [front, slot[1] + 60], [-60, slot[1] + 60]], P.g2, sh(0, slot[1] + 52 - high - 4, 0, slot[1] + 40, P.g0, 0.9));
-    for (let i = 0; i < 12; i++) { const x = ((t * 420 + i * 137) % 1640) - 60; if (x < front - 40) form(c, rect(x, slot[1] + 58 - high * 0.6, 70, 5), rgba(P.g0, 0.85)); }
+    if (run > 0) form(c, [...Array.from({ length: 41 }, (_, i) => { const x = mix(-60, front, i / 40); return [x, slot[1] + 84 - high + 3 * Math.sin(x * 0.03 - t * 11) + 2 * Math.sin(x * 0.011 - t * 7)]; }), [front, slot[1] + 92], [-60, slot[1] + 92]], P.g2, sh(0, slot[1] + 84 - high - 4, 0, slot[1] + 72, P.g0, 0.9));
+    for (let i = 0; i < 12; i++) { const x = ((t * 420 + i * 137) % 1640) - 60; if (x < front - 40) form(c, rect(x, slot[1] + 90 - high * 0.6, 70, 6), rgba(P.g0, 0.85)); }
   });
-  // the quote, word for word
+  const gleam = lin(s.w('own words') - 0.1, s.w('took over'), t); // a light wanders over the enamel
+  if (gleam > 0 && gleam < 1) inside(ctx, (q) => q.roundRect(...PLATE, 12), (c) => { const gx = mix(-420, 1600, gleam); const light = c.createLinearGradient(gx, 0, gx + 380, 90); for (const [at, a] of [[0, 0], [0.5, 0.3], [1, 0]]) light.addColorStop(at, rgba('#a9c4ff', a)); c.fillStyle = light; c.fillRect(...PLATE); });
+  // the quote, word for word, on a plate that opens for it
+  const shut = 1 - settle(s.w('own words') - 0.55, s.w('own words') + 0.4, t);
+  if (shut > 0) inside(ctx, (q) => q.roundRect(...PLATE, 12), (c) => c.drawImage(shutterArt(), PLATE[0] - 4 + 1600 * (1 - shut), PLATE[1] - 10, 1600, 300));
   aiFigureHead(ctx, t, s);
-  QUOTE.forEach((line, row) => words(ctx, t, line.map((w, i) => ({ w, t: wordTime(s, row, i) })), 120, PIPE.y - 90 + row * 82, { size: 100, gap: 0.2 }));
+  QUOTE.forEach((line, row) => words(ctx, t, line.map((w, i) => ({ w, t: wordTime(s, row, i) })), 120, PIPE.y - 104 + row * 82, { size: 96, gap: 0.2 }));
 }, (t, s) => [930, 470, 1450, 0.34]);
 const spokenAt = ['If a machine', 'a machine took', 'machine took', 'took over', 'over your', 'your work its', 'work its', 'its owner', 'owner pays', 'pays a', 'a large', 'large part', 'part of', 'of what', 'what it', 'it earns', 'earns into', 'into the', 'the common', 'common pot', 'pot'];
 const wordTime = (s, row, i) => { const n = [0, 7, 15][row] + i; return s.w(spokenAt[n]); };
 const aiFigureHead = (ctx, t, s) => { // whose words they are, there from the first one
   const come = settle(s.a - 0.5, s.w('own words'), t);
-  aiFigure(ctx, mix(-160, 150, come), 1100, 420, { who: 'claude', t, talk: lin(s.w('If a machine') - 0.1, s.w('If a machine') + 0.2, t) * (1 - lin(s.w('common pot') + 0.4, s.w('common pot') + 0.8, t)), arms: 'reach', raise: 0.4, turn: 0.4, ph: come * 1.3, amp: Math.sin(Math.PI * come), glow: 0.8 });
-  words(ctx, t, [{ w: 'CLAUDE', t: s.w('own words') - 0.1 }], 290, 800, { size: 46, font: 'sans', weight: 700, sp: 6 });
+  aiFigure(ctx, mix(-160, 210, come), 1052, 392, { who: 'claude', t, talk: lin(s.w('If a machine') - 0.1, s.w('If a machine') + 0.2, t) * (1 - lin(s.w('common pot') + 0.4, s.w('common pot') + 0.8, t)), arms: 'reach', raise: 0.4, turn: 0.4, ph: come * 1.3, amp: Math.sin(Math.PI * come), glow: 0.8 });
+  words(ctx, t, [{ w: 'CLAUDE', t: s.w('own words') - 0.1 }], 330, 850, { size: 46, font: 'sans', weight: 700, sp: 6 });
 };
 
 // ── 5.14, 5.15 · the owner ──
@@ -140,42 +155,67 @@ const chairFront = (c) => {
   form(c, (q) => blob(q, [[-214, -180, 1], [-232, -430], [-200, -740], [0, -846], [200, -740], [232, -430], [214, -180, 1]]), '#5a4474', sh(-240, -800, 0, -500, '#d8b2a4', 0.6), sh(240, 0, 40, -300, '#1d1434', 0.7));
 };
 const SEAT = { x: 1120, y: 1090 };
-const spinAt = (t, s) => { const [so, you] = [s.w('So let') - 0.1, s.w('make it you') + 0.3]; return Math.PI * (q4(lin(so, you + 0.12, t)) + 0.012 * ring(t - you - 0.12, 2, 3.5)); };
-export const ownerShot = filmed(track((s) => [[s.a - 0.7, 1010, 600, 1.0], [s.w('like it') - 0.2, 1060, 570, 1.1, (u) => u], [s.w('make it you') + 0.3, 1100, 520, 1.2], [s.b + 0.7, 1104, 486, 1.3, (u) => u]]), (ctx, t, s) => {
+const DESK = { x: 540, y: 764, w: 1400 };
+const deskArt = () => art('129e desk of the owner', 1500, 520, (c) => { // origin DESK.x − 20 / DESK.y − 20
+  c.translate(20 - DESK.x, 20 - DESK.y);
+  const { x, y, w } = DESK;
+  form(c, rect(x + 22, y + 40, w - 44, 480), '#4a2f36', sh(x, 0, x + 500, 0, '#a9765c', 0.55), sh(0, y + 40, 0, y + 110, '#1c1024', 0.8), sh(0, y + 520, 0, y + 200, '#1c1024', 0.7));
+  for (let i = 0; i < 4; i++) form(c, (q) => q.roundRect(x + 60 + i * 330, y + 96, 290, 360, 10), rgba('#24141f', 0.45));
+  form(c, [[x + 34, y - 14], [x + w - 34, y - 14], [x + w, y + 26], [x, y + 26]], '#8a5a44', sh(x + 200, y - 20, x + 700, y + 40, '#ffd9a4', 0.75), sh(x + w, 0, x + 1000, 0, '#3a2030', 0.7));
+  form(c, rect(x, y + 26, w, 16), '#5c3a35', sh(0, y + 22, 0, y + 36, '#e0a878', 0.7));
+}, 1);
+const sampleArt = (c) => { // what the firm makes: a small shower door on a stand, 200 × 260
+  form(c, (q) => q.roundRect(14, 226, 172, 22, 8), '#2a2348', sh(0, 222, 0, 240, '#c9c4e0', 0.8));
+  form(c, (q) => q.roundRect(30, 10, 140, 218, 8), '#8fa2bd', sh(24, 0, 80, 0, '#ffffff', 0.9), sh(176, 0, 120, 0, '#2b3a5a', 0.7));
+  form(c, rect(42, 22, 116, 194), '#5d93a8', sh(30, 10, 120, 180, '#d8f4f6', 0.85));
+  for (let i = 0; i < 11; i++) form(c, rect(46 + i * 10.4, 22, 4, 194), rgba(i % 2 ? '#e8fbfc' : '#2f6076', 0.4));
+  form(c, (q) => q.roundRect(138, 104, 9, 44, 4), TONE.brass[0], sh(136, 0, 143, 0, TONE.brass[1], 0.9));
+  for (const y of [40, 180]) form(c, rect(24, y, 16, 24), TONE.brass[0], sh(22, 0, 34, 0, TONE.brass[1], 0.9));
+};
+const turnTime = (s) => [s.w('So let') - 0.35, s.w('make it you') + 0.42];
+const spinAt = (t, s) => { const [from, to] = turnTime(s); return Math.PI * (settle(from, to, t) + 0.014 * ring(t - to, 1.8, 3.2)); };
+const backLine = [[-270, -130, 1], [-300, -420], [-262, -780], [-150, -900], [0, -924], [150, -900], [262, -780], [300, -420], [270, -130, 1]];
+export const ownerShot = filmed(track((s) => [[s.a - 0.7, 1010, 600, 1.0], [s.w('like it') - 0.2, 1060, 560, 1.08, (u) => u], [s.w('make it you') + 0.4, 1110, 520, 1.16], [s.b + 0.7, 1112, 506, 1.22, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(ownerRoom(), -190, -110);
   const angle = spinAt(t, s) + 0.05 * Math.sin(t * 1.2);
-  const face = Math.cos(angle);
+  const [face, side] = [Math.cos(angle), Math.sin(angle)];
   const { x, y } = SEAT;
-  // the pipe ends here: it takes its share before anything reaches the desk
-  form(ctx, rect(-200, 846, 700, 84), '#a06d2c', sh(0, 838, 0, 884, '#ffe3a0', 0.95), sh(0, 940, 0, 890, '#33182a', 0.9));
-  flange(ctx, 500, 888, 58, 40);
-  form(ctx, (q) => { q.arc(500, 720, 54, 0, 7); q.arc(500, 720, 32, 7, 0, true); }, TONE.steel[0], sh(440, 660, 500, 730, TONE.steel[1], 0.9));
-  form(ctx, rect(490, 770, 20, 70), TONE.steel[0], sh(488, 0, 504, 0, TONE.steel[1], 0.8));
-  for (let i = 0; i < 4; i++) { const u = (t * 0.6 + i / 4) % 1; halo(ctx, mix(480, -160, u), 888, 80, P.g1, 0.45); }
   halo(ctx, x, 380, 620, '#e8b87a', 0.22);
-  form(ctx, (q) => q.ellipse(x + 30, y + 24, 430, 34, 0, 0, 7), rgba('#080614', 0.55));
-  // foot of the chair
-  form(ctx, rect(x - 26, y - 150, 52, 130), '#2a2348', sh(x - 30, 0, x + 6, 0, '#a9a4c4', 0.8));
-  for (let i = 0; i < 5; i++) { const a = angle + (i * 2 * Math.PI) / 5; const [ex, ey] = [x + 230 * Math.cos(a), y + 10 + 26 * Math.sin(a)]; form(ctx, [[x - 18, y - 44], [x + 18, y - 44], [ex + 12, ey - 14], [ex - 12, ey - 14]], '#2a2348', sh(0, y - 50, 0, y, '#8d88ac', 0.6)); form(ctx, (q) => q.arc(ex, ey, 17, 0, 7), '#120d26'); }
-  const wide = Math.max(0.14, Math.abs(face));
-  const turned = (draw) => placed(ctx, x, y - 60, 1, 0, (c) => { c.scale(wide, 1); draw(c); });
-  if (face > 0) turned((c) => { // from behind: a high back, and two elbows of somebody who has folded his arms
-    for (const side of [-1, 1]) form(c, limb([[side * 200, -600], [side * 356, -430], [side * 180, -400]], [60, 58, 50]), '#4a3a2c', sh(side * 420, 0, side * 260, 0, '#8d6b42', 0.6), sh(0, -330, 0, -430, '#120c20', 0.8));
-    stamp(c, 'owner chair back', 760, 1000, chairBack, -380, -960, 1, 1.5);
-  }); else {
-    turned((c) => stamp(c, 'owner chair front', 760, 1000, chairFront, -380, -960, 1, 1.5));
-    turned((c) => { personF(c, 0, 40, 1060, { t, sit: 1, arms: 'none', nod: 0.05 + 0.1 * osc(t, 1), l: 0.95, r: 0.45, shade: 0.65 }); folded(c); });
-  }
-  for (const side of [-1, 1]) { const ax = x + side * 262 * wide; form(ctx, (q) => q.roundRect(ax - 34, y - 440, 68, 38, 18), '#3b2c50', sh(0, y - 446, 0, y - 410, '#caa09a', 0.85)); form(ctx, rect(ax - 12, y - 404, 24, 180), '#2a2348', sh(ax - 14, 0, ax + 6, 0, '#a9a4c4', 0.6)); }
-}, [1080, 470, 1350, 0.4]);
-/** Arms folded over a coat, for somebody who sits, 1060 units high */
-function folded(c) {
-  const [base, lit, dark] = WHO.you.look.coat;
-  const [skin, skinLit] = WHO.you.look.skin;
-  const arm = (side, y, tuck) => {
-    form(c, limb([[side * 150, -560], [side * 196, y], [-side * tuck, y - 34]], [58, 56, 44]), base, sh(-240, y - 90, 0, y, lit, 0.85), sh(0, y + 70, 0, y - 6, dark, 0.8));
+  const wide = Math.max(0.03, Math.abs(face));
+  const turned = (draw, dx = 0) => placed(ctx, x + dx, y - 60, 1, 0, (c) => { c.scale(wide, 1); draw(c); });
+  const armrest = (dir) => { const [ax, ay] = [x + dir * 290 * face, y - 452 + 16 * dir * side]; form(ctx, (q) => q.roundRect(ax - 32 - 60 * Math.abs(side), ay, 64 + 120 * Math.abs(side), 40, 18), '#3b2c50', sh(0, ay - 6, 0, ay + 28, '#caa09a', 0.85)); form(ctx, rect(ax - 13, ay + 36, 26, 240), '#2a2348', sh(ax - 14, 0, ax + 6, 0, '#a9a4c4', 0.6)); };
+  // how thick the chair is: the same outline again and again, from its far side to the near one
+  const deep = 150 * side;
+  const body = (near) => {
+    for (let i = 5; i > 0; i--) turned((c) => form(c, (q) => blob(q, backLine), '#2a1d3e', sh(0, -960, 0, -500, '#8a6878', 0.6)), (near * deep * i) / 5);
+    form(ctx, rect(x + Math.min(0, near * deep), y - 984, Math.abs(deep), 794), '#2a1d3e', sh(0, y - 1020, 0, y - 560, '#8a6878', 0.6));
   };
-  arm(1, -372, 96);
-  form(c, (q) => q.ellipse(-128, -420, 40, 26, -0.3, 0, 7), skin, orb(-140, -432, 40, skinLit, 0.7));
-  arm(-1, -396, 60);
-}
+  if (face > 0) { // from behind: a high back and one hand that drums on the armrest
+    armrest(-1);
+    armrest(1);
+    const [hx, hy] = [x + 318 * face, y - 470 + 16 * side];
+    form(ctx, limb([[x + 150 * face, hy - 34], [hx - 30 * face, hy - 4]], [52, 38]), '#4a3a5c', sh(0, hy - 90, 0, hy - 10, '#a98f9c', 0.7));
+    handShape(ctx, WHO.grandma.look, hx, hy, 0.12 + 0.12 * Math.max(0, Math.sin(t * 9)), 1, 1.05, -1);
+    body(1);
+    turned((c) => stamp(c, 'owner chair back', 760, 1000, chairBack, -380, -960, 1, 1.5));
+  } else {
+    body(-1);
+    turned((c) => stamp(c, 'owner chair front', 760, 1000, chairFront, -380, -960, 1, 1.5));
+    armrest(-1);
+    armrest(1);
+    turned((c) => personF(c, 0, 40, 1060, { t, sit: 1, arms: 'none', nod: 0.05 + 0.1 * osc(t, 1), l: 0.95, r: 0.45, shade: 0.65 }));
+  }
+  // the desk, and the pipe that ends at it: it takes its share before anything reaches the desk
+  ctx.drawImage(deskArt(), DESK.x - 20, DESK.y - 20);
+  stamp(ctx, 'shower door sample', 200, 260, sampleArt, 1490, DESK.y - 244, 1, 1.5);
+  form(ctx, rect(-200, 846, 740, 84), '#a06d2c', sh(0, 838, 0, 884, '#ffe3a0', 0.95), sh(0, 940, 0, 890, '#33182a', 0.9));
+  flange(ctx, 540, 888, 58, 40);
+  form(ctx, rect(456, 770, 20, 80), TONE.steel[0], sh(454, 0, 470, 0, TONE.steel[1], 0.8));
+  placed(ctx, 466, 742, 1, 0.5 * t, (c) => { form(c, (q) => { q.arc(0, 0, 54, 0, 7); q.arc(0, 0, 36, 7, 0, true); }, TONE.steel[0], sh(-60, -60, 0, 10, TONE.steel[1], 0.9)); for (let i = 0; i < 3; i++) { c.rotate((2 * Math.PI) / 3); form(c, rect(-6, 0, 12, 40), TONE.steel[0]); } });
+  for (let i = 0; i < 4; i++) { const u = (t * 0.6 + i / 4) % 1; halo(ctx, mix(500, -160, u), 888, 80, P.g1, 0.45); }
+  // your hands come up from behind the desk and rest on it
+  const rest = settle(turnTime(s)[1] - 0.25, turnTime(s)[1] + 0.35, t);
+  if (face < 0) inside(ctx, rect(x - 400, 0, 800, DESK.y - 14 + 48 * rest), () => turned((c) => {
+    for (const dir of [1, -1]) { const [from, palm] = [[dir * 104, -540], [dir * 40, mix(-150, -262, rest) + 2 * Math.sin(t * 1.6)]]; gripArm(c, [from, elbowOf(from, palm, 1060, dir), palm], 1060, WHO.you.look, { l: 0.8, r: 0.35, way: dir > 0 ? Math.PI * 0.97 : 0.03 * Math.PI, thumb: dir }); }
+  }));
+}, [1080, 470, 1350, 0.4]);

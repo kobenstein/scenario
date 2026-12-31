@@ -109,7 +109,9 @@ const cellarArt = () => art('129e cellar', 2600, 1900, (c) => { // origin −340
 }, 1);
 const GUTTER = { y: 704, high: 40, end: 1360 };
 const POT = { x: 1520, y: 1130, w: 560 };
-const testCam = track((s) => [[s.a - 0.7, 1000, 520, 1.0], [s.a + 0.7, 1000, 524, 1.02, (u) => u], [s.w('run the') - 0.1, 960, 520, 1.12, (u) => u], [s.w('payments') + 0.25, 940, 190, 1.16], [s.w('out', 0) + 0.15, 960, 178, 1.2, (u) => u], [s.w('paychecks') - 0.05, 1220, 800, 1.24], [s.b + 0.7, 1420, 900, 1.5, (u) => u]]);
+/** Who lives upstairs: no two of the same height, some take it with both hands */
+const UPSTAIRS = [[150, 252, 1], [392, 226, 0, 1], [610, 172, 1], [806, 268, 0], [1076, 244, 1], [1330, 260, 0], [1540, 180, 0], [1748, 240, 1]].map(([x, h, both, sits], i) => ({ x, h, both, sits, look: crowd(i + 3) }));
+const testCam = track((s) => [[s.a - 0.7, 1000, 430, 0.94], [s.a + 0.7, 1000, 434, 0.95, (u) => u], [s.w('run the') - 0.1, 960, 400, 1.02, (u) => u], [s.w('payments') + 0.25, 940, 190, 1.16], [s.w('out', 0) + 0.15, 960, 178, 1.2, (u) => u], [s.w('paychecks') - 0.05, 1220, 800, 1.24], [s.b + 0.7, 1420, 900, 1.5, (u) => u]]);
 export const testShot = filmed(testCam, (ctx, t, s) => {
   const [take, work, back] = [s.w('Take away'), s.w('machines do'), s.w('far less')];
   ctx.drawImage(cellarArt(), -340, -560);
@@ -149,16 +151,18 @@ export const testShot = filmed(testCam, (ctx, t, s) => {
   form(ctx, (q) => { q.moveTo(1476, 838); q.lineTo(1476 + 3 * Math.sin(t * 9), surface + 4); q.lineTo(1476 - wide + 3 * Math.sin(t * 9 + 1), surface + 4); q.lineTo(1476 - wide, 838); q.closePath(); }, P.g2, sh(1476 - wide, 0, 1486, 0, P.g0, 0.8));
   words(ctx, t, [{ w: 'THE', t: s.w('that pot') }, { w: 'POT', t: s.w('pot lives') }], POT.x + 86, 926, { size: 70, align: 'center' });
   // upstairs nothing has changed: every one gets the envelope
-  for (let i = 0; i < 9; i++) {
-    const x = 200 + i * 200 + 24 * Math.sin(i * 2.3);
+  UPSTAIRS.forEach(({ x, h, both, sits, look }, i) => {
     const base = F.top(x) + 4;
-    const h = 236 + 24 * Math.sin(i * 1.7);
-    const fall = lin(-0.55, 0.35, t - s.w('payments') - 0.09 * ((i * 4) % 9));
+    const fall = lin(-0.55, 0.35, t - s.w('payments') - 0.11 * ((i * 4) % 7));
     form(ctx, (q) => q.ellipse(x, base, 60, 7, 0, 0, 7), rgba('#4a2620', 0.5));
-    const step = Math.round(8 * fall); // each of them is painted once per step, nine people live would cost most of the picture's time
-    placed(ctx, x, base, h / 260, 0.012 * Math.sin(t * 1.4 + i * 2), (q) => stamp(q, `upstairs ${i} ${step}`, 240, 310, (c) => personF(c, 120, 300, 260, { t: i, ...crowd(i + 3), arms: 'hold', raise: 0.55 + 0.25 * lin(0.2, 0.8, step / 8), nod: 0.7 * (1 - step / 8) + 0.1, turn: 0.4 * Math.sin(i * 2), l: 0.7, r: 0.7 }), -120, -300, 1, 1.5));
-    if (fall > 0) envelope(ctx, mix(x + 30 * Math.sin(i), x + 0.232 * h, fall), mix(-560, base - 0.71 * h - 26, fall) , 104, { rot: 0.5 * Math.sin(fall * 6 + i) * (1 - fall) - 0.08, den: 0.5 });
-  }
+    const step = Math.round(8 * fall); // each of them is painted once per step, seven people live would cost most of the picture's time
+    placed(ctx, x, base, h / 260, 0.012 * Math.sin(t * 1.4 + i * 2), (q) => stamp(q, `upstairs ${i} ${step}`, 240, 310, (c) => {
+      if (sits) form(c, (k) => k.roundRect(82, 206, 76, 94, 8), '#3a4f74', sh(60, 0, 130, 0, COLD.fog, 0.6));
+      const reach = lin(0.1, 0.8, step / 8);
+      personF(c, 120, sits ? 318 : 300, 260, { t: i, ...look, ...(both ? { arms: 'carry', hold: reach, load: null, loadW: 120 } : { arms: 'hold', raise: 0.8 * reach }), sit: sits ? 1 : 0, nod: 0.75 * (1 - step / 8) + (both ? -0.15 : 0.1), turn: both ? 0 : 0.45, l: 0.7, r: 0.7 });
+    }, -120, -300, 1, 1.5));
+    if (fall > 0) envelope(ctx, mix(x + 30 * Math.sin(i), x + (both ? 0 : 0.232 * h), fall), mix(-560, base - (both ? 0.6 : 0.71) * h - (both ? 0 : 26), fall), 104, { rot: 0.5 * Math.sin(fall * 6 + i) * (1 - fall) - (both ? 0 : 0.08), den: 0.5 });
+  });
 }, (t, s) => [980, 500, 1400, 0.5]);
 /** The golden floor, seen from above, tips up until only its edge is left: the slab of the next picture */
 export const tipToEdge = (next) => ({ k: 'fn', lead: 0.5, dur: 1.2, fn(ctx, u, before, after, t) {
@@ -204,7 +208,7 @@ const ME = { x: -8.6, z: 5.4 };
 const breakAt = (s) => s.w('trillions') - 0.12;
 const breakCam = (t, s) => {
   const [first, again] = [s.a - 0.6, s.w('Trillions', 1)];
-  return kf(t, [[first, [1.4, 7.4, 11.5, 170]], [breakAt(s), [0.9, 7.6, 11.8, 176], (u) => u], [s.w('short') + 0.7, [0.4, 9.2, 13.2, 120], s2], [again - 0.25, [0.0, 9.4, 13.3, 112], (u) => u], [s.b - 0.15, [-5.0, 6.2, 5.6, -250], s2], [s.b + 0.8, [-4.6, 6.5, 5.2, -330], (u) => u]]);
+  return kf(t, [[first, [-0.9, 7.4, 11.5, 170]], [breakAt(s), [-0.9, 7.6, 11.8, 176], (u) => u], [s.w('short') + 0.7, [-0.6, 9.2, 13.2, 120], s2], [again - 0.25, [-0.6, 9.4, 13.3, 112], (u) => u], [s.b - 0.15, [-5.0, 6.2, 5.6, -250], s2], [s.b + 0.8, [-4.6, 6.5, 5.2, -330], (u) => u]]);
 };
 const lastLight = () => ground('light behind the floor', (x, y) => 0.06 + 0.8 * Math.exp(-(((y - 900) / (y < 900 ? 300 : 120)) ** 2)) * (0.4 + 0.6 * Math.exp(-(((x - 1250) / 800) ** 2))), [[0, '#0b1428'], [0.35, '#20355a'], [0.7, '#5d7596'], [1, '#b9c8d2']], { h: 1400, seed: 414 });
 export function breakShot(ctx, t, s) {

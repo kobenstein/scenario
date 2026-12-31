@@ -1,5 +1,5 @@
 // Monday without you: the badge that opens nothing and the machine at your desk (4.01, 4.02), then the queue on the telephone (4.03).
-import { art, blob, form, halo, lin, mix, orb, osc, P, personF, personS, q4, rgba, ring, s2, sh, STRIDE, W, words } from '../../../../bausatz/index.mjs';
+import { art, blob, form, halo, lin, mix, mixHex, orb, osc, P, personF, personS, q4, rgba, ring, s2, sh, STRIDE, W, words } from '../../../../bausatz/index.mjs';
 import { chances, glassDoor, machine, mug, placed, stamp } from './signs.mjs';
 import { COLD, filmed, ground, INK, longShadow, pool, rect, settle, track } from './s4_parts.mjs';
 
@@ -37,7 +37,7 @@ function office(c, t, s, on, near) {
     machine(q, 400, 330, 128, { t, on: mix(0.0, 1, on), glow: 1.1 });
     // it does your work: a beam reads the sheet, and the finished one slides on
     const beat = ((t - s.a) * 0.9) % 1;
-    form(q, [[372, 430], [428, 430], [mix(330, 400, beat), 604], [mix(300, 370, beat), 604]], rgba(P.c1, 0.35 * on));
+    form(q, [[372, 430], [428, 430], [mix(330, 400, beat), 604], [mix(300, 370, beat), 604]], rgba(P.c1, 0.35 * on * lin(0, 0.14, beat) * (1 - lin(0.55, 0.75, beat))));
     stamp(q, 'your desk', 560, 240, deskArt, 120, 560, 1, 1.5);
     for (let i = 0; i < 6; i++) placed(q, 560, 598 - i * 6, 0.72, 0.03 * ((i * 7) % 5 - 2), (g) => stamp(g, 'form sheet', 100, 130, (k) => { k.transform(1, 0, 0, 0.16, 0, 0); formSheet(k); }, -50, -10, 1, 2));
     const slide = q4(lin(0.55, 1, beat));
@@ -59,7 +59,7 @@ export const doorShot = filmed(track((s) => [[s.a, 960, 540, 1], [s.w('Inside') 
   const flash = Math.max(0, 1 - Math.abs(t - no - 0.06) / 0.16, 1 - Math.abs(t - opens - 0.1) / 0.16);
   const shake = 5 * ring(t - opens - 0.05, 7, 6);
   glassDoor(ctx, DOOR.x + shake, DOOR.y, DOOR.h, { lamp: 'no', lampA: 1, flash, den: 1.5, through: (c) => office(c, t, s, on, near) });
-  form(ctx, [[560, 902], [1360, 902], [1300, 1080], [620, 1080]], null, sh(0, 896, 0, 1010, on > 0.5 ? '#4fb0cc' : '#5a74a0', 0.5));
+  form(ctx, [[560, 902], [1360, 902], [1300, 1080], [620, 1080]], null, sh(0, 896, 0, 1010, mixHex('#5a74a0', '#4fb0cc', on), 0.5));
   // you come to the door as on every morning
   const back = walkIn(t, s);
   const holds = settle(s.a + 0.45, badge + 0.02, t);
@@ -89,9 +89,15 @@ const phoneArt = (c) => { // 760 × 1000: an old wall telephone, as high as the 
   for (let i = 0; i < 12; i++) { const [x, y] = [180 + (i % 3) * 150, 440 + Math.floor(i / 3) * 116]; form(c, (q) => q.roundRect(x - 52, y - 38, 104, 84, 16), COLD.deep); form(c, (q) => q.roundRect(x - 52, y - 42, 104, 78, 16), '#9fb3c8', sh(x + 60, y - 60, x - 20, y + 20, '#f2f7fa', 0.9)); }
   for (const x of [-20, 610]) form(c, (q) => q.roundRect(x, -10, 74, 60, 20), '#5b7394', sh(x + 80, -10, x + 20, 40, COLD.white, 0.8));
 };
-const receiver = (c, x, y, w) => { // long and heavy like a rolled up blanket
+const receiver = (c, x, y) => { // long and heavy like a rolled up blanket, with an earpiece at one end and a mouthpiece at the other
+  for (const side of [-1, 1]) {
+    form(c, (q) => q.roundRect(x + side * 252 - 92, y + 92, 184, 74, 30), '#2b3d5e', sh(0, y + 170, 0, y + 100, COLD.ink, 0.8), sh(x + side * 252 - 100, 0, x + side * 252, 0, COLD.fog, 0.6));
+    form(c, (q) => q.ellipse(x + side * 252, y + 160, 84, 20, 0, 0, 7), '#17233e', sh(0, y + 140, 0, y + 164, '#8fa6c4', 0.6));
+    for (let i = -3; i <= 3; i++) form(c, (q) => q.ellipse(x + side * 252 + i * 20, y + 160 + 5 * (i % 2 ? 1 : -1), 5, 3.4, 0, 0, 7), '#050a16');
+  }
   form(c, (q) => blob(q, [[x - 330, y - 10], [x - 270, y - 62], [x - 110, y - 34], [x + 110, y - 34], [x + 270, y - 62], [x + 330, y - 10], [x + 322, y + 118, 1], [x + 182, y + 118, 1], [x + 160, y + 44], [x - 160, y + 44], [x - 182, y + 118, 1], [x - 322, y + 118, 1]]), '#53698a', sh(x, y - 60, x, y + 40, COLD.fog, 0.95), sh(x, y + 110, x, y + 30, COLD.ink, 0.8));
 };
+const flyingForm = (c) => { formSheet(c); form(c, rect(12, 12, 46, 9), '#3a5f96'); for (let i = 0; i < 3; i++) { c.strokeStyle = rgba(INK, 0.65); c.lineWidth = 3; c.strokeRect(74, 34 + i * 26, 13, 13); } };
 /** A coiled cord along points: every turn is a loop, front = the half before what it winds round */
 function cord(ctx, path, size, colour = '#7f96b6') {
   ctx.save();
@@ -109,13 +115,13 @@ export const queueShot = filmed(track((s) => [[s.a - 0.6, 1010, 560, 1.0], [s.b 
   form(ctx, (q) => q.ellipse(1330, -30, 190, 34, 0, 0, 7), COLD.white);
   const start = s.w('forms') - 0.5;
   const falls = chances(412, 160);
-  const sheet = (i, x, y, turn, squash) => placed(ctx, x, y, 1.25, turn, (c) => { c.transform(1, 0, 0.2 * squash, squash, 0, 0); stamp(c, 'form sheet', 100, 130, formSheet, -50, -65, 1, 2); });
+  const sheet = (i, x, y, turn, squash) => placed(ctx, x, y, 1.25, turn, (c) => { c.transform(1, 0, 0.2 * squash, squash, 0, 0); stamp(c, 'flying form', 100, 130, flyingForm, -50, -65, 1, 2); });
   const heap = lin(start, s.b + 0.6, t);
   const fly = (from, to) => { for (let i = from; i < to; i++) {
     const age = ((t - s.a + 1.5) * (0.32 + 0.2 * falls[i]) + falls[i + 40]) % 1;
     const many = lin(0.1, 0.8, lin(start - 0.5, start + 1, t) + falls[i + 80] - 0.3);
     if (many <= 0) continue;
-    const across = 700 + 1250 * falls[i + 120] + 60 * Math.sin(age * 9 + i);
+    const across = 890 + 1060 * falls[i + 120] + 60 * Math.sin(age * 9 + i);
     if (from > 0 && Math.abs(across - 1330) < 230) continue; // never over your face
     sheet(i, across, -160 + 1130 * age, 0.9 * Math.sin(age * 5 + i), 0.35 + 0.6 * Math.abs(Math.sin(age * 7 + i)));
   } };
@@ -125,7 +131,7 @@ export const queueShot = filmed(track((s) => [[s.a - 0.6, 1010, 560, 1.0], [s.b 
     stamp(c, 'wall phone', 760, 1000, phoneArt, 0, 0, 1, 1.5);
     halo(c, 350, 214, 420, P.amber, 0.45 + 0.08 * Math.sin(t * 3));
     words(c, t, [{ w: 'YOU ARE', t: s.a + 0.1 }], 350, 176, { size: 62, font: 'sans', weight: 600, sp: 8, align: 'center', color: '#ffcf8c' });
-    words(c, t, [{ w: 'NUMBER', t: s.a + 0.35 }, { w: '214', t: s.w('forms') }], 350, 300, { size: 118, align: 'center', color: P.g1 });
+    words(c, t, [{ w: 'NUMBER', t: s.a + 0.35 }, { w: '214', t: s.w('forms') }], 350, 296, { size: 106, align: 'center', color: P.g1 });
   });
   // the cord has you: up it goes, turn by turn
   const { x, y, h } = CALLER;

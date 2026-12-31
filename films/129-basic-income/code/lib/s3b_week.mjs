@@ -1,6 +1,6 @@
 // The working week gets a little shorter: the parking meter (3.51, 3.52), forty hours (3.53), a hundred lockers (3.54).
-import { art, bk, castShadow, clamp, flatLook, form, H, halo, kf, lin, mix, mixHex, orb, osc, P, personF, personS, plate, q4, rgba, ring, s2, scaled, sh, stage, type, W, words } from '../../../../bausatz/index.mjs';
-import { car, chances, crowd, placed, stamp, TONE, WHO } from './signs.mjs';
+import { art, bk, castShadow, clamp, form, H, halo, kf, lin, mix, mixHex, orb, P, personF, personS, plate, q4, rgba, ring, s2, scaled, sh, stage, type, W, words } from '../../../../bausatz/index.mjs';
+import { car, chances, crowd, TONE, WHO } from './signs.mjs';
 import { cloud, INK, line, onWall, rect, roundIt, settle, skewed } from './s3b_parts.mjs';
 
 // ── 3.51, 3.52 · the parking meter ──
@@ -82,7 +82,7 @@ dialOutline.push([METER.x + METER.r + 6, METER.y + 16], [METER.x - METER.r - 6, 
 export function streetShot(ctx, t, s) {
   const run = t - s.a;
   ctx.drawImage(streetArt(), -60 - 7 * run, 0);
-  ctx.drawImage(skyClouds(), 520 + 16 * run, 6);
+  ctx.drawImage(skyClouds(), 470 + 30 * run, 6);
   // the others go in through the gate
   for (let i = 0; i < 6; i++) {
     const x = 760 + i * 196 + run * 58 + (i % 2) * 60;
@@ -110,7 +110,7 @@ export function streetShot(ctx, t, s) {
   form(ctx, (q) => { const [dx, dy] = [Math.sin(a) * 9, Math.cos(a) * 9]; q.moveTo(cx - dx, cy + dy * -1); q.lineTo(cx - Math.cos(a) * (METER.r - 30), cy - Math.sin(a) * (METER.r - 30)); q.lineTo(cx + dx, cy + dy); q.closePath(); }, '#2b46a8');
   form(ctx, (q) => q.arc(cx, cy, 22, 0, 7), TONE.brass[0], sh(cx - 20, cy - 20, cx + 10, cy + 8, TONE.brass[1], 0.9));
   ctx.drawImage(art('129d meter', 660, 1110, meterArt, 1.5), cx - 330, cy - 330, 660, 1110);
-  words(ctx, t, [{ w: 'WORK', t: s.w('do less') - 0.12 }, { w: 'LESS?', t: s.w('less?') }], cx, cy + 141, { size: 78, align: 'center', color: INK });
+  words(ctx, t, [{ w: 'WORK', t: s.w('do less') - 0.12 }, { w: 'LESS?', t: s.w('do less') + 0.24 }], cx, cy + 141, { size: 78, align: 'center', color: INK });
   // the crank at its side, and your hand on it
   const turn = -0.32 + 0.5 * less;
   const axle = [cx + 236, cy + 262];
@@ -152,7 +152,7 @@ const paintTile = (ctx, quad, tone) => {
 const hallFloorArt = () => art('129d week floor', W + 400, H, (c) => {
   c.drawImage(plate(W + 400, H, (x, y) => 0.16 + 0.62 * Math.exp(-((Math.hypot((x - 640) * 0.62, y - 260) / 620) ** 1.8)), [[0, '#1a1c5c'], [0.45, '#3f3a88'], [0.8, '#8a6a9c'], [1, '#c79a9c']], { grain: 0.24, seed: 311 }), 0, 0);
 }, 1);
-export const carried = { tiles: false, doors: false };
+export const carried = { tiles: false, rest: 0, doors: false };
 export function weekShot(ctx, t, s) {
   const S = WEEK(t, s);
   ctx.drawImage(hallFloorArt(), -200 - 40 * settle(s.a - 0.9, s.b + 0.5, t), 0);
@@ -161,12 +161,15 @@ export function weekShot(ctx, t, s) {
   const bars = () => { for (let i = 0; i < 4; i++) { const x = -5.4 + i * 3.4 + wander; form(ctx, [S.pt(x, 0, 6.4), S.pt(x + 1.7, 0, 6.4), S.pt(x + 3.3, 0, -1.6), S.pt(x + 1.6, 0, -1.6)], rgba('#ffe3a8', 0.13)); } };
   bars();
   const opens = [s.w('one to'), s.w('two hours')].map((when, i) => Math.max(0, bk(lin(when - 0.1, when + 0.62, t), 0.9)) * (i ? 1.05 : 2.75) + (i ? 0.07 * Math.sin(t * 5.4) * settle(when + 0.5, when + 0.9, t) : 0));
-  if (!carried.tiles) for (let i = 0; i < 40; i++) {
+  ctx.save();
+  if (carried.tiles) ctx.globalAlpha *= carried.rest;
+  if (!carried.tiles || carried.rest > 0) for (let i = 0; i < 40; i++) {
     if (LOOSE.includes(i)) continue;
     const wave = Math.max(0, Math.sin(((t - s.w('average')) * 11 - i * 0.24) * 1)) * (t > s.w('average') + i * 0.022 && t < s.w('average') + i * 0.022 + 0.28 ? 1 : 0);
     paintTile(ctx, tileQuad(S, i).map(([x, y]) => [x, y - 9 * wave]), goldOf(i));
     if (i % 8 === 0) { const q = tileQuad(S, i); skewed(ctx, q[0], q[1], q[3], 200, 170, (c) => type(c, DAYS[i / 8], 22, 106, { size: 62, font: 'sans', weight: 700, sp: 2, color: '#6a3f1c' })); }
   }
+  ctx.restore();
   bars();
   // under a tile lies grass, with the sun on it
   LOOSE.forEach((i, n) => {
@@ -198,7 +201,10 @@ export function weekShot(ctx, t, s) {
   // you stand beside it and look into the gap
   const you = [cornerOf(39)[0] + TILE.w + 1.5, 1.7];
   castShadow(ctx, S, ...you, { light: [-6, 7, 9], a: 0.7, col: '#1c1a52' });
-  if (!carried.tiles) LOOSE.forEach((i, n) => paintTile(ctx, tileQuad(S, i, opens[n]), goldOf(i)));
+  ctx.save();
+  if (carried.tiles) ctx.globalAlpha *= carried.rest;
+  if (!carried.tiles || carried.rest > 0) LOOSE.forEach((i, n) => paintTile(ctx, tileQuad(S, i, opens[n]), goldOf(i)));
+  ctx.restore();
   personF(ctx, ...S.pt(you[0], 0, you[1]), 1.75 * S.k(you[1]) * 0.96, { t, ...WHO.you, turn: -0.75, nod: mix(0, -0.7, settle(s.w('one to') - 0.2, s.w('one to') + 0.3, t)), l: 1, r: 0.2 });
 }
 
@@ -252,10 +258,10 @@ export function lockerShot(ctx, t, s) {
     const top = BOX.foot + BOX.rows * BOX.h + 0.2;
     ctx.save();
     ctx.beginPath();
-    const edge = wallPt(S, 0.4 + 11.6 * shown, top)[0];
+    const edge = wallPt(S, 0.4 + 9.4 * shown, top)[0];
     ctx.rect(-50, -50, edge + 50, H + 100);
     ctx.clip();
-    onWall(ctx, S, headline(), [0.4, 0], [12, 0], top, top + 1.03);
+    onWall(ctx, S, headline(), [0.4, 0], [9.8, 0], top, top + 0.84);
     ctx.restore();
   }
   // the doors of the four swing shut
@@ -290,6 +296,7 @@ export const tilesToLockers = (to) => ({ k: 'fn', lead: 0.55, dur: 1.3, fn(ctx, 
   if (u >= 1) return after(ctx);
   const [A, B] = [WEEK(t, s), ROOM(t, to.s)];
   carried.tiles = u >= 0.12;
+  carried.rest = 1 - lin(0.12, 0.24, u); // their thickness goes softly
   if (u < 0.62) before(ctx);
   carried.tiles = false;
   carried.doors = true;

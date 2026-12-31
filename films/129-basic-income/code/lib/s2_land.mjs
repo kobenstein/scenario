@@ -188,7 +188,7 @@ export function edgeShot(ctx, t, s) {
     for (let i = 0; i < 9; i++) { // people walk about up there
       const x = -13 + i * 3.7 + 0.5 * (t - s.a) * (i % 2 ? 1 : -1);
       const px = S.X(x, 0.4);
-      if (px > -100 && px < W + 100) personF(ctx, px, S.Y(under + SLAB.thick, 0.4), 1.05 * S.k(0.4), { t: t + i, look: i === 4 ? undefined : crowd(i + 3).look, hair: crowd(i).hair, ph: (t - s.a) * 0.8 + i * 0.3, amp: 0.7, turn: i % 2 ? 0.9 : -0.9 });
+      if (px > -100 && px < W + 100) personF(ctx, px, S.Y(under + SLAB.thick, 0.4), 1.05 * S.k(0.4), { t: t + i, look: i === 4 ? undefined : crowd(i + 3).look, hair: i === 4 ? 'short' : crowd(i).hair, ph: (t - s.a) * 0.8 + i * 0.3, amp: 0.7, turn: i % 2 ? 0.9 : -0.9 });
     }
     const [x0, x1] = [S.X(hx0, 0), S.X(hx1, 0)];
     form(ctx, rect(Math.max(-40, x0), top, Math.min(W + 80, x1 - x0), bottom - top), '#e0a94c', sh(0, top - 4, 0, top + (bottom - top) * 0.5, '#fff0b8', 0.95), sh(0, bottom, 0, top + (bottom - top) * 0.45, '#8a4f4c', 0.75));

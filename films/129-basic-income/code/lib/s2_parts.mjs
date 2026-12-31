@@ -145,7 +145,7 @@ export function rollText(ctx, t, list, x, y, style) {
  */
 export function morning(ctx, [x, y, r, a]) {
   const dim = ctx.createRadialGradient(x, y, r * 0.1, x, y, r);
-  for (const [at, share] of [[0, 0], [0.25, 0.38], [0.6, 0.85], [1, 1]]) dim.addColorStop(at, mixHex('#fff6ea', '#3e4b94', a * share));
+  for (const [at, share] of [[0, 0], [0.25, 0.4], [0.6, 0.86], [1, 1]]) dim.addColorStop(at, mixHex('#fff6ea', '#354285', a * share));
   ctx.save();
   ctx.globalCompositeOperation = 'multiply';
   ctx.fillStyle = dim;

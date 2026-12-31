@@ -1,10 +1,10 @@
 # Film #129 „I Asked 3 AIs to Make Basic Income Work“
 
-Stand 30.12.2026, Konto B. **In Produktion, von Lino am 30.12. komplett freigegeben (am Abend dazu: fertig machen, hochladen und einplanen).** Skript: [vo-v10.txt](../../skript/vo-v10.txt), Bewegungsplan: [MOTION.md](MOTION.md), Bildliste: [shots.md](shots.md). Kein fester Termin.
+Stand 31.12.2026, Konto B. **In Produktion, von Lino am 30.12. komplett freigegeben (am Abend dazu: fertig machen, hochladen und einplanen).** Skript: [vo-v10.txt](../../skript/vo-v10.txt), Bewegungsplan: [MOTION.md](MOTION.md), Bildliste: [shots.md](shots.md). Kein fester Termin.
 
 **Produktion:** Stimme fertig (74 Aufnahmen, 26:51, Wortlaut per Whisper geprüft). `tools/akzent_check.py` meldet t21, t31 und t46 „ohne r“, das ist ein Messfehler: „dollars“ und „whether“ misst es in fast jeder Aufnahme so. Zeitachse: `audio/timeline.py`. Drei Interviews (C1 bis C3) und die echten Aufnahmen vom Plakat in Genf (G1, CC BY, Daniel Häni) werden geschnitten. Der Bau läuft nach der Tabelle „Bau-Stationen“ in MOTION.md.
 
-**Gebaut:** Station A (H.01 bis 1.14), Kritik Runde 1 eingearbeitet ([kritik/a-1.md](kritik/a-1.md)), Endnote aus Runde 2 fehlt noch. Die KI-Figuren sind darin eingebaut. Stationen B bis J (2.01 bis S.41) gezeichnet, Kritik fehlt noch. Tonmomente aller Stationen: [ton.md](ton.md). Musik: 12 Stücke erzeugt, Vorgaben in `audio/music/prompts.json`.
+**Gebaut:** der ganze Film als Bild, zweimal unabhängig geprüft, alle Stationen frei ([motion-kritik.md](motion-kritik.md)). Geräusche fertig (`audio/sfx/*.json`, Tabellen `docs/geraeusche-*.md`), Musik: 12 Stücke, Vorgaben in `audio/music/prompts.json`. Mix mit `audio/sfx/all.py` und `audio/mix.py`. **Es fehlen nur die drei Interviews und die Genf-Aufnahmen** (liegen auf dem MacBook, das seit 30.12. abends offline ist), danach Zeitachse neu, Render, Upload.
 
 **Die drei KIs (Lino hat am 30.12. Ja gesagt):** kleine Figuren mit ihrem Logo als Kopf, gemeinsames Bauteil `bausatz/ai-figures.mjs`, gilt für alle KI-Filme (#129 bis #132).
 

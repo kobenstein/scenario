@@ -113,7 +113,7 @@ const posterBack = () => art('129e poster back', 520, 640, (c) => {
   form(c, [[290, 480], [462, 330], [290, 330]], '#9a6322');
   form(c, [[70, 330], [290, 330], [290, 390], [70, 390]], '#a86f28');
 }, 2);
-export const posterShot = filmed(track((s) => [[s.a - 0.7, 1130, 520, 1.16], [s.a + 0.6, 1110, 510, 1.1, (u) => u], [s.w('pay was') + 0.3, 1060, 490, 1.16], [s.b + 0.7, 1100, 470, 1.26, (u) => u]]), (ctx, t, s) => {
+export const posterShot = filmed(track((s) => [[s.a - 0.7, 1080, 520, 1.12], [s.a + 0.6, 1070, 510, 1.1, (u) => u], [s.w('pay was') + 0.3, 1060, 490, 1.16], [s.b + 0.7, 1060, 476, 1.19, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(streetArt(), -190, -110);
   const found = settle(s.a + 0.05, s.w('kept saying') + 0.1, t);
   const flip = settle(s.w('Gone where') - 0.16, s.w('where') + 0.12, t);
@@ -122,7 +122,7 @@ export const posterShot = filmed(track((s) => [[s.a - 0.7, 1130, 520, 1.16], [s.
   form(ctx, rect(x - 34, -200, 68, 1260), '#24365c', sh(x - 40, 0, x + 4, 0, '#7f9fc8', 0.75), sh(x + 40, 0, x + 6, 0, NIGHT.ink, 0.8)); // the post
   form(ctx, (q) => q.roundRect(x - 62, 990, 124, 60, 10), '#24365c', sh(x - 66, 0, x, 0, '#7f9fc8', 0.7));
   form(ctx, (q) => q.ellipse(x + 120, 1052, 260, 14, 0, 0, 7), rgba(NIGHT.ink, 0.6));
-  const from = [548, 640];
+  const from = [688, 640];
   beam(ctx, from, aim, 330, { a: 0.75 });
   const angle = Math.PI * flip;
   const narrow = Math.max(0.02, Math.abs(Math.cos(angle)));
@@ -136,7 +136,7 @@ export const posterShot = filmed(track((s) => [[s.a - 0.7, 1130, 520, 1.16], [s.
   if (flip < 0.02) for (const dy of [-h / 2 + 22]) form(ctx, (q) => q.arc(x, y + dy, 11, 0, 7), TONE.brass[0], sh(x - 12, y + dy - 12, x, y + dy, TONE.brass[1], 0.9));
   halo(ctx, x, y, 460, '#9fe8f6', 0.24 * found);
   const step = lin(s.a - 0.5, s.a + 0.7, t);
-  aiFigure(ctx, mix(270, 420, s2(step)), 1040, 690, { who: 'claude', t, ph: step * 1.2, amp: Math.sin(Math.PI * step), arms: 'hold', raise: 0.42 + 0.04 * osc(t, 1), thing: torch, turn: 0.75, tilt: 0.12 * flip + 0.05, nod: 0.2, glow: 0.7 });
+  aiFigure(ctx, mix(410, 560, s2(step)), 1040, 690, { who: 'claude', t, ph: step * 1.2, amp: Math.sin(Math.PI * step), arms: 'hold', raise: 0.42 + 0.04 * osc(t, 1), thing: torch, turn: 0.75, tilt: 0.12 * flip + 0.05, nod: 0.2, glow: 0.7 });
 }, [1130, 480, 1450, 0.4]);
 
 // ── 5.04 to 5.06 · through the glass ──

@@ -1,8 +1,9 @@
 // Would they do less? A workshop in Berlin (3.60), an evening from above (3.61), a slider (3.62 to 3.64), the night shift (3.65, 3.66).
-import { art, bk, blob, circlePts, clamp, dress, form, H, halo, kf, lin, LOOK, mix, mixHex, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, sh, stage, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, bk, blob, circlePts, clamp, form, H, halo, kf, lin, LOOK, mix, mixHex, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, sh, stage, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, crowd, placed, stamp, TONE, WHO } from './signs.mjs';
 import { along, bulb, enamelSign, INK, line, onWall, rect, settle } from './s3b_parts.mjs';
+import { masked } from './s4_parts.mjs';
 
 // ── 3.60 · the bicycle workshop ──
 const WHEEL = { x: 500, y: 520, r: 372 };
@@ -152,7 +153,7 @@ export function eveningShot(ctx, t, s) {
   ctx.drawImage(groundArt(), -100 + 8 * run, -50 - 4 * run);
   const lengths = LENGTHS(t, s);
   EVENING.rows.forEach((y, row) => {
-    halo(ctx, 760, y, 1000, P.amber, 0.24, { flat: 0.3 });
+    halo(ctx, 760, y, 1000, P.amber, 0.42 + 0.03 * Math.sin(t * 1.7 + row), { flat: 0.3 });
     const right = tableRight(lengths[row]);
     const seg = EVENING.unit / 2;
     const count = Math.ceil(lengths[row] * 2 - 1e-6);
@@ -182,10 +183,10 @@ export function eveningShot(ctx, t, s) {
   const mark = settle(s.a + 0.35, s.a + 0.9, t);
   ctx.save();
   ctx.setLineDash([22, 16]);
-  line(ctx, [[tableRight(1), 100], [tableRight(1), mix(100, 786, mark)]], rgba(P.cream, 0.85), 6);
+  line(ctx, [[tableRight(1), 124], [tableRight(1), mix(124, 748, mark)]], rgba(P.cream, 0.85), 6);
   ctx.restore();
-  type(ctx, 'WITHOUT THE MONEY', tableRight(1) + 22, 96, { size: 30, font: 'sans', weight: 700, sp: 5, a: mark });
-  words(ctx, t, [{ w: 'MORE', t: s.w('more of') }, { w: 'TIME', t: s.w('more of') + 0.16 }, { w: 'WITH', t: s.w('friends') - 0.15 }, { w: 'FRIENDS', t: s.w('friends') }], tableRight(1.42) + 60, 316, { size: 74 });
+  type(ctx, 'WITHOUT THE MONEY', tableRight(1) + 24, 150, { size: 32, font: 'sans', weight: 700, sp: 5, a: mark });
+  words(ctx, t, [{ w: 'MORE', t: s.w('more of') }, { w: 'TIME', t: s.w('more of') + 0.16 }, { w: 'WITH', t: s.w('friends') - 0.15 }, { w: 'FRIENDS', t: s.w('friends') }], tableRight(1.42) + 56, 318, { size: 72 });
   words(ctx, t, [{ w: 'SPENT', t: s.w('spent') }, { w: 'ON', t: s.w('spent') + 0.14 }, { w: 'OTHERS:', t: s.w('spent') + 0.26 }, { w: 'MORE', t: s.w('more than') }, { w: 'THAN', t: s.w('than') }, { w: 'TWICE', t: s.w('twice') }], EVENING.left, 834, { size: 80 });
   // strings of lamps between us and them
   [[-40, 90, 1980, 210], [-60, 520, 1990, 470]].forEach(([x0, y0, x1, y1], row) => {
@@ -271,14 +272,15 @@ export function sliderShot(ctx, t, s) {
   const qx = 1116 + 210 * walk;
   if (walk < 1) placed(ctx, qx, 700, 0.42, 0, (c) => {
     const who = crowd(17);
-    if (walk <= 0) personT(c, 0, 0, 1000, { t, ...who, u: 1 - q4(lin(off + 0.25, off + 0.6, t)), l: 1, r: 0.6 });
+    if (walk <= 0) personT(c, 0, 0, 1000, { t, ...who, u: 1 - lin(leaves - 0.5, leaves - 0.12, t), l: 1, r: 0.6 });
     else personS(c, 0, 0, 1000, { t, ...who, ph: (qx - 1116) / (0.6 * 420), amp: lin(0, 0.12, walk), l: 1, r: 0.6 });
     if (strip <= 0) apron(c);
   });
-  if (strip > 0) placed(ctx, mix(1130, 1050, strip), mix(700, 742, strip) - 90 * Math.sin(Math.PI * strip), 0.42, -0.5 * Math.sin(Math.PI * strip), (c) => { c.scale(1, mix(1, 0.8, strip)); apron(c, 1); });
+  if (strip > 0 && strip < 1) placed(ctx, mix(1116, 1050, strip), mix(700, 742, strip) - 90 * Math.sin(Math.PI * strip), 0.42, -0.5 * Math.sin(Math.PI * strip), (c) => { c.scale(1, mix(1, 0.3, strip)); apron(c, strip); });
   placed(ctx, 0, CAFE.counter - 14, 1, 0, (c) => stamp(c, 'cafe counter', 1300, 300, (q) => { q.translate(20, 100); counterArt(q); }, -20, -100, 1, 1));
   for (let i = 0; i < 3; i++) { const age = (t * 0.6 + i / 3) % 1; form(ctx, (q) => q.arc(930 + 14 * Math.sin(age * 5 + i), 330 - 90 * age, 9 + 16 * age, 0, 7), rgba('#fff0d8', 0.35 * Math.sin(Math.PI * age))); }
-  if (strip >= 1) placed(ctx, 1050, CAFE.counter + 4, 0.42, 0, (c) => form(c, (q) => blob(q, [[-90, -20, 1], [96, -20, 1], [84, 150], [30, 170], [-40, 150], [-84, 164]]), APRON, sh(0, -30, 0, 40, '#d9f3df', 0.8), sh(0, 190, 0, 90, '#1f4a5a', 0.7)));
+  const laid = s2(lin(off + 0.24, off + 0.5, t)); // it slides over the edge of the counter
+  if (laid > 0) placed(ctx, 1050, CAFE.counter + 4, 0.42, 0, (c) => { c.scale(1, laid); form(c, (q) => blob(q, [[-90, -20, 1], [96, -20, 1], [84, 150], [30, 170], [-40, 150], [-84, 164]]), APRON, sh(0, -30, 0, 40, '#d9f3df', 0.8), sh(0, 190, 0, 90, '#1f4a5a', 0.7)); });
   ctx.restore();
   ctx.save();
   ctx.globalAlpha *= 0.1;
@@ -299,13 +301,15 @@ export function sliderShot(ctx, t, s) {
   const kx = mix(x0, x1, u);
   form(ctx, (q) => q.roundRect(x0 - 8, ty - 9, kx - x0 + 16, 18, 9), P.g2, sh(0, ty - 14, 0, ty + 4, P.g0, 0.8));
   halo(ctx, kx, ty, 150, P.amber, 0.45);
-  words(ctx, t, [{ w: 'BIGGER', t: s.w('bigger') }], 620, 716, { size: 76, align: 'center' });
+  const spoken = 1 - lin(s.w('Some') - 0.3, s.w('Some') + 0.1, t); // the words go before the camera turns to the door
+  const label = (list, x, y, look) => { ctx.save(); ctx.globalAlpha *= spoken; words(ctx, t, list, x, y, look); ctx.restore(); };
+  if (spoken > 0) label([{ w: 'BIGGER', t: s.w('bigger') }], 620, 716, { size: 76, align: 'center' });
   const never = bk(lin(s.w('never') - 0.05, s.w('never') + 0.2, t), 1.4);
   // the switch beside it
   form(ctx, (q) => q.roundRect(1530, 746, 150, 62, 31), mixHex('#0d1348', '#d79f38', Math.round(clamp(never) * 12) / 12), sh(0, 738, 0, 780, '#0a0f3c', 0.5));
   form(ctx, (q) => q.arc(mix(1561, 1649, never), 777, 27, 0, 7), P.cream, sh(mix(1561, 1649, never) + 30, 806, mix(1561, 1649, never), 776, '#8a86b0', 0.8));
   if (never > 0) halo(ctx, 1605, 777, 190, P.amber, 0.5 * clamp(never));
-  words(ctx, t, [{ w: 'NEVER', t: s.w('never') }, { w: 'STOPS', t: s.w('stopped') }], 1605, 726, { size: 50, align: 'center', font: 'sans', weight: 700 });
+  if (spoken > 0) label([{ w: 'NEVER', t: s.w('never') }, { w: 'STOPS', t: s.w('stopped') }], 1605, 726, { size: 50, align: 'center', font: 'sans', weight: 700 });
   // the knob, and your hand that pushes it up
   form(ctx, (q) => q.roundRect(kx - 40, ty - 56 + 10, 84, 118, 18), rgba('#060926', 0.6));
   form(ctx, (q) => q.roundRect(kx - 42, ty - 60, 84, 116, 18), TONE.brass[0], sh(kx - 50, 0, kx + 6, 0, TONE.brass[1], 0.9), sh(kx + 60, 0, kx + 10, 0, TONE.brass[2], 0.8));
@@ -316,7 +320,7 @@ export function sliderShot(ctx, t, s) {
 export const tableToSlot = (from0, onSlot) => along({ dir: [0, 1], lead: 0.5, dur: 1.15, carry(ctx, u, share, t, s) {
   const from = from0(t, s);
   const [x0, x1, y] = DESK.track;
-  const goal = onSlot(rect(x0 - 8, y - 9, mix(x0, x1, 0.1) - x0 + 16, 18));
+  const goal = onSlot(rect(x0 - 8, y - 9, mix(x0, x1, 0.1) - x0 + 16, 18), t);
   ctx.save();
   ctx.globalAlpha *= lin(0, 0.22, u) * (1 - lin(0.78, 1, u));
   const quad = from.map(([x, py], i) => [mix(x, goal[i][0], share), mix(py, goal[i][1], share)]);
@@ -388,14 +392,21 @@ export function aisleShot(ctx, t, s) {
   }
   // he puts the last carton down and goes home, away from us
   const go = s.w('nobody') - 0.15;
-  const gone = lin(go, s.w('apartment') + 0.4, t);
+  const turned = lin(go, go + 0.4, t);
+  const gone = lin(go + 0.36, s.w('apartment') + 0.4, t);
   const z = mix(1.4, 11.2, gone ** 1.15);
   const [fx, fy] = S.pt(mix(-0.55, 0.1, s2(gone)), 0, z);
   const h = 1.76 * S.k(z);
   const who = crowd(14);
   const stoop = (1 - settle(go - 0.35, go, t));
   form(ctx, (q) => q.ellipse(fx, fy, 0.24 * h, 0.03 * h, 0, 0, 7), rgba('#0f1a50', 0.5));
-  if (gone <= 0) personS(ctx, fx, fy, h, { t, ...who, flip: true, bow: 0.22 * stoop + 0.05 * Math.sin(t * 3) * stoop, arms: 'pull', nod: -0.3, l: 0.6, r: 0.8 });
+  const upright = (c) => personS(c, fx, fy, h, { t, ...who, flip: true, bow: (0.22 + 0.05 * Math.sin(t * 3)) * stoop, arms: 'carry', hold: stoop, nod: -0.3 * stoop, l: 0.8, r: 0.6 });
+  if (turned <= 0) upright(ctx);
+  else if (gone <= 0) {
+    personT(ctx, fx, fy, h, { t, ...who, side: -1, back: 1, u: turned, l: 0.6, r: 0.8 });
+    const still = 1 - lin(go, go + 0.17, t); // coat and legs change softly from one pose to the other
+    if (still > 0) { ctx.save(); ctx.globalAlpha *= still; masked(ctx, rect(fx - h, fy - 1.2 * h, 2 * h, 1.4 * h), upright); ctx.restore(); }
+  }
   else personF(ctx, fx, fy, h, { t, ...who, back: 1, ph: (z - 1.4) / (0.6 * 1.76), amp: lin(0, 0.06, gone) * (1 - lin(0.95, 1, gone)), l: 0.6, r: 0.8 });
   for (const [dx, dz, w] of [[-1.28, 1.2, 0.5], [-1.28, 1.75, 0.46]]) { const [cx, cy] = S.pt(dx, 0, dz); const k = S.k(dz); form(ctx, rect(cx - 0.05 * k, cy - w * k, w * k, w * k), '#b07a44', sh(cx + 0.6 * k, cy - w * k, cx + 0.1 * k, cy, '#e9dcc8', 0.7)); }
   // the sign over the aisle
@@ -406,11 +417,11 @@ export function aisleShot(ctx, t, s) {
   placed(ctx, sx, sy, k, 0.012 * Math.sin(t * 1.4), (c) => {
     for (const x of [-250, 250]) line(c, [[x, -160], [x, -76]], '#7f92d0', 6);
     enamelSign(c, 0, 0, 640, 150, '', { base: '#24307a', lit: '#7f92d0' });
-    words(c, t, [{ w: 'NIGHT', t: s.w('night') }, { w: 'SHIFT', t: s.w('shift') }], 0, 2, { size: 88, align: 'center' });
+    words(c, t, [{ w: 'NIGHT', t: s.w('night') }, { w: 'SHIFT', t: s.w('shift') }], 0, 6, { size: 76, align: 'center' });
     if (t > pays - 0.2) {
       const up = xo(lin(pays, pays + 0.4, t));
       halo(c, 0, 40, 300, P.amber, 0.5 * up);
-      words(c, t, [{ w: 'PAYS MORE NOW', t: pays }], 0, 54, { size: 42, font: 'sans', weight: 800, sp: 5, align: 'center', color: P.g2 });
+      words(c, t, [{ w: 'PAYS MORE NOW', t: pays }], 0, 52, { size: 38, font: 'sans', weight: 800, sp: 5, align: 'center', color: P.g2 });
     }
   });
   // the milk costs a little more: a new tag on the nearest door

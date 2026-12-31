@@ -12,13 +12,13 @@ const DOOR = { w: 430, h: 800 };
 const ONE = { x: 700, y: 1040 }; // lower left corner of its opening
 const TWO = { x: 1960, y: 1000 };
 const doorArt = (open) => art(`129j door ${open}`, DOOR.w, DOOR.h, (c) => {
-  const [base, lit, dark] = open ? ['#3a2230', '#8a5230', '#150f1e'] : ['#6d4030', '#e0a060', '#2b1a26'];
+  const [base, lit, dark] = open ? ['#3a2230', '#8a5230', '#150f1e'] : ['#8a5236', '#f0b870', '#3f262c'];
   form(c, rect(0, 0, DOOR.w, DOOR.h), base, sh(DOOR.w + 40, -40, 60, 400, lit, 0.55), sh(-20, 0, 160, 0, dark, 0.75));
   for (const [y, h] of [[46, 210], [292, 200], [528, 230]]) form(c, rect(44, y, DOOR.w - 88, h), dark, sh(DOOR.w, y + h, DOOR.w - 130, y + h - 90, lit, 0.35));
   if (!open) form(c, (q) => q.arc(DOOR.w - 40, 420, 17, 0, 7), P.g3, orb(DOOR.w - 44, 414, 16, P.g0, 1));
 }, 1);
 const frameArt = () => art('129j door frame', 560, 880, (c) => {
-  form(c, [[0, 0], [560, 0], [560, 880], [496, 880], [496, 70], [64, 70], [64, 880], [0, 880]], '#4a2b2c', sh(570, 0, 500, 60, '#f0bf78', 0.7), sh(-10, 0, 50, 0, '#150f1e', 0.6), sh(0, 90, 0, 30, '#150f1e', 0.6));
+  form(c, [[0, 0], [560, 0], [560, 880], [496, 880], [496, 70], [64, 70], [64, 880], [0, 880]], '#6a4034', sh(570, 0, 500, 60, '#f0bf78', 0.75), sh(-10, 0, 50, 0, '#150f1e', 0.6), sh(0, 90, 0, 30, '#150f1e', 0.6));
 }, 1);
 const setArt = () => art('129j party set', 1160, 900, (c) => { // painted boards, propped up from behind
   for (const x of [930, 1050]) form(c, limb([[x, 60], [x + 90, 900]], [9, 9]), '#7a5038', sh(x + 40, 0, x, 0, '#f0bf78', 0.7));
@@ -35,8 +35,8 @@ const setArt = () => art('129j party set', 1160, 900, (c) => { // painted boards
   }
 }, 1);
 const stageArt = () => art('129j door stage', WIDE, HIGH, (c) => {
-  c.drawImage(ground('j door night', WIDE, HIGH, [[1180, 640, 520, 1.5, 0.5], [2180, 620, 470, 1.4, 0.55]], { stops: RUST_STOPS, low: 0.1, seed: 921 }), 0, 0);
-  form(c, rect(0, 985, WIDE, HIGH - 985), '#3a2228', sh(1500, 960, 1500, 1250, '#c98640', 0.45));
+  c.drawImage(ground('j door night', WIDE, HIGH, [[1180, 640, 560, 1.6, 0.66], [2180, 620, 560, 1.4, 0.74]], { stops: RUST_STOPS, low: 0.17, seed: 921 }), 0, 0);
+  form(c, rect(0, 985, WIDE, HIGH - 985), '#4a2c2a', sh(1500, 960, 1500, 1280, '#d9964c', 0.6));
   for (let i = -14; i <= 14; i++) form(c, [[1500 + i * 130, 985], [1504 + i * 130, 985], [1510 + i * 330, HIGH], [1500 + i * 330, HIGH]], rgba(RUST.ink, 0.5));
 }, 1);
 const glass = (c, t) => { // a champagne glass in the hand
@@ -72,10 +72,11 @@ export const doorShot = filmed(track((s) => [
   [s.a - 0.6, 1560, 690, 0.84], [s.w('twice') + 0.2, 1540, 690, 0.86, (u) => u], [s.w('say it once') + 0.5, 1130, 700, 1.12], [s.w('people') + 0.3, 1180, 700, 1.17, (u) => u], [s.b + 0.45, 2170, 640, 1.2],
 ]), (ctx, t, s) => {
   ctx.drawImage(stageArt(), 0, 0, WIDE, HIGH);
+  form(ctx, rect(WIDE - 2, -400, 1600, 1386), '#2f1c26'); form(ctx, rect(WIDE - 2, 985, 1600, 900), '#4a2c2a'); // the way to the gate looks past the end of the wall
   const word = doorShot.gone ? 0 : 1;
   const opens = q4(lin(s.w('say it once') - 0.1, s.w('answer') + 0.1, t));
   ctx.drawImage(setArt(), 640, 210, 1160, 900 * 0.89); // it sticks out beside the frame: only boards
-  form(ctx, rect(ONE.x + DOOR.w + 60, 230, 700, 756), rgba(RUST.ink, 0.72 * (1 - opens))); // dark until the first door opens
+  form(ctx, rect(ONE.x + DOOR.w + 60, 230, 700, 756), rgba(RUST.ink, 0.6 * (1 - opens))); // dark until the first door opens
   longShadow(ctx, TWO.x + DOOR.w / 2, TWO.y + 6, 700, -0.35, 0.3, RUST.ink, 0.4);
   door(ctx, TWO, 0, 0.9, t, () => {}, word);
   const comes = settle(s.w('say it once') + 0.35, s.w('answer') + 0.15, t);
@@ -97,7 +98,7 @@ export const doorShot = filmed(track((s) => [
   }
   beam(ctx, [[1100, 0], [1500, 0]], [[620, 1300], [1500, 1300]], { a: 0.13 });
   motes(ctx, t, { x: 1750, y: 250, w: 900, h: 800, count: 22, seed: 12, a: 0.5 });
-}, (t, s) => [960, 560, 1420, 0.52, RUST.ink]);
+}, (t, s) => [960, 560, 1480, 0.38, RUST.ink]);
 /** The two words on the doors, and the door that stays shut */
 export const doorWords = (t, s) => [ONE, TWO].map((which) => doorShot.on(wordOn(which))(t, s));
 export const shutDoor = doorShot.on(rect(TWO.x, TWO.y - DOOR.h, DOOR.w, DOOR.h));

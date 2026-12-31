@@ -11,7 +11,7 @@ import { yogaShot } from '../lib/sa_yoga.mjs';
 import { firstTown, landShot } from '../lib/sa_land.mjs';
 import { envelopeToPillow, hallDoor, houseShot, pillow } from '../lib/sa_house.mjs';
 import { askShot, endDoor, lightOnItsWay, longShot, twoBubbles } from '../lib/sa_hall.mjs';
-import { dockShot, hangingPen, hangingReceiver, lineShot, receiverToPen, writtenLine } from '../lib/sa_dock.mjs';
+import { dockShot, lineShot, receiverToPen, writtenLine } from '../lib/sa_dock.mjs';
 import { intoDrop, twoWindows, windowsShot } from '../lib/sa_windows.mjs';
 import { cabShot, envelopeBox, truckGlass, windscreen, yardShot } from '../lib/sa_truck.mjs';
 import { dashedBubble } from '../lib/sa_parts.mjs';
@@ -36,7 +36,7 @@ export default () => [
   { id: 'S.27', draw: yardShot, out: becomes({ from: envelopeBox, to: pillow, paint: envelopeToPillow, tall: false, lead: 0.4, dur: 1.0 }) },
   { id: 'S.30', draw: houseShot, out: through(hallDoor, { lead: 0.35, dur: 1.0 }) },
   { id: 'S.32', draw: longShot, out: through(endDoor, { lead: 0.35, dur: 1.1 }) },
-  { id: 'S.34', draw: dockShot, out: becomes({ from: hangingReceiver, to: hangingPen, paint: receiverToPen, lead: 0.4, dur: 1.0 }) },
+  { id: 'S.34', draw: dockShot, out: receiverToPen },
   { id: 'S.36', draw: lineShot, out: through(writtenLine, { lead: 0.3, dur: 1.0 }) },
   { id: 'S.37', draw: askShot, out: turnInto({ from: twoBubbles, to: twoWindows, paint: lightOnItsWay, fit: 'w', lead: 0.4, dur: 1.05 }) },
   { id: 'S.39', draw: windowsShot, out: intoDrop },

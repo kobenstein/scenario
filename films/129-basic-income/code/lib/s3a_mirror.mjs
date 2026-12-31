@@ -55,10 +55,10 @@ const dawn = () => art('129c dawn', 900, 700, (c) => {
   form(c, [[0, 470], [900, 470], [900, 700], [0, 700]], '#7c6a8e', sh(0, 460, 0, 560, '#ffd9a0', 0.8));
   form(c, [[420, 470], [480, 470], [820, 700], [80, 700]], '#b58d8e', sh(0, 460, 0, 640, '#ffe8bc', 0.85));
 }, 1);
-const youX = (t, s) => mix(560, 1830, settle(s.w('rest') - 0.35, s.w('rest') + 0.55, t));
+const youX = (t, s) => mix(640, 1830, settle(s.w('rest') - 0.35, s.w('rest') + 0.55, t));
 /** Right edge of the open gap: closed 0 … open 1 */
 const drawn = (t, s) => settle(s.w('rest') - 0.05, s.w('rest') + 0.65, t) * (1 - settle(s.b - 0.4, s.b + 0.12, t));
-const cam = track((s) => [[s.a - 0.8, 1080, 520, 1.12], [s.w('great'), 1150, 460, 1.36, (u) => u], [s.w('six') + 0.1, 1080, 480, 1.18], [s.w('rest') - 0.2, 1100, 490, 1.14, (u) => u], [s.w('worried') - 0.1, 2240, 470, 1.0], [s.b + 0.75, 2380, 460, 1.14, (u) => u]]);
+const cam = track((s) => [[s.a - 0.8, 1080, 520, 1.12], [s.w('great'), 1075, 470, 1.24, (u) => u], [s.w('six') + 0.1, 1070, 480, 1.14], [s.w('rest') - 0.2, 1100, 490, 1.14, (u) => u], [s.w('worried') - 0.1, 2240, 470, 1.0], [s.b + 0.75, 2380, 460, 1.14, (u) => u]]);
 export const mirrorShot = filmed(cam, (ctx, t, s) => {
   ctx.drawImage(wall(), -300, -200);
   const [mx, my, mw, mh] = MIRROR;
@@ -79,7 +79,7 @@ export const mirrorShot = filmed(cam, (ctx, t, s) => {
       for (const [side, phase] of [[-1, 0.1], [1, 0.35], [-1, 0.6], [1, 0.85]]) { // trees pass
         const near = (jump * 0.75 + phase) % 1;
         const k = 0.12 + 1.4 * near ** 2.2;
-        c.save(); c.translate(mx + 430 + side * (60 + 620 * near ** 1.7), my + 462 + 240 * near ** 1.8); c.scale(k, k);
+        c.save(); c.translate(mx + 430 + side * (60 + 980 * near ** 1.9), my + 462 + 240 * near ** 1.8); c.scale(k, k);
         c.drawImage(art('129c dawn tree', 460, 520, (q) => tree(q, 230, 500, 470, 315, ['#5a6a6a', '#ffd894', '#2b2f5e'], 0.6), 1), -230, -500);
         c.restore();
       }
@@ -89,7 +89,7 @@ export const mirrorShot = filmed(cam, (ctx, t, s) => {
     const ph = Math.max(0, jump) * 1.5;
     const hop = run * 26 * Math.abs(Math.sin(2 * Math.PI * ph));
     c.save();
-    c.translate(1290 + 0.8 * (x - 560) , 1360 - hop);
+    c.translate(1290 + 0.8 * (x - 640) , 1360 - hop);
     c.scale(swell, 1);
     personF(c, 0, 0, 1200, { t, ...WHO.you, ph, amp: run, nod: 0.35 * settle(s.a + 0.7, s.w('great'), t), arms: run > 0.5 ? 'pocket' : 'down', wind: run * 0.5, l: 0.35, r: 1, shade: 0.5 });
     const medal = settle(s.w('great') - 0.2, s.w('great') + 0.16, t);
@@ -108,7 +108,7 @@ export const mirrorShot = filmed(cam, (ctx, t, s) => {
   ctx.drawImage(basin(), 770, 800);
   // a small clock beside it
   const ring = t > s.w('six') ? 5 * Math.exp(-4 * (t - s.w('six'))) * Math.sin(48 * (t - s.w('six'))) : 0;
-  const [cx, cy] = [1790 + ring, 300];
+  const [cx, cy] = [1782 + ring, 300];
   form(ctx, (q) => q.arc(cx + 10, cy + 14, 78, 0, 7), rgba('#141a4e', 0.45));
   form(ctx, (q) => q.arc(cx, cy, 78, 0, 7), '#c79a4e', sh(cx - 80, cy - 80, cx, cy, P.g0, 0.9));
   form(ctx, (q) => q.arc(cx, cy, 64, 0, 7), '#f3e6cc');
@@ -120,7 +120,7 @@ export const mirrorShot = filmed(cam, (ctx, t, s) => {
   // the window, behind it the house opposite
   const [wx, wy, ww, wh] = WINDOW;
   const open = drawn(t, s);
-  const edge = wx + 10 + 700 * open;
+  const edge = wx + 10 + 575 * open;
   form(ctx, rect(wx - 34, wy - 34, ww + 68, wh + 68), '#e8d9cc', sh(wx - 40, 0, wx + 120, 0, '#7f86c0', 0.6));
   inside(ctx, rect(wx, wy, ww, wh), (c) => {
     const slide = -30 * (t - s.w('rest'));
@@ -143,7 +143,7 @@ export const mirrorShot = filmed(cam, (ctx, t, s) => {
   const [sx, sy, foot] = [x, 1790 - 0.79 * h, 1790];
   const grip = settle(s.w('rest') - 0.3, s.w('rest') - 0.05, t);
   const hold = [mix(x + 370, edge + 16, grip), mix(846, 470, grip)];
-  personF(ctx, x, foot, h, { t, ...WHO.you, back: 1, arms: 'none', ph: (x - 560) / 520, amp: 0.6 * walk, lean: 10, turn: 0.6 * grip, l: 0.25, r: 1, shade: 0.7 });
-  const arm = (side, to) => sleeveArm(ctx, [[sx + side * 0.1 * h, sy + 0.05 * h], [mix(sx + side * 0.118 * h, to[0], 0.48) - (side > 0 ? 0 : 40), mix(sy, to[1], 0.5) + 0.075 * h], to], h, WHO.you.look, { lit: 0.12 });
+  personF(ctx, x, foot, h, { t, ...WHO.you, back: 1, arms: 'none', ph: (x - 640) / 520, amp: 0.6 * walk, lean: 10, turn: 0.6 * grip, l: 0.25, r: 1, shade: 0.7 });
+  const arm = (side, to) => sleeveArm(ctx, [[sx + side * 0.1 * h, sy + 0.05 * h], [mix(sx + side * 0.118 * h, to[0], 0.48), mix(sy, to[1], 0.5) + 0.095 * h], to], h, WHO.you.look, { lit: 0.12 });
   arm(1, hold);
-}, (t, s) => { const open = drawn(t, s); return [mix(1240, 2300, settle(s.w('rest') - 0.3, s.w('rest') + 0.6, t)), 420, mix(1100, 1250, open), mix(0.62, 0.52, open)]; });
+}, (t, s) => { const open = drawn(t, s); return [mix(1240, 2300, settle(s.w('rest') - 0.3, s.w('rest') + 0.6, t)), 420, mix(1100, 1250, open), mix(0.62, 0.36, open)]; });

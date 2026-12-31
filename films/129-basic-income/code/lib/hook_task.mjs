@@ -1,6 +1,6 @@
 // What the machines are asked: the task over an endless street of people (H.16, H.17), and what you want back: no essay, a bill (H.18 to H.20).
 import { art, bk, flatLook, form, H, halo, lin, mix, mixHex, orb, osc, P, personF, plate, q4, rgba, ring, s2, sh, soft, spline, spoken, stage, type, W, words, xi } from '../../../../bausatz/index.mjs';
-import { hand, POSE } from '../../../../bausatz/hands.mjs';
+import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { ballpoint, beadChain, chances, CLIP, clipboard, clipPoint, crowd, densityFor, dusk, jagged, placed, stamp, TONE, WHO, writingHand } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -157,6 +157,8 @@ const dollar = (c) => {
 
 // ── H.18 to H.20 · the bench of the workshop ──
 export const BOARD = { x: 1010, y: 640, w: 980, rot: -0.03 };
+/** The clipboard on the bench, from its upper left corner on */
+export const boardOutline = [[0, 0], [CLIP.w, 0], [CLIP.w, CLIP.h], [0, CLIP.h]].map((point) => clipPoint(BOARD, ...point));
 const ESSAY = { x: 930, y: 566, w: 760, h: 990, rot: 0.05 };
 const essayAt = (x, y) => [ESSAY.x + x * Math.cos(ESSAY.rot) - y * Math.sin(ESSAY.rot), ESSAY.y + x * Math.sin(ESSAY.rot) + y * Math.cos(ESSAY.rot)];
 /** The top sheet of the pile on the screen: the street of H.17 shrinks into it */
@@ -195,11 +197,40 @@ const essayArt = (c) => {
   const long = chances(4, 40);
   for (let i = 0; i < 24; i++) c.fillRect(74, 292 + i * 27, (i % 6 === 5 ? 0.45 : 0.86 + 0.14 * long[i]) * (ESSAY.w - 148), 9);
 };
+/** "like the one you get from a mechanic": his hand in a slate overall comes in from the left, taps the bill and leaves four oily prints on it */
+function mechanic(ctx, t, s) {
+  const lands = s.w('mechanic') + 0.04;
+  const comes = q4(lin(lands - 0.7, lands, t));
+  const goes = q4(lin(lands + 0.34, lands + 1, t));
+  const [px, py] = clipPoint(BOARD, 176, 846);
+  const how = { look: MECHANIC, pose: POSE.flat, yaw: 178, roll: 44, side: 'right', l: 0.8, r: 0.2, top: 0.8, shade: 0.8 };
+  if (t > lands) {
+    const tips = handAt(px, py, 480, how);
+    ctx.save();
+    ctx.globalAlpha *= 0.46 * lin(lands, lands + 0.1, t);
+    for (const finger of ['index', 'middle', 'ring', 'little']) placed(ctx, tips[finger][0], tips[finger][1], 1, 0.75, (c) => stamp(c, 'oily print', 70, 90, printArt, -35, -45, 1, 2));
+    ctx.restore();
+  }
+  if (comes <= 0 || goes >= 1) return;
+  const away = 1 - comes + goes;
+  const [x, y] = [px - 900 * away, py + 520 * away - 26 * Math.sin(Math.PI * comes)];
+  hand(ctx, x, y, 480, { ...how, roll: 44 - 10 * away, t, elbow: [x - 900, y + 640] });
+}
+const MECHANIC = { ...crowd(4).look, coat: ['#3a4a6c', '#ffdf9c', '#182040'] };
+const printArt = (c) => {
+  c.translate(35, 45);
+  form(c, (q) => q.ellipse(0, 0, 25, 34, 0, 0, 7), rgba('#2a2146', 0.55));
+  c.strokeStyle = rgba('#e6cfa6', 0.75);
+  c.lineWidth = 2.6;
+  for (let i = 1; i < 6; i++) { c.beginPath(); c.ellipse(0, 7, 4.6 * i, 6 * i, 0, 3.3, 6.1); c.stroke(); }
+};
+/** The way into H.21 carries the clipboard itself */
+export const bench = { board: true };
 export function benchShot(ctx, t, s) {
   const slam = s.w('essay');
   const push = s.w('I wanted') - 0.42;
   const down = xi(lin(slam - 0.28, slam, t));
-  const thud = 7 * ring(t - slam, 5, 8);
+  const thud = 7 * ring(t - slam, 5, 8) + 4 * ring(t - s.w('mechanic') - 0.04, 5, 9);
   ctx.save();
   ctx.translate(0, thud);
   ctx.drawImage(benchArt(), 0, -10, W, H + 20);
@@ -208,7 +239,8 @@ export function benchShot(ctx, t, s) {
   const writes = ['goes', 'comes in', 'who'].map((word, i) => s.w(word, 0, i === 1 ? s.w('goes') : undefined));
   const heads = writes.map((when) => s2(lin(when - 0.12, when + 0.5, t)));
   const pick = writes[0] - 0.95;
-  clipboard(ctx, BOARD.x, BOARD.y, BOARD.w, { rot: BOARD.rot, heads, t, den: 1, pen: false });
+  if (bench.board) clipboard(ctx, BOARD.x, BOARD.y, BOARD.w, { rot: BOARD.rot, heads, t, den: 1, pen: false });
+  else form(ctx, [[44, 84], [1024, 84], [1024, 1334], [44, 1334]].map((point) => clipPoint(BOARD, ...point)), rgba(P.ink, 0.5)); // only its shadow is left
   // the pen hangs on its chain until your fingers have it, then it turns into them
   beadChain(ctx, clipPoint(BOARD, 930, 70), clipPoint(BOARD, 1036, 420), 70);
   const HANGS = [...clipPoint(BOARD, 1018, 740), -Math.PI / 2 + BOARD.rot];
@@ -224,6 +256,7 @@ export function benchShot(ctx, t, s) {
     placed(ctx, x + 30 + 60 * lift, y + 40 + 70 * lift, 1, ESSAY.rot - 0.12 * gone, (c) => { c.globalAlpha *= 0.62; c.drawImage(shadow, -500, -620, 1000, 1240); });
     placed(ctx, x, y, 1 + 0.07 * lift, ESSAY.rot - 0.12 * gone, (c) => stamp(c, 'essay pile', ESSAY.w + 140, ESSAY.h + 120, essayArt, -ESSAY.w / 2 - 60, -ESSAY.h / 2 - 40, 1, 1));
   }
+  if (bench.board) mechanic(ctx, t, s);
   // your hand sweeps it off the bench
   const reach = lin(push - 0.35, push + 0.1, t);
   const leave = q4(lin(push + 0.5, push + 1.15, t));

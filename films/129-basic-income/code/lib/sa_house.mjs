@@ -1,5 +1,5 @@
 // S.30, S.31: you sleep at noon, your boots on a pillow. Then one long ride through the house cut open: the tap, the garden gate, and everything else that has been broken for years stands straight behind you.
-import { art, form, halo, kf, limb, lin, mix, orb, P, personS, rgba, sh, STRIDE, xo } from '../../../../bausatz/index.mjs';
+import { art, form, halo, kf, limb, lin, mix, orb, P, personS, rgba, s2, sh, STRIDE, xo } from '../../../../bausatz/index.mjs';
 import { WHO } from './signs.mjs';
 import { ground } from './s7_parts.mjs';
 import { beam, motes, placed, rect, settle } from './sa_parts.mjs';
@@ -69,15 +69,15 @@ const BROKEN = [
   [7010 - 60, 250, -0.28, picture(130, 170, '#8a9a7a')],
   [7260, 250, 0.3, clock],
   [7440, 360, 0.1, doorLeaf],
-  [7930, 250, -0.24, picture(180, 230, '#a8849c')],
+  [7860, 250, -0.24, picture(180, 230, '#a8849c')],
 ];
 /** Where you walk: from the tap to the gate, then through the rest of the house */
-const youAt = (t, s) => kf(t, [[s.w('faucet') + 0.15, TAP - 190], [s.w('gate') - 0.3, GATE - 250, (u) => u * (0.35 + 0.65 * u)], [s.w('gate') + 0.35, GATE - 175], [s.w('everything') + 0.3, 5600], [s.r('S.32') + 0.1, 8480, (u) => u]]);
-const whole = (t, s, x) => { let from = s.w('everything') - 0.4; while (youAt(from, s) < x + 40 && from < s.b + 1) from += 0.04; return xo(lin(from, from + 0.3, t)); };
+const youAt = (t, s) => kf(t, [[s.w('faucet') + 0.15, TAP - 190], [s.w('gate') - 0.3, GATE - 250, (u) => u * (0.35 + 0.65 * u)], [s.w('gate') + 0.35, GATE - 175], [s.w('everything') + 0.3, 5600], [s.r('S.32') - 0.1, 7880, (u) => u]]);
+const whole = (t, s, x) => { let from = s.w('everything') - 0.4; while (youAt(from, s) < Math.min(x + 40, 7830) && from < s.b + 1) from += 0.04; return xo(lin(from, from + 0.3, t)); };
 
 export const houseShot = filmed(track((s) => [
-  [s.a - 0.6, 1130, 760, 2.3], [s.w('sleep') + 0.2, 980, 730, 1.66, (u) => u], [s.r('S.31') - 0.5, 900, 690, 1.3], [s.w('faucet') + 0.25, 3260, 610, 1.3], [s.w('faucet') + 0.5, 3300, 610, 1.24, (u) => u],
-  [s.w('gate') - 0.05, 4490, 650, 1.14], [s.w('gate') + 0.45, 4640, 640, 1.08, (u) => u], [s.w('everything') + 0.5, 5900, 600, 0.98], [s.w('years') + 0.35, 7860, 600, 1.0, (u) => u], [s.b + 0.5, 8255, 630, 1.34],
+  [s.a - 0.6, 1130, 760, 2.3], [s.w('sleep') + 0.2, 980, 730, 1.66, (u) => u], [s.r('S.31') - 0.62, 900, 690, 1.28], [s.w('faucet') + 0.25, 3260, 610, 1.22, s2], [s.w('faucet') + 0.4, 3290, 610, 1.2, (u) => u],
+  [s.w('gate') + 0.12, 4500, 650, 1.14, s2], [s.w('gate') + 0.45, 4640, 640, 1.08, (u) => u], [s.w('everything') + 0.5, 5900, 600, 0.98], [s.w('years') + 0.35, 7860, 600, 1.0, (u) => u], [s.b + 0.5, 8255, 630, 1.34],
 ]), (ctx, t, s) => {
   const here = houseShot.cam(t, s).at[0];
   for (const part of [0, 1, 2]) if (Math.abs(here - part * 3000 - 1500) < 2700) ctx.drawImage(houseArt(part), part * 3000, 0);
@@ -91,7 +91,14 @@ export const houseShot = filmed(track((s) => [
     personS(ctx, 0, 0, 860, { t: 0, ...WHO.you, arms: 'carry', hold: 0.25, nod: 0.3, l: 0.35, r: 1, front: 0.7 });
     ctx.restore();
     form(ctx, (c) => c.ellipse(400, 760, 130, 56, 0.05, 0, 7), '#e6dccb', sh(400, 700, 400, 790, '#fffaf0', 0.9));
-    form(ctx, (c) => { c.moveTo(520, 800); c.bezierCurveTo(560, 640 - 9 * breath, 700, 612 - 12 * breath, 800, 640 - 7 * breath); c.quadraticCurveTo(930, 668, 960, 716); c.lineTo(990, 900); c.lineTo(500, 900); c.closePath(); }, '#7a6a9c', sh(980, 600, 700, 800, '#ffe6c8', 0.8), sh(480, 920, 640, 780, INK, 0.6)); // the blanket goes up and down
+    form(ctx, (c) => { c.moveTo(1022, 800); c.bezierCurveTo(1060, 770, 1140, 786, 1190, 780); c.bezierCurveTo(1260, 770, 1330, 760, 1362, 792); c.quadraticCurveTo(1362, 838, 1190, 838); c.quadraticCurveTo(1030, 838, 1022, 800); }, '#e6dccb', sh(1200, 740, 1190, 812, '#fffaf0', 0.8), sh(1100, 860, 1160, 800, '#7a6a88', 0.5)); // the heels sink into the pillow
+    // the blanket lies on you, hangs over the edge of the bed and goes up and down
+    const top = (u) => mix(616, 652, u) - 13 * breath * Math.sin(Math.PI * Math.min(1, u * 1.7)) + 9 * Math.sin(u * 9 + 0.5);
+    const hem = (u) => 936 + 9 * Math.sin(u * 17) + 6 * Math.sin(u * 7 + 1);
+    const across = (u) => 572 + 452 * u;
+    form(ctx, (c) => { c.moveTo(552, 800); c.quadraticCurveTo(548, 640, across(0.06), top(0.06)); for (let i = 2; i <= 19; i++) c.lineTo(across(i / 20), top(i / 20)); c.quadraticCurveTo(1036, 668, 1034, 770); c.lineTo(1040, hem(1)); for (let i = 20; i >= 0; i--) c.lineTo(546 + 494 * (i / 20), hem(i / 20)); c.closePath(); }, '#7a6a9c', sh(900, 590, 820, 790, '#ffe6c8', 0.85), sh(500, 700, 640, 720, INK, 0.45), sh(700, 960, 720, 800, INK, 0.55));
+    for (const [u, lean, wide] of [[0.16, 30, 15], [0.38, 14, 11], [0.57, -10, 17], [0.8, -26, 12]]) form(ctx, (c) => { const fx = across(u); c.moveTo(fx + lean, top(u) + 60); c.quadraticCurveTo(fx + wide, 800, fx + wide * 1.3, hem(u) - 3); c.lineTo(fx - wide, hem(u) - 3); c.quadraticCurveTo(fx - wide * 0.4, 800, fx + lean, top(u) + 60); }, rgba(INK, 0.17));
+    form(ctx, (c) => { c.moveTo(across(0), top(0) + 34); c.bezierCurveTo(560, 700, 566, 800, 560, 930); c.lineTo(608, 932); c.bezierCurveTo(612, 800, 604, 700, 622, top(0.1) - 3); c.closePath(); }, '#cbb9c9', sh(640, 600, 570, 760, '#fff0d8', 0.8)); // its edge is turned back
     beam(ctx, [[830, 210], [1010, 210]], [[960, 1000], [1500, 1000]], { a: 0.42, colour: '#ffe6b0' });
     motes(ctx, t, { x: 800, y: 220, w: 620, h: 620, count: 20, seed: 51, a: 0.7 });
   }
@@ -117,7 +124,7 @@ export const houseShot = filmed(track((s) => [
     const works = Math.max(1 - lin(s.w('faucet') + 0.2, s.w('faucet') + 0.5, t), settle(s.w('gate') - 0.35, s.w('gate') - 0.1, t) * (1 - lin(s.w('gate') + 0.4, s.w('gate') + 0.6, t)));
     if (works < 0.4) screwdriver(ctx, x + 252, FLOOR - 506, 190, Math.PI - 0.5); // the screwdriver comes along
     longShadow(ctx, x, FLOOR + 30, 660, -0.6, 0.05, INK, 0.45);
-    personS(ctx, x, FLOOR + 34, 680, { t, ...WHO.you, ph: x / (STRIDE * 680), amp: 0.9 * speed, bow: 0.16 * works, arms: 'pull', act: 0.5, nod: -0.25 * works, l: 0.4, r: 1 });
+    personS(ctx, x, FLOOR + 34, 680, { t, ...WHO.you, ph: x / (STRIDE * 680), amp: 0.9 * speed, bow: 0.001 + 0.16 * works, arms: 'pull', act: 0.5, nod: -0.25 * works, l: 0.4, r: 1 });
   }
 }, (t, s) => [960, 540, 1450, 0.44, INK]);
 /** The pillow under the boots, and the door at the end of the ride */

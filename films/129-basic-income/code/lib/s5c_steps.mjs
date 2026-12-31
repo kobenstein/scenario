@@ -44,7 +44,7 @@ const times = (s) => ({
   pair: [[s.a - 0.7, 0], [s.w('goes up') - 0.15, 0], [s.w('goes up') + 0.45, 1], [s.w('wait') - 0.05, 1], [s.w('wait') + 0.55, 3], [s.w('goes up', 1) - 0.12, 3], [s.w('with it') + 0.1, 4]],
 });
 export const stepsShot = filmed(track((s) => [
-  [s.a - 0.7, 760, -425, 0.94], [s.w('goes up') + 0.4, 1060, -495, 0.96, (u) => u], [s.w('go up') + 0.3, 1240, -720, 0.96], [s.w('catch up') + 0.3, 1210, -700, 1.03, (u) => u], [s.w('wait') + 0.2, 1240, -640, 0.93], [s.r('5.92') + 0.1, 1330, -690, 0.94, (u) => u], [s.w('begins') + 0.1, 1800, -930, 1.03], [s.w('with it') + 0.15, 1810, -860, 1.08, (u) => u], [s.b + 0.7, 1820, -855, 1.16, (u) => u]]), (ctx, t, s) => {
+  [s.a - 0.7, 780, -500, 0.9], [s.w('goes up') + 0.4, 960, -512, 0.9, (u) => u], [s.w('go up') + 0.3, 1240, -696, 0.9], [s.w('catch up') + 0.3, 1215, -694, 0.92, (u) => u], [s.w('wait') + 0.2, 1240, -640, 0.93], [s.r('5.92') + 0.1, 1330, -690, 0.94, (u) => u], [s.w('begins') + 0.1, 1800, -930, 1.03], [s.w('with it') + 0.15, 1810, -860, 1.08, (u) => u], [s.b + 0.7, 1820, -855, 1.16, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(wallArt(), -900, -3400, 7200, 4000);
   for (let i = 0; i < 15; i++) { const x = -700 + i * 460; form(ctx, rect(x, -3400, 40, 3900), rgba(INK, 0.28), sh(x - 8, 0, x + 26, 0, '#e8b27c', 0.14)); } // posts of the hall
   ctx.drawImage(stairArt(), 0, -COUNT * STEP.h);
@@ -55,7 +55,7 @@ export const stepsShot = filmed(track((s) => [
   form(ctx, (c) => c.ellipse(goods.x, goods.y + 4, 150, 13, 0, 0, 7), rgba(INK, 0.35));
   placed(ctx, goods.x, goods.y, 1.12, jolt, cart);
   placed(ctx, goods.x + 24, goods.y - 420, 1, 0.03 * Math.sin(t * 2) + jolt, (c) => {
-    form(c, [[-170, -52], [130, -52], [170, 0], [130, 52], [-170, 52]], '#c9593a', sh(-180, -60, 40, 40, '#ffcf9c', 0.7));
+    form(c, [[-170, -52], [130, -52], [170, 0], [130, 52], [-170, 52]], '#b06a2a', sh(-180, -60, 40, 40, '#ffd98c', 0.8));
     form(c, (q) => q.arc(138, 0, 10, 0, 7), INK);
     type(c, 'PRICES', -20, 24, { size: 72, align: 'center', color: P.cream });
   });
@@ -71,9 +71,10 @@ export const stepsShot = filmed(track((s) => [
   const back = settle(s.w('on the day') + 0.3, s.w('sales tax') + 0.5, t);
   if (come > 0 && back < 1) {
     const lead = two.n - 0.98 - 1.5 * (1 - come) - 2.6 * back;
+    const moving = 1 - settle(s.w('wait') + 0.35, s.w('wait') + 0.6, t) * (1 - settle(s.w('on the day') + 0.2, s.w('on the day') + 0.45, t));
     ['gemini', 'astra', 'claude'].forEach((who, i) => {
       const n = lead - i * 0.72;
-      const [x, y] = [(n + 0.5) * STEP.w, -Math.max(-1, Math.floor(n + 0.5)) * STEP.h];
+      const [x, y] = [(n + 0.5) * STEP.w, -Math.max(-1, mix(Math.floor(n + 0.5), n, moving)) * STEP.h]; // on their step, on the slope while they climb
       aiFigure(ctx, x, y + 2, 430, { who: figureOf(who), t: t + i, arms: 'carry', ph: t * 1.8 + i * 0.3, amp: 0.8, lean: 26 * (1 - back), turn: 0.6 * (1 - 2 * back), glow: 0.6 });
     });
     const slope = -STEP.h / STEP.w;

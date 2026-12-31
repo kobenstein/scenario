@@ -1,11 +1,11 @@
 // Monday: the platform is full, the train has no doors (3.95, 3.96), and the gate of the works rolls away (3.97, 3.98).
-import { art, clamp, form, H, halo, kf, lin, mix, mixHex, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, sh, stage, W, words, xo } from '../../../../bausatz/index.mjs';
-import { chances, crowd, glassDoor, GLASS_DOOR, placed, stamp, TONE } from './signs.mjs';
-import { along, enamelSign, extra, INK, line, onWall, rect, settle } from './s3b_parts.mjs';
+import { art, form, H, halo, kf, lin, mix, mixHex, P, personS, personT, plate, q4, rgba, s2, sh, stage, W, words } from '../../../../bausatz/index.mjs';
+import { chances, crowd, glassDoor, placed, stamp, TONE } from './signs.mjs';
+import { along, enamelSign, extra, line, onWall, rect, settle } from './s3b_parts.mjs';
 
 // ── 3.95, 3.96 · the platform ──
 const TRACK = 1.35; // metres from the camera line to the train
-const CAM = (t, s) => { const u = lin(s.a - 0.8, s.b + 0.8, t); return stage({ x: mix(-1.5, -1.15, u), h: mix(3.5, 2.75, s2(u)), d: mix(4.6, 3.6, u), yh: mix(300, 342, u), f: 1250 }); };
+const CAM = (t, s) => { const u = lin(s.a - 0.8, s.b + 0.8, t); return stage({ x: mix(-1.9, -1, u), h: mix(3.8, 2.7, u), d: mix(5.3, 3.4, u), yh: mix(292, 344, u), f: 1250 }); };
 export const edgeQuad = (t, s) => { const S = CAM(t, s); return [S.pt(TRACK - 0.72, 0, 44), S.pt(TRACK - 0.2, 0, 44), S.pt(TRACK - 0.2, 0, 0.4 - S.d + 1.4), S.pt(TRACK - 0.72, 0, 0.4 - S.d + 1.4)]; };
 const skyArt = () => art('129d monday sky', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.2 + 0.75 * Math.exp(-((Math.hypot((x - 1150) * 0.6, y - 330) / 420) ** 1.6)), [[0, '#2b3a86'], [0.45, '#7f84c4'], [0.8, '#e2b8a4'], [1, '#ffe2ac']], { grain: 0.22, seed: 395 }), 0, 0), 1);
 const CARRIAGE = 16;
@@ -61,18 +61,23 @@ export function mondayShot(ctx, t, s) {
   }
   // nearly everybody is there. Where somebody is missing, there is only an outline
   const people = [];
-  for (let r = 0; r < 13; r++) for (let c = 0; c < 4; c++) people.push({ x: TRACK - 1.2 - c * 0.98 - 0.3 * v[(r * 4 + c) % 60], z: -1.2 + r * 1.5 + 0.5 * v[(r * 7 + c * 3) % 60], n: r * 5 + c * 3, gone: (r === 1 && c === 1) || (r === 3 && c === 0) || (r === 6 && c === 2) });
+  for (let r = 0; r < 13; r++) for (let c = 0; c < 4; c++) people.push({ comes: c === 3 && r < 3 ? r : c === 2 && r === 2 ? 1.5 : null, x: TRACK - 1.2 - c * 0.98 - 0.3 * v[(r * 4 + c) % 60], z: -1.2 + r * 1.5 + 0.5 * v[(r * 7 + c * 3) % 60], n: r * 5 + c * 3, gone: (r === 1 && c === 1) || (r === 3 && c === 0) || (r === 6 && c === 2) });
   people.sort((a, b) => b.z - a.z);
-  for (const { x, z, n, gone } of people) {
+  for (const { x: place, z, n, gone, comes } of people) {
     if (z + S.d < 1.3) continue;
+    // some are only just arriving
+    const u = comes === null ? 1 : lin(s.a - 0.6 + 0.3 * comes, s.a + 2.1 + 0.3 * comes, t);
+    const left = 2.7 * (1 - u) ** 1.15;
+    const x = place - left;
     const [px, py] = S.pt(x, 0, z);
     const h = (1.62 + 0.14 * v[n % 60]) * S.k(z);
     if (px < -h * 0.3) continue;
     if (gone) { ctx.save(); ctx.setLineDash([0.05 * h, 0.035 * h]); ctx.strokeStyle = rgba(P.cream, 0.8); ctx.lineWidth = Math.max(2, 0.009 * h); ctx.beginPath(); ctx.ellipse(px, py, 0.2 * h, 0.06 * h, 0, 0, 7); ctx.stroke(); ctx.restore(); continue; }
     form(ctx, (g) => g.ellipse(px - 0.16 * h, py + 0.01 * h, 0.26 * h, 0.035 * h, 0, 0, 7), rgba('#2a2668', 0.45));
-    if (h < 460) { extra(ctx, `platform ${n % 24} ${n % 3 === 0}`, px, py, h, 0.02 * Math.sin(t * 1.1 + n), (c) => personS(c, 0, 0, 1000, { t: n, ...crowd(n), turn: 0.85, nod: -0.1, arms: n % 3 === 0 ? 'open' : 'down', act: 0.1, l: 0.2, r: 1 })); continue; }
+    if (comes !== null) { personS(ctx, px, py, h, { t: t + n, ...crowd(n), ph: -left / (0.6 * 1.7), amp: 1 - lin(0.86, 1, u), turn: 0.85, nod: -0.1, l: 0.2, r: 1 }); continue; }
+    if (h < 640) { extra(ctx, `platform ${n % 24} ${n % 3 === 0}`, px, py, h, 0.02 * Math.sin(t * 1.1 + n), (c) => personS(c, 0, 0, 1000, { t: n, ...crowd(n), turn: 0.85, nod: -0.1, arms: n % 3 === 0 ? 'open' : 'down', act: 0.1, l: 0.2, r: 1 })); continue; }
     const look = lin(s.w('But show') - 0.6 + 0.02 * n, s.w('But show') + 0.2 + 0.02 * n, t);
-    personS(ctx, px, py, h, { t: t + n, ...crowd(n), turn: mix(0.7, 1, look) - 0.5 * Math.max(0, Math.sin(t * 0.7 + n)) * (1 - look), nod: 0.1 * Math.sin(t * 1.3 + n) - 0.1, arms: n % 3 === 0 ? 'open' : 'down', act: 0.1, lean: 0.12 * Math.sin(t * 1.1 + n), l: 0.2, r: 1 });
+    personS(ctx, px, py, h, { t: t + n, ...crowd(n), turn: mix(0.7, 1, look) - 0.16 * Math.max(0, Math.sin(t * 0.7 + n)) * (1 - look), nod: 0.1 * Math.sin(t * 1.3 + n) - 0.1, arms: n % 3 === 0 ? 'open' : 'down', act: 0.1, lean: 0.12 * Math.sin(t * 1.1 + n), l: 0.2, r: 1 });
   }
   for (let i = 3; i >= 0; i--) { const z = 0.4 + i * 6; const [px, py] = S.pt(-4.6, 0, z); const k = S.k(z); form(ctx, rect(px - 0.09 * k, S.Y(4.4, z), 0.18 * k, py - S.Y(4.4, z)), '#4a4690', sh(px + 0.12 * k, 0, px - 0.04 * k, 0, '#ffdcae', 0.7)); }
   // the board says which day it is
@@ -82,12 +87,15 @@ export function mondayShot(ctx, t, s) {
   enamelSign(ctx, bx, by, 560, 158, '', { base: '#1f2a74', lit: '#6f86d8', rot: 0.008 * Math.sin(t * 1.7) });
   words(ctx, t, [{ w: 'MONDAY', t: s.w('Monday') - 0.05 }], bx, by + 40, { size: 116, align: 'center' });
 }
-/** 3.94 → 3.95: the back of the sofa grows as long as the platform and is its edge */
+/** 3.94 → 3.95: the front of the sofa grows as long as the platform and is its edge */
 export const sofaToPlatform = (from, onEdge) => along({ dir: [0, 1], lead: 0.2, dur: 1, flags: [], carry(ctx, u, share, t, s) {
-  const [a, b] = [from(t, s), onEdge(t)];
+  const [a, b] = [from(t, s).map((p) => [...p]), onEdge(t)];
+  const grown = s2(lin(0, 0.22, u)); // out of its lower edge, it never fades in over people
+  a[0][1] = mix(a[3][1], a[0][1], grown);
+  a[1][1] = mix(a[2][1], a[1][1], grown);
   const quad = a.map(([x, y], i) => [mix(x, b[i][0], share), mix(y, b[i][1], share)]);
   ctx.save();
-  ctx.globalAlpha *= lin(0, 0.18, u) * (1 - lin(0.62, 0.95, u));
+  ctx.globalAlpha *= (1 - lin(0.62, 0.95, u));
   form(ctx, quad, '#2c7f8c', sh(mix(0, 1000, share), quad[0][1], mix(0, 1200, share), quad[2][1], '#a6f0e6', 0.7));
   ctx.restore();
 } });

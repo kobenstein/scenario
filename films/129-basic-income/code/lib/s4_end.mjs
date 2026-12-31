@@ -50,7 +50,7 @@ export const chainShot = filmed(track((s) => [[s.a - 0.7, 760, 600, 1.14], [s.w(
   const walk = lin(later - 0.4, breaks - 0.1, t);
   const fall = Math.max(0, t - breaks - 0.12);
   const yx = mix(2380, GAP - 20, walk);
-  const yh = 300;
+  const yh = 250;
   if (fall < 1.4) placed(ctx, yx + 10 * fall, F.top(Math.min(yx, GAP - half)) + 4 + (opens > 0 ? 1500 * fall * fall : 0) , 1, 0.9 * fall, (c) => personS(c, 0, 0, yh, { t, ph: ((yx - 2380) / (STRIDE * yh)), amp: walk < 1 ? Math.min(1, walk * 8) * (1 - lin(0.92, 1, walk)) : 0, arms: fall > 0 ? 'open' : 'down', act: Math.min(1, fall * 5), wind: Math.min(1, fall * 4), nod: fall > 0 ? 0.6 : 0.05, l: 0.5, r: 0.8, shade: 0.65 }));
   // pieces of the floor go with you
   if (opens > 0 && fall < 1.6) for (let i = 0; i < 11; i++) { const px = GAP - 180 + i * 36; if (Math.abs(px - GAP) > half) continue; const age = Math.max(0, fall - 0.04 * Math.abs(i - 5)); placed(ctx, px + (i - 5) * 22 * age, TOP + 20 + 1500 * age * age, 1, (i - 5) * 0.7 * age, (c) => form(c, rect(-17, -30, 34, 86), TONE.plank[0], sh(-20, 0, 6, 0, TONE.plank[1], 0.9))); }
@@ -64,8 +64,6 @@ export const chainShot = filmed(track((s) => [[s.a - 0.7, 760, 600, 1.14], [s.w(
     const r = Math.max(60, half - 26);
     const y = mix(1350, TOP + 90 + 60 * grows, rise);
     machine(ctx, GAP, y, r, { t, rot: 0.2 * t, glow: 0.55, den: 1.5 });
-    const both = lin(s.w('bigger') - 0.1, s.w('hole') + 0.1, t);
-    if (both > 0) for (const side of [-1, 1]) { const x = GAP + side * (half + 4); form(ctx, rect(x - 3, TOP - 70, 6, 60), rgba(P.cream, both)); }
   }
 }, (t, s) => [960, 480, 1500, 0.35]);
 /** The disc in the gap, for the way out */

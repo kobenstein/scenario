@@ -28,6 +28,8 @@ const SHIRTS = [['#d9c2a0', '#fff4dc', '#8a6a5c'], ['#b0808a', '#ffdcd0', '#5a3a
 const DENIM = ['#35518a', '#c9d4e6', '#17224a'];
 /** The downward dog from the side, hands on the left: x, y = floor under the middle, k = height of the person standing, beat = where in the breath */
 function dog(ctx, x, y, k, i, beat) {
+  const kicks = { 2: 1, 6: 0.72 }[i] ?? 0; // two of them already lift a leg
+  const stiff = { 3: 1, 9: 0.8, 5: 0.5 }[i] ?? 0; // and some cannot get their knees straight yet
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(k / 1000, k / 1000);
@@ -35,10 +37,10 @@ function dog(ctx, x, y, k, i, beat) {
   const look = { skin, hair: strands, coat: SHIRTS[(i * 2) % 5] };
   const up = 14 * Math.sin(beat);
   const pedal = Math.sin(beat * 0.5);
-  const hip = [70, -500 - up];
+  const hip = [70 - 26 * stiff, -500 - up + 74 * stiff];
   const shoulder = [-158, -262 - up * 0.4];
   const light = (tones, wide = 60) => [tones[0], sh(140, -560, 20, -330, tones[1], 0.85), sh(-60, 40, 0, -200, tones[2], 0.75)];
-  const leg = (far) => { const lift = 26 * Math.max(0, far ? pedal : -pedal); const heel = [318 + (far ? 34 : 0), -30 - lift]; const knee = [206 + (far ? 24 : 0) - lift * 0.5, -262]; form(ctx, limb([hip, knee, heel], [84, 56, 32]), ...light(far ? [DENIM[2], '#6f8bc0', DENIM[2]] : DENIM)); form(ctx, (c) => c.ellipse(heel[0] - 34, heel[1] + 20 + lift * 0.4, 56, 20, 0.14 + lift * 0.006, 0, 7), look.skin[far ? 2 : 0], sh(heel[0], -60, heel[0] - 20, 0, look.skin[1], 0.6)); };
+  const leg = (far) => { if (kicks && !far) { const sway = 22 * Math.sin(beat * 1.3); const foot = [300 + sway, -500 - 330 * kicks + sway]; form(ctx, limb([hip, [mix(hip[0], foot[0], 0.52) + 14, mix(hip[1], foot[1], 0.52) + 16], foot], [84, 54, 32]), ...light(DENIM)); form(ctx, (c) => c.ellipse(foot[0] + 26, foot[1] - 14, 22, 52, 0.5, 0, 7), look.skin[0], sh(foot[0] + 60, foot[1] - 60, foot[0], foot[1], look.skin[1], 0.6)); return; } const lift = 26 * Math.max(0, far ? pedal : -pedal); const heel = [318 + (far ? 34 : 0), -30 - lift]; const knee = [206 + (far ? 24 : 0) - lift * 0.5 + 40 * stiff, -262 + 10 * stiff]; form(ctx, limb([hip, knee, heel], [84, 56, 32]), ...light(far ? [DENIM[2], '#6f8bc0', DENIM[2]] : DENIM)); form(ctx, (c) => c.ellipse(heel[0] - 34, heel[1] + 20 + lift * 0.4, 56, 20, 0.14 + lift * 0.006, 0, 7), look.skin[far ? 2 : 0], sh(heel[0], -60, heel[0] - 20, 0, look.skin[1], 0.6)); };
   const arm = (far) => { const hand = [-410 + (far ? 30 : 0), -12]; form(ctx, limb([shoulder, [-282 + (far ? 24 : 0), -140], [hand[0] + 34, -34]], [48, 38, 28]), ...light(far ? [look.coat[2], look.coat[0], look.coat[2]] : look.coat)); form(ctx, (c) => c.ellipse(hand[0], hand[1], 42, 17, -0.12, 0, 7), look.skin[far ? 2 : 0], sh(hand[0], -40, hand[0], 0, look.skin[1], 0.6)); };
   form(ctx, (c) => c.ellipse(0, 6, 430, 26, 0, 0, 7), rgba(RUST.ink, 0.4));
   leg(true); arm(true);
@@ -71,7 +73,7 @@ function rollEnd(ctx, x, y, r, turn) {
   ctx.restore();
 }
 export const yogaShot = filmed(track((s) => [
-  [s.a - 0.6, 1180, 1070, 0.98], [s.w('yoga') + 0.1, 1330, 1000, 0.86, (u) => u], [s.w('studio') + 0.3, 1360, 940, 0.88, (u) => u], [s.w('Flint') + 0.35, 1350, 470, 1.0], [s.b + 0.5, 1340, 415, 1.1, (u) => u],
+  [s.a - 0.6, 1200, 930, 0.95], [s.w('yoga') + 0.1, 1330, 925, 0.86, (u) => u], [s.w('studio') + 0.3, 1360, 900, 0.88, (u) => u], [s.w('Flint') + 0.35, 1350, 470, 1.0], [s.b + 0.5, 1340, 415, 1.1, (u) => u],
 ]), (ctx, t, s) => {
   ctx.drawImage(hallArt(), 0, 0, WIDE, HIGH);
   form(ctx, rect(0, -200, WIDE, 206), '#1c121c');
@@ -80,7 +82,7 @@ export const yogaShot = filmed(track((s) => [
   for (let i = 0; i < 5; i++) { const x = 480 + i * 440; mat(ctx, x, 966, 390, MATS[(i + 2) % 5]); pose(ctx, x, 966, 480, i, t, i * 0.8); }
   // the man who used to stand on the line walks through between them
   const way = 70 * (t - s.a);
-  longShadow(ctx, 1010 + way, 1090, 560, 0.1, 0.4, RUST.ink, 0.3);
+  longShadow(ctx, 1010 + way, 1090, 560, 0.42, 0.1, RUST.ink, 0.3);
   ctx.save(); ctx.translate(1010 + way, 1090);
   held(ctx, '129j teacher', t, 620, (c) => personS(c, 0, 0, 620, { t, ...crowd(11), ph: way / (STRIDE * 620), amp: 0.55, arms: 'open', act: 0.35 + 0.35 * Math.sin((t - s.a) * 2.2), nod: -0.2, l: 0.8, r: 0.8 }), 15);
   ctx.restore();

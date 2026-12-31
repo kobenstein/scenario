@@ -1,10 +1,10 @@
 // The one who still has a job (4.26 to 4.28), and the payment that shrinks until it fits (4.29, 4.30).
-import { art, blob, form, halo, lin, mix, orb, osc, P, personF, personS, personT, rgba, s2, sh, STRIDE, trace, type, words } from '../../../../bausatz/index.mjs';
+import { art, blob, canvas, form, halo, lin, mix, orb, osc, P, personF, personS, personT, rgba, s2, sh, STRIDE, trace, type, words } from '../../../../bausatz/index.mjs';
 import { between, chances, crowd, placed, stamp, WHO } from './signs.mjs';
 import { along } from './s3b_parts.mjs';
 import { above, flatOn, lettered } from './s2_parts.mjs';
-import { carried, COLD, filmed, ground, handOver, inside, longShadow, nightfall, pool, rect, settle, sleeveArm, track } from './s4_parts.mjs';
-import { billsShot, drawThimble, thimbleOutline } from './s4_tax.mjs';
+import { carried, COLD, elbowOf, filmed, gripArm, ground, handOver, inside, longShadow, nightfall, pool, rect, settle, track } from './s4_parts.mjs';
+import { billsShot, drawThimble, overThimble, thimbleOutline } from './s4_tax.mjs';
 
 // ── 4.26 to 4.28 · everybody else on his shoulders ──
 const yard = () => ground('yard of the last job', (x, y) => (y < 1190 ? 0.1 + 0.62 * pool(1500, 1130, 900, 1.5)(x, y) : 0.2 + 0.5 * pool(1320, 1250, 260, 3)(x, y)), [[0, COLD.ink], [0.3, '#22365a'], [0.65, '#5d7694'], [1, '#c6d1d6']], { w: 2800, h: 1700, seed: 426 }); // origin −440 / −640
@@ -56,7 +56,7 @@ const FLOORS = [
   } },
 ];
 const floorPicture = (i) => art(`129e pyramid ${i}`, FLOORS[i].w + 80, FLOORS[i].h + 110, (c) => { c.translate(FLOORS[i].w / 2 + 40, FLOORS[i].h + 80); FLOORS[i].draw(c); }, 2);
-export const carryShot = filmed(track((s) => { const [away, all, i] = [s.w('have to'), s.w('everybody'), s.w('wouldn')]; return [[s.a - 0.6, 960, 500, 2.3], [s.a + 0.7, 965, 520, 2.05, (u) => u], [away + 0.1, 965, 555, 1.75], [all + 0.15, 990, 40, 1.2], [i - 0.35, 930, 386, 0.85], [s.b + 0.7, 850, 450, 0.98, (u) => u]]; }), (ctx, t, s) => {
+export const carryShot = filmed(track((s) => { const [away, all, i] = [s.w('have to'), s.w('everybody'), s.w('wouldn')]; return [[s.a - 0.6, 960, 500, 2.3], [s.a + 0.7, 965, 520, 2.05, (u) => u], [away + 0.1, 965, 555, 1.75], [all + 0.15, 990, 40, 1.2], [i - 0.35, 930, 386, 0.85], [s.b + 0.7, 880, 390, 0.87, (u) => u]]; }), (ctx, t, s) => {
   ctx.drawImage(yard(), -440, -640);
   const v = chances(427, 40);
   for (let i = 0; i < 16; i++) form(ctx, rect(-440 + i * 180, 560 - 170 * v[i], 190, 400), '#2f4668', sh(-440 + i * 180, 360, -440 + i * 180 + 60, 560, '#6f88a6', 0.5));
@@ -80,26 +80,32 @@ export const carryShot = filmed(track((s) => { const [away, all, i] = [s.w('have
   });
   const look = { ...crowd(3).look, coat: ['#33507e', '#c5d6ee', '#121d40'] };
   personF(ctx, x + shake * 0.35, y, h, { t, look, arms: 'none', sit: bend, lean: shake * 0.8, nod: -0.55 * heavy + 0.1, l: 0.35, r: 0.9, shade: 0.7 });
-  for (const side of [-1, 1]) sleeveArm(ctx, [[x + side * 58 + shake * 0.35, shoulder + 22], [x + side * 126, shoulder + 74], [x + side * 150 + shake * 0.3, shoulder + 10]], h * 1.05, look);
+  for (const side of [-1, 1]) { const [from, palm] = [[x + side * 47 + shake * 0.35, shoulder + 14], [x + side * 142 + shake * 0.3, shoulder + 2]]; gripArm(ctx, [from, elbowOf(from, palm, h, side), palm], h, look, { l: 0.35, r: 0.6, way: -Math.PI / 2 - side * 0.2, thumb: side, size: 1.15 }); }
   if (!carryShot.gone) placed(ctx, x + shake * 0.35, y - 0.915 * h + bend * 100 - 12 * (-0.5 * heavy), 0.82, 0.004 * shake, (c) => stamp(c, 'helmet', 160, 110, helmetArt, -80, -80, 1, 3));
   // you would like to ask him
   const [come, ask, go] = [s.w('wouldn') - 1.1, s.w('ask') - 0.1, s.w('ask') + 0.5];
   if (t > come - 0.1) {
-    const [near, high] = [lin(come, s.w('even') + 0.1, t), 480];
+    const [near, high] = [lin(come, s.w('even') + 0.1, t), 470];
     const back = lin(go + 0.42, s.b + 0.9, t);
     const way = 420 * s2(near) - 330 * back ** 1.3;
     const mx = 190 + way;
-    longShadow(ctx, mx, 1000, high, -0.9, 0.09, COLD.ink, 0.45);
+    longShadow(ctx, mx, 966, high, -0.9, 0.09, COLD.ink, 0.45);
     const act = settle(ask - 0.25, ask + 0.1, t) * (1 - settle(ask + 0.28, go, t));
     const turn = lin(go - 0.05, go + 0.42, t);
-    if (turn <= 0) personS(ctx, mx, 1000, high, { t, ph: way / (STRIDE * high), amp: Math.min(1, 4 * near * (1 - near)), arms: act > 0.02 ? 'open' : 'down', act, nod: 0.35, l: 0.3, r: 0.9, shade: 0.7 });
-    else if (turn < 1) personT(ctx, mx, 1000, high, { t, u: turn < 0.5 ? turn * 2 : 2 - turn * 2, side: turn < 0.5 ? 1 : -1, nod: -0.3, l: 0.3, r: 0.9, shade: 0.7 });
-    else personS(ctx, mx, 1000, high, { t, flip: true, ph: -back * 1.6, amp: Math.min(1, back * 8), nod: -0.5, l: 0.9, r: 0.3, shade: 0.7 });
+    if (turn <= 0) personS(ctx, mx, 966, high, { t, ph: way / (STRIDE * high), amp: Math.min(1, 4 * near * (1 - near)), arms: act > 0.02 ? 'open' : 'down', act, nod: 0.35, l: 0.3, r: 0.9, shade: 0.7 });
+    else if (turn < 1) personT(ctx, mx, 966, high, { t, u: turn < 0.5 ? turn * 2 : 2 - turn * 2, side: turn < 0.5 ? 1 : -1, nod: -0.3, l: 0.3, r: 0.9, shade: 0.7 });
+    else personS(ctx, mx, 966, high, { t, flip: true, ph: -back * 1.6, amp: Math.min(1, back * 8), nod: -0.5, l: 0.9, r: 0.3, shade: 0.7 });
   }
 }, (t, s) => [980, 480, 1450, 0.4]);
 const helmetOutline = carryShot.on(HELMET.map(([x, y]) => [MAN.x + x * 0.82, MAN.y - 0.915 * MAN.h + y * 0.82]));
 /** The empty thimble turns over and is the helmet */
-export const thimbleToHelmet = (next, s) => handOver((flags) => along({ dir: [1, 0], lead: 0.5, dur: 1.2, flags, carry(ctx, u, share, t) {
+let flight = null;
+export const thimbleToHelmet = (next, s) => handOver((flags) => along({ dir: [1, 0], lead: 0.5, dur: 1.2, flags, carry(screen, u, share, t) {
+  const { width, height } = screen.canvas;
+  const [sheet, ctx] = (flight ??= canvas(width, height));
+  if (sheet.width !== width || sheet.height !== height) Object.assign(sheet, { width, height });
+  ctx.reset();
+  ctx.setTransform(screen.getTransform());
   const from = thimbleOutline(t, s);
   const to = helmetOutline(t, next.s);
   const middle = (points) => [0, 1].map((axis) => (Math.min(...points.map((p) => p[axis])) + Math.max(...points.map((p) => p[axis]))) / 2);
@@ -117,6 +123,12 @@ export const thimbleToHelmet = (next, s) => handOver((flags) => along({ dir: [1,
   const withRim = (c) => { trace(c, shape); if (u < 0.6) { c.moveTo(mx + half * 1.057, top); c.ellipse(mx, top, half * 1.057, half * 0.181, 0, 0, 2 * Math.PI); c.rect(mx - half * 1.055, top, half * 2.11, half * 0.21); } };
   inside(ctx, withRim, (c) => nightfall(c, 960, 430, 1400, 0.45 * (1 - share)));
   ctx.restore();
+  const held = 1 - lin(0.12, 0.34, u); // at first the thumb still lies over it
+  if (held > 0) { ctx.save(); ctx.globalCompositeOperation = 'source-atop'; ctx.globalAlpha *= held; ctx.translate(-1920 * share, 0); overThimble(ctx, t, s); ctx.restore(); }
+  screen.save();
+  screen.setTransform(1, 0, 0, 1, 0, 0);
+  screen.drawImage(sheet, 0, 0);
+  screen.restore();
 } }), [[carryShot, 'gone'], [billsShot, 'gone']]);
 /** The lit room at the bottom of the pyramid, for the way out */
 export const roomOutline = carryShot.on(rect(MAN.x - 112, MAN.y - 0.775 * MAN.h - 212 + 12, 224, 190));
@@ -215,7 +227,7 @@ export const roomShot = (ctx, t, s) => {
   });
   const doubt = 0.5 * settle(s.w('why bother') - 0.1, s.w('why bother') + 0.4, t) * (1 - open); // the light gets thin
   if (doubt > 0) { ctx.fillStyle = rgba('#070c1a', doubt); ctx.fillRect(0, 0, 1920, 1080); }
-  if (open < 1) { ctx.save(); ctx.globalAlpha *= 1 - open; words(ctx, t, [{ w: 'IT', t: s.w('it fits') - 0.02 }, { w: 'FITS', t: near - 0.02 }], 960 + 1.36 * k, 640, { size: 130 }); ctx.restore(); }
+  if (open < 1) { ctx.save(); ctx.globalAlpha *= 1 - settle(far - 0.45, far - 0.1, t); words(ctx, t, [{ w: 'IT', t: s.w('it fits') - 0.02 }, { w: 'FITS', t: near - 0.02 }], 960 + 1.36 * k, 640, { size: 130 }); ctx.restore(); }
   words(ctx, t, [{ w: 'THE', t: s.w('one day') - 0.25 }, { w: 'ONE', t: s.w('one day') }, { w: 'DAY', t: s.w('one day') + 0.3 }], ...labelAt(S, 0), { size: 108 });
   words(ctx, t, [{ w: 'IT', t: s.w('whole') }, { w: 'WAS', t: s.w('whole') + 0.12 }, { w: 'FOR', t: s.w('for') }], ...labelAt(S, 1), { size: 108 });
 };
