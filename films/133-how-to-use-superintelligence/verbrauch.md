@@ -11,7 +11,7 @@
 | Text 4 | Texter (fortgesetzt) | Opus 5.6 | max | nicht gemeldet |
 | Regel-Prüfung | Regel-Prüfer | Opus 5.6 | max | 175.768 |
 
-Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026.
+Denkstufe max für Skript und Kritik nach Jakobs Projektanweisung vom 30.12.2026. Alle Agenten liefen mit dem Parameter `opus`, die Hauptsitzung auf Opus 5.6. Welches Modell ein Agent wirklich benutzt hat, zeigen die Verbrauchsdaten in dieser Umgebung nicht, das ließ sich also nicht nachprüfen.
 
 ## Kosten außerhalb
 | Datum | Wofür | Kosten |
