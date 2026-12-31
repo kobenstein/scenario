@@ -1,5 +1,5 @@
 // Behind the door with two boards (H.12), and the gym with the three booths (H.13 to H.15).
-import { art, bk, castShadow, clamp, flatLook, form, H, halo, lin, mix, orb, orbIn, osc, P, personF, personS, plate, q4, rgba, ring, s2, sh, stage, W, words } from '../../../../bausatz/index.mjs';
+import { art, bk, castShadow, clamp, flatLook, form, H, halo, lin, memo, mix, orb, orbIn, osc, P, personF, personS, plate, q4, rgba, ring, s2, sh, stage, W, words } from '../../../../bausatz/index.mjs';
 import { booth, boothFigure, crowd, MACHINES, placed, stamp, TONE } from './signs.mjs';
 
 const rect = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -73,7 +73,17 @@ const board = (ctx, i, [x, y, rot, size], den) => placed(ctx, x, y, size, rot, (
   form(c, rect(-PLANK.w / 2 + 4, -PLANK.h / 2 + 12, PLANK.w, PLANK.h), rgba('#0a0d30', 0.45));
   stamp(c, `plank ${i}`, PLANK.w, PLANK.h, plankArt(i + 2), -PLANK.w / 2, -PLANK.h / 2, 1, den);
 });
+/** When he knocks: on "start", "building", "week" and twice before that */
+const knocks = (s) => [s.w('start') - 0.42, s.w('start'), s.w('building'), s.w('week')];
+const DOOR = 1.012; // the size of the picture of the door
+/** How far the door still swings from the last knock, −1..1 */
+const jolt = (t, s) => knocks(s).reduce((sum, at) => sum + ring(t - at, 6, 9), 0);
 export function peepholeShot(ctx, t, s) {
+  const shaken = jolt(t, s);
+  ctx.save();
+  ctx.translate(960, 540); // the whole door trembles, a little larger so that no edge shows
+  ctx.scale(DOOR, DOOR);
+  ctx.translate(-960 + 9 * shaken, -540 + 3 * shaken);
   ctx.drawImage(doorArt(), 0, 0);
   // the light of the glass falls into the room and onto you
   form(ctx, [[EYE.x - 230, EYE.y - 290], [EYE.x - 230, EYE.y + 290], [40, 1180], [-260, 320]], null, sh(EYE.x, EYE.y, 300, 700, '#e2a263', 0.2));
@@ -85,28 +95,29 @@ export function peepholeShot(ctx, t, s) {
   const size = (EYE.r * 2) / 760;
   ctx.drawImage(landingArt(), EYE.x - EYE.r, EYE.y - EYE.r, EYE.r * 2, EYE.r * 2);
   // the landlord, close to the glass: head large, feet far away
-  const knock = 7 * ring(t - s.w('start') - 0.1, 3.2, 5) + 7 * ring(t - s.w('building') - 0.1, 3.2, 5);
+  const hits = Math.max(...knocks(s).map((at) => (t < at ? s2(lin(at - 0.16, at, t)) : 1 - s2(lin(at + 0.03, at + 0.2, t)))));
   const lean = s2(lin(s.w('week') - 0.3, s.w('rent') + 0.1, t));
-  placed(ctx, EYE.x - 92 + osc(t, 3), EYE.y + 590 + knock - 22 * lean, size * (1 + 0.05 * lean), 0.01 * Math.sin(t), (c) => {
+  placed(ctx, EYE.x - 92 + osc(t, 3) - 16 * lean, EYE.y + 590 + 20 * hits + 24 * lean, size * (1 + 0.05 * hits + 0.17 * lean), 0.01 * Math.sin(t) + 0.03 * hits, (c) => {
     c.transform(1.12, 0, 0, 1, 0, 0);
-    personF(c, 0, 0, 830, { ...crowd(2), hair: 'short', t, arms: 'hold', raise: 0.3 + 0.2 * lean, l: 1, r: 1, shade: 0.45, nod: -0.25, thing: (q) => { q.scale(0.98, 1); q.translate(-46, 30); bill(q, t, s); } });
+    personF(c, 0, 0, 830, { ...crowd(2), hair: 'short', t, arms: 'hold', raise: 0.3 + 0.2 * lean + 0.12 * hits, l: 1, r: 1, shade: 0.45, nod: -0.25, thing: (q) => { q.scale(0.98, 1); q.translate(-46, 30); bill(q, t, s); } });
   });
   form(ctx, (q) => q.arc(EYE.x, EYE.y, EYE.r, 0, 7), null, orbIn(EYE.x, EYE.y, EYE.r * 1.03, '#150f3c', 0.85));
   ctx.restore();
   brassRing(ctx);
   // you, with everything you wanted to begin with
-  personS(ctx, YOU.x, YOU.y, YOU.h, { t, l: 0.1, r: 1, front: 1, shade: 0.75, arms: 'carry', hold: 1, nod: 0.12, turn: 0.82, lean: -0.1, load: (c) => {
+  personS(ctx, YOU.x, YOU.y, YOU.h, { t, l: 0.1, r: 1, front: 1, shade: 0.75, arms: 'carry', hold: 1, nod: 0.12 - 0.3 * lean, turn: 0.82, lean: -0.1 - 0.1 * shaken - 0.16 * lean, load: (c) => {
     c.save();
     c.translate(0, 26);
     // the hammer lies on top
     c.restore();
   } });
-  if (!carried.boards) HELD.forEach((place, i) => board(ctx, i, [place[0], place[1] + osc(t, 2.5, i), place[2], place[3]], 1.5));
-  if (!carried.boards) hands(ctx, t);
+  if (!carried.boards) HELD.forEach((place, i) => board(ctx, i, [place[0], place[1] + osc(t, 2.5, i) + 8 * shaken, place[2] + 0.012 * shaken * (i ? 1 : -1), place[3]], 1.5));
+  if (!carried.boards) hands(ctx, t, 8 * shaken);
+  ctx.restore();
 }
 /** Your forearms and hands round the boards, and the hammer in the front one */
-function hands(ctx, t) {
-  const y = osc(t, 2.5);
+function hands(ctx, t, off = 0) {
+  const y = osc(t, 2.5) + off;
   placed(ctx, 640, 590 + y, 1, -0.5, (c) => { // hammer
     form(c, (q) => q.roundRect(-150, -11, 300, 22, 10), '#8a5a3c', sh(0, -14, 0, 3, '#e2b27c', 0.9), sh(0, 16, 0, 2, '#3a2238', 0.8));
     form(c, [[118, -54], [168, -54], [172, 36], [156, 60], [128, 60], [114, 36]], TONE.steel[0], sh(110, 0, 146, 0, TONE.steel[1], 0.9), sh(184, 0, 150, 0, TONE.steel[2], 0.9));
@@ -132,8 +143,8 @@ const brassRing = (ctx) => stamp(ctx, 'peephole ring', 900, 900, (c) => {
 export function boardsOpen(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const close = q4(lin(0, 0.5, u));
-  const open = q4(lin(0.46, 1, u));
+  const close = q4(lin(0, 0.47, u));
+  const open = q4(lin(0.33, 0.98, u));
   carried.boards = true;
   if (close < 1) before(ctx);
   carried.boards = false;
@@ -148,7 +159,8 @@ export function boardsOpen(ctx, u, before, after, t) {
     ctx.restore();
   }
   [0, 1].forEach((i) => {
-    const [x, y, rot, size] = HELD[i];
+    const [x, y] = HELD[i].map((v, axis) => (axis < 2 ? [960, 540][axis] + (v - [960, 540][axis]) * DOOR : v));
+    const [rot, size] = [HELD[i][2], HELD[i][3] * DOOR];
     const side = i ? 1 : -1;
     const [px, py] = [mix(x, 960, close), mix(y + osc(t, 2.5, i), 540 + side * tall / 2, close) + side * 600 * open];
     placed(ctx, px, py, 1, rot * (1 - close), (c) => {
@@ -161,6 +173,9 @@ export function boardsOpen(ctx, u, before, after, t) {
   if (close < 0.35) {
     ctx.save();
     ctx.globalAlpha *= 1 - lin(0, 0.35, close);
+    ctx.translate(960, 540);
+    ctx.scale(DOOR, DOOR);
+    ctx.translate(-960, -540);
     hands(ctx, t);
     ctx.restore();
   }
@@ -261,6 +276,27 @@ export function sheetOutline(t, s) {
 }
 const CLOSER_AT = [800, 640]; // so that you and the third booth stay in the picture
 const camera = (t, s) => 1 + 0.2 * lin(s.a + 0.2, s.b, t);
+const coneArt = () => memo('129 gym cone', () => plate(620, 700, (x, y) => {
+  const half = mix(60, 290, y / 700);
+  const side = Math.abs(x - 310) / half;
+  return side >= 1 ? 0 : 0.95 * (1 - side ** 3) * (1 - 0.62 * (y / 700));
+}, [[0, '#8fc0ff', 0], [0.5, '#a9d2ff', 0.2], [1, '#eaf6ff', 0.52]], { grain: 0.36, seed: 57 }));
+/** The lamp over a booth. since = seconds after its switch: it flickers once, then it stays. a = how bright */
+function ceilingLamp(ctx, place, since, a) {
+  const burns = 0.75 * lin(0, 0.1, since) * (1 - lin(0.1, 0.2, since)) + s2(lin(0.2, 0.42, since));
+  const on = burns * a;
+  const wide = 0.262 * place.h;
+  if (burns < 1) form(ctx, [[place.x - wide, place.y - place.h], [place.x + wide, place.y - place.h], [place.x + wide, place.y - 4], [place.x - wide, place.y - 4]], rgba('#060a26', 0.66 * (1 - burns))); // until then its booth is only a dark box
+  const swing = 0.05 * Math.sin(since * 3.1) * Math.exp(-0.5 * Math.max(0, since));
+  placed(ctx, place.x, -30, 1, swing, (c) => {
+    form(c, [[-70, 24], [70, 24], [34, -30], [-34, -30]], '#1b2568', sh(0, 30, 0, -10, on > 0.3 ? '#cfe6ff' : '#3f59a8', 0.7));
+    if (on <= 0.01) return;
+    c.globalCompositeOperation = 'screen';
+    c.globalAlpha *= 0.85 * on;
+    c.drawImage(coneArt(), -310, 22, 620, 860);
+  });
+  if (on > 0.01) halo(ctx, place.x, place.y + 10, 300, '#a9d2ff', 0.5 * on, { flat: 0.24 });
+}
 export function gymShot(ctx, t, s) {
   const names = called(s);
   const zoom = camera(t, s);
@@ -269,6 +305,8 @@ export function gymShot(ctx, t, s) {
   ctx.scale(zoom, zoom);
   ctx.translate(-CLOSER_AT[0], -CLOSER_AT[1]);
   ctx.drawImage(gymArt(), 0, 0);
+  // one lamp after the other goes on under the roof, each over its booth: the test may begin
+  const fires = [s.w('So I ran'), s.w('experiment') - 0.12, s.w('experiment') + 0.36];
   const swell = s2(lin(s.w('three') - 0.2, s.w('powerful') + 0.4, t));
   // before they have names, a lamp behind one curtain after the other throws their shadow on it, then behind all three
   const beats = [s.w('three'), s.w('most'), s.w('powerful')];
@@ -298,6 +336,7 @@ export function gymShot(ctx, t, s) {
       },
     });
   });
+  booths.forEach((place, i) => ceilingLamp(ctx, place, t - fires[i], 1 - 0.8 * s2(lin(s.w('three') - 0.6, s.w('three') - 0.1, t))));
   const { x, z, ph, amp, share } = walkIn(s, t);
   if (share > 0) {
     const k = GYM.k(z);

@@ -4,7 +4,7 @@ import { aiFigure, chances, clod, crowd, figureOf, floorEdge, placed, rail, TONE
 import { above, flatOn } from './s2_parts.mjs';
 import { extra } from './s3b_parts.mjs';
 import { filmed, nightfall, rect, settle, track } from './s4_parts.mjs';
-import { couple, coupleBox, gardenBench, INK, lit, outlineOfTwo, pencilHand, PRINT, stars, turnInto, upright } from './s5c_parts.mjs';
+import { couple, coupleBox, gardenBench, handbag, INK, lit, outlineOfTwo, pencilHand, PRINT, stars, turnInto, upright } from './s5c_parts.mjs';
 import { crowdOf, gap, goldenFloor, PAIR } from './s5c_street.mjs';
 
 // ── 5.93 · the boards are back ──
@@ -21,7 +21,7 @@ export const mendShot = (ctx, t, s) => {
     return { deep: 3.4 * (1 - go) ** 1.7 + 0.03 * Math.sin(after * 26) * Math.exp(-8 * after), tip: (side ? 0.7 : -0.9) * (1 - go), roll: 0.7 * (1 - go) * (side ? 1 : -1) };
   });
   if (boards.some(({ deep }) => Math.abs(deep) > 0.001)) gap(ctx, S, t, boards);
-  for (const when of landings(s)) { const after = t - when; if (after > 0 && after < 0.5) halo(ctx, ...S.pt(when === landings(s)[0] ? -0.28 : 0.28, 0, PAIR.z - 0.9), 0.9 * S.k(PAIR.z), P.g1, 0.7 * (1 - after * 2), { flat: 0.4 }); }
+  for (const when of landings(s)) { const after = t - when; if (after > 0 && after < 0.6) halo(ctx, ...S.pt(when === landings(s)[0] ? -0.28 : 0.28, 0, PAIR.z - 0.9), 0.9 * S.k(PAIR.z), P.g1, 0.7 * lin(0, 0.12, after) * (1 - lin(0.12, 0.6, after)), { flat: 0.4 }); }
   crowdOf(ctx, S, t, { sit: (x, y, k) => {
     const calm = settle(landings(s)[1], landings(s)[1] + 0.45, t);
     const nudge = Math.max(0, t - landings(s)[1]);
@@ -45,8 +45,8 @@ export const mendShot = (ctx, t, s) => {
 const mendPlace = (t, s) => { const S = mendStage(t, s); const k = S.k(PAIR.z); return [S.X(PAIR.x, PAIR.z), S.Y(0, PAIR.z) + 0.04 * k, 1.8 * k]; };
 /** From the step they sit down on their bench again */
 export const sitAgain = (place, shot) => turnInto({
-  from: (t, s) => { const [x, y, h] = place(t, s); return [upright(x, y, 0.66 * h, h)]; }, to: (t, s) => [coupleBox(...mendPlace(t, s))], hide: [shot, mendShot], lead: 0.5, dur: 1.15,
-  paint: (ctx, outline, i, share, t) => { const [[x0, y0], [x1], [, y1]] = outline; const down = s2(share); couple(ctx, (x0 + x1) / 2, y1, (y1 - y0) / mix(1, 0.82, share), { t, gap: 0.32, bag: false, l: 0.7, r: 0.85, her: { sit: down, turn: mix(0.45, 0.18, share) }, him: { sit: down, turn: mix(0.45, -0.18, share) } }); },
+  from: (t, s) => { const [x, y, h] = place(t, s); return [upright(x, y, 0.66 * h, h)]; }, to: (t, s) => [coupleBox(...mendPlace(t, s))], hide: [shot, mendShot], lead: 0.5, dur: 1.15, most: 1.08,
+  paint: (ctx, outline, i, share, t) => { const [[x0, y0], [x1], [, y1]] = outline; const down = s2(share); couple(ctx, (x0 + x1) / 2, y1, (y1 - y0) / mix(1, 0.82, share), { t, gap: 0.32, bag: false, l: 0.7, r: 0.85, her: { sit: down, turn: mix(0.45, 0.18, share) }, him: { sit: down, turn: mix(0.45, -0.18, share) } }); const h = (y1 - y0) / mix(1, 0.82, share); ctx.save(); ctx.globalAlpha *= settle(0.75, 1, share); handbag(ctx, (x0 + x1) / 2 - 0.16 * h, y1 - 0.27 * h, 0.2 * h); ctx.restore(); },
 });
 
 // ── 5.94 · up to $190 billion a year ──
@@ -95,7 +95,7 @@ const billArt = () => art('129g bill flat', 1500, 900, (c) => {
   const v = chances(951, 60);
   for (let i = 0; i < 13; i++) { const y = 60 + i * 64; if (i > 4 && i < 8) continue; form(c, rect(70, y, 250 + 240 * v[i], 20), rgba(PRINT, 0.5)); form(c, rect(1030 - 120 * v[i + 20], y, 180 + 120 * v[i + 20], 20), rgba(PRINT, 0.5)); form(c, rect(50, y + 40, 1400, 3), rgba(PRINT, 0.25)); }
 }, 1);
-const addCam = (t, s) => { const on = lin(s.a - 0.7, s.b + 0.8, t); const sum = settle(s.w('and i had') - 0.1, s.w('added up') + 0.1, t); return above({ tilt: mix(mix(0.6, 0.72, on), 0.86, sum), rot: mix(-0.1, 0.02, on), k: mix(mix(196, 214, on), 236, sum), at: [mix(mix(1.3, 1.0, on), 1.5, sum), mix(-0.1, 0.75, sum)], px: [960, 560] }); };
+const addCam = (t, s) => { const on = lin(s.a - 0.7, s.b + 0.8, t); const sum = settle(s.w('and i had') - 0.1, s.w('added up') + 0.1, t); return above({ tilt: mix(mix(0.6, 0.72, on), 0.86, sum), rot: mix(-0.1, 0.02, on), k: mix(mix(196, 206, on), 212, sum), at: [mix(mix(1.3, 1.0, on), 1.3, sum), mix(-0.1, 0.0, sum)], px: [960, 560] }); };
 const GIFTS = [['claude', 'each', 1.55], ['astra', 'of them', 3.35], ['gemini', 'way', 5.15]];
 export const addShot = (ctx, t, s) => {
   const S = addCam(t, s);
@@ -118,7 +118,7 @@ export const addShot = (ctx, t, s) => {
     const stay = settle(said + 0.25, said + 0.9, t);
     const [ax, ay] = S.p(x + 0.95 + 0.7 * stay, -0.35 - 0.9 * stay, 0);
     form(ctx, (c) => c.ellipse(ax, ay, 0.26 * S.k, 0.09 * S.k, 0, 0, 7), rgba(INK, 0.4));
-    aiFigure(ctx, ax, ay, 1.75 * S.k, { who: figureOf(who), t: t + i, arms: stay < 0.1 ? 'carry' : 'down', lean: -30 * lean, ph: go * 1.6 + stay, amp: Math.max(lean, Math.sin(Math.PI * stay)), turn: -0.55 * (1 - stay), nod: -0.15, glow: 0.6 });
+    aiFigure(ctx, ax, ay, 1.6 * S.k, { who: figureOf(who), t: t + i, arms: stay < 0.1 ? 'carry' : 'down', lean: -30 * lean, ph: go * 1.6 + stay, amp: Math.max(lean, Math.sin(Math.PI * stay)), turn: -0.55 * (1 - stay), nod: -0.15, glow: 0.6 });
     list.push(() => car('gold', x));
     const click = t - said - 0.2;
     if (click > 0 && click < 0.4) list.push(() => halo(ctx, ...S.p(x - 0.87, 0, 0.2), 90 + 160 * click, P.g0, 1 - click / 0.4));
@@ -126,23 +126,28 @@ export const addShot = (ctx, t, s) => {
   for (const draw of list) draw();
   // and every line is ticked again
   const run = lin(s.w('everything') - 0.15, s.b + 0.3, t) * 6;
-  let tip = S.p(3.45, 1.05, 0);
+  const TICK = [[0, 0], [0.13, 0.16], [0.42, -0.22]];
+  const tickAt = (row, [dx, dy]) => S.p(3.45 + dx, -2.8 + (60 + (8 + row) * 64 + 10) * (6.18 / 900) + dy, 0);
+  const between = Math.min(4, Math.floor(run));
+  let tip = tickAt(between, TICK[0]);
   for (let row = 0; row < 5; row++) {
     const u = lin(0.25, 0.75, run - row);
-    const [bx, by] = [3.45, -2.8 + (60 + (8 + row) * 64 + 10) * (6.18 / 900)];
-    const path = [[0, 0], [0.13, 0.16], [0.42, -0.22]].map(([dx, dy]) => S.p(bx + dx, by + dy, 0));
+    const path = TICK.map((point) => tickAt(row, point));
     if (run > row) tip = [0, 1].map((axis) => (u < 0.35 ? mix(path[0][axis], path[1][axis], u / 0.35) : mix(path[1][axis], path[2][axis], (u - 0.35) / 0.65)));
     if (u <= 0) continue;
     Object.assign(ctx, { strokeStyle: '#1f7a68', lineWidth: 0.065 * S.k, lineCap: 'round', lineJoin: 'round' });
     ctx.beginPath(); ctx.moveTo(...path[0]); ctx.lineTo(...(u < 0.35 ? tip : path[1])); if (u >= 0.35) ctx.lineTo(...(run - row < 1 ? tip : path[2])); ctx.stroke();
   }
+  if (run - between > 0.75 && between < 4) { const next = tickAt(between + 1, TICK[0]); tip = tip.map((value, axis) => mix(value, next[axis], settle(0.75, 1, run - between))); } // on to the next line
   const come = settle(s.w('and i had') - 0.1, s.w('everything') - 0.05, t);
-  if (come > 0) { const part = run % 1; pencilHand(ctx, tip[0] + 700 * (1 - come), tip[1] + 600 * (1 - come), 470, { look: crowd(8).look, lift: Math.max(1 - come, part > 0.75 || part < 0.2 ? 0.5 : 0.08), l: 0.85, r: 0.2 }); }
+  if (come > 0) { const part = run - between; const free = Math.max(1 - settle(0.08, 0.25, part), settle(0.75, 0.92, part)); pencilHand(ctx, tip[0] + 700 * (1 - come), tip[1] + 600 * (1 - come), 470, { look: crowd(8).look, lift: Math.max(1 - come, mix(0.08, 0.5, free)), l: 0.85, r: 0.2 }); }
   nightfall(ctx, 900, 540, 1300, 0.78, INK);
 };
 
 // ── 5.96, 5.97 · it holds ──
 const EDGE = { y: 520, thick: 170 };
+/** Who is out on the floor: in twos and threes, small and tall, some on a crate: [x, height, turn, arms, sits on a crate] */
+const STANDING = [[-330, 306, 0.5, 'pocket'], [-238, 286, -0.5, 'carry'], [-20, 298, 0.35, 'down', 1], [66, 176, -0.5, 'down'], [262, 318, 0.1, 'pocket'], [476, 292, 0.55, 'carry'], [560, 312, -0.55, 'down'], [642, 188, -0.4, 'down'], [838, 296, 0.6, 'pocket'], [1330, 300, -0.6, 'down', 1], [1504, 314, 0.5, 'carry'], [1590, 284, -0.5, 'pocket'], [1786, 182, 0.4, 'down'], [1860, 304, -0.3, 'down'], [2060, 310, 0.2, 'carry']];
 export const holdShot = filmed(track((s) => [[s.a - 0.7, 900, 560, 1.22], [s.w('holds') + 0.2, 960, 540, 1.1], [s.r('5.97') + 0.3, 1060, 580, 1.0], [s.b + 0.7, 1130, 600, 1.09, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(lit('under the edge', 2900, 1700, [[1000, 330, 420, 2.4, 0.62], [1100, 900, 500, 1.4, 0.25]], { stops: [[0, INK], [0.35, '#14205a'], [0.7, '#54507e'], [1, '#e0ac70']], seed: 961, left: -450 }), -450, -250, 2900, 1700);
   stars(ctx, t, { x: -300, y: -200, w: 2600, h: 520, count: 70, seed: 962 });
@@ -151,7 +156,12 @@ export const holdShot = filmed(track((s) => [[s.a - 0.7, 900, 560, 1.22], [s.w('
   const F = floorEdge(ctx, -450, EDGE.y, 2900, { thick: EDGE.thick, foot: 640, den: 1, beams: 60, sag: 26 * load, light: [980, 800], pillars: [-180, 260, 700, 1140, 1580, 2020].map((x, i) => ({ x, kind: ['glass', 'checks', 'gold'][i % 3], w: 118 })) });
   const run = 330 * (t - s.a);
   // everybody on it
-  for (let i = 0; i < 13; i++) { const x = -360 + i * 205; if (Math.abs(x - 1080) < 190) continue; const who = crowd(i * 5 + 2); extra(ctx, `g hold ${i}`, x, F.top(x) + 4, 300 + 14 * (i % 3), 0.02 * Math.sin(t * 1.6 + i), (c) => personF(c, 0, 0, 1000, { look: who.look, hair: who.hair, turn: ((i * 7) % 9) / 9 - 0.5, l: 0.8, r: 0.6, shade: 0.5 })); }
+  for (const [i, [x, h, turn, arms, crate = 0]] of STANDING.entries()) {
+    const who = crowd(i * 5 + 2);
+    const y = F.top(x) + 4;
+    if (crate) form(ctx, rect(x - 48, y - 72, 96, 72), '#7a4c3a', sh(x - 54, y - 80, x + 20, y - 20, '#e9b783', 0.8), sh(x + 60, y, x + 10, y - 40, '#2b1a32', 0.6));
+    extra(ctx, `g hold ${i}`, x, y, h, (crate ? 0.008 : 0.022) * Math.sin(t * 1.6 + i * 1.7), (c) => personF(c, 0, 0, 1000, { look: who.look, hair: who.hair, turn, arms, sit: crate, l: 0.8, r: 0.6, shade: 0.5 }));
+  }
   gardenBench(ctx, 1080, F.top(1080) + 2, 320, { den: 0.75, sitters: (c) => couple(c, 1080, F.top(1080) + 6, 320, { t }) });
   // the train in front of them
   const cars = ['loco', 'gold', 'gold', 'gold', 'gold'];

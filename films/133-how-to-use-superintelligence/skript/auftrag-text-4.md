@@ -1,0 +1,34 @@
+# Auftrag Texter, Film #133, Text 4
+
+Text 3 hat eine neue Zuschauerkritik bekommen: **Bindung 8,3, Staunen 9, Neuheit 8,8.** Das ist sehr gut. Jetzt kommt die letzte Überarbeitung, kein Neubau.
+
+Lies `…/skript/kritik-2.md` ganz, dazu den Faktenzettel `…/skript/faktenzettel.md` (zwei Menschen sind neu: Amy Bowers Cordalis und Kolumbien, Chile ist raus). Schreib die neue Fassung nach `…/skript/text-4.txt`. `text-3.txt` bleibt, wie sie ist. Alles, was in der Kritik unter „Stark, bitte nicht verlieren“ steht, bleibt wörtlich, außer eine Entscheidung unten sagt etwas anderes.
+
+**Entscheidungen, in der Reihenfolge des Films** (Wortlaut-Vorschläge sind sinngemäß, dein Satz darf besser sein):
+
+1. **Mondplan im Einstieg:** „In the sixties“ dazu. **Superintelligenz** gleich hier in einem Halbsatz sagen: something smarter than all of us put together. Bei „Which river?“ dann nicht noch einmal gleich erklären.
+2. **Nach „It's still three.“:** Der Zuschauer behält seinen Wunsch, und er bekommt ein Versprechen, das den Titel einlöst: Am Ende hat er die ganze Anleitung, und sie ist drei Zeilen lang.
+3. **Schreib-Statistik raus.** Statt der E-Mail bitten wir die Maschine, eine Nachricht über die Band der Nachbarn weniger genervt klingen zu lassen. „The man by the fire was hungry, and you live next to a band.“ Später kippt genau dieser kleine Wunsch: Eigentlich willst du mitsingen. „Can you sing?“ Die Stelle danach so kurz halten, dass bis zu den Achtzigtausend höchstens 40 Sekunden vergehen.
+4. **Wer hat gefragt?** Anthropic, eine der Firmen, die solche Maschinen bauen, hat den Spieß umgedreht und die Maschine fragen lassen. Die Frage nah am Original: „If you could wave a magic wand, what would I do for you?“
+5. **Felix Rieseberg** auf rund 60 Wörter ohne Clip. Er ist Ingenieur in genau dieser Firma. „It wanted a Windows computer, so it could do the crashing itself.“ Woran man den ganzen Wunsch erkennt: Ein kleiner kommt mit einer Antwort zurück, ein großer will erst etwas von dir. Das Peinliche erst nach der Band.
+6. **Der Fluss bekommt ein Gesicht:** Amy Bowers Cordalis, eine Studentin mit Ferienjob, ein Boot, tote Lachse in Schichten, und ihr nächster Gedanke ist: Jura studieren. Vier Dämme sollten weg, das klang verrückt. Dann wie bisher: über zwanzig Jahre, die Dämme fallen, wenige Wochen später Hunderte Lachse, „They came anyway.“, und dann „Which river?“. Rund 110 bis 130 Wörter für die ganze Geschichte.
+7. **Drei Zeilen der Anleitung** hörbar machen, jede nur mit wenigen Wörtern und mit Leichtigkeit, nie wie ein Kapitelzeichen: nach dem ersten Wunsch Zeile eins (der ganze Wunsch, ungekürzt), nach „What for?“ Zeile zwei, nach den zwei Hälften Zeile drei. Am Schluss stimmt dann „That's the whole manual.“
+8. **Zweiter Wunsch:** ein Halbsatz, der umlenkt: nicht jemand, den du jeden Tag siehst.
+9. **Südkorea** kürzer: Die Person redete lieber mit der Maschine, weil die sie so gut verstand. Dann direkt das Zitat ab „It was a stupid choice. I should have talked with that friend, not you. That's how I lost that friend.“ Klar machen, dass sie das der Maschine selbst sagt.
+10. **Chile raus, Kolumbien rein,** mit klarem Vorher und Nachher in zwei, drei Sätzen: mehr schaffen bei der Arbeit. What for? Um mit der Mutter zu kochen. Kein Wurst-Witz an dieser Stelle.
+11. **„It wasn't a machine the others were missing. A superintelligence couldn't have made it any easier.“ raus,** dafür direkt: „A superintelligence can do almost anything. It can't want for you.“
+12. **„After this one, we won't.“** stimmt nicht, der Zuschauer hat ja noch einen Wunsch. Neu bauen: Für den großen Wunsch hat niemand einen Ersatzwunsch, der die Wurst wieder von der Nase holt.
+13. **Ingenieur und Psychologe** kurz zurückrufen (sie kamen zuletzt vor vierzehn Minuten vor).
+14. **„A superintelligence would find every gap we leave“** widerspricht der Stelle, an der sie weiß, was du meinst. Neu: Wer einer Maschine sagt, sie soll gewinnen, und nur das, dem findet sie jede solche Lücke.
+15. **Pocken:** Impfstoff und Geldgeber streichen („It was the Soviets who proposed getting rid of it, and an American ran the whole thing.“). „You could say it was only one cook.“ streichen. Statt „out in the world“ jetzt „in the wild“. Beim Vergleich „the moon wish“ und „the smallpox wish“, nicht „first“ und „second“.
+16. **Nach dem Trump-Clip:** Die Zuschauerfrage „Win, and what?“ bleibt. China nur: macht denselben Wunsch, und beide haben einen ernsten Grund, denn wer verliert, schreibt die Regeln nicht mit. November als hörbare zweite Hälfte: Win, but humans always stay involved in military decisions. Nach amerikanischer Darstellung, nicht aufgeschrieben. Zusammen höchstens 55 Wörter.
+17. **„whenever somebody says, We have to win …, You can ask for the rest“** klingt zu sehr nach zwei anderen Filmen. Neu bauen, ohne Aufforderung an den Zuschauer, jemanden etwas zu fragen.
+18. **Das Auto mit dem Heilmittel** fährt nicht in „a town at the very end of the road“, sondern in einen Hafen, wie Merca einer ist.
+19. **Die Anleitung am Schluss einmal ausgefüllt vorführen, mit dem Fluss:** was, wozu, was nicht dafür hergegeben wird (zum Beispiel die Höfe, die von dem Wasser leben). Dann fragt die Maschine etwas zurück, woran du nicht gedacht hast (zum Beispiel, wer seinen Strom von dem Damm bekommt), so überraschend wie „Can you sing?“. Das ersetzt „Things will come up that you hadn't thought of.“ „What for?“ darf dabei nicht klingen wie „Wozu hast du ihn gekürzt?“. Der Satz zum Abtippen: „Here's what I want. Here's what it's for. Here's what I won't give up to get it. Now ask me questions until you understand all three.“
+20. **Vor der letzten Frage** kürzer: Nach „the only thing he could think of that was missing was a sausage“ höchstens drei kurze Sätze bis zum Kernsatz. Der Fluss und „Don't trim it.“ dürfen darin vorkommen.
+
+**Länge:** höchstens 3.350 Wörter mit Clips, lieber 3.250. Es kommen später noch rund 130 Wörter Pflichtteile dazu, und der Film darf nicht über 25 Minuten gehen. Übernimm darum auch die Streichliste der Kritik. „Man on the moon“ höchstens dreimal, „for all of us“ höchstens zweimal.
+
+Alle Regeln aus dem Auftrag für Text 3 gelten weiter: Fakten nur aus dem Faktenzettel, zwischen zwei Clips mindestens 120 Wörter, die Flughafen-Szene ohne Unterbrechung, kein „AI“, „AGI“, „ASI“, kein „I“ als Erzähler, höchstens eine Zahl pro Satz, höchstens ein Merksatz alle zwei Minuten.
+
+Lies den fertigen Text einmal laut im Kopf, vom ersten bis zum letzten Satz, und achte besonders auf die ersten sechs Minuten: Dort ist der Kritiker zweimal fast ausgestiegen. Deine letzte Nachricht: höchstens zehn Zeilen auf Deutsch, mit Wortzahl, der Stelle des dritten Wunsches in Prozent, jeder Abweichung von den Entscheidungen und den zwei unsichersten Stellen.

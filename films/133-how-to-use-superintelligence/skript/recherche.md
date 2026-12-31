@@ -2,7 +2,7 @@
 
 Auftrag Jakob (30.12.): Film darüber, wie man Superintelligenz bedient, mit welchem Mindset, vor allem „ambitious“. Anlass: Gespräch Nate Herk mit Felix Rieseberg (Anthropic), https://youtu.be/WAgDpy3XecM, 37:37, 26.12.2026. Grundlage ist sein Artikel vom 13.10.2026: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
 
-**Stand: Titel „How to Use Superintelligence“ und Leitgedanke „Sag, was du wirklich willst“ von Jakob gewählt (Karte, 30.12.).** Skript beginnt, sobald #120 und #131 eingeplant sind.
+**Stand: Titel „How to Use Superintelligence“ und Leitgedanke „Sag, was du wirklich willst“ von Jakob gewählt (Karte, 30.12.).** Skript läuft seit 31.12., Aufbau in [geruest.md](geruest.md), neue Belege in [recherche-2.md](recherche-2.md).
 
 ## Leitgedanke (gewählt)
 Sag, was du wirklich willst. Superintelligenz ist wie ein erfüllter Wunsch, gefährlich ist der falsch formulierte. Kernsatz-Vorschlag: „It will give you what you ask for. So what do you really want?“
@@ -27,11 +27,11 @@ Sag, was du wirklich willst. Superintelligenz ist wie ein erfüllter Wunsch, gef
 5. Schluss: Was würden wir gemeinsam verlangen?
 6. Riesebergs Firma verdient an größeren Wünschen (REGELN §1.9a).
 
-## Aufbau-Skizze (kein Gerüst): ein Wunsch, viermal ausgesprochen
-Bitte: Heizkostenrechnung der Mutter. (1) Aufgabe: Einspruch schreiben. (2) Wörtlich genommen: „so klein wie möglich“, Wohnung kalt (Gedankenexperiment, Wendung; dazu Studie 2611.30185). (3) Ziel hinter dem Ziel: warm und nie wieder Angst; Riesebergs Absturz-Geschichte. (4) ab ~60 % Lösung: richtig bestellen, dann: Was wollen wir gemeinsam wirklich? Echter Versuch mit EINER KI (kein weiterer Drei-KI-Film). Länge etwa 16 bis 18 Min.
+## Aufbau
+Die Skizze mit der Heizkostenrechnung ist ersetzt: Der Film erzählt jetzt den alten Witz von den drei Wünschen, siehe [geruest.md](geruest.md). Gründe: zu nah am verbrauchten Bild „der Brief, der ankommt“, und ein weiterer KI-Versuch wäre der fünfte Film in Folge gewesen.
 
 ## Titel
-- **How to Use Superintelligence** (28, gewählt von Jakob 30.12.; Anleitungs-Titel laut §8.9 schwach, Bild und Hook müssen Geschichte zeigen), Bildtext-Vorschlag WHAT DO YOU WANT?
+- **How to Use Superintelligence** (28, gewählt von Jakob 30.12.; Anleitungs-Titel laut §8.9 schwach, Bild und Hook müssen Geschichte zeigen), Bildtext A jetzt YOU GET 3 WISHES
 - You're Asking AI for Too Little (31, war Empfehlung)
 - You're Thinking Too Small for Superintelligence (47, nah an #75)
 

@@ -32,7 +32,7 @@ export default (T) => [
   { id: '5.51', draw: flushShot, out: pan({ to: 'right', lead: 0.45, dur: 1.1 }) },
   { id: '5.52', draw: curtainShot, out: pan({ to: 'right', lead: 0.4, dur: 1.05 }) },
   { id: '5.53', draw: notesShot, out: pan({ to: 'down', lead: 0.45, dur: 1.1 }) },
-  { id: '5.56', draw: clipShot, out: pan({ to: 'right', lead: 0.4, dur: 1.05 }) },
+  { id: '5.56', draw: clipShot, out: pan({ to: 'right', lead: 0.5, dur: 1.4 }) },
   { id: '5.57', draw: rentShot, out: pan({ to: 'down', lead: 0.45, dur: 1.05 }) },
   { id: '5.58', draw: holeShot },
 ];

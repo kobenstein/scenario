@@ -16,13 +16,13 @@ import { pan } from '../lib/signs.mjs';
 /** The way into the next picture whose shape lies in that picture: it is asked with the times of the next shot */
 const into = (shape, more) => (next) => outOf((t) => shape(t, next.s), more);
 export default () => [
-  { id: '7.01', draw: oddsShot, out: becomes({ from: boardOutline, to: clipOutline, paint: boardToBill, tall: false, lead: 0.45, dur: 1.1 }) },
+  { id: '7.01', draw: oddsShot, out: becomes({ from: boardOutline, to: clipOutline, paint: boardToBill, tall: false, fade: [0.56, 0.98], lead: 0.45, dur: 1.15 }) },
   { id: '7.05', draw: paidShot, out: into(tvOutline, { lead: 0.5, dur: 1.2 }) },
   { id: '7.08', draw: adShot, out: unfolds({ from: adSofa, to: bigSofa, paint: drawSofa, lead: 0.4, dur: 1.0 }) },
   { id: '7.10', draw: countryShot, out: through(sawnGap, { lead: 0.5, dur: 1.1 }) },
   { id: '7.11', draw: boxShot, out: through(boxMouth, { lead: 0.5, dur: 1.1 }) },
   { id: '7.12', draw: senateShot, out: through(zeroOutline, { lead: 0.5, dur: 1.2 }) },
-  { id: '7.13', draw: lunchShot, out: becomes({ from: lunchPlate, to: plateOutline, paint: drawPlate, tall: false, lead: 0.4, dur: 0.85 }) },
+  { id: '7.13', draw: lunchShot, out: becomes({ from: lunchPlate, to: plateOutline, paint: drawPlate, tall: false, fade: [0.6, 0.99], lead: 0.4, dur: 0.9 }) },
   { id: '7.15', draw: sliverShot, out: pageOver({ lead: 0.3, dur: 0.85 }) },
   { id: '7.16', draw: pagesShot, out: through(lineOutline, { lead: 0.45, dur: 1.1 }) },
   { id: '7.18', draw: sentenceShot, out: pageOver({ lead: 0.4, dur: 1.0 }) },
@@ -31,7 +31,7 @@ export default () => [
   { id: '7.25', draw: shower, out: breaks() },
   { id: '7.29', draw: stormShot, out: pan({ to: 'right', lead: 0.45, dur: 0.95 }) },
   { id: '7.30', draw: shelfShot, out: through(slotOutline, { lead: 0.45, dur: 1.15 }) },
-  { id: '7.34', draw: checkShot, out: through(mathField, { lead: 0.45, dur: 1.15 }) },
+  { id: '7.34', draw: checkShot, out: through(mathField, { lead: 0.36, dur: 1.05 }) },
   { id: '7.36', draw: planShot, out: through(planOutline, { lead: 0.45, dur: 1.1 }) },
   { id: '7.38', draw: globeShot, out: through(homeOutline, { lead: 0.5, dur: 1.2 }) },
   { id: '7.39', draw: mapShot, out: through(boardOnMap, { lead: 0.45, dur: 1.1 }) },

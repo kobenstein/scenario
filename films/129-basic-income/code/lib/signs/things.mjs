@@ -229,6 +229,7 @@ const sofaArt = ([base, lit, dark]) => (c) => {
   for (const x of [120, 1040]) form(c, [[x, 430], [x + 44, 430], [x + 34, 470], [x + 10, 470]], '#3a2230');
   form(c, (q) => blob(q, [[110, 70], [330, 26], [600, 20], [870, 26], [1090, 70], [1110, 300, 1], [90, 300, 1]]), base, sh(0, 0, 0, 170, lit, 0.7), sh(0, 330, 0, 200, dark, 0.9));
   for (const x of [470, 736]) form(c, [[x - 3, 32], [x + 3, 32], [x + 4, 300], [x - 4, 300]], rgba(dark, 0.8));
+  for (const x of [439, 761]) form(c, [[x - 30, 290], [x + 30, 290], [x + 30, 330], [x - 30, 330]], dark); // behind the gaps between the cushions
   for (const x of [0, 1, 2]) form(c, (q) => q.roundRect(118 + x * 322, 232, 320, 104, 34), base, sh(0, 220, 0, 292, lit, 0.9), sh(0, 346, 0, 290, dark, 0.8));
   form(c, (q) => q.roundRect(96, 322, 1008, 118, 26), base, sh(0, 316, 0, 372, lit, 0.35), sh(0, 450, 0, 372, dark, 0.95));
   for (const [x, dir] of [[20, 1], [1040, -1]]) form(c, (q) => blob(q, [[x, 210], [x + 20, 150], [x + 90, 140], [x + 140, 176], [x + 142, 438, 1], [x + 4, 438, 1]]), base, sh(x + (dir > 0 ? -10 : 150), 130, x + 70, 250, dir > 0 ? lit : dark, 0.85), sh(0, 450, 0, 330, dark, 0.7));

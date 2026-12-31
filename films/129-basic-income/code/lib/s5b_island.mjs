@@ -40,7 +40,7 @@ const hill = (x) => 690 - 210 * Math.exp(-(((x - 2700) / 520) ** 2)) - 30 * Math
 const BOXES = Array.from({ length: 21 }, (_, i) => { const row = i % 3; const x = 2230 + i * 40 + 14 * Math.sin(i * 7); return { x, row, y: hill(x) + 26 + row * 46, post: 120 - row * 6, i }; }).sort((a, b) => a.y - b.y);
 const MINE = { x: 2168, post: 150 };
 const wave = (ctx, t, y, high, colour, speed, phase, front = 0) => form(ctx, (q) => { q.moveTo(-700, 1300); for (let x = -700; x <= 3900; x += 40) q.lineTo(x, y + 160 * lin(2240, 2560, x) * front + high * Math.sin(x * 0.0125 + t * speed + phase) + high * 0.5 * Math.sin(x * 0.031 - t * speed * 0.7)); q.lineTo(3900, 1300); }, colour, sh(0, y - high * 1.6, 0, y + 46, SEA.mint, 0.42));
-const boatAt = (t, s) => mix(760, 2010, s2(lin(s.a - 1.2, s.w('islands') + 0.05, t)) ** 1.15);
+const boatAt = (t, s) => mix(400, 2010, s2(lin(s.a - 1.2, s.w('islands') + 0.05, t)) ** 1.15);
 const follow = (way) => (t, s) => { const cam = way(t, s); return { ...cam, at: [mix(boatAt(t, s) + 210, cam.at[0], settle(s.w('one of') - 0.1, s.w('islands') + 0.35, t)), cam.at[1]] }; };
 export const islandShot = filmed(follow(track((s) => [[s.a - 0.8, 830, 470, 1.24], [s.w('move') + 0.2, 960, 470, 1.18, (u) => u], [s.w('mailbox') + 0.1, 1500, 490, 1.06], [s.w('islands') - 0.1, 2180, 470, 1.12], [s.w('companies than') + 0.1, 2440, 440, 1.02], [s.w('people') + 0.2, 2560, 450, 1.0, (u) => u], [s.w('all three') + 0.35, 3080, 640, 1.36], [s.b + 0.7, 3110, 646, 1.42, (u) => u]])), (ctx, t, s) => {
   ctx.drawImage(skyArt(), -700, -400, 4600, 1700);
@@ -160,6 +160,20 @@ export const mapShot = filmed(track((s) => [[s.a - 0.7, 620, 560, 1.32], [s.w('l
 export const paneOutline = mapShot.on(rect(...PANE));
 
 // ── 5.39 · Ohio ──
+const SHELF = { x: 330, y: 330, w: 520 };
+/** The other side of the bathroom: a board with bottles and a plant, a towel on its hook, all lit from the cabin on the right */
+const shelfArt = () => art('129f ohio shelf', 700, 620, (c) => { // origin 60 / 240 = the left end of the board
+  c.translate(60, 240);
+  form(c, rect(12, 26, SHELF.w, 26), rgba(SEA.ink, 0.4));
+  form(c, rect(0, 0, SHELF.w, 26), OAK[0], sh(0, -6, 0, 20, OAK[1], 0.9));
+  for (const [x, w, h, tone, cap] of [[30, 62, 128, '#3f6a9a', '#cfe4ff'], [106, 48, 168, '#5a4f8a', '#e2d8ff'], [168, 74, 96, '#2f7f86', SEA.foam]]) {
+    form(c, (q) => q.roundRect(x, -h, w, h, 12), tone, sh(x + w + 14, 0, x + w * 0.2, 0, cap, 0.8), sh(x - 8, 0, x + w * 0.4, 0, SEA.ink, 0.5));
+    form(c, rect(x + w * 0.3, -h - 22, w * 0.4, 24), P.cream, sh(x + w, 0, x, 0, '#ffffff', 0.7));
+  }
+  form(c, [[300, -84], [398, -84], [384, 0], [314, 0]], '#a87048', sh(410, 0, 320, 0, '#ffe0b0', 0.8));
+  for (let i = 0; i < 9; i++) { const a = -2.75 + i * 0.29; const far = 118 + 34 * Math.sin(i * 2.1); form(c, limb([[349, -80], [349 + 0.6 * far * Math.cos(a), -84 + 0.75 * far * Math.sin(a)], [349 + far * Math.cos(a), -84 + far * Math.sin(a) + 14]], [7, 15, 3]), '#2a6a56', sh(470, -200, 330, -90, '#d6eab0', 0.75)); }
+  form(c, (q) => q.arc(456, 62, 11, 0, 7), P.g3, sh(470, 50, 450, 66, P.g0, 0.9));
+}, 1);
 const BATH = { x: 1230, y: 500, w: 470 };
 const tilesArt = () => art('129f ohio tiles', 2300, 1400, (c) => { // origin −200 / −200
   c.drawImage(plate(2300, 1400, (x, y) => 0.18 + 0.56 * pool(1430, 560, 560, 1.1)(x, y) + 0.12 * pool(500, 600, 600, 1)(x, y), [[0, '#0b2036'], [0.35, '#1b5262'], [0.7, '#5fa89a'], [1, '#e8f4d0']], { grain: 0.24, seed: 539 }), 0, 0);
@@ -176,12 +190,13 @@ const batherArt = (c) => { // 400 × 900, stands at 200 / 890, 870 high like the
   form(c, limb([[0, 210], [0, 160]], [54, 48]), WET, lit);
   form(c, (q) => q.ellipse(8, 118, 56, 66, 0.1, 0, 7), WET, sh(90, 40, 0, 120, '#8fd6c2', 0.6)); form(c, (q) => q.arc(-22, 48, 30, 0, 7), WET);
 };
-export const bathShot = filmed(track((s) => [[s.a - 0.7, 1240, 480, 1.32], [s.w('slides one') + 0.1, 1210, 480, 1.22, (u) => u], [s.w('soaking wet') + 0.3, 1120, 490, 1.16, (u) => u], [s.w('made that') + 0.1, 900, 480, 1.0], [s.b + 0.8, 860, 470, 1.03, (u) => u]]), (ctx, t, s) => {
+export const bathShot = filmed(track((s) => [[s.a - 0.7, 1240, 490, 1.2], [s.w('slides one') + 0.1, 1200, 490, 1.13, (u) => u], [s.w('soaking wet') + 0.3, 1090, 490, 1.08, (u) => u], [s.w('made that') + 0.1, 900, 480, 1.0], [s.b + 0.8, 860, 470, 1.03, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(tilesArt(), -200, -200, 2300, 1400);
   const { x, y, w } = BATH;
   const h = (w * SHOWER.h) / SHOWER.w;
   const [left, top] = [x - w / 2, y - h / 2];
   const open = q4(lin(s.w('slides one') - 0.1, s.w('open') + 0.45, t));
+  ctx.drawImage(shelfArt(), SHELF.x - 60, SHELF.y - 240, 700, 620);
   // the cabin behind the door
   form(ctx, rect(left - 34, top - 40, w * 1.72 + 68, h + 86), '#b57f2c', sh(left - 40, top - 60, left + 300, top + 300, '#ffe7a4', 0.8), sh(left + 900, top + 1000, left + 500, top + 500, '#4a2a18', 0.7));
   const cabin = rect(left - 8, top - 12, w * 1.72 + 16, h + 24);
@@ -207,14 +222,14 @@ export const bathShot = filmed(track((s) => [[s.a - 0.7, 1240, 480, 1.32], [s.w(
   // the door slides to the right
   showerDoor(ctx, x + dx, y, w, { den: 1.5, tint: 'night', glow: 0.6, behind: (c) => { c.drawImage(art('129f lit cabin', SHOWER.w, SHOWER.h, (q) => form(q, rect(0, 0, SHOWER.w, SHOWER.h), '#5fa89a', orb(200, 200, 420, '#f0fbe0', 0.9)), 1), 0, 0, SHOWER.w, SHOWER.h); c.save(); c.translate(-(left + dx) * (SHOWER.w / w), -top * (SHOWER.h / h)); c.scale(SHOWER.w / w, SHOWER.h / h); if (open < 0.97) bather(c, 1); c.restore(); } });
   const grip = [left + dx + 4, y - 40];
-  for (let i = 0; i < 4; i++) form(ctx, limb([[edge[0] - 22, edge[1] - 30 + i * 31], [edge[0] + 14, edge[1] - 34 + i * 31], [edge[0] + 52 - 8 * Math.abs(i - 1), edge[1] - 24 + i * 31]], [25, 24, 19]), '#a8694c', sh(0, edge[1] - 48 + i * 31, 0, edge[1] - 26 + i * 31, '#f2c49a', 0.75)); // wet fingers round its edge
+  for (let i = 0; i < 4; i++) form(ctx, limb([[edge[0] - 14, edge[1] - 24 + i * 21], [edge[0] + 10, edge[1] - 27 + i * 21], [edge[0] + 36 - 5 * Math.abs(i - 1), edge[1] - 20 + i * 21]], [14, 13, 10]), '#8a5a44', sh(0, edge[1] - 38 + i * 21, 0, edge[1] - 22 + i * 21, '#e8bd94', 0.75)); // wet fingers round its edge
   const v = chances(540, 24);
   for (let i = 0; i < 9; i++) { const u = (v[i] + t * 0.9) % 1; form(ctx, (q) => q.ellipse(grip[0] - 30 + 60 * v[i + 9], grip[1] + 80 + 420 * u * u, 4, 7, 0, 0, 7), rgba(SEA.foam, 0.8 * (1 - u))); }
   // steam comes out into the room
   for (let i = 0; i < 5; i++) { const u = (i / 5 + t * 0.21) % 1; halo(ctx, left + 60 - 420 * u + 60 * Math.sin(i * 2.4), top + 330 - 260 * u + 40 * Math.sin(t + i * 2), 120 + 210 * u, '#dff5ea', 0.55 * open * Math.sin(Math.PI * u)); }
   // a golden thread from the grip to the bill
   const pull = q4(lin(s.w('and you') - 0.2, s.w('made that') + 0.3, t));
-  if (pull > 0) { ctx.save(); Object.assign(ctx, { strokeStyle: P.g1, lineWidth: 9, lineCap: 'round', shadowColor: P.g3, shadowBlur: 14 }); ctx.beginPath(); for (let i = 0; i <= 40; i++) { const u = (i / 40) * pull; ctx.lineTo(mix(grip[0], 40, u), mix(grip[1], 512, s2(Math.min(1, u * 1.6))) + 26 * Math.sin(u * 9 + t * 2) * (1 - u) * u * 3); } ctx.stroke(); ctx.restore(); }
-  words(ctx, t, [{ w: 'SOLD', t: s.w('made that') }, { w: 'IN', t: s.w('that money') }, { w: 'AMERICA', t: s.w('money in') }], 130, 478, { size: 104, color: P.cream });
-  words(ctx, t, [{ w: '=', t: s.w('in America') - 0.05 }, { w: 'TAXED', t: s.w('in America') + 0.05 }, { w: 'IN', t: s.w('in America') + 0.25 }, { w: 'AMERICA', t: s.w('in America') + 0.35 }], 60, 636, { size: 96, color: P.g0 });
+  if (pull > 0) { ctx.save(); Object.assign(ctx, { strokeStyle: P.g1, lineWidth: 9, lineCap: 'round', shadowColor: P.g3, shadowBlur: 14 }); ctx.beginPath(); for (let i = 0; i <= 40; i++) { const u = (i / 40) * pull; ctx.lineTo(mix(grip[0], 40, u), mix(grip[1], 540, s2(Math.min(1, u * 1.6))) + 26 * Math.sin(u * 9 + t * 2) * (1 - u) * u * 3); } ctx.stroke(); ctx.restore(); }
+  words(ctx, t, [{ w: 'SOLD', t: s.w('made that') }, { w: 'IN', t: s.w('that money') }, { w: 'AMERICA', t: s.w('money in') }], 130, 508, { size: 100, color: P.cream });
+  words(ctx, t, [{ w: '=', t: s.w('in America') - 0.05 }, { w: 'TAXED', t: s.w('in America') + 0.05 }, { w: 'IN', t: s.w('in America') + 0.25 }, { w: 'AMERICA', t: s.w('in America') + 0.35 }], 60, 662, { size: 96, color: P.g0 });
 }, (t, s) => [900, 470, 1420, 0.36]);

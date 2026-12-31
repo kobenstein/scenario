@@ -1,5 +1,5 @@
 // Nikisha out in the country, and what stays on your pinboard (3.31 to 3.37).
-import { art, blob, form, halo, kf, lin, mix, orb, osc, P, personF, personS, plate, rgba, s2, sh, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, form, H, halo, kf, lin, mix, orb, osc, P, personF, personS, plate, rgba, s2, sh, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { car, chances, envelope, placed, stamp, WHO } from './signs.mjs';
 import { filmed, fraction, longShadow, nightfall, rect, settle, track } from './s4_parts.mjs';
@@ -88,7 +88,7 @@ const roofTop = (c, x, y, w, h, [a, b], tall = 22) => { // a house from above, l
   form(c, rect(x, y + h / 2 - 3, w, 6), rgba('#ffe9cc', 0.7));
 };
 const HOUSE_TOP = [HOME - 105, 330, 210, 150];
-const topCam = track((s) => [[s.a - 0.9, HOME + 40, 480, 2.0], [s.w('three children') + 0.45, HOME + 80, 500, 1.72, (u) => u], [s.w('country') + 0.3, 1000, 590, 0.98], [s.w('better jobs') + 0.2, 2760, 585, 1.02], [s.w('hour') + 0.15, 1780, 640, 0.548], [s.r('3.34') - 0.15, 1770, 625, 0.575, (u) => u], [s.w('nearby') + 0.45, 830, 640, 1.18], [s.w('child care') + 0.3, 830, 690, 1.24, (u) => u], [s.b - 0.3, 850, 700, 1.27, (u) => u], [s.b + 0.8, 860, 640, 1.2]]);
+const topCam = track((s) => [[s.a - 0.9, HOME + 40, 480, 2.0], [s.w('three children') + 0.45, HOME + 80, 500, 1.72, (u) => u], [s.w('country') + 0.3, 1000, 590, 0.98], [s.w('better jobs') + 0.2, 2760, 585, 1.02], [s.w('hour') + 0.15, 1775, 600, 0.55], [s.r('3.34') - 0.15, 1765, 602, 0.565, (u) => u], [s.w('nearby') + 0.45, 830, 640, 1.18], [s.w('child care') + 0.3, 830, 690, 1.24, (u) => u], [s.b - 0.3, 850, 700, 1.27, (u) => u], [s.b + 0.8, 860, 640, 1.2]]);
 const ruleText = (ctx, t, at, text, x, y, size, color = '#fff6de') => words(ctx, t, text.split(' ').map((w, i) => ({ w, t: at + 0.14 * i })), x, y, { size, align: 'center', color });
 export const rulerShot = filmed(topCam, (ctx, t, s) => {
   ctx.drawImage(landArt(), -200, -400);
@@ -117,15 +117,17 @@ export const rulerShot = filmed(topCam, (ctx, t, s) => {
   // an hour and a half
   const a = settle(s.w('hour') - 0.25, s.w('hour') + 0.1, t);
   if (a > 0) {
-    const [size, cx] = [200, (HOME + JOBS) / 2];
+    const [size, cx] = [250, (HOME + JOBS) / 2];
     ctx.save(); ctx.globalAlpha *= a * (1 - settle(s.w('nearby') - 0.1, s.w('nearby') + 0.3, t)); ctx.translate(0, 40 * (1 - a));
-    const line = (x0, x1) => form(ctx, rect(Math.min(x0, x1), 868, Math.abs(x1 - x0), 8), '#fff6de');
+    const line = (x0, x1) => { form(ctx, rect(Math.min(x0, x1) + 10, 886, Math.abs(x1 - x0), 16), rgba('#262c5a', 0.4)); form(ctx, rect(Math.min(x0, x1), 872, Math.abs(x1 - x0), 16), '#fff6de'); };
     const reach = settle(s.w('hour') - 0.1, s.w('half') + 0.35, t);
-    line(cx - 470, mix(cx - 470, HOME, reach)); line(cx + 470, mix(cx + 470, JOBS, reach));
-    for (const x of [HOME, JOBS]) if (reach > 0.97) form(ctx, rect(x - 4, 836, 8, 72), '#fff6de');
-    type(ctx, '1', cx - 400, 938, { size, color: '#fff6de' });
-    fraction(ctx, '1', '2', cx - 318, 938, size, '#fff6de');
-    type(ctx, 'HOURS', cx - 130, 938, { size, color: '#fff6de' });
+    line(cx - 540, mix(cx - 540, HOME, reach)); line(cx + 540, mix(cx + 540, JOBS, reach));
+    for (const x of [HOME, JOBS]) if (reach > 0.97) form(ctx, rect(x - 8, 820, 16, 120), '#fff6de');
+    form(ctx, rect(cx - 540 + 18, 758 + 24, 1080, 260), rgba('#262c5a', 0.45));
+    form(ctx, rect(cx - 540, 758, 1080, 260), '#efdfbd', sh(cx - 560, 740, cx + 200, 960, '#fffbec', 0.9), sh(cx + 580, 1050, cx + 200, 900, '#a8928e', 0.6));
+    type(ctx, '1', cx - 480, 974, { size, color: INK });
+    fraction(ctx, '1', '2', cx - 378, 974, size, INK);
+    type(ctx, 'HOURS', cx - 150, 974, { size, color: INK });
     ctx.restore();
   }
   // the two small shops near home
@@ -143,7 +145,7 @@ export const rulerShot = filmed(topCam, (ctx, t, s) => {
   // her car creeps along
   const drive = lin(s.a, s.b + 0.8, t);
   placed(ctx, mix(HOME + 230, HOME + 1130, drive), RY + 34, 0.62, 0.01 * Math.sin(t * 3), (c) => carTop(c, ['#6fa08c', '#e6f2dc', '#24504c']));
-}, (t, s) => [900, 480, 1200, 0.66, '#1b2050']);
+}, (t, s) => { const wide = settle(s.w('better jobs') + 0.2, s.w('hour') + 0.15, t) * (1 - settle(s.r('3.34') - 0.15, s.w('nearby') + 0.45, t)); return [900, 480, mix(1250, 1650, wide), mix(0.6, 0.45, wide), '#1b2050']; });
 export const homeRoof = rulerShot.on(rect(...HOUSE_TOP));
 const roadOnScreen = (t, s) => rulerShot.on([[0, RY]])(t, s)[0][1];
 
@@ -151,17 +153,16 @@ const roadOnScreen = (t, s) => rulerShot.on([[0, RY]])(t, s)[0][1];
 const SIGNS = [
   [['“I was grateful', 'I was grateful'], ['to receive it,”', 'to receive']],
   [['“but I don’t', 'but'], ['really feel like', 'really']],
-  [['it made a major', 'it made'], ['difference', 'difference']],
-  [['in my life.”', 'in my life']],
+  [['it made a major', 'it made'], ['difference in my life.”', 'difference']],
 ];
-const GAP = 1080;
-const rollX = (t, s) => kf(t, [[s.a - 0.9, -640], [s.a + 0.75, 0, (u) => u], [s.w('but') + 0.5, GAP, (u) => u], [s.w('it made') + 0.42, 2 * GAP, (u) => u], [s.w('in my life') + 0.25, 3 * GAP, (u) => 1 - (1 - u) ** 1.4], [s.b + 0.8, 3 * GAP + 46]]);
+const GAP = 1150;
+const rollX = (t, s) => kf(t, [[s.a - 0.9, -700], [s.a + 0.35, -120, (u) => u], [s.w('she says') - 0.05, 140, (u) => u], [s.w('but') + 0.2, GAP - 150], [s.w('feel') + 0.15, GAP + 170, (u) => u], [s.w('it made') + 0.32, 2 * GAP - 150], [s.w('life') + 0.3, 2 * GAP + 60, (u) => u], [s.b + 0.8, 2 * GAP + 110, (u) => u]]);
 const LANE = 836;
 const layer = (key, w, h, draw) => art(`129c drive ${key}`, w, h, draw, 1);
 const loop = (ctx, picture, w, x, y) => { for (let i = Math.floor(-x / w); i * w + x < W + 40; i++) if (i * w + x > -w) ctx.drawImage(picture, i * w + x, y); };
-const signArt = (one) => (c) => { // 800 × 620, foot at y 600
+const signArt = (c) => { // 800 × 620, foot at y 600
   for (const x of [130, 650]) form(c, rect(x, 60, 26, 540), '#6a4a4e', sh(x - 10, 0, x + 20, 0, '#d9b08e', 0.7));
-  const h = one ? 190 : 300;
+  const h = 300;
   form(c, (q) => q.roundRect(24, 26, 752, h, 8), '#e4d6bc', sh(10, 10, 480, h, '#fffdf2', 0.9), sh(790, h + 50, 560, h * 0.5, '#8d86a8', 0.65));
   for (let i = 1; i < 4; i++) form(c, rect(24, 26 + (i * h) / 4, 752, 3), rgba('#8d7a86', 0.45));
   form(c, (q) => q.roundRect(300, h + 40, 200, 52, 6), '#1f5c4c', sh(290, h + 30, 420, h + 90, '#a4d4ae', 0.6));
@@ -182,10 +183,11 @@ export const signsShot = (ctx, t, s) => {
     const lean = 0.006 * Math.sin(t * 1.4 + i);
     form(ctx, [[px - 262, 748], [px + 292, 748], [px + 520, 790], [px - 60, 790]], rgba('#3a4474', 0.35));
     placed(ctx, px, 752, 1, lean, (c) => {
-      const one = chunk.length === 1;
-      stamp(c, `c sign ${one ? 1 : 2}`, 800, 620, signArt(one), -400, -600, 1, 1);
-      chunk.forEach(([w, at], k) => words(c, t, w.split(' ').map((word, n) => ({ w: word, t: wordAt(s, at, n) })), 0, (one ? -450 : -458) + k * 112, { size: 100, align: 'center', color: INK }));
-      type(c, 'NIKISHA', 0, (one ? 0 : 110) - 334, { size: 32, align: 'center', color: '#fff6de', font: 'sans', weight: 700, sp: 3 });
+      stamp(c, 'c sign', 800, 620, signArt, -400, -600, 1, 1);
+      c.save(); c.globalAlpha *= settle(380, 760, px); // a board that drives out of the picture is read already
+      chunk.forEach(([w, at], k) => words(c, t, w.split(' ').map((word, n) => ({ w: word, t: wordAt(s, at, n) })), 0, -458 + k * 112, { size: w.length > 18 ? 84 : 100, align: 'center', color: INK }));
+      c.restore();
+      type(c, 'NIKISHA', 0, -224, { size: 32, align: 'center', color: '#fff6de', font: 'sans', weight: 700, sp: 3 });
     });
   });
   // the road and her car
@@ -201,7 +203,7 @@ export const signsShot = (ctx, t, s) => {
 };
 const wordAt = (s, phrase, n) => { // the n-th word of a line, spoken one after the other
   const from = s.w(phrase);
-  const list = { 'I was grateful': [0, 0.12, 0.3], 'to receive': [0, 0.12, 0.5], but: [0, 0.28, 0.4], really: [0, 0.23, 0.57], 'it made': [0, 0.08, 0.31, 0.4], difference: [0], 'in my life': [0, 0.12, 0.26] }[phrase];
+  const list = { 'I was grateful': [0, 0.12, 0.3], 'to receive': [0, 0.12, 0.5], but: [0, 0.28, 0.4], really: [0, 0.23, 0.57], 'it made': [0, 0.08, 0.31, 0.4], difference: [0, 0.49, 0.55, 0.71] }[phrase];
   return from + (list[n] ?? 0);
 };
 /** The map tips over and lies flat in the road of the next picture */
@@ -218,6 +220,7 @@ export const tipOver = {
     ctx.translate(0, mix(from, to, k));
     ctx.scale(1, Math.max(0.02, Math.cos((Math.PI / 2) * k)));
     ctx.translate(0, -from);
+    ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip(); // a sheet with edges, nothing of the land beyond the picture
     before(ctx);
     ctx.restore();
     return undefined;
@@ -243,8 +246,8 @@ const pin = (c, x, y, tone = '#7a68c8') => { form(c, (q) => q.ellipse(x + 12, y 
 const noteArt = (c) => {
   const [, , w, h] = NOTE;
   form(c, rect(0, 0, w, h), '#efdfbd', sh(-10, -10, w * 0.6, h * 0.8, '#fffbec', 0.9), sh(w + 20, h + 20, w * 0.6, h * 0.5, '#a8928e', 0.6));
-  ['“… a major', 'difference', 'in my life.”'].forEach((line, i) => type(c, line, w / 2, 104 + i * 74, { size: 72, align: 'center', color: INK }));
-  type(c, 'NIKISHA', w / 2, 306, { size: 30, align: 'center', color: '#1f5c4c', font: 'sans', weight: 700, sp: 3 });
+  ['“… I don’t really feel', 'like it made', 'a major difference', 'in my life.”'].forEach((line, i) => type(c, line, w / 2, 92 + i * 59, { size: 56, align: 'center', color: INK })); // cut any shorter it says the opposite
+  type(c, 'NIKISHA', w / 2, 311, { size: 30, align: 'center', color: '#1f5c4c', font: 'sans', weight: 700, sp: 3 });
 };
 const PLATES = [[620, 1290, '#c9b8e0'], [1040, 1330, '#a9cbb4'], [1460, 1290, '#e6b98c']];
 const boardCam = track((s) => [[s.a - 0.9, 995, 330, 1.62], [s.w('stayed') + 0.15, 990, 350, 1.12], [s.r('3.37') - 0.35, 985, 400, 1.0, (u) => u], [s.w('thousand') + 0.55, 1040, 1230, 1.08], [s.b + 0.8, 1020, 1250, 1.22, (u) => u]]);

@@ -17,3 +17,17 @@
 | 31.12. | Bau Station J: S.01 bis S.41 | Agent | claude-opus-5-6 | high | 383.038 |
 | 31.12. | Bau Station K: S.42 bis Ende | Agent | claude-opus-5-6 | high | 247.005 |
 | 31.12. | Kritik Runde 1, Station B | Agent | claude-opus-5-6 | high | 338.239 |
+| 31.12. | Kritik Runde 1, Station C | Agent | claude-opus-5-6 | high | 135.730 |
+| 31.12. | Kritik Runde 1, Station E | Agent | claude-opus-5-6 | high | 319.398 |
+| 31.12. | Kritik Runde 1, Station D | Agent | claude-opus-5-6 | high | 259.334 |
+| 31.12. | Kritik Runde 1, Station F | Agent | claude-opus-5-6 | high | 188.992 |
+| 31.12. | Kritik Runde 1, Station G | Agent | claude-opus-5-6 | high | 264.087 |
+| 31.12. | Kritik Runde 1, Station I | Agent | claude-opus-5-6 | high | 116.062 |
+| 31.12. | Kritik Runde 1, Station H | Agent | claude-opus-5-6 | high | 289.775 |
+| 31.12. | Kritik Runde 1, Station J | Agent | claude-opus-5-6 | high | 174.842 |
+| 31.12. | Kritik Runde 1, Station K | Agent | claude-opus-5-6 | high | 299.358 |
+| 31.12. | Kritik Runde 2, Station A | Agent | claude-opus-5-6 | high | 152.797 |
+| 31.12. | Geräusche hook bis s4 | Agent | claude-opus-5-6 | high | 161.128 |
+| 31.12. | Geräusche s5 bis s8 | Agent | claude-opus-5-6 | high | 83.142 |
+| 31.12. | Schlussnote A bis E | Agent | claude-opus-5-6 | high | 122.161 |
+| 31.12. | Schlussnote F bis K | Agent | claude-opus-5-6 | high | 162.070 |

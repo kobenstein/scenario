@@ -1,8 +1,8 @@
 // Some of it will do harm: the town of envelopes (3.74, 3.75), the stoop at night (3.76), the ground under the houses (3.77).
-import { art, bk, blob, form, H, halo, lin, LOOK, mix, orb, osc, P, personF, personS, personT, plate, q4, rgba, s2, sh, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, bk, form, H, halo, lin, mix, P, personF, personS, personT, plate, q4, rgba, s2, sh, W, words } from '../../../../bausatz/index.mjs';
 import { hand, mixPose, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, clipboard, crowd, envelope, placed, stamp, TONE, WHO } from './signs.mjs';
-import { along, bulb, INK, line, rect, room, settle } from './s3b_parts.mjs';
+import { along, bulb, line, rect, room, settle } from './s3b_parts.mjs';
 
 // ── 3.74, 3.75 · a hundred envelopes ──
 export const PANE = [560, 96, 1080];
@@ -25,7 +25,7 @@ const townArt = () => art('129d town', W, H, (c) => {
   for (const e of TOWN) placed(c, e.x, e.y, 1, 0, (q) => { form(q, (g) => g.ellipse(e.w * 0.1, 0, e.w * 0.62, e.w * 0.09, 0, 0, 7), rgba('#151850', 0.5)); letterHouse(q, e.w, true); });
 }, 1.5);
 const darkArt = (w) => art(`129d dark letter ${Math.round(w)}`, w * 1.4, w * 1.4, (c) => { c.translate(w * 0.7, w * 1.25); letterHouse(c, w, false); }, 2);
-const TOWN_CAM = (t, s) => { const u = q4(lin(s.w('If you') - 0.35, s.w('money') + 0.55, t)); const more = lin(s.w('money'), s.b + 0.6, t); return { u, z: mix(PANE[2] / W, 1.03 + 0.22 * more, u), x: mix(PANE[0], -W * 0.015 - 230 * more, u), y: mix(PANE[1], -120 * more, u) }; };
+const TOWN_CAM = (t, s) => { const u = q4(lin(s.w('If you') - 0.35, s.w('money') + 0.55, t)); const more = lin(s.w('money'), s.b + 0.6, t); return { u, z: mix(PANE[2] / W, 1.04 + 0.4 * more, u), x: mix(PANE[0], -W * 0.02 - 480 * more, u), y: mix(PANE[1], -10 - 270 * more, u) }; };
 export const heroLetter = (t, s) => { const { z, x, y } = TOWN_CAM(t, s); const [w, h] = [HERO.w, HERO.w * 0.62]; return [[-w / 2, -h], [0, -h * 1.72], [w / 2, -h], [w / 2, 0], [-w / 2, 0]].map(([px, py]) => [x + (HERO.x + px) * z, y + (HERO.y + py) * z]); };
 export function townShot(ctx, t, s) {
   const { u, z, x, y } = TOWN_CAM(t, s);
@@ -40,7 +40,7 @@ export function townShot(ctx, t, s) {
   ctx.scale(z, z);
   ctx.drawImage(townArt(), 0, 0, W, H);
   for (const e of TOWN) {
-    if (!e.dark) { if (u >= 1 && e.when > 0.6) halo(ctx, e.x, e.y - e.w * 0.62, e.w * 0.8, P.amber, 0.22 + 0.2 * Math.sin(t * 2.2 + e.x)); continue; }
+    if (!e.dark) { if (u >= 1 && e.when > 0.6) halo(ctx, e.x, e.y - e.w * 0.62, e.w * 0.8, P.amber, lin(s.w('money') + 0.55, s.w('money') + 1.1, t) * (0.22 + 0.2 * Math.sin(t * 2.2 + e.x))); continue; }
     const from = s.w('some of it') - 0.1 + e.when * (s.w('harm') - s.w('some of it'));
     const out = lin(from, from + 0.45, t);
     if (out <= 0) continue;
@@ -48,7 +48,7 @@ export function townShot(ctx, t, s) {
     ctx.globalAlpha *= out;
     ctx.drawImage(darkArt(e.w), e.x - e.w * 0.7, e.y - e.w * 1.25, e.w * 1.4, e.w * 1.4);
     ctx.restore();
-    if (out < 1) halo(ctx, e.x, e.y - e.w, e.w * (0.6 + out), P.g1, 0.7 * (1 - out)); // the gold goes
+    if (out < 1) halo(ctx, e.x, e.y - e.w, e.w * (0.6 + out), P.g1, 0.7 * (1 - out) * lin(0, 0.35, out)); // the gold goes
   }
   for (let i = 0; i < 5; i++) { const px = ((i * 430 + t * 22) % 2300) - 200; form(ctx, (q) => q.ellipse(px, 90 + i * 46, 190, 15, 0, 0, 7), rgba('#e2b0a8', 0.2)); }
   ctx.restore();
@@ -113,7 +113,7 @@ export function stoopShot(ctx, t, s) {
   // the clipboard gets a line for it
   const slide = q4(lin(s.w('somebody') + 0.1, s.w('shows up') + 0.1, t));
   const write = lin(s.w('that has') - 0.15, s.w('paid') + 0.55, t);
-  if (slide > 0) placed(ctx, mix(2400, 1500, slide), 560 + 6 * Math.sin(t * 1.3), 1, 0.05, (c) => {
+  if (slide > 0) placed(ctx, mix(2400, 1470, slide), 560 + 6 * Math.sin(t * 1.3), 1, 0.05, (c) => {
     form(c, rect(-326, -166, 690, 360), rgba('#0c0f3c', 0.5));
     form(c, rect(-346, -186, 690, 360), '#f0e2be', sh(-346, -186, 100, 100, '#fffdf0', 0.8), sh(380, 200, 160, 40, '#a88a8c', 0.6));
     form(c, (q) => q.roundRect(-110, -214, 220, 52, 12), TONE.steel[0], sh(-110, -220, 40, -170, TONE.steel[1], 0.9));
@@ -156,16 +156,46 @@ export function pullShot(ctx, t, s) {
     if (lit) halo(ctx, hx + x, GROUND - 130, 230, P.amber, 0.32);
     placed(ctx, hx + x * 0.94, GROUND + 2, 1, lag, (c) => stamp(c, `row house ${kind} ${lit}`, 320, 430, houseArt(kind, lit), -160, -420, 1, 1));
   });
-  if (!board.gone) goldBoard(ctx, plankNow(t, s), 1);
+  if (!board.gone) { goldBoard(ctx, plankNow(t, s), 1); pullHand(ctx, t, s); }
+}
+/** Somebody who wants to pull the ground away, and lets go */
+export function pullHand(ctx, t, s) {
+  const x = pullAt(t, s);
   // somebody has an idea because of the one dark house
   const let1 = lin(s.w('everyone') + 0.1, s.w('everyone') + 0.45, t);
-  const back = q4(lin(s.w('everyone') + 0.3, s.b + 0.5, t));
-  const [hx, hy] = [1560 + x * (1 - let1) + 420 * back, GROUND + 62 + 60 * back];
+  const back = s2(lin(s.w('everyone') + 0.35, s.w('over') + 0.75, t));
+  const [hx, hy] = [1560 + x * (1 - let1) + 640 * back, GROUND + 62 + 60 * back];
   hand(ctx, hx + 116, hy + 12, 520, { look: crowd(3).look, side: 'left', pose: mixPose(POSE.fold, POSE.open, let1), yaw: 172, pitch: 0, roll: -88, l: 1, r: 0.1, top: 0.5, shade: 0.8, elbow: [hx + 1100, hy + 210] });
 }
-const goldBoard = (ctx, q, a) => {
+const goldBoard = (ctx, screen, a) => { // at the size it has in the picture, so that its grain stays the same
+  const k = (screen[1][0] - screen[0][0]) / 1660;
+  const q = screen.map(([x, y]) => [(x - screen[0][0]) / k, GROUND + (y - screen[0][1]) / k]);
+  ctx.save();
+  ctx.translate(screen[0][0], screen[0][1] - GROUND * k);
+  ctx.scale(k, k);
   form(ctx, q, '#d79f38', sh(0, q[0][1] - 10, 0, mix(q[0][1], q[3][1], 0.45), '#ffe9a8', 0.9), sh(0, q[3][1] + 10, 0, mix(q[0][1], q[3][1], 0.6), '#8a5422', 0.8));
-  if (a > 0) { ctx.save(); ctx.globalAlpha *= a; for (const at of [0.16, 0.45, 0.74]) words(ctx, 1e3, [{ w: 'RENT', t: 0 }], mix(q[0][0], q[1][0], at), mix(q[0][1], q[3][1], 0.8), { size: (70 * (q[1][0] - q[0][0])) / 1660, color: '#6a3a1c', align: 'center' }); ctx.restore(); }
+  ctx.globalAlpha *= a;
+  if (a > 0) for (const at of [0.16, 0.45, 0.74]) words(ctx, 1e3, [{ w: 'RENT', t: 0 }], mix(q[0][0], q[1][0], at), mix(q[0][1], q[3][1], 0.8), { size: 70, color: '#6a3a1c', align: 'center' });
+  ctx.restore();
 };
-/** 3.77 → 3.78: the ground is the edge of the table she speaks at */
-export const groundToTable = (from, TABLE) => along({ dir: [1, 0], lead: 0.45, dur: 1.4, flags: [[board, 'gone']], carry(ctx, u, share, t, s) { ctx.save(); ctx.globalAlpha *= 1 - lin(0.55, 0.85, u); goldBoard(ctx, from(t, s).map(([x, y], i) => [mix(x, TABLE[i][0], share), mix(y, TABLE[i][1], share)]), 1 - lin(0.1, 0.4, u)); ctx.restore(); } });
+/** 3.77 → 3.78: the ground is the edge of the table she speaks at. flag = her table is not drawn meanwhile, top(ctx, quad) = its wood, over(ctx, share, t, s) = what stands on it and in front of it */
+export function groundToTable(from, to, flag, top, over) {
+  const slide = boardSlide(from, to, flag, top, over);
+  const { fn } = slide;
+  return { ...slide, fn(ctx, u, before, after, t, s) {
+    const drop = q4(u) * ((to(t)[0][1] + to(t)[1][1]) / 2 - from(t, s)[0][1]);
+    // the houses stay on the board while it comes down to the height of the table
+    const houses = (c) => { before(c); if (u > 0) { c.save(); c.translate(0, drop); before(c); c.restore(); } };
+    return fn(ctx, u, houses, after, t, s);
+  } };
+}
+const boardSlide = (from, to, flag, top, over) => along({ dir: [1, 0], lead: 0.6, dur: 1.8, flags: [[board, 'gone'], [flag, 'gone']], carry(ctx, u, share, t, s) {
+  const goal = to(t);
+  const quad = from(t, s).map(([x, y], i) => [mix(x, goal[i][0], share), mix(y, goal[i][1], share)]);
+  goldBoard(ctx, quad, 1 - lin(0.1, 0.45, u));
+  ctx.save();
+  ctx.globalAlpha *= s2(lin(0.35, 0.9, u)); // the gold becomes wood
+  top(ctx, quad);
+  ctx.restore();
+  over(ctx, share, t, s);
+} });

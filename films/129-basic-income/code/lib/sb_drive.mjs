@@ -44,8 +44,21 @@ const MONTHS = [['MAY', 690], ['JUNE', 960], ['JULY', 1236]];
 const WIPERS = [{ x: 640, y: 596, r: 350 }, { x: 1170, y: 596, r: 356 }];
 const REST = Math.PI + 0.1;
 const FAR = 2 * Math.PI - 0.42;
-const carAt = (t, s) => { const go = Math.max(0, t - s.r('S.53') + 0.55); return { go, far: 7.5 * go ** 1.7, bob: go > 0 ? 3 * Math.sin(t * 11) * Math.min(1, go * 2) : 1.2 * Math.sin(t * 24) * lin(s.w('got') - 0.2, s.w('got') + 0.1, t) }; };
+const carAt = (t, s) => { const go = Math.max(0, t - s.r('S.53') + 0.55); return { go, far: 6.5 * go ** 1.45, bob: go > 0 ? 5 * Math.sin(t * 11) * Math.min(1, go * 2) : 1.2 * Math.sin(t * 24) * lin(s.w('got') - 0.2, s.w('got') + 0.1, t) }; };
 const SEAT = { x: 690, y: 640, w: 330 };
+/** A street lamp still burning in the morning. x, y = its foot, k = px per metre, side = on which side of the road */
+function lantern(ctx, x, y, k, side, a) {
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha *= a;
+  const [w, h] = [0.075 * k, 3.6 * k];
+  form(ctx, (c) => c.ellipse(x, y, 0.34 * k, 0.05 * k, 0, 0, 7), rgba('#1a1030', 0.4));
+  form(ctx, [[x - w, y], [x - w * 0.55, y - h], [x + w * 0.55, y - h], [x + w, y]], '#3a3468', sh(x - side * w * 2, 0, x + side * w * 0.6, 0, '#f0b48c', 0.85));
+  const end = x - side * 0.85 * k;
+  stroke(ctx, [[x, y - h + 2], [x - side * 0.3 * k, y - h - 0.2 * k], [end, y - h - 0.16 * k]], '#3a3468', Math.max(1.5, w * 1.1), { smooth: 14 });
+  form(ctx, (c) => c.ellipse(end, y - h - 0.1 * k, 0.24 * k, 0.09 * k, 0, 0, 7), '#ffe6a8');
+  halo(ctx, end, y - h - 0.08 * k, 0.9 * k, P.g1, 0.6);
+  ctx.restore();
+}
 export const driveShot = filmed(track((s) => [
   [s.a - 0.7, 800, 480, 1.55], [s.a + 0.75, 960, 560, 0.98], [s.w('months') + 0.1, 960, 550, 1.05, (u) => u], [s.r('S.53') + 0.1, 960, 560, 0.98], [s.b + 0.8, 940, 610, 1.1, (u) => u],
 ]), (ctx, t, s) => {
@@ -61,9 +74,16 @@ export const driveShot = filmed(track((s) => [
   const S = stage({ x: 0, h: 0.52, d: 2.05, yh: LINE, f: 1700 });
   ctx.save();
   ctx.globalAlpha *= settle(calm - 0.05, calm + 0.4, t);
-  floorEye(ctx, S, { x0: -26, x1: 26, z0: -26 + far, z1: 70, plank: 0.42, long: 4.2, light: [-1.5, 6, 9], tones: ['#7a4a3c', '#cf9038', '#ffe39a'], seed: 6, fog: '#e0a080', slide: (i) => { const u = lin(calm - 0.05 + Math.abs(i) * 0.012, calm + 0.55 + Math.abs(i) * 0.012, t); return u <= 0 ? Infinity : 60 * (1 - u) ** 2.6; } });
+  floorEye(ctx, S, { x0: -26, x1: 26, z0: -26 + far, z1: 70, plank: 0.42, long: 11, light: [-1.5, 6, 9], tones: ['#7a4a3c', '#cf9038', '#ffe39a'], seed: 6, fog: '#e0a080', slide: (i) => { const u = lin(calm - 0.05 + Math.abs(i) * 0.012, calm + 0.55 + Math.abs(i) * 0.012, t); return u <= 0 ? Infinity : 60 * (1 - u) ** 2.6; } });
   ctx.restore();
   const gold = settle(calm, calm + 0.7, t);
+  // the lamps of the street come past on both sides and stay behind
+  if (far > 0) for (let i = 9; i >= -4; i--) {
+    const z = 7 * i + (far % 7) - 1;
+    const k = S.k(z);
+    if (z + S.d < 0.9 || z > 60) continue;
+    for (const side of [-1, 1]) lantern(ctx, S.X(side * (3.1 + 0.3 * (side > 0 ? 1 : 0)), z), S.Y(0, z), k, side, lin(0, 0.35, far / 5) * lin(60, 46, z));
+  }
   halo(ctx, 960, 960, 1100, P.g1, 0.5 * gold, { flat: 0.25 });
   form(ctx, (c) => c.ellipse(960, FOOT - 4, 860, 40, 0, 0, 7), rgba('#1a1030', 0.6));
   ctx.save();
@@ -90,7 +110,7 @@ export const driveShot = filmed(track((s) => [
   const u = settle(wipe[0] - 0.1, wipe[1] + 0.12, t);
   const back = q4(lin(wipe[1] + 0.02, wipe[1] + 0.5, t));
   if (u < 1) masked(ctx, GLASS, (c) => {
-    form(c, rect(300, 200, 1300, 420), rgba('#c4d0ea', 0.42), sh(500, 200, 900, 620, '#fff0dc', 0.35));
+    form(c, rect(300, 200, 1300, 420), rgba('#c4d0ea', 0.68), sh(500, 200, 900, 620, '#fff0dc', 0.45));
     MONTHS.forEach(([name, x], i) => {
       const from = [s.w('count') - 0.1, s.w('how many') - 0.05, s.w('months') - 0.2][i];
       const share = settle(from, from + 0.24, t);
@@ -111,6 +131,13 @@ export const driveShot = filmed(track((s) => [
   for (const x of LIGHTS) { form(ctx, (c) => c.arc(x, LIGHT_Y, 70, 0, 7), '#c9cbe6', orb(x, LIGHT_Y, 90, '#fff4c8', 0.35 + 0.65 * on)); if (on > 0) halo(ctx, x, LIGHT_Y, 380, P.g1, 0.75 * on); }
   ctx.restore();
 }, () => [960, 540, 1420, 0.46, '#191438']);
+/** The headlights burn on top of the dusk that lies over the picture */
+export const headlights = (ctx, t, s) => {
+  const on = settle(s.w('got') - 0.05, s.w('got') + 0.2, t);
+  if (on <= 0) return;
+  const { at, z } = driveShot.cam(t, s);
+  for (const x of LIGHTS) { const [px, py] = [960 + (x - at[0]) * z, 540 + (LIGHT_Y + carAt(t, s).bob - at[1]) * z]; form(ctx, (c) => c.arc(px, py, 66 * z, 0, 7), null, orb(px, py, 72 * z, '#fff6d4', 0.95 * on)); halo(ctx, px, py, 300 * z, P.g1, 0.6 * on); }
+};
 export const seatBox = driveShot.on(rect(SEAT.x - SEAT.w / 2, SEAT.y - 0.58 * SEAT.w, SEAT.w, 0.58 * SEAT.w));
 const disc = (x, y, r) => Array.from({ length: 48 }, (_, i) => [x + r * Math.cos((i / 48) * 2 * Math.PI), y + r * Math.sin((i / 48) * 2 * Math.PI)]);
 /** Its left light */
@@ -166,7 +193,11 @@ export const lockBox = keyShot.on(disc(LOCK.x, LOCK.y, LOCK.r));
 export const lightToLock = (ctx, { x, y, w }, share) => {
   const r = w / 2;
   form(ctx, (c) => c.arc(x, y, r, 0, 7), TONE.brass[0], sh(x + r, y - r, x - 0.2 * r, y + 0.1 * r, TONE.brass[1], 0.95), sh(x - r, y + r, x, y, TONE.brass[2], 0.85));
-  ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.25, 0.8, share)); form(ctx, (c) => c.arc(x, y, r * 0.94, 0, 7), '#fff0c0', orb(x, y, r, '#fffbe8', 1)); ctx.restore();
+  const k = r / LOCK.r;
+  form(ctx, (c) => c.arc(x, y, 150 * k, 0, 7), '#b07a28', sh(x - 150 * k, y - 150 * k, x + 40 * k, y + 30 * k, TONE.brass[2], 0.6), sh(x + 150 * k, y + 150 * k, x + 20 * k, y + 20 * k, TONE.brass[1], 0.7));
+  form(ctx, (c) => c.arc(x, y, 96 * k, 0, 7), '#8f9ac6', sh(x + 90 * k, y - 90 * k, x - 20 * k, y + 20 * k, '#ffffff', 0.8), sh(x - 90 * k, y + 90 * k, x, y, '#39427a', 0.8));
+  ctx.save(); ctx.globalAlpha *= lin(0.12, 0.3, share); ctx.drawImage(art('129k key', 160, 330, bowArt, 1.6), x - 80 * k, y - 165 * k, 160 * k, 330 * k); ctx.restore();
+  ctx.save(); ctx.globalAlpha *= 1 - s2(lin(0.05, 0.5, share)); form(ctx, (c) => c.arc(x, y, r * 0.94, 0, 7), '#fff0c0', orb(x, y, r, '#fffbe8', 1)); ctx.restore();
   halo(ctx, x, y, r * 3.4, P.g1, 0.7 * (1 - share));
 };
 
@@ -182,7 +213,7 @@ export const doorOpens = ({ lead = 0.4, dur = 1.1 } = {}) => ({
     const [picture, c] = leaf;
     c.reset();
     before(c);
-    const a = q4(u) * 1.75;
+    const a = u * u * (3 - 2 * u) * 1.6;
     const [far, more] = [W * Math.cos(a), 0.42 * Math.sin(a)];
     form(ctx, rect(0, 0, W, H), rgba('#1a1024', 0.5 * (1 - u)));
     const light = ctx.createLinearGradient(Math.max(0, far), 0, Math.max(0, far) + 500, 0);

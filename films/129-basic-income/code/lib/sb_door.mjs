@@ -97,6 +97,23 @@ const readerArt = () => art('129k reader', 760, 1000, (c) => { // its lamp at 38
   for (let i = 0; i < 3; i++) { c.strokeStyle = rgba('#8fa6f0', 0.75); c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.arc(290, 580, 60 + i * 66, -0.72, 0.72); c.stroke(); }
   form(c, (q) => q.arc(290, 580, 20, 0, 7), rgba('#8fa6f0', 0.8));
 }, 1.4);
+/** A lock as a sign, r = half its height. open: the bow has swung up out of one side */
+const lockSign = (c, x, y, r, colour, open = 0) => {
+  c.save(); c.translate(x, y); Object.assign(c, { strokeStyle: colour, lineWidth: r * 0.24, lineCap: 'butt' });
+  c.beginPath(); c.moveTo(-r * 0.42, open ? -r * 0.36 : 0); c.lineTo(-r * 0.42, -r * 0.42 - open * r * 0.22); c.arc(0, -r * 0.42 - open * r * 0.22, r * 0.42, Math.PI, 0); c.lineTo(r * 0.42, 0); c.stroke();
+  c.restore();
+  form(c, (q) => q.roundRect(x - r * 0.74, y - r * 0.12, r * 1.48, r * 1.06, r * 0.2), colour);
+};
+const LAMP_R = 62;
+const OPEN = { x: LAMP.x + 176, y: LAMP.y, r: 50 }; // the other lamp, the one that would let you in. It stays dark
+/** Where your badge is in front of the reader: the middle of its upper edge */
+const cardAt = (t, s) => {
+  const tap = s.w('second') - 0.05;
+  const come = settle(s.a - 0.5, tap, t);
+  const press = 0.5 * ring(t - tap, 4, 8) + settle(s.w('stays') + 0.2, s.b + 0.3, t) * 0.4;
+  const back = settle(tap + 0.2, tap + 0.5, t) * (1 - 0.45 * settle(tap + 0.75, tap + 1.3, t)); // the hand shrinks back from the no
+  return { x: mix(560, 1000, come) - 10 * press - 74 * back, y: mix(700, 440, come) + 26 * press + 46 * back + 4 * Math.sin(t * 2.1), rot: 0.05 * (1 - come) - 0.03 };
+};
 export const readerShot = filmed(track((s) => [[s.a - 0.8, 960, 560, 1.0], [s.w('second time') + 0.1, 1010, 520, 1.1, (u) => u], [s.w('stays') + 0.1, 1060, 470, 1.22], [s.b + 0.8, 1080, 460, 1.3, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(ground('k beside the door', 2400, 1500, [[430, 560, 480, 1.1, 0.7], [1500, 500, 500, 1.6, 0.16]], { stops: COOL_STOPS, low: 0.1, seed: 1151 }), -240, -210);
   form(ctx, rect(-240, -210, 640, 1500), rgba('#f6c89a', 0.24)); // the edge of the glass, out of focus
@@ -107,15 +124,18 @@ export const readerShot = filmed(track((s) => [[s.a - 0.8, 960, 560, 1.0], [s.w(
   const tap = s.w('second') - 0.05;
   const asks = settle(tap, tap + 0.12, t) * (1 - settle(tap + 0.55, tap + 0.8, t));
   const stays = settle(s.w('light') - 0.1, s.w('stays') + 0.1, t);
-  const pulse = asks * (0.5 + 0.5 * Math.sin((t - tap) * 14)) * 0.6 + stays * (0.8 + 0.12 * Math.sin(t * 5));
-  const strength = 0.55 + 0.6 * pulse;
+  const no = t - tap - 0.16; // it says no: it sinks twice and is what it was
+  const dark = no > 0 && no < 0.72 ? Math.sin((no / 0.36) * Math.PI) ** 2 : 0;
+  const strength = (0.72 + 0.25 * asks + 0.4 * stays + 0.05 * Math.sin(t * 5)) * (1 - 0.8 * dark);
   halo(ctx, LAMP.x, LAMP.y, 620, P.amber, 0.62 * strength);
-  form(ctx, (c) => c.arc(LAMP.x, LAMP.y, 44, 0, 7), '#5a3418', orb(LAMP.x, LAMP.y, 60, '#ffb648', Math.min(1, strength)));
-  form(ctx, (c) => c.arc(LAMP.x, LAMP.y, 27, 0, 7), '#ffd58a', orb(LAMP.x - 6, LAMP.y - 6, 26, '#fff4d0', 1));
+  form(ctx, (c) => c.arc(LAMP.x, LAMP.y, LAMP_R + 9, 0, 7), COLD.ink);
+  form(ctx, (c) => c.arc(LAMP.x, LAMP.y, LAMP_R, 0, 7), '#5a3418', orb(LAMP.x, LAMP.y, LAMP_R * 1.5, '#ffb648', Math.min(1, strength)), orb(LAMP.x, LAMP.y, LAMP_R * 0.95, '#fff0c0', 0.8 * Math.min(1, strength)));
+  lockSign(ctx, LAMP.x, LAMP.y + 2, 34, '#3a1a10');
+  form(ctx, (c) => c.arc(OPEN.x, OPEN.y, OPEN.r + 7, 0, 7), COLD.ink);
+  form(ctx, (c) => c.arc(OPEN.x, OPEN.y, OPEN.r, 0, 7), '#1b2a55', sh(OPEN.x - 50, OPEN.y - 50, OPEN.x + 10, OPEN.y + 10, '#3f5a94', 0.7));
+  lockSign(ctx, OPEN.x, OPEN.y + 6, 27, '#4d6ba4', 1);
   // the badge comes, lies flat on it, slides a little, waits
-  const come = settle(s.a - 0.5, tap, t);
-  const press = 0.5 * ring(t - tap, 4, 8) + settle(s.w('stays') + 0.2, s.b + 0.3, t) * 0.4;
-  const [x, y] = [mix(560, 1000, come) - 10 * press, mix(700, 440, come) + 26 * press + 4 * Math.sin(t * 2.1)];
+  const { x, y, rot } = cardAt(t, s);
   const size = 660;
   const warm = { ...LOOK.yellow, skin: [LOOK.yellow.skin[0], '#ffb866', LOOK.yellow.skin[2]] };
   const how = { look: warm, pose: POSE.pinch, yaw: 40, pitch: 2, roll: 52, l: 0.25, r: 1, top: 0.9, shade: 0.8 };
@@ -124,13 +144,17 @@ export const readerShot = filmed(track((s) => [[s.a - 0.8, 960, 560, 1.0], [s.w(
   const arm = { ...how, elbow: [at[0] - 1100, at[1] + 800] };
   form(ctx, (c) => c.roundRect(x - 130, y + 34, 300, 372, 24), rgba('#060a1c', 0.42));
   hand(ctx, ...at, size, { ...arm, only: 'behind' });
-  badge(ctx, x, y, 300, 0.05 * (1 - come) - 0.03);
+  badge(ctx, x, y, 300, rot);
   form(ctx, (c) => c.roundRect(x - 150, y, 300, 380, 24), null, sh(LAMP.x, y - 40, LAMP.x - 60, y + 190, '#ffb648', 0.55 * Math.min(1, strength)));
   hand(ctx, ...at, size, { ...arm, only: 'before' });
   halo(ctx, x + 40, y + 180, 330, P.amber, 0.34 * strength); // and it lies on your fingers
 }, () => [1040, 420, 1300, 0.56, COLD.ink]);
+/** The badge at the door and the badge at the reader as a narrow upright strip: there is only one, the camera flies at it and the next picture opens behind it */
+export const badgeAtDoor = doorShot.on((t, s) => { const [x, y] = badgeTop(t, s); return rect(x - 4, y, 8, 92 * (BADGE.h / BADGE.w)); });
+export const badgeAtReader = readerShot.on((t, s) => { const { x, y } = cardAt(t, s); return rect(x - 12, y, 24, 300 * (BADGE.h / BADGE.w)); });
+export const onlyBadge = (ctx, { x, y, h }, share) => badge(ctx, x, y - h / 2, (h * BADGE.w) / BADGE.h, mix(-0.1, -0.02, share));
 /** The lamp that stays as it is */
-export const lampBox = readerShot.on(Array.from({ length: 32 }, (_, i) => [LAMP.x + 44 * Math.cos((i / 32) * 2 * Math.PI), LAMP.y + 44 * Math.sin((i / 32) * 2 * Math.PI)]));
+export const lampBox = readerShot.on(Array.from({ length: 32 }, (_, i) => [LAMP.x + LAMP_R * Math.cos((i / 32) * 2 * Math.PI), LAMP.y + LAMP_R * Math.sin((i / 32) * 2 * Math.PI)]));
 
 // ── S.50, S.51 · from inside ──
 const SUN = { x: 1180, y: 560 };

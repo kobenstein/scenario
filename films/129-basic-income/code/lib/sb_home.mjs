@@ -163,11 +163,12 @@ export function homeShot(ctx, t, s) {
       const from = lay + 0.036 * i;
       const down = lin(from, from + 0.4, t);
       if (down <= 0) return;
-      const z = 7 * (1 - down) ** 2;
+      const z = 0.9 * (1 - down) ** 2; // it comes down on its own place and never over another word
+      const seen = Math.min(1, down * 3);
       const cut = [(x - 0.1) * UNITS, (y - size * 0.0082) * UNITS, (w + 0.2) * UNITS, size * 0.0105 * UNITS];
       const at = [x - 0.1, y - size * 0.0082, w + 0.2, size * 0.0105];
-      if (z > 0.05) S.floor(ctx, 0, (c) => { c.translate(ox, oy); c.globalAlpha *= 0.4 * down; c.drawImage(lettersArt(1, 'ink'), ...cut, at[0] - z * 0.3, at[1] + z * 0.3, at[2], at[3]); });
-      S.floor(ctx, z, (c) => { c.translate(ox, oy); c.drawImage(lettersArt(1, 'gold'), ...cut, ...at); });
+      if (z > 0.05) S.floor(ctx, 0, (c) => { c.translate(ox, oy); c.globalAlpha *= 0.4 * down * seen; c.drawImage(lettersArt(1, 'ink'), ...cut, at[0] - z * 0.3, at[1] + z * 0.3, at[2], at[3]); });
+      S.floor(ctx, z, (c) => { c.translate(ox, oy); c.globalAlpha *= seen; c.drawImage(lettersArt(1, 'gold'), ...cut, ...at); });
       const lit = settle(said[word - list[0].word] - 0.08, said[word - list[0].word] + 0.16, t);
       if (lit > 0) { S.floor(ctx, 0, (c) => { c.translate(ox, oy); c.globalAlpha *= 0.85 * lit; c.drawImage(lettersArt(1, 'light'), ...cut, ...at); }); const [gx, gy] = p(ox + x + w / 2, oy + y - size * 0.0035); glow(ctx, gx, gy, k * 3.6, P.g1, 0.36 * lit, { flat: 0.7 }); }
     });

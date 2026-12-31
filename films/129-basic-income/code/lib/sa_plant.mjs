@@ -75,15 +75,18 @@ const coatArt = (i) => art(`129j coat ${i}`, 300, 520, (c) => {
 const coat = (ctx, i, x, y, swing) => placed(ctx, x, y, 0.92, swing, (c) => c.drawImage(coatArt(i), -150, -20, 300, 520));
 const hook = (ctx, x, y) => { ctx.save(); Object.assign(ctx, { strokeStyle: TONE.brass[1], lineWidth: 8, lineCap: 'round' }); ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y - 6); ctx.quadraticCurveTo(x, y + 14, x + 18, y + 6); ctx.stroke(); ctx.restore(); };
 const goesHome = (i) => i % 2 === 1; // every second one
+/** A small box with what used to stand at the place: a thermos, a cap */
+const packed = (c, x, y, w, h) => { form(c, (q) => q.roundRect(x - 20, y - 46, 40, 90, 10), '#5f7a80', sh(x + 24, 0, x - 10, 0, '#ffe6bc', 0.8)); form(c, rect(x - w * 0.42, y + 20, w * 0.84, h - 20), '#7d5a48', sh(x + w / 2, 0, x - w / 3, 0, '#f0bf78', 0.75)); form(c, rect(x - w * 0.42, y + 20, w * 0.84, 12), '#a87a58'); };
 const PACE = 520; // px per second
+const TALL = [0.95, 1.05, 0.9, 1.07, 0.98, 1.02]; // no two of them are alike
 const BERG = { x: 2060, h: 660 };
 const takesAt = (s, i) => s.w('half') - 0.45 + 0.07 * i + 0.05 * Math.sin(i * 5);
 const backAt = (s, i) => s.w('keep') - 0.12 + 0.2 * (11 - i) / 2;
 
 function lineFloor(ctx, t, s) {
   painted(ctx, '1980s', 400, 322, Math.min(lin(s.w('eighties') - 0.35, s.w('eighties') + 0.1, t), 1 - lin(s.w('machines') - 0.3, s.w('machines') + 0.1, t)), { size: 118, align: 'center', color: '#ffdca2' });
-  painted(ctx, 'GENERAL MOTORS', 1090, 322, lin(s.w('General') - 0.1, s.w('General') + 0.45, t), { size: 118, align: 'center', color: '#ffdca2' });
-  painted(ctx, 'FLINT, MICHIGAN', 1980, 322, lin(s.w('its plants') - 0.1, s.w('its plants') + 0.4, t), { size: 118, align: 'center', color: '#ffdca2' });
+  painted(ctx, 'GENERAL MOTORS', 950, 322, lin(s.w('General') - 0.1, s.w('General') + 0.45, t), { size: 118, align: 'center', color: '#ffdca2' });
+  painted(ctx, 'FLINT, MICHIGAN', 1850, 322, lin(s.w('its plants') - 0.1, s.w('its plants') + 0.4, t), { size: 118, align: 'center', color: '#ffdca2' });
   STATIONS.forEach((x, i) => { // whoever has to give up his place steps back and looks on
     const back = s2(lin(swapAt(s, i) - 0.05, swapAt(s, i) + 0.7, t));
     const busy = Math.sin(t * 3.2 + i * 1.7);
@@ -111,9 +114,13 @@ function cloakFloor(ctx, t, s) {
     if (!goesHome(i)) return;
     const px = x + PACE * (t - takesAt(s, i) - 0.1);
     if (px > 2720 || px < x - 900) return;
-    longShadow(ctx, px, FLOOR.ground + 34, 600, -0.75, 0.12, '#150f1e', 0.45);
-    ctx.save(); ctx.translate(px, FLOOR.ground + 34);
-    held(ctx, `129j home ${i}`, t, 610, (c, now) => personS(c, 0, 0, 610, { t: now, ...COATS[i], ph: (px + PACE * (now - t)) / (STRIDE * 610) + i * 0.17, amp: 1, nod: -0.35, l: 0.3, r: 1, front: 0.4, shade: 0.6 }), 15);
+    const n = (i - 1) / 2;
+    const h = 610 * TALL[n];
+    const bag = n % 3 === 1; // some have packed their things
+    const foot = FLOOR.ground + 34 + 12 * (n % 2);
+    longShadow(ctx, px, foot, h, -0.75, 0.12, '#150f1e', 0.45);
+    ctx.save(); ctx.translate(px, foot);
+    held(ctx, `129j home ${i}`, t, 650, (c, now) => personS(c, 0, 0, h, { t: now, ...COATS[i], ph: (px + PACE * (now - t)) / (STRIDE * h) + i * 0.17, amp: 1, bow: [0.02, 0.1, 0][n % 3], nod: [-0.5, -0.2, -0.75][n % 3], turn: n === 2 ? 0.55 : 1, arms: bag ? 'carry' : 'down', load: bag ? packed : null, l: 0.3, r: 1, front: 0.4, shade: 0.6 }), 15);
     ctx.restore();
   });
   ctx.restore();
@@ -142,7 +149,7 @@ const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', '
 const yearArt = () => art('129j year', YEAR.w, YEAR.h, (c) => {
   // outside first: sky, hills, meadow
   c.save(); c.translate(1900, 0);
-  c.drawImage(ground('j year sky', 3000, 820, [[1650, 700, 520, 2.3, 0.75], [1000, 500, 500, 2.5, 0.2]], { stops: [[0, '#3a3a6c'], [0.3, '#6a5a88'], [0.6, '#c98a78'], [0.85, '#f4c890'], [1, '#fff0c8']], low: 0.16, seed: 910 }), 0, 0);
+  c.drawImage(ground('j year sky', 3000, 820, [[1650, 760, 430, 2.6, 0.82], [1000, 620, 380, 2.5, 0.2]], { stops: [[0, '#2c2c5a'], [0.34, '#51487c'], [0.6, '#a87488'], [0.84, '#f0b888'], [1, '#fff0c8']], low: 0.12, seed: 910 }), 0, 0);
   for (const [n, y, tone] of [[0, 640, '#9a7484'], [1, 690, '#7a6a5c'], [2, 740, '#6f7a48']]) form(c, (q) => { q.moveTo(0, 1300); for (let x = 0; x <= 3000; x += 50) q.lineTo(x, y - (60 - 12 * n) * Math.sin(x * 0.0024 + n * 1.9 + 0.6) - 16 * Math.sin(x * 0.007 + n)); q.lineTo(3000, 1300); }, tone, sh(1600, y - 90, 1600, y + 60, '#ffdf9c', 0.65));
   form(c, rect(0, 790, 3000, 520), '#7d7a3c', sh(0, 780, 0, 960, '#f0c860', 0.6), sh(0, 1310, 0, 1000, '#33402c', 0.85));
   c.restore();
@@ -201,8 +208,9 @@ export const yearShot = filmed(track((s) => [[s.a - 0.7, 1120, 590, 1.0], [s.w('
   [[430, 1, 1], [1010, 5, 0], [1560, 8, 1], [2060, 9, 0]].forEach(([x0, who, box], i) => {
     const x = x0 + 128 * (t - s.a + 0.7);
     const out = settle(YEAR.wall, YEAR.wall + 260, x);
-    longShadow(ctx, x, YEAR.belt + 24, 380, mix(-0.4, -0.8, out), 0.02, '#150f1e', 0.45);
-    personS(ctx, x, YEAR.belt + 22, 380, { t: t + i, ...COATS[who], arms: 'carry', hold: 1 - out, load: box ? (c, lx, ly, w, h) => { form(c, rect(lx - w / 2, ly, w, h), '#7d5a48', sh(lx + w / 2 + 10, 0, lx - w / 2, 0, '#f0bf78', 0.7)); form(c, rect(lx - w / 2, ly + h * 0.4, w, 10), '#2a1a22'); } : null, nod: mix(-0.35, 0.35, out), l: mix(0.35, 0.2, out), r: 1, front: 0.4 });
+    const h = [380, 356, 392, 366][i];
+    longShadow(ctx, x, YEAR.belt + 24, h, mix(-0.4, -0.8, out), 0.02, '#150f1e', 0.45);
+    personS(ctx, x, YEAR.belt + 22, h, { t: t + i, ...COATS[who], ph: x / (STRIDE * h) + i * 0.3, amp: 0.7, arms: 'carry', hold: 1 - out, load: box ? (c, lx, ly, w, h) => { form(c, rect(lx - w / 2, ly, w, h), '#7d5a48', sh(lx + w / 2 + 10, 0, lx - w / 2, 0, '#f0bf78', 0.7)); form(c, rect(lx - w / 2, ly + h * 0.4, w, 10), '#2a1a22'); } : null, nod: mix(-0.35, 0.35, out), l: mix(0.35, 0.2, out), r: 1, front: 0.4 });
   });
   // and one sits on the edge of October and lets the legs dangle
   if (t > s.r('S.11') - 0.3) {
@@ -221,7 +229,7 @@ export const yearShot = filmed(track((s) => [[s.a - 0.7, 1120, 590, 1.0], [s.w('
     words(ctx, t, [{ w: '“REALLY,', t: one }, { w: 'REALLY', t: s.w('really', 1) }, { w: 'WANT.”', t: s.w('want') }], QUOTE.x, QUOTE.y, { size: QUOTE.size, align: 'center', color: '#fff6e0' });
   }
   const name = settle(s.w('in his words') - 0.1, s.w('in his words') + 0.4, t);
-  if (name > 0) type(ctx, 'BERGMANN', QUOTE.x, QUOTE.y + 76, { size: 38, font: 'sans', weight: 700, sp: 12, align: 'center', color: '#fff0cc', a: name });
+  if (name > 0) type(ctx, 'BERGMANN', QUOTE.x, QUOTE.y + 84, { size: 48, font: 'sans', weight: 700, sp: 15, align: 'center', color: '#fff6e0', a: name });
 }, yearShade);
 /** The two words “really” in the sky */
 export const reallys = (t, s) => [0, 1].map((n) => yearShot.on(really(n))(t, s));

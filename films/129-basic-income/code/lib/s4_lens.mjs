@@ -2,7 +2,7 @@
 import { art, blob, form, halo, lin, mix, orb, orbIn, osc, personF, personS, rgba, sh, type } from '../../../../bausatz/index.mjs';
 import { chances, crowd, placed, stamp, TONE, WHO } from './signs.mjs';
 import { tick } from './s3b_parts.mjs';
-import { COLD, filmed, ground, INK, inside, longShadow, masked, pool, rect, settle, track } from './s4_parts.mjs';
+import { COLD, filmed, ground, INK, longShadow, masked, pool, rect, settle, track } from './s4_parts.mjs';
 
 // ── 4.15, 4.16 · the telescope ──
 const LENS = { x: 640, y: 480, r: 330 };
@@ -95,7 +95,7 @@ export const scopeShot = filmed(track((s) => [[s.a - 0.7, LENS.x, LENS.y, 1.72],
     form(c, (q) => { q.arc(x, y, r - 26, Math.PI * 1.08, Math.PI * 1.55); q.arc(x + 46, y + 54, r - 14, Math.PI * 1.5, Math.PI * 1.12, true); q.closePath(); }, '#eaf4ff');
     c.restore();
   });
-  tag(ctx, t, 960, 610, 330, 'GET UP?', s.w('get up') - 0.1, s.w('get up') + 0.3, 0);
+  tag(ctx, t, 884, 612, 330, 'GET UP?', s.w('get up') - 0.1, s.w('get up') + 0.3, 0);
   tag(ctx, t, 1362, 556, 556, 'SPEND IT RIGHT?', s.w('spend it right') - 0.25, s.w('spend it right') + 0.5, 2);
 }, [900, 480, 1500, 0.35]);
 export const lensOutline = scopeShot.on(ring12(LENS.x, LENS.y, LENS.r));

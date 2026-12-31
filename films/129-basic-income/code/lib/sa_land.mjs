@@ -39,7 +39,7 @@ const reaches = (s, { x, y }) => s.w('machines') - 0.1 + 0.42 * (s.w('all of the
 
 export const landShot = filmed(track((s) => [
   [s.a - 0.6, 1330, 760, 1.42], [s.w('one town') + 0.3, 1370, 750, 1.2], [s.w('all of them') + 0.2, 1480, 700, 0.96, (u) => u], [s.w('Bergmann') - 0.1, 1600, 740, 0.98, (u) => u],
-  [s.w('ask') + 0.1, 1930, 930, 1.12], [s.w('died') + 0.3, 2020, 945, 1.46], [s.b + 0.6, 2030, 950, 1.58, (u) => u],
+  [s.w('ask') + 0.1, 1930, 915, 1.12], [s.w('died') + 0.3, 2010, 880, 1.24], [s.b + 0.6, 2025, 890, 1.33, (u) => u],
 ]), (ctx, t, s) => {
   ctx.drawImage(landArt(), 0, 0, WIDE, HIGH);
   stars(ctx, t, { x: 0, y: 0, w: WIDE, h: 330, count: 70, seed: 5, a: 0.5 });
@@ -56,7 +56,7 @@ export const landShot = filmed(track((s) => [
     ctx.beginPath(); ctx.ellipse(x, y, 152 * k * grow, 52 * k * grow, 0, 0, 7); ctx.stroke();
     ctx.restore();
   });
-  painted(ctx, 'FLINT', TOWNS[0].x, TOWNS[0].y - 92, settle(s.a - 0.1, s.a + 0.3, t), { size: 74, align: 'center', color: '#ffe3b0' });
+  painted(ctx, 'FLINT', TOWNS[0].x, TOWNS[0].y - 92, settle(s.a - 0.1, s.a + 0.3, t) * (1 - settle(s.w('ask') - 0.5, s.w('ask'), t)), { size: 74, align: 'center', color: '#ffe3b0' });
   ctx.drawImage(hillArt(), 0, 960, WIDE, 760);
   glow(ctx, CRATE.x + 60, 1010, 520, '#e0a060', 0.3 * settle(s.w('Bergmann') - 0.4, s.w('Bergmann') + 0.4, t));
   form(ctx, (c) => c.ellipse(CRATE.x - 90, CRATE.y - 6, 420, 34, 0.05, 0, 7), rgba('#070b1a', 0.55));

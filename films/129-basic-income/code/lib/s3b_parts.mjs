@@ -1,5 +1,5 @@
 // Helpers of station D (3.51 to 3.98): walls in perspective, letters on slanted surfaces, a camera that never rests, things that several pictures share.
-import { art, form, H, lin, mix, orb, P, plate, q4, rgba, s2, sh, type, W } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, glide, H, lin, mix, orb, P, plate, q4, rgba, s2, sh, type, W } from '../../../../bausatz/index.mjs';
 import { dusk, placed } from './signs.mjs';
 
 export const INK = '#2a2146';
@@ -140,6 +140,23 @@ export function live(draw, { x = W / 2, y = H / 2, to = 1.06, night = 0, pool = 
   const seenBy = view(draw, at);
   const shot = (ctx, t, s) => { seenBy(ctx, t, s); if (night) dusk(ctx, ...pool, night * (late ? lin(s.a, s.a + 1, t) : 1)); };
   shot.on = (outline) => (t, s) => seen(typeof outline === 'function' ? outline(t, s) : outline, at, t, s);
+  return shot;
+}
+/**
+ * A camera that travels over a picture: keys(s) → [[second, x, y, zoom], …], x, y = the point of the picture in the middle of the screen. It never shows more than the picture has (edges = [left, top, right, bottom]).
+ * The result is the draw function of the shot · .on(outline) as with live() · .through(draw) = another drawing under the same camera · .box(fn → [x, y, w]) = a thing with its foot at x, y. night, pool, late as in live()
+ */
+export function roam(draw, keys, { night = 0, pool = [W / 2, 500, 1250], late = false, edges = [0, 0, W, H] } = {}) {
+  const at = (t, s) => {
+    const [x, y, zoom] = glide(t, keys(s).map(([time, kx, ky, z]) => [time, [kx, ky, Math.log(z)]]));
+    const z = Math.exp(zoom);
+    const inside = (v, low, high, half) => (high - low <= 2 * half ? (low + high) / 2 : clamp(v, low + half, high - half));
+    return { x: 0, y: 0, z, dx: W / 2 - inside(x, edges[0], edges[2], W / 2 / z) * z, dy: H / 2 - inside(y, edges[1], edges[3], H / 2 / z) * z };
+  };
+  const shot = (ctx, t, s) => { view(draw, at)(ctx, t, s); if (night) dusk(ctx, ...pool, night * (late ? lin(s.a, s.a + 1, t) : 1)); };
+  shot.on = (outline) => (t, s) => seen(typeof outline === 'function' ? outline(t, s) : outline, at, t, s);
+  shot.through = (other) => view(other, at);
+  shot.box = (fn) => (t, s) => { const [x, y, w] = fn(t, s); const [[px, py]] = seen([[x, y]], at, t, s); return [px, py, w * at(t, s).z]; };
   return shot;
 }
 /** Somebody small in a crowd, painted once: they only rock a little. draw(c) paints the person 1000 units high with the feet in the origin. x, y = feet, h = height in px, sway in radians */

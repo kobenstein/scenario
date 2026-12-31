@@ -76,9 +76,10 @@ function squareFloor(ctx, t, s, people = PASSERS) {
 function walker(ctx, S, t, s) {
   const x = -2.35 + RUN * (t - s.a);
   const [px, py] = S.pt(x, 0, 0);
-  const h = 1.78 * S.k(0);
+  const near = 1.45; // larger than life, so that the picture ends above the hem of the coat
+  const h = 1.78 * near * S.k(0);
   form(ctx, [[px - 30, py - 14], [px + 70, py + 16], [px - 330, py + 560], [px - 1000, py + 560]], rgba('#3a3466', 0.5));
-  personS(ctx, px, py, h, { t, ...crowd(3), ph: x / (STRIDE * 1.78) + 4, amp: 1, l: 0.15, r: 1, front: 0.6, shade: 0.6 });
+  personS(ctx, px, py, h, { t, ...crowd(3), ph: x / (STRIDE * 1.78 * near) + 4, amp: 1, l: 0.15, r: 1, front: 0.6, shade: 0.6 });
 }
 export function closeShot(ctx, t, s) {
   const S = squareFloor(ctx, t, s);
@@ -152,13 +153,15 @@ const ballotFace = (c, w, h) => { // folded, small enough for the slot
   });
 };
 const RACK = { x: [1990, 2360, 2730, 3100], y: 470, w: 316, h: 400 };
+/** Who waits: x, foot, height, who, turn. Two talk to each other, one is a head taller, one stands nearer and looks out of the window */
+const QUEUE = [[1335, 950, 540, 2, -0.7, {}], [1500, 975, 640, 13, 0.7, { arms: 'pocket' }], [1625, 965, 560, 10, -0.7, { arms: 'hold', raise: 0.35 }], [1850, 1010, 690, 17, 0, { back: 1, arms: 'pocket' }]];
 const voteCam = track((s) => [[s.a - 1, 960, 540, 1], [s.a + 0.62, 960, 540, 1], [s.w('voted') + 0.1, 960, 600, 1.12], [s.w('income') + 0.05, 1180, 560, 1.02, (u) => u], [s.w('three out') + 0.25, 2540, 664, 1.0], [s.b + 0.7, 2680, 676, 1.07, (u) => u]]);
 export const voteShot = filmed(voteCam, (ctx, t, s) => {
   ctx.drawImage(officeArt(), -300, -110);
   const [one, two, drop] = [s.a + 0.6, s.a + 0.9, s.w('voted') - 0.1];
   // people who wait for their turn, and two who count
-  for (let i = 0; i < 5; i++) { const x = 1330 + i * 128 - 14 * (t - s.a); extra(ctx, `queue ${i}`, x, 960, 560 + 24 * (i % 3), 0.008 * Math.sin(t * 1.3 + i), (c) => personF(c, 0, 0, 1000, { ...crowd(i * 5 + 2), turn: -0.6, l: 1, r: 0.3 })); }
-  [2330, 2900].forEach((x, i) => personF(ctx, x + 6 * osc(t, 1, i), 1180, 760, { t: t + i, ...crowd(i ? 16 : 5), nod: -0.45, turn: i ? -0.3 : 0.3, l: 1, r: 0.35, arms: 'down' }));
+  QUEUE.forEach(([x, y, h, who, turn, more], i) => extra(ctx, `queue ${i}`, x - 14 * (t - s.a), y, h, 0.01 * Math.sin(t * 1.3 + 2 * i), (c) => personF(c, 0, 0, 1000, { ...crowd(who), turn, l: 1, r: 0.3, ...more })));
+  [2520, 3000].forEach((x, i) => personF(ctx, x + 6 * osc(t, 1, i), i ? 1190 : 1160, i ? 850 : 890, { t: t + i, ...crowd(i ? 16 : 5), nod: -0.55, turn: i ? -0.4 : 0.35, l: 1, r: 0.35, arms: 'down' }));
   form(ctx, rect(-300, TABLE, 4100, 460), '#a06a48', sh(0, TABLE - 6, 0, TABLE + 110, '#ffd9a4', 0.8), sh(0, TABLE + 420, 0, TABLE + 120, '#4a2c44', 0.85));
   // the poster folds twice and is a ballot
   const [x, y, w] = SHEET;
@@ -182,6 +185,8 @@ export const voteShot = filmed(voteCam, (ctx, t, s) => {
         poster(c, 0, 0, w * mix(1, 0.5, b), h * (a < 1 ? 1 - 0.5 * a : 0.5));
         inside(c, rect(0, 0, w * mix(1, 0.5, b), h * (1 - 0.5 * a)), (q) => QUESTION.forEach((text, i) => type(q, text, w / 2, 140 + i * 118, { size: 82, align: 'center', color: BLACK, font: 'serif' })));
         if (a > 0 && a < 1) form(c, [[0, h / 2], [w, h / 2], [w + 30 * Math.sin(Math.PI * a), h / 2 + (h / 2) * Math.cos(Math.PI * a)], [-30 * Math.sin(Math.PI * a), h / 2 + (h / 2) * Math.cos(Math.PI * a)]], a < 0.5 ? '#efdfbd' : '#d9c4a8', sh(0, h / 2 - 10, 0, h, '#a8928e', 0.6 * a));
+        if (a >= 1) form(c, rect(0, 0, w * mix(1, 0.5, b), h / 2), '#d9c4a8', sh(0, h / 2 - 10, 0, h, '#a8928e', 0.6));
+        c.globalAlpha *= lin(one + 0.36, one + 0.52, t);
         if (a >= 1) form(c, rect(0, 0, w * mix(1, 0.5, b), h / 2), '#e2cfae', sh(0, 0, w * 0.6, h / 2, '#fff6de', 0.8));
         if (cut < 1) form(c, [[w / 2, 0], [w / 2 + (w / 2) * Math.cos(Math.PI * b), -24], [w / 2 + (w / 2) * Math.cos(Math.PI * b), h / 2 + 24], [w / 2, h / 2]], '#efdfbd', sh(w / 2, 0, w, 0, '#a8928e', 0.6));
       });
@@ -189,10 +194,11 @@ export const voteShot = filmed(voteCam, (ctx, t, s) => {
     ctx.restore();
     // the voter's hand lets it go
     const hx = mid[0] + 190 * small + 420 * (1 - settle(two, drop - 0.1, t)) + 260 * s2(lin(drop + 0.1, drop + 0.5, t));
-    if (t > two - 0.1) hand(ctx, hx + 60, mid[1] - 250 * sink - 24, 330, { look: crowd(4).look, pose: fall > 0 ? POSE.relaxed : POSE.fold, side: 'right', yaw: 200, roll: -96, l: 0.9, r: 0.3, top: 0.8, shade: 0.75, elbow: [hx + 760, mid[1] + 60] });
+    if (t > two - 0.1) hand(ctx, hx + 60, mid[1] - 250 * sink - 24, 330, { look: crowd(4).look, pose: fall > 0 ? POSE.relaxed : POSE.fold, side: 'right', yaw: 200, roll: -96, l: 0.9, r: 0.3, top: 0.8, shade: 0.75, elbow: [hx + 760, mid[1] - 250 * sink + 60] });
   } else {
     const back = s2(lin(drop + 0.3, drop + 0.75, t));
-    if (back < 1) hand(ctx, URN.x + 118 + 60 + 260 + 700 * back, slot[1] - 214, 330, { look: crowd(4).look, pose: POSE.relaxed, side: 'right', yaw: 200, roll: -96, l: 0.9, r: 0.3, top: 0.8, shade: 0.75, elbow: [URN.x + 1200 + 700 * back, slot[1] - 130] });
+    const hx = URN.x + 118 + 260 * s2(lin(drop + 0.1, drop + 0.5, t)) + 900 * (back - s2(lin(0.3, 0.75, 0.38))) / (1 - s2(lin(0.3, 0.75, 0.38)));
+    if (back < 1) hand(ctx, hx + 60, slot[1] - 214, 330, { look: crowd(4).look, pose: POSE.relaxed, side: 'right', yaw: 200, roll: -96, l: 0.9, r: 0.3, top: 0.8, shade: 0.75, elbow: [hx + 760, slot[1] - 130] });
   }
   const thump = Math.exp(-7 * Math.max(0, t - drop - 0.38)) * (t > drop + 0.38 ? 1 : 0);
   form(ctx, [[URN.x - 270, TABLE + 22], [URN.x + 290, TABLE + 22], [URN.x + 560, TABLE + 88], [URN.x - 60, TABLE + 88]], rgba('#3a1f44', 0.5));
@@ -290,7 +296,7 @@ export function squareShot(ctx, t, s) {
     ctx.restore();
   });
   RING.filter(({ y }) => y >= d / 2).forEach(person);
-  shade(ctx, 1020, 470, 1180, 0.82);
+  shade(ctx, 1020, 470, 1120, 0.95);
 }
 /** The strip that says ELSE, it becomes the mirror */
 export const elseStrip = (t, s) => { const S = above(squareCam(t, s)); const { w, d } = CLOTH; return flatOn(S, rect(-w / 2, -d / 2 + d / 2, w, d / 4)); };

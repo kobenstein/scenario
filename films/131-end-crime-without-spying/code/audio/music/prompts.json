@@ -1,0 +1,51 @@
+{
+ "_comment": "Film 131, music briefs for google/lyria-3.5 on fal. Prompt = style + ' A <len> track. ' + mood. from = row on which the track begins. Audio files are not in the repo.",
+ "style": "Instrumental underscore for a calm, mystical night documentary. Soft analogue pads, glass harmonica, distant felt piano, low bowed strings, a deep warm drone. A slow figure of two notes, a call without an answer, returns. No drums, percussion, beat, risers or impacts. No vocals, choir or humming. Not epic, not horror, not corporate. Quiet, the same level throughout, made to sit under a speaking voice.",
+ "tracks": {
+  "M0": {
+   "from": "H.01",
+   "len": "1:10",
+   "mood": "A lit street at night, somebody is walking home. The drone is there from the first second, two piano notes ask and nobody answers, cool glass tones circle above. Urgent without speed. It ends on an open chord."
+  },
+  "M1": {
+   "from": "1.01",
+   "len": "2:20",
+   "mood": "Cold machine light over an empty city. A gliding pad that never breathes, thin glass tones, single low piano notes far apart, one bowed bass. Watchful, uneasy, very controlled. In the last half minute it gets a shade colder."
+  },
+  "M2": {
+   "from": "2.01",
+   "len": "2:25",
+   "mood": "Practical and curious: people repair things under orange lamps. Muted plucked strings far apart, warm low piano, a small vibraphone figure, the drone is friendlier now. Clear, dry, light on its feet, a hint of humour, no celebration."
+  },
+  "M3": {
+   "from": "3.01",
+   "len": "2:00",
+   "mood": "Late sun on old brick, a tired city, neighbours on the steps. Warm low strings, felt piano with much space, a patient bowed bass line. Dignified and hopeful, never sentimental. The two notes come closer together."
+  },
+  "M4": {
+   "from": "4.01",
+   "len": "1:40",
+   "mood": "A chalkboard under one lamp, the numbers do not work out. Sparse piano, a pad that sinks step by step, long silences. After the first third it becomes very still, intimate and grave: something is wrong inside the house. It ends unresolved."
+  },
+  "M5": {
+   "from": "5.01",
+   "len": "1:55",
+   "mood": "A dark hallway and a thin line of light under a door. Held low strings, one soft glass tone at a time, a slow heartbeat-free pulse made only of swelling pads. Tension with great tenderness. In the second half a small warm piano figure opens, like a tiny door."
+  },
+  "M6": {
+   "from": "6.01",
+   "len": "2:50",
+   "mood": "A torch in the dust of a huge old warehouse, a long search for what was already known. Low pizzicato far apart, bowed glass, a curious bass figure, slate-grey pads. Patient, investigative, quietly angry, more determined towards the end. Even for the whole length."
+  },
+  "M7": {
+   "from": "7.01",
+   "len": "2:35",
+   "mood": "A car drives through rain at night to somewhere safe, then a porch light. Soft flowing felt piano, warm strings, glass tones like drops on a window. Tender, protective, slowly brighter. In the last minute the call of two notes is answered for the first time."
+  },
+  "M8": {
+   "from": "8.01",
+   "len": "2:40",
+   "mood": "[0:00-1:00] First light of day, many small glass tones answer each other, warm pads open wide. [1:00-2:00] The same street as at the beginning, now without fear: simple felt piano, warm strings, the two notes and their answer. [2:00-2:40] Peaceful, arriving home, then one long open chord that slowly fades into silence."
+  }
+ }
+}

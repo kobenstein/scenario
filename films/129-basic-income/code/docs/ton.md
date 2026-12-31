@@ -23,3 +23,23 @@
 **K** S.45 „apply“ Zettel abreißen · S.47 „badge“ Piep · S.48 „second“ Piep · S.49 „red“ Ablehnton · S.50 „horrible“ Atem · S.51 „box“ Karton · S.52 „months“ bis „got“ Wischer · S.53 „drive“ Motor · S.54 „fits“ Schlüssel dreht, Tür · S.55 „past“ Uhrticken · S.56 „poster“ Wände klappen weg · S.57 „second half“ Goldbuchstaben klacken · S.59 „calculator“ Tasten · S.60 „can't“ Aufprall · S.62 „answer“ Ballons · S.63 „brochure“ Papier faltet · S.64 „still“ Klinke, Knarren · S.65 „eighty“ Bäume ploppen · S.66 „last one“ Rauschen · S.68 „rent“ Papier, „paid“ Stempel · S.69 „next month“, „from then“ Dielen · S.71 „What“ bis „do“ Buchstaben ins Gras · S.74 „go so well“ bis „everyone“ Erdklumpen setzen auf · S.75 „subscribe“ Brett · S.76 „films“ Bleistift · S.78 „waitlist“ Reißzwecke
 
 **Nach Kritik B** Besen und Papierball 2:09,4 bis 2:11,3 · 2.19 „money“ Umschlag gefangen · 2.21 „pays“ geworfen · 2.27 Band und Zettel · 2.31 Stufe sinkt in zwei Rucken · Bleistift aufgehoben 4:34,5
+
+**Nach Kritik C** 3.15 Laterne an 5:44,6 · 3.18 Schritte zur Kante 5:53,3 bis 5:54,4 · 3.42 alte Ringe fallen ab „cancels“, Schild kippt 7:32,6 · 3.46 drei Einkäufe 7:43,1 / 7:43,3 / 7:43,5, Zettel 7:43,7 · 3.47 zwei Federstriche 7:46,9 / 7:47,1 · 3.50 Hupe 7:56,2 (nicht 7:49,6)
+
+**Nach Kritik E** 4.21 Pappe klappt hoch 11:32,7 · 5.12 Rollladen 12:53,4 bis 12:54,4 · 5.14 Finger trommeln ab 13:04,3 · 5.15 Drehung 13:06,2 bis 13:07,6, Hände auf den Tisch 13:07,9
+
+**Nach Kritik D** 3.64 Drehung endet auf „quit“ · 3.65 Drehung um „nobody“, Schritte 0,36 s später · 3.72 Lampe, dann Stühle alle 0,15 s ab 9:04,5 · 3.77 Hand geht 0,35 s nach „everyone“ · 3.77 auf 3.78 dauert 1,8 s · 3.87 Schritte auf „Then“ (9:48,6 bis 9:49,9) · 3.88 Sofadrehung 9:50,0 bis 9:51,3 · 3.92 ab 9:59,2 alle 0,62 s jemand durch die Tür · 3.95 Schritte 10:11 bis 10:14
+
+**Nach Kritik F** (Sekunden) 797,0 bis 797,9 Türen wachsen · 802,6 bis 803,3 Stück fliegt weg · 804,1 bis 805,0 Brief fällt · 822,1 bis 823,2 Figuren klappen auf · 901,1 bis 901,9 und 902,3 bis 903,0 Handschrift · 905,1 bis 907,5 Zettel beschreiben · 907,7 bis 908,2 Hand lässt los · Schwenk 5.56 auf 5.57 dauert 1,4 s
+
+**Nach Kritik G** (Sekunden) 1003,2 / 1003,5 / 1003,9 Zettel landen · 1004,7 / 1005,1 Wände · 1009,0 / 1009,5 / 1009,8 Antworten · 1010,7 bis 1013 Säge, Zollstock, Hammer · 1013,8 / 1014,0 / 1014,3 Bretter · 1057,1 bis 1057,6 Barren platzen · 1057,7 bis 1058,0 Diele kippt · 1061,0 bis 1061,7 Säule wird geschoben · 1064,3 bis 1065,2 Zettel in die Urne · 1083,9 bis 1084,9 Stift · 1084,8 bis 1085,8 Pinsel · 1085,8 Lampe
+
+**Nach Kritik I** 7.05 Papier herabgezogen 20:55,5 · 7.14 sechs Schüsseln ab 21:22,7 alle 0,13 s · 7.19 Schere von „puts“ bis „shorter“, 21:38,4 zurück · 7.25 zehn Türen rollen heran 21:52 bis 21:56 · 7.37 die drei tauchen auf 22:27,9 · 7.41 Bleistift schreibt drei Zeilen mit Absetzen
+
+**Nach Kritik H** (Sekunden) 5.116 Schritte 1107,6 bis 1109,7, Schulterzucken 1110,0 · 5.120 Fäuste 1122,7, Stampfen bis 1123,8 · 5.121 Taschen fallen 1125,2 und 1125,35 (Aufprall je 0,4 später), Münzen 1126,5 bis 1127,9 · 6.14 F vom Haken 1160,85 · 6.23 Schlüssel hält 1182,8, Tasche 1183,3, Tuch ab 1183,5, Glanz 1184,1 · 6.31 Schild fällt 1197,6 · 6.32 Auftauchen 1198,1, Bisse 1198,66 / 1199,08 / 1199,5 · 6.36 Wasser und Seil 1210,1 bis 1212, Ente · 6.39 Blase platzt 1221,13 · 6.41 Türen und Schritte ab 1228,0
+
+**Nach Kritik J** S.28 Spiegel ein 24:09,7 und aus 24:10,7 · S.32 Zimmertür zu 24:22,4 · S.41 Laptop und Scheibe 24:52,4 bis 24:52,9
+
+**Nach Kritik A (Runde 2)** H.06 ab „half“ drei Halte einer Maschine am Seil, je 0,42 s · H.12 Klopfen 0,42 s vor dem Satz, dann „start“, „building“, „week“ · H.13 Lampen „So I ran“, 0,12 s vor und 0,36 s nach „experiment“ · H.19 „mechanic“ Hand auf Papier · H.20 auf H.21 Werkbank weg, Klemmbrett landet · H.25 auf H.26 Lamellen, Klingel; „checked“ Ducken · 1.04 „starts“ Motor · 1.04 auf 1.05 drei Fronten fallen · 1.10 auf 1.11 Bühne sinkt, Gold steigt
+
+**Nach Kritik K** Dichtung fällt in die Hand 25:01,5 · Lämpchen sinkt zweimal 25:17,9 bis 25:18,7 · Laternen 25:29 bis 25:30,3 · Haustür ab 25:31,8 · Messingbogen 26:11,5 bis 26:12 · Bleistift 26:30,1 bis 26:31,3, Farbe bis 26:32,5, Licht bis 26:33,3

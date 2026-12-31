@@ -1,0 +1,19 @@
+{"film": 131, "part": "s4", "from": 433.9, "length": 93.06, "seed": 131, "out": 0.4, "about": "The three slates, the cloth on the table, then the house at night.",
+ "cues": [
+  {"id": "435.50 sand", "on": "4.02 -0.40", "play": "sand", "with": {"dur": 0.5, "peak": 0.15, "coarse": 0.2, "weight": 0.1}, "db": -13, "pan": 0.1, "see": "the chalk dust loosens"},
+  {"id": "441.30 paper", "on": "4.03 -0.63", "play": "paper", "with": {"dur": 0.8, "peak": 0.25, "size": 1.0, "stiff": 0.4}, "db": -10, "pan": [-0.2, 0.6], "see": "sheets fly to the three discs"},
+  {"id": "446.02 cloth", "on": "4.04 -0.47", "play": "cloth", "with": {"dur": 0.55, "peak": 0.25, "size": 1.7, "stiff": 0.4}, "db": -9, "pan": [-0.3, 0.3], "see": "the cloth tightens and is the table top"},
+  {"id": "451.90 pen", "on": "4.04 5.41", "play": "pen", "with": {"dur": 0.13, "press": 0.7}, "db": -16, "pan": [-0.2, 0.3], "hits": {"n": 6, "dur": 0.9, "jitter": 0.02, "ease": 1}, "see": "six ticks"},
+  {"id": "455.62 creak", "on": "4.07 -0.40", "play": "creak", "with": {"dur": 0.34, "pitch": 290, "tight": 0.3}, "db": -14, "pan": 0.4, "see": "a place on the bench becomes free"},
+  {"id": "455.95 roll", "on": "4.07 -0.07", "play": "roll", "with": {"dur": 0.7, "peak": 0.2, "of": "wood", "pitch": 520, "turns": 4, "rough": 0.1}, "db": -14, "pan": [0.4, 0], "see": "the pencil rolls to the front"},
+  {"id": "459.40 cloth", "on": "4.09 -0.48", "play": "cloth", "with": {"dur": 0.45, "peak": 0.15, "size": 1.3, "stiff": 0.2}, "db": -12, "see": "the cloth lifts in the air"},
+  {"id": "462.50 pin", "on": "4.10 0.98", "play": "pin", "with": {"size": 1.0}, "db": -13, "pan": 0.15, "see": "the note is pinned to the wood"},
+  {"id": "469.47 slide", "on": "4.13 -0.37", "play": "slide", "with": {"dur": 0.5, "peak": 0.18, "size": 1.3}, "db": -11, "pan": [-0.3, 0.3], "hits": [0, 0.11], "see": "three slates move over each other"},
+  {"id": "482.58 tone", "on": "4.18 -0.60", "play": "tone", "with": {"dur": 0.8, "gap": 0.12, "warm": 0.9}, "db": -15, "pan": -0.3, "room": "street", "see": "the message again, in front of a dark door"},
+  {"id": "483.40 crickets", "on": "4.18 0.22", "play": "crickets", "with": {"dur": 3.8, "many": 2}, "db": -23, "fade": [0.6, 0.8], "see": "the street at night"},
+  {"id": "487.50 air", "on": "4.20 -0.21", "play": "air", "with": {"dur": 0.4, "peak": 0.15, "low": 100, "high": 320}, "db": -17, "room": "deep", "wet": -8, "see": "behind the word home there is only scaffolding"},
+  {"id": "505.00 lock", "on": "4.25 -0.21", "play": "lock", "with": {"turn": 0.3}, "db": -15, "pan": 0.1, "room": "desk", "see": "every bolt of the good lock opens for him"},
+  {"id": "507.42 rings", "on": "4.26 -0.35", "play": "rings", "with": {"dur": 0.48, "peak": 0.2, "count": 7}, "db": -15, "pan": [0.3, -0.3], "see": "a curtain is drawn"},
+  {"id": "515.13 slide", "on": "4.28 -0.24", "play": "slide", "with": {"dur": 0.4, "peak": 0.15, "size": 1.4}, "db": -15, "see": "the slate comes down"},
+  {"id": "525.50 door", "on": "4.30 3.40", "play": "door", "with": {"dur": 1.0, "peak": 0.35, "size": 1.4, "squeak": 0.15}, "db": -19, "fade": [0.2, 0.4], "see": "closer to the handle, the wood of the door"}
+]}

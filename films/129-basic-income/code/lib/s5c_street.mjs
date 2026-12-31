@@ -40,26 +40,25 @@ const streetStage = (t, s) => {
   return stage({ x: mix(mix(0.25, 0.2, up), 0.12, down), h: mix(mix(mix(2.35, 3.3, at), 5.4, up), 2.25 + 0.3 * on, down), d: -cam, yh: mix(mix(mix(300, 70, at), 210, up), 250 - 35 * on, down), f: 1700 });
 };
 const zNow = (t, s) => { const walk = lin(s.a - 0.7, s.w("isn't one") - 0.05, t); return mix(0.4, PLACE - 3.1, walk * 0.94 + 0.06 * s2(walk)); };
-const FOLK = (() => { const v = chances(811, 300); const list = []; for (let row = 0; row < 7; row++) for (let i = 0; i < 9; i++) { const n = row * 9 + i; const [x, z] = [-9.2 + i * 2.3 + 1.1 * (v[n] - 0.5) + (row % 2) * 1.1, 12.2 + row * 3 + 1.2 * (v[n + 70] - 0.5)]; if (Math.hypot(x - PAIR.x, (z - PAIR.z) * 0.55) < 2.5 || (Math.abs(x) < 1.6 && z < PAIR.z)) continue; list.push([x, z, n]); } return list.sort((a, b) => b[1] - a[1]); })();
+const FOLK = (() => { const v = chances(811, 300); const list = []; for (let row = 1; row < 7; row++) for (let i = 0; i < 9; i++) { const n = row * 9 + i; const [x, z] = [-9.2 + i * 2.3 + 1.1 * (v[n] - 0.5) + (row % 2) * 1.1, 12.2 + row * 3 + 1.2 * (v[n + 70] - 0.5)]; if (Math.hypot(x - PAIR.x, (z - PAIR.z) * 0.55) < 2.5 || (Math.abs(x) < 1.6 && z < PAIR.z)) continue; list.push([x, z, n]); } return list.sort((a, b) => b[1] - a[1]); })();
 /** The two boards under them: rows −1 and 0, from z0 to z1 */
 const GAP = { x0: -0.55, x1: 0.55, z0: PAIR.z - 1.75, z1: PAIR.z + 0.55 };
 export const goldenFloor = (ctx, S) => floorEye(ctx, S, { x0: -18.15, x1: 18.15, z0: PAIR.z - 1.75 - 7 * BOARD.long, z1: 46, ...BOARD, light: [0, PAIR.z, 15], tones: ['#3a3350', '#b57f2c', '#f6d586'], fog: '#15204c', seed: 9, gone: () => 0 });
 export const streetShot = (ctx, t, s) => {
   const S = streetStage(t, s);
-  const gold = settle(goesOn(s), goesOn(s) + 0.5, t);
+  // in the dark the bill is gone and the floor is there, then the light comes up on it
+  const gold = t < goesOn(s) ? 0 : 1;
+  const dark = gold ? 1 - settle(goesOn(s), goesOn(s) + 0.5, t) : settle(goesOn(s) - 0.18, goesOn(s), t);
   const fallen = s.w('just') - 0.02;
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, W, H);
   ctx.drawImage(lit('bill night', W, 1500, [[960, 640, 360, 2.6, 0.5]], { stops: [[0, INK], [0.4, '#101d4a'], [0.7, '#33406e'], [1, '#c79a62']], seed: 782 }), 0, S.yh - 660, W, 1500);
   stars(ctx, t, { h: Math.max(40, S.yh), count: 50, seed: 783 });
   if (gold > 0) {
-    ctx.save();
-    ctx.globalAlpha *= gold;
     goldenFloor(ctx, S);
-    ctx.restore();
     if (t > fallen) gap(ctx, S, t, [0, 1].map((side) => { const age = Math.max(0, t - fallen - 0.09 * side); return { deep: 4.9 * age * age, tip: 1.6 * age * age * (side ? 1 : -1.3), roll: 0.5 * age * (side ? 1 : -1) }; }));
   }
-  if (gold < 1) { ctx.save(); ctx.globalAlpha *= 1 - gold; lay(ctx, S, roadArt(), { x: 0, z: ROAD.z, w: ROAD.w, d: ROAD.d, step: 1.5 }); ctx.restore(); }
+  if (gold < 1) lay(ctx, S, roadArt(), { x: 0, z: ROAD.z, w: ROAD.w, d: ROAD.d, step: 1.5 });
   // night, and the light you carry
   const out = lin(s.r('5.80') + 0.12, s.r('5.80') + 0.2, t);
   const z = zNow(t, s);
@@ -73,23 +72,25 @@ export const streetShot = (ctx, t, s) => {
   const [lx, ly] = S.pt(search[0], 0, search[1]);
   const handAt = [x + 0.205 * tall, y - 0.47 * tall];
   if (gold < 1) {
-    nightfall(ctx, lx, ly + 20, mix(720, 1000, out), mix(0.93, 0.95, out) * (1 - gold), INK);
-    if (out > 0) form(ctx, rect(0, 0, W, H), rgba(INK, 0.86 * out * (1 - gold)));
+    nightfall(ctx, lx, ly + 20, mix(720, 1000, out), mix(0.93, 0.95, out), INK);
+    if (out > 0) form(ctx, rect(0, 0, W, H), rgba(INK, 0.86 * out));
     if (beam > 0) { cone(ctx, handAt, [lx, ly], 1.05 * S.k(search[1]), { a: 0.62 * beam, flat: 0.5 }); halo(ctx, lx, ly, 1.5 * S.k(search[1]), P.g0, 0.5 * beam, { flat: 0.42 }); }
   }
-  if (gold > 0) crowdOf(ctx, S, t, { gold, sit: (px, py, size) => {
+  if (gold > 0) crowdOf(ctx, S, t, { sit: (px, py, size) => {
     const shock = settle(s.w('just') - 0.02, s.w('just') + 0.18, t);
     const after = Math.max(0, t - s.w('just'));
     const feet = { amp: 0.3 * shock, ph: 0.42 * t, nod: -0.45 * shock };
     gardenBench(ctx, px, py, 1.8 * size, { den: 1, sitters: streetShot.gone ? null : (c) => couple(c, px, py + (0.04 + 0.05 * Math.sin(20 * after) * Math.exp(-5 * after)) * size, 1.8 * size, { t, l: 0.8, r: 0.7, her: feet, him: { ...feet, ph: 0.42 * t + 0.3 } }) });
     billSheet(ctx, t, s, px, py, size);
   } });
+  if (dark > 0) form(ctx, rect(0, 0, W, H), rgba(INK, dark));
+  const risen = gold * (1 - dark);
   if (y - tall < H + 40 && k < 1700 / 0.9) {
     form(ctx, (c) => c.ellipse(x, y, 0.2 * tall, 0.03 * tall, 0, 0, 7), rgba(INK, 0.5));
     const walking = 1 - lin(s.w("isn't one") - 0.25, s.w("isn't one") - 0.05, t);
-    personF(ctx, x, y, tall, { t, look: WHO.you.look, back: 1, away: 0.85, turn: 0.4 * mix(Math.sin((t - s.a) * 3.1), Math.sin(round), look), ph: z / (STRIDE * 1.8), amp: 0.9 * walking, arms: 'hold', raise: 0.12 * beam, thing: torch, nod: -0.25, l: 0.12 + 0.4 * gold, r: 0.25 + 0.7 * beam + 0.4 * gold, shade: 0.8 });
+    personF(ctx, x, y, tall, { t, look: WHO.you.look, back: 1, away: 0.85, turn: 0.4 * mix(Math.sin((t - s.a) * 3.1), Math.sin(round), look), ph: z / (STRIDE * 1.8), amp: 0.9 * walking, arms: 'hold', raise: 0.12 * beam, thing: torch, nod: -0.25, l: 0.12 + 0.4 * risen, r: 0.25 + 0.7 * beam + 0.4 * risen, shade: 0.8 });
   }
-  if (out > 0 && gold < 1) form(ctx, rect(0, 0, W, H), rgba(INK, 0.6 * out * (1 - gold)));
+  if (out > 0 && risen < 1) form(ctx, rect(0, 0, W, H), rgba(INK, 0.6 * out * (1 - risen)));
   if (gold > 0) nightfall(ctx, S.X(PAIR.x, PAIR.z), S.Y(0.8, PAIR.z), 1350, 0.62 * settle(s.w('catch') + 0.3, s.w('just') + 0.3, t), INK);
 };
 /** The gap in the golden floor: what lies under it, and the two boards that belong there: deep = metres they still are below, tip and roll = how they lean */
@@ -118,10 +119,8 @@ export function gap(ctx, S, t, boards) {
   ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(...quad[3]); ctx.lineTo(...quad[2]); ctx.stroke();
 }
-export function crowdOf(ctx, S, t, { gold = 1, sit }) {
+export function crowdOf(ctx, S, t, { sit }) {
   const seat = () => { const k = S.k(PAIR.z); sit(...S.pt(PAIR.x, 0, PAIR.z), k); };
-  ctx.save();
-  ctx.globalAlpha *= gold;
   let seated = false;
   for (const [x, z, n] of FOLK) {
     if (!seated && z < PAIR.z) { seat(); seated = true; }
@@ -134,7 +133,6 @@ export function crowdOf(ctx, S, t, { gold = 1, sit }) {
     extra(ctx, `g all ${n % 24}`, px, py, (1.7 + 0.12 * (n % 3) / 2) * k, 0.02 * Math.sin(t * 1.5 + n), (c) => personF(c, 0, 0, 1000, { look: who.look, hair: who.hair, turn: ((n * 7) % 9) / 9 - 0.5, arms: n % 3 ? 'down' : 'pocket', l: 0.8, r: 0.6, shade: 0.5 }));
   }
   if (!seated) seat();
-  ctx.restore();
 }
 /** The bill comes down on their laps */
 function billSheet(ctx, t, s, x, y, k) {

@@ -1,7 +1,8 @@
 // Shared tools of station K (S.42 to the end): the colours of a Monday morning, the rubber seal, the box with your mug, dust in the light, outlines for ways.
 import { art, form, H, lin, limb, mix, orb, P, rgba, sh, spline, type, W } from '../../../../bausatz/index.mjs';
+import { hand, handAt, turnTo } from '../../../../bausatz/hands.mjs';
 import { mug, placed } from './signs.mjs';
-import { filmed as filmedBy, inside, longShadow, masked, pool, rect, settle, sleeveArm, track } from './s4_parts.mjs';
+import { elbowOf, filmed as filmedBy, inside, longShadow, masked, pool, rect, settle, sleeveArm, track } from './s4_parts.mjs';
 import { glow, ground, under } from './s7_parts.mjs';
 import { along } from './s3b_parts.mjs';
 import { motes } from './sa_parts.mjs';
@@ -39,11 +40,31 @@ export function outlined(ctx, text, x, y, { size, width = 6, colour = '#fff0d0',
 
 /** The rubber seal of a shower door: a strip with a lip, along points on the screen. thick = px */
 export function seal(ctx, points, thick) {
-  form(ctx, limb(points, [thick, thick, thick]), '#2b7c84', sh(0, Math.min(...points.map(([, y]) => y)) - thick, 0, Math.max(...points.map(([, y]) => y)) + thick, '#0f3444', 0.5));
-  stroke(ctx, points.map(([x, y]) => [x, y - thick * 0.42]), '#d8fff0', thick * 0.34, { smooth: 40 });
-  stroke(ctx, points.map(([x, y]) => [x, y + thick * 0.5]), '#0f3444', thick * 0.22, { smooth: 40 });
+  const line = spline(points, 30);
+  const beside = (much) => line.map(([x, y], i) => { const [[ax, ay], [bx, by]] = [line[Math.max(0, i - 1)], line[Math.min(line.length - 1, i + 1)]]; const long = Math.hypot(bx - ax, by - ay) || 1; return [x - ((by - ay) / long) * much * thick, y + ((bx - ax) / long) * much * thick]; });
+  const lip = beside(2);
+  form(ctx, [...line, ...lip.toReversed()], rgba('#8fe0d4', 0.6)); // the soft lip on its lower side, light comes through
+  stroke(ctx, lip, rgba('#e6fff4', 0.8), thick * 0.2);
+  stroke(ctx, line, '#2b7c84', thick * 2);
+  stroke(ctx, beside(-0.42), '#d8fff0', thick * 0.34);
+  stroke(ctx, beside(0.55), '#0f3444', thick * 0.24);
 }
 
+/**
+ * An arm with bones and a real hand, for people with arms: 'none' who show something from close by. shoulder and palm on the screen, h = height of the body, up, faces = where fingers and palm point, as in turnTo.
+ * bend = −1 | 1, the side the elbow points to · returns where its fingertips are, as handAt() · only: 'behind' | 'before' the held thing, the sleeve belongs to 'behind'
+ */
+export function showArm(ctx, shoulder, palm, h, look, { up, faces, pose, side = 'right', bend = 1, only = null, size = 0.15, t = null, lit = 0.5 }) {
+  const k = h / 1000;
+  const how = { look, pose, side, ...turnTo(up, faces, side), l: 0.5, r: 0.35, top: 0.7, shade: 0.65, t };
+  const places = handAt(...palm, size * h, how);
+  const { wrist } = places;
+  const elbow = elbowOf(shoulder, wrist, h, bend);
+  const [base, edge, dark] = look.coat;
+  if (only !== 'before') form(ctx, limb([shoulder, [mix(shoulder[0], elbow[0], 0.55), mix(shoulder[1], elbow[1], 0.55)], elbow, [mix(elbow[0], wrist[0], 0.62), mix(elbow[1], wrist[1], 0.62)]], [58 * k, 54 * k, 46 * k, 38 * k]), base, sh(elbow[0], shoulder[1] - 40 * k, elbow[0], elbow[1] + 10 * k, edge, lit), sh(elbow[0], elbow[1] + 80 * k, elbow[0], elbow[1] - 10 * k, dark, 0.75));
+  hand(ctx, ...palm, size * h, { ...how, elbow, only });
+  return places;
+}
 const BOX = { w: 420, h: 330 };
 const boxArt = (front) => (c) => {
   c.translate(10, 90);

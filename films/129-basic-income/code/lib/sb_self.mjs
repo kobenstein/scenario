@@ -3,7 +3,7 @@ import { art, form, lin, mix, orb, personF, rgba, sh, type, xo } from '../../../
 import { hand, handAt, POSE } from '../../../../bausatz/hands.mjs';
 import { skewed } from './s3b_parts.mjs';
 import { TONE, WHO } from './signs.mjs';
-import { DAWN_STOPS, filmed, glow, ground, longShadow, motes, placed, rect, settle, stroke, track } from './sb_parts.mjs';
+import { DAWN_STOPS, filmed, glow, ground, inside, longShadow, motes, placed, rect, settle, sleeveArm, stroke, track } from './sb_parts.mjs';
 
 // ── S.61 to S.63 ──
 const EYE = { x: 960, y: 520, rx: 760, ry: 640 };
@@ -38,6 +38,16 @@ const YOU = { x: 960, y: 955, h: 490 };
 const floatAt = (i, t) => [960 + (i - 2) * 236, 270 + 24 * Math.abs(i - 2) + 12 * Math.sin(t * 2 + i * 1.3)];
 // the brochure: three leaves of 390 × 620, its middle at 960/440
 const LEAF = { w: 390, h: 640, x: 960, y: 470 };
+/** Balloon i at time t: out of the light to its place, and flat into the brochure at the end */
+function letterAt(i, t, s) {
+  const u = Math.max(0, t - s.w('answer') - 0.02 - 0.115 * i);
+  const flat = settle(s.r('S.63') + 0.1, s.w('brochure') - 0.05, t);
+  const swell = 1 - Math.exp(-7 * u) * Math.cos(15 * u);
+  const [fx, fy] = floatAt(i, t);
+  const out = xo(lin(0, 0.7, u));
+  const print = [LEAF.x + (i - 2) * 176, LEAF.y - 150];
+  return { at: [mix(mix(960, fx, out), print[0], flat), mix(mix(350, fy, out), print[1], flat)], size: mix(0.94, 0.62, flat) * Math.max(0.02, swell) * (1 + 0.05 * Math.sin(Math.PI * lin(s.w('great') - 0.05, s.w('great') + 0.4, t))) };
+}
 const sunsetArt = () => art('129k brochure', LEAF.w * 3, LEAF.h, (c) => {
   const w = LEAF.w * 3;
   c.drawImage(ground('k brochure sky', w, LEAF.h, [[640, 400, 230, 2.1, 0.95]], { stops: [[0, '#4a2f78'], [0.35, '#a84f7c'], [0.62, '#f08a5c'], [0.86, '#ffcf74'], [1, '#fff4c8']], low: 0.22, grain: 0.16, seed: 1212 }), 0, 0);
@@ -67,8 +77,17 @@ export const selfShot = filmed(track((s) => [
   const h = mix(760, YOU.h, steps);
   longShadow(ctx, 960, y, h, 0.05, 0.42, '#1c1638', 0.45);
   const held = settle(answer - 0.05, answer + 0.35, t);
-  personF(ctx, 960, y, h, { t, ...WHO.you, back: 1, away: 1 - 0.35 * held, turn: 0.3 + 0.1 * Math.sin(t * 1.1), nod: 0.3 * held, ph: steps * 1.5, amp: 0.9 * (steps > 0 && steps < 1 ? 1 : 0), arms: 'hold', raise: 0.9 * held * (1 - 0.6 * settle(brochure + 0.2, brochure + 0.6, t)), l: 1, r: 1, shade: 0.8 });
-  const grip = [960 + 0.2 * h * mix(0.8, 1.15, held), y - h * mix(0.6, 0.88, held)];
+  const stride = steps > 0 && steps < 1 ? 1 : 0;
+  const k = h / 1000;
+  const lifts = held * (1 - settle(brochure + 0.15, brochure + 0.6, t)); // the right hand goes up for the strings and comes down again
+  const pull = 14 * Math.sin(t * 2.3) * lifts;
+  const swing = 26 * Math.sin(steps * 3 * Math.PI) * stride;
+  const grip = [960 + mix(150 + swing, 236, lifts) * k, y + mix(-436, -930, lifts) * k + pull * k];
+  const strings = lifts > 0.05 && t > answer;
+  if (strings) [...WORD].forEach((ch, i) => { const u = t - answer - 0.02 - 0.115 * i; if (u <= 0) return; const { at, size } = letterAt(i, t, s); ctx.save(); ctx.globalAlpha *= lifts * Math.min(1, u * 5); stroke(ctx, [[at[0], at[1] + 130 * size], [mix(at[0], grip[0], 0.55) + 14 * Math.sin(t * 2 + i), mix(at[1] + 130, grip[1], 0.45)], grip], '#fff0cc', 3, { smooth: 26 }); ctx.restore(); });
+  sleeveArm(ctx, [[960 - 84 * k, y - 756 * k], [960 - 138 * k, y - 600 * k], [960 - (150 - swing) * k, y - 436 * k]], h, WHO.you.look, { lit: 0.8 });
+  sleeveArm(ctx, [[960 + 88 * k, y - 750 * k], [960 + mix(142, 236, lifts) * k, y + mix(-600, -744, lifts) * k], grip], h, WHO.you.look, { lit: 0.9 });
+  personF(ctx, 960, y, h, { t, ...WHO.you, back: 1, away: 1, turn: 0.3 + 0.1 * Math.sin(t * 1.1), nod: 0.3 * held, ph: steps * 1.5, amp: 0.9 * stride, arms: 'none', l: 1, r: 1, shade: 0.8 });
   // the brochure slips behind the letters and catches them
   const opens = xo(lin(brochure + 0.05, brochure + 0.5, t));
   const flat = settle(brochure + 0.1, s.w('brochure') - 0.05, t); // the air goes out of the letters
@@ -105,15 +124,8 @@ export const selfShot = filmed(track((s) => [
   // the letters: they swell out of the light and pull at your hand
   if (shut < 0.5) [...WORD].forEach((ch, i) => {
     const from = answer + 0.02 + 0.115 * i;
-    const u = Math.max(0, t - from);
     if (t <= from) return;
-    const swell = 1 - Math.exp(-7 * u) * Math.cos(15 * u);
-    const [fx, fy] = floatAt(i, t);
-    const out = xo(lin(0, 0.7, u));
-    const print = [LEAF.x + (i - 2) * 176, LEAF.y - 150];
-    const at = [mix(mix(960, fx, out), print[0], flat), mix(mix(560, fy, out), print[1], flat)];
-    const size = mix(0.94, 0.62, flat) * Math.max(0.02, swell) * (1 + 0.05 * Math.sin(Math.PI * lin(s.w('great') - 0.05, s.w('great') + 0.4, t)));
-    if (flat < 0.9) { ctx.save(); ctx.globalAlpha *= 1 - flat; stroke(ctx, [[at[0], at[1] + 130 * size], [mix(at[0], grip[0], 0.5) + 14 * Math.sin(t * 2 + i), mix(at[1] + 130, grip[1], 0.6)], grip], '#fff0cc', 3, { smooth: 26 }); ctx.restore(); }
+    const { at, size } = letterAt(i, t, s);
     placed(ctx, ...at, 1, (1 - flat) * (0.07 * Math.sin(t * 1.7 + i) + 0.04 * (i - 2)), (c) => {
       if (flat < 1) { c.save(); c.globalAlpha *= 1 - settle(0.75, 1, flat); c.scale(size, size * mix(1, 0.96, flat)); c.drawImage(balloonArt(ch), -170, -190, 340, 380); c.restore(); }
       if (flat > 0.7) type(c, ch, 0, 74, { size: 250, align: 'center', color: '#fff6dc', a: lin(0.7, 1, flat) * (1 - lin(0.02, 0.3, shut)) });
@@ -144,6 +156,7 @@ const leafArt = (c, { w, h } = DOOR, word = 1) => {
   for (const [y, hh] of [[50, 232], [322, 210], [574, 256]]) form(c, rect(50, y, w - 100, hh), '#4a2a2a', sh(w, y + hh, w - 150, y + hh - 100, '#e0a060', 0.4), sh(40, y - 6, 110, y + 60, '#1c1018', 0.6));
 };
 const leafPicture = () => art('129k second door', DOOR.w, DOOR.h, (c) => leafArt(c), 1.3);
+const wordLeaf = (lit) => art(`129k second door word ${lit}`, DOOR.w, DOOR.h, (c) => { leafArt(c); word(c, lit); }, 1.3);
 const HANDLE = { x: DOOR.w - 48, y: 545 };
 /** How far it stands open, in radians: it gives way, wants to fall shut, gives way again */
 const crack = (t, s) => { const u = settle(s.w('still') - 0.15, s.w('working') + 0.25, t); return u * (0.4 + 0.045 * Math.sin((t - s.w('still')) * 3.1)) + 0.12 * settle(s.b - 0.55, s.b + 0.1, t); };
@@ -161,14 +174,15 @@ export const reallyShot = filmed(track((s) => [
   form(ctx, rect(x, y, w, h), '#ffe9b0', sh(x, 0, x + w * 0.7, 0, '#f0a84c', 0.6));
   const at = (px, py) => [px, VANISH + (py - VANISH) * back];
   const quad = [[x, y], at(free, y), at(free, y + h), [x, y + h]];
-  skewed(ctx, quad[0], quad[1], [x, y + h], w, h, (c) => {
-    // the far edge is shorter: the leaf is drawn in upright strips
-    const n = a > 0.01 ? 40 : 1;
-    for (let i = 0; i < n; i++) { const [u0, u1] = [i / n, (i + 1) / n]; const grow = mix(1, back, u0); const mid = VANISH - y; const top = -((quad[1][1] - y) * u0); // undo the slope of skewed
-      c.drawImage(leafPicture(), u0 * w * 1.3, 0, (u1 - u0) * w * 1.3 + 1, h * 1.3, u0 * w, top + mid * (1 - grow), (u1 - u0) * w + 1.2, h * grow); }
-    const lit = settle(s.w('really') - 0.1, s.w('really') + 0.2, t);
-    word(c, reallyShot.gone ? 0 : lit * (0.92 + 0.08 * Math.sin(t * 5)));
-    form(c, rect(0, 0, w, h), rgba('#17111f', 0.3 * Math.min(1, a)));
+  // upright strips, cut out along the real edge of the leaf, so that it is a clean line
+  const lit = settle(s.w('really') - 0.1, s.w('really') + 0.2, t);
+  inside(ctx, quad, (c) => {
+    const n = a > 0.01 ? 48 : 1;
+    const strips = (picture) => { for (let i = 0; i < n; i++) { const [u0, u1] = [i / n, (i + 1) / n]; const grow = mix(1, back, (u0 + u1) / 2); c.drawImage(picture, u0 * w * 1.3, 0, w * 1.3 / n, h * 1.3, mix(x, free, u0), VANISH + (y - VANISH) * grow - 2, (free - x) / n + 0.8, h * grow + 4); } };
+    strips(wordLeaf(0));
+    const shine = reallyShot.gone ? 0 : lit * (0.92 + 0.08 * Math.sin(t * 5));
+    if (shine > 0) { c.save(); c.globalAlpha *= shine; strips(wordLeaf(1)); c.restore(); }
+    form(c, quad, rgba('#17111f', 0.3 * Math.min(1, a)));
   });
   if (on > 0) {
     form(ctx, [at(free - 5 * on, y), at(free + 4 * on, y), at(free + 4 * on, y + h), at(free - 5 * on, y + h)], '#fff4d0');

@@ -123,7 +123,7 @@ const inHall = filmed(garageCam, (ctx, t, s) => {
       const big = who === MOTHER;
       longShadow(ctx, x + dx, y + dy, h, -1.1, 0.14, '#141a44', 0.4);
       const hop = big ? 6 * Math.abs(Math.sin(t * 11)) * swear : 0;
-      if (turned <= 0) personF(ctx, x + dx, y + dy - hop, h, { t, ...who, turn, nod, lean: big ? 6 * swear * Math.sin(t * 15) : 0, arms: big && pays > 0 ? 'hold' : 'down', raise: 0.55 * pays, thing: big && pays > 0 ? (c) => envelope(c, 34, 0, 150, { glow: 0.5 }) : null, l: 0.4, r: 1, shade: 0.55 });
+      if (turned <= 0) personF(ctx, x + dx, y + dy - hop, h, { t, ...who, turn, nod, lean: big ? 6 * swear * Math.sin(t * 15) : 0, arms: big && pays > 0 ? 'hold' : 'down', hold: pays, raise: 0.55 * pays, thing: big && pays > 0 ? (c) => envelope(c, 34, 0, 150 * Math.max(0.02, lin(0, 0.6, pays)), { glow: 0.5 }) : null, l: 0.4, r: 1, shade: 0.55 });
       else if (turned < 1) personT(ctx, x + dx, y + dy, h, { t, ...who, side: 1, u: 1 - turned, l: 0.4, r: 1 });
       else personS(ctx, x + dx, y + dy, h, { t, ...who, ph: way / (STRIDE * h), amp: lin(0, 60, way), l: 0.4, r: 1 });
     }
@@ -140,7 +140,8 @@ export function garageShot(ctx, t, s) {
   const here = [960 + (CAR.x - at[0]) * z, 540 + (wheels - at[1]) * z, CAR.size * z];
   const go = settle(s.r('3.50') - 0.08, s.r('3.51') - 0.12, t);
   const [x, y, size] = nextCar(t, s).map((value, i) => mix(here[i], value, go));
-  const honk = t > s.w('you') - 0.05 ? Math.exp(-6 * (t - s.w('you') + 0.05)) * Math.abs(Math.sin(20 * (t - s.w('you') + 0.05))) : 0;
+  const beep = s.w('for you') - 0.1;
+  const honk = t > beep ? Math.exp(-6 * (t - beep)) * Math.abs(Math.sin(20 * (t - beep))) : 0;
   const k = size / 2.95;
   form(ctx, [[x - 300 * k, y - 2], [x + 330 * k, y - 2], [x + 480 * k, y + 32 * k], [x - 190 * k, y + 32 * k]], rgba('#1e1c56', 0.6 * down));
   if (down > 0.9) halo(ctx, x + 330 * k, y - 96 * k, 190 * k, P.g0, 0.45 * lin(0.9, 1, down) * (1 - go) + 0.5 * honk);
@@ -150,7 +151,7 @@ export function garageShot(ctx, t, s) {
   ctx.drawImage(carArt(0), -350, -330, 700, 360);
   ctx.restore();
   if (honk > 0.02) { // three short lines in front of the hood
-    const a = Math.min(1, 2.4 * Math.exp(-4 * (t - s.w('you') + 0.05)));
+    const a = Math.min(1, 2.4 * Math.exp(-4 * (t - beep))) * lin(beep, beep + 0.12, t);
     ctx.save(); ctx.globalAlpha *= a;
     for (const r of [-0.45, 0, 0.45]) line(ctx, [[x + 345 * k, y - 120 * k + 90 * r * k], [x + 430 * k, y - 120 * k + 210 * r * k]], '#fff3cf', 9 * k);
     ctx.restore();

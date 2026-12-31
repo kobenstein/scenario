@@ -1,5 +1,5 @@
 // Your best year, and the letter: the company photo between the panes (5.17), the competitor across the street and the row of doors (5.18), the letter (5.19 to 5.21).
-import { art, blob, form, halo, lin, mix, mixHex, orb, P, personF, personS, personT, rgba, ring, sh, STRIDE, trace, type, words, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, form, halo, lin, mix, mixHex, orb, P, personF, personS, personT, rgba, ring, s2, sh, STRIDE, trace, type, words, xo } from '../../../../bausatz/index.mjs';
 import { chances, crowd, machine, placed, showerDoor, SHOWER, stamp, WHO } from './signs.mjs';
 import { extra } from './s3b_parts.mjs';
 import { filmed, inside, longShadow, rect, settle, sleeveArm, track } from './s4_parts.mjs';
@@ -16,7 +16,7 @@ const streetSky = () => night('street sky', 8200, 5600, [[1500, 3500, 1500, 1.8,
 /** The town of factories behind the two, with their chimneys, and a low moon */
 const works = () => art('129f works', 8200, 2920, (c) => { // origin −1700 / −1900
   const v = chances(521, 80);
-  halo(c, 4720, 900, 1500, '#7fd6c4', 0.35);
+  halo(c, 4720, 900, 890, '#7fd6c4', 0.4); // stays inside the plate, or its edge shows in the sky
   form(c, (q) => q.arc(4720, 900, 330, 0, 7), '#bfe6d2', sh(4300, 500, 4800, 1000, '#fffbe2', 0.8), sh(5150, 1300, 4760, 900, '#3f8d8a', 0.8));
   for (const [row, base] of [[0, '#123250'], [1, '#0d2440']].map(([r, col]) => [r, col])) for (let i = 0; i < 17; i++) {
     const n = row * 17 + i;
@@ -42,7 +42,7 @@ const drawFacade = (ctx, key, place, gate, sign) => ctx.drawImage(facade(key, pl
 const PEOPLE = [[-300, 0], [-205, 1], [-105, 0], [105, 0], [205, 1], [300, 0], [-155, 2], [155, 2]].map(([x, row], i) => ({ x: 960 + x, row, i })); // your people from before. row 2 = on the bench behind
 const YEAR = [230, 290, 370, 480, 620, 800].reduce((list, w) => { const x = list.length ? list.at(-1).x + list.at(-1).w / 2 + w / 2 + 34 : HALL.x0 + 160 + w / 2; return [...list, { x, w, h: w * (SHOWER.h / SHOWER.w) }]; }, []);
 const LAST = YEAR.at(-1);
-const grownAt = (i, t, s) => { const from = s.w('it turned') + 0.02 + 0.21 * i; return lin(from, from + 0.34, t); };
+const grownAt = (i, t, s) => { const from = s.w('it turned') + 0.02 + 0.11 * i; return lin(from, from + 0.34, t); };
 const camera = (ctx) => { // the photographer's camera on its tripod, from behind. origin on the floor
   for (const x of [-130, 20, 150]) form(ctx, [[-14, -420], [14, -420], [x + 9, 40], [x - 9, 40]], '#0a1a30', sh(x + 30, 0, x - 10, 0, '#3f8d8a', 0.45));
   form(ctx, (q) => q.roundRect(-96, -590, 192, 170, 16), '#0d2038', sh(110, -600, -10, -500, '#5fb6ac', 0.7));
@@ -56,8 +56,8 @@ export const yearShot = filmed(track((s) => [[s.a - 0.7, 960, 540, 1], [s.a + 0.
   if (out) {
     ctx.drawImage(streetSky(), -1700, -4000, 8200, 5600);
     ctx.drawImage(works(), -1700, -1900, 8200, 2920);
-    form(ctx, rect(-1700, GROUND - 2, 8200, 1200), '#0b1a30', sh(960, GROUND - 20, 960, GROUND + 420, '#2b7c84', 0.5), sh(0, GROUND + 1200, 0, GROUND + 500, SEA.ink, 0.9));
   }
+  form(ctx, rect(-1700, GROUND - 2, 8200, 1200), '#0b1a30', sh(960, GROUND - 20, 960, GROUND + 420, '#2b7c84', 0.5), sh(0, GROUND + 1200, 0, GROUND + 500, SEA.ink, 0.9)); // the street lies in front of the gate from the start
   // inside your hall
   ctx.drawImage(photoHall(), GATE[0], GATE[1]);
   const v = chances(519, 40);
@@ -112,11 +112,11 @@ export const yearShot = filmed(track((s) => [[s.a - 0.7, 960, 540, 1], [s.a + 0.
   YEAR.forEach(({ x, w, h }, i) => {
     const up = grownAt(i, t, s);
     if (up <= 0) return;
-    const high = xo(up) + 0.03 * ring(t - s.w('it turned') - 0.02 - 0.21 * i - 0.25, 3, 6);
+    const high = xo(up) + 0.03 * ring(t - s.w('it turned') - 0.02 - 0.11 * i - 0.25, 3, 6);
     halo(ctx, x, HALL.top - h * 0.45, h * 0.95, P.amber, (0.18 + 0.07 * i) * up);
     inside(ctx, rect(x - w, HALL.top - 40 - h * 1.3, 2 * w, h * 1.3 + 12), (c) => showerDoor(c, x, HALL.top - 30 - h / 2 + h * (1 - high), w, { den: 1.5 }));
   });
-  if (grownAt(5, t, s) > 0) placed(ctx, LAST.x, HALL.top - 30 - LAST.h / 2, 1, 0, (c) => [['BEST', 'the best', 0.12], ['YEAR', 'best year', 0.4], ['EVER', 'ever had', 0]].forEach(([w, at, late], i) => words(c, t, [{ w, t: s.w(at) + late }], -14, -250 + i * 290, { size: 290, align: 'center', color: P.cream })));
+  if (grownAt(5, t, s) > 0) placed(ctx, LAST.x, HALL.top - 30 - LAST.h / 2, 1, 0, (c) => [['BEST', 'the best', 0.32], ['YEAR', 'best year', 0.45], ['EVER', 'ever had', 0]].forEach(([w, at, late], i) => words(c, t, [{ w, t: s.w(at) + late }], -40, -250 + i * 290, { size: 258, align: 'center', color: P.cream })));
 }, (t, s) => [960, 470, 1350, 0.35]);
 const yearDoor = yearShot.on(rect(LAST.x - LAST.w / 2, HALL.top - 30 - LAST.h, LAST.w, LAST.h));
 
@@ -137,6 +137,8 @@ const letterPage = (c) => { // 640 × 860
 const pieceArt = (c) => inside(c, CUT, (q) => letterPage(q));
 const letterHall = () => night('letter hall', 2700, 1500, [[1500, 420, 640, 1.2, 0.62], [900, 1190, 420, 3, 0.25]], { seed: 519 });
 const YOU = { x: 610, y: 948, h: 600 };
+/** The folds where the paper gives way under his fist: [1 = lies in the light, corners from the fist on …] */
+const CREASES = [[0, [0, 0], [96, -64], [150, -20], [60, 8]], [1, [0, 0], [40, -130], [104, -176], [96, -64]], [1, [96, -64], [104, -176], [236, -150], [150, -20]], [0, [0, 0], [60, 8], [128, 66], [54, 120]], [1, [60, 8], [150, -20], [262, 38], [128, 66]], [0, [128, 66], [262, 38], [330, 120], [170, 164]], [1, [54, 120], [128, 66], [170, 164], [84, 236]]];
 const crushAt = (t, s) => lin(s.w('furious') - 0.12, s.w('furious') + 0.32, t);
 export const rosette = (c, size, text = true) => placed(c, 0, 0, size / 100, 0, (q) => { // origin in its middle, 100 = its width
   for (const side of [-1, 1]) form(q, [[side * 4, 24], [side * 30, 30], [side * 44, 108], [side * 26, 96], [side * 16, 114]], P.g4, sh(side * 4 - 20, 20, side * 40, 90, P.g2, 0.8));
@@ -152,8 +154,8 @@ const ticket = (c) => { // 300 × 170, origin in the middle
   smallPrint(c, -120, 34, 240, 3, { step: 15, thick: 5 });
 };
 const slapAt = (t, s) => lin(s.w('punished') - 0.22, s.w('punished') + 0.02, t) ** 2;
-const TICKET = { x: 30, y: -646, w: 0.86, rot: -0.13 }; // on his coat, in units of the body
-export const letterShot = filmed(track((s) => [[s.a - 0.7, 1130, 500, 1.0], [s.w('wants a') - 0.1, 1080, 520, 1.03, (u) => u], [s.w('of that') + 0.1, 1010, 540, 1.06], [s.w('furious') + 0.35, 840, 560, 1.34], [s.w('being') + 0.1, YOU.x + 26, 575, 2.35], [s.b + 0.7, YOU.x + 26, 585, 2.62, (u) => u]]), (ctx, t, s) => {
+const TICKET = { x: -6, y: -530, w: 0.86, rot: -0.13 }; // on his coat, in units of the body
+export const letterShot = filmed(track((s) => [[s.a - 0.7, 1130, 500, 1.0], [s.w('wants a') - 0.1, 1080, 520, 1.03, (u) => u], [s.w('of that') + 0.1, 1030, 530, 1.04], [s.w('furious') + 0.35, 910, 512, 1.13], [s.w('being') + 0.1, YOU.x + 96, 606, 1.74], [s.b + 0.7, YOU.x + 60, 598, 1.88, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(letterHall(), -300, -160);
   const v = chances(520, 40);
   for (let i = 0; i < 9; i++) showerDoor(ctx, -120 + i * 290, 560, 230, { squash: 0.2 + 0.6 * v[i], den: 0.5 });
@@ -162,18 +164,20 @@ export const letterShot = filmed(track((s) => [[s.a - 0.7, 1130, 500, 1.0], [s.w
   const crush = crushAt(t, s);
   const shake = crush * 0.012 * Math.sin(t * 27) * (1 - lin(s.w('furious') + 0.4, s.w('furious') + 1, t));
   // its shadow falls towards us
-  form(ctx, [[LETTER.x - 300, 936], [LETTER.x + 320, 930], [LETTER.x + 180, 1180], [LETTER.x - 560, 1180]], rgba('#040a18', 0.45));
+  form(ctx, [[LETTER.x - 300, 936], [LETTER.x + 320, 930], [LETTER.x + 180, 1180], [LETTER.x - 560, 1180]], rgba('#040a18', 0.45 * (1 - lin(s.w('think') - 0.3, s.w('being'), t))));
   halo(ctx, LETTER.x + 40, 430, 860, '#a9e4d2', 0.32);
-  placed(ctx, LETTER.x, LETTER.y, 1, LETTER.rot + shake, (c) => {
+  const drop = lin(s.w('think') - 0.3, s.w('being') + 0.2, t) ** 2; // he lets go of it, it falls out of the picture
+  if (drop < 1) placed(ctx, LETTER.x + 160 * drop, LETTER.y + 1000 * drop, 1, LETTER.rot + shake + 0.3 * drop, (c) => {
     c.translate(-LETTER.w / 2, -LETTER.h / 2);
     const hold = 508; // here he grips it
     const edge = [[0, 0], [640, 0], [640, 860], [0, 860], [0, hold + 150], [34 * crush, hold + 70], [70 * crush, hold], [30 * crush, hold - 60], [0, hold - 130]];
     inside(c, (q) => { trace(q, edge); if (cut > 0) trace(q, CUT.toReversed()); }, (q) => {
       stamp(q, 'owner letter', 640, 860, letterPage, 0, 0, 1, 1.5);
-      if (crush > 0) for (let i = 0; i < 9; i++) { const a = -1.15 + i * 0.29; const far = (190 + 130 * Math.abs(Math.sin(i * 2.1))) * crush; form(q, [[60, hold], [60 + far * Math.cos(a), hold + far * Math.sin(a)], [60 + far * 0.8 * Math.cos(a + 0.13), hold + far * 0.8 * Math.sin(a + 0.13)]], rgba(i % 2 ? '#8d7f96' : '#fffdf2', 0.6)); }
+      if (crush > 0) for (const [i, [tone, ...facet]] of CREASES.entries()) { const out = s2(lin(0.03 * i, 0.4 + 0.03 * i, crush)); if (out > 0) form(q, facet.map(([px, py]) => [70 + px * out, hold + py * out]), rgba(tone ? '#fffdf2' : '#7d6f8c', tone ? 0.55 : 0.3)); }
     });
     { c.save(); Object.assign(c, { strokeStyle: PRINT, lineWidth: 4, lineCap: 'butt' }); c.setLineDash([14, 10]); c.lineDashOffset = 0; c.globalAlpha *= lin(s.w('wants a') - 0.1, s.w('wants a') + 0.2, t) * (1 - 0.65 * cut); c.beginPath(); trace(c, CUT); c.stroke(); c.restore(); }
-    if (cut > 0) placed(c, 465 + 330 * cut, 500 - 90 * cut, 1 + 0.12 * cut, 0.16 * cut + 0.02 * Math.sin(t * 1.4), (q) => { // the piece goes away
+    const taken = lin(s.w('furious') - 0.55, s.w('furious') + 0.25, t) ** 2; // then it is gone for good
+    if (cut > 0 && taken < 1) placed(c, 465 + 330 * cut + 1000 * taken, 500 - 90 * cut - 260 * taken, 1 + 0.12 * cut, 0.16 * cut + 0.02 * Math.sin(t * 1.4), (q) => { // the piece goes away
       q.translate(-465, -500);
       form(q, CUT.map(([x, y]) => [x + 16 * cut, y + 20 * cut]), rgba('#040a18', 0.4 * cut));
       stamp(q, 'owner letter piece', 640, 860, pieceArt, 0, 0, 1, 1.5);
@@ -191,8 +195,8 @@ export const letterShot = filmed(track((s) => [[s.a - 0.7, 1130, 500, 1.0], [s.w
   const reach = [x + 262 * grip * 0.98 + 60 * (1 - grip) + 34 * crush, y - 0.62 * h + 60 * (1 - grip)];
   if (turn <= 0) personS(ctx, x + bristle, y, h, { t, arms: grip > 0.02 ? 'none' : 'down', nod: 0.45 - 0.5 * crush, lean: 0.12 - 0.2 * crush, l: 0.35, r: 1, front: 1, shade: 0.7 });
   else personT(ctx, x, y, h, { t, side: 1, u: turn, nod: -0.15 * turn - 0.4 * slapAt(t, s) * turn, l: 0.4, r: 1 });
-  const chest = [x + mix(70, 58, turn) * k, y - 640 * k];
-  placed(ctx, ...chest, 1, 0.05 * Math.sin(t * 2), (c) => { c.scale(mix(0.4, 1, turn), 1); rosette(c, 176 * k, turn > 0.5); });
+  const chest = [x + mix(70, 46, turn) * k, y - 676 * k];
+  placed(ctx, ...chest, 1, 0.05 * Math.sin(t * 2), (c) => { c.scale(mix(0.4, 1, turn), 1); rosette(c, 236 * k, turn > 0.5); });
   if (grip > 0.02 && turn <= 0) sleeveArm(ctx, [[x + 12 * k, y - 765 * k], [mix(x + 40 * k, mix(x, reach[0], 0.48), grip), mix(y - 560 * k, reach[1] + 60 * k, grip)], reach], h, WHO.you.look, { lit: 0.45 });
   const slap = slapAt(t, s);
   if (slap > 0) placed(ctx, x + TICKET.x * k + 320 * (1 - slap), y + TICKET.y * k - 200 * (1 - slap), TICKET.w * k * mix(2.1, 1, slap) * (1 + 0.05 * ring(t - s.w('punished') - 0.02, 5, 9)), TICKET.rot - 0.7 * (1 - slap), ticket);
@@ -205,9 +209,9 @@ export const doorToLetter = becomes({
   from: yearDoor, to: letterOutline, lead: 0.5, dur: 1.15,
   paint(ctx, { x, y, w, h }, share) {
     placed(ctx, x, y, 1, LETTER.rot * share, (c) => {
-      if (share < 0.72) { c.save(); c.scale(w / SHOWER.w, h / SHOWER.h); showerDoor(c, 0, 0, SHOWER.w, { den: 1.5 }); c.restore(); }
+      if (share < 0.72) { form(c, rect(-w / 2, -h / 2, w, h), rgba('#0b1d36', 1 - s2(lin(0.55, 0.72, share)))); c.save(); c.scale(w / SHOWER.w, h / SHOWER.h); showerDoor(c, 0, 0, SHOWER.w, { den: 1.5 }); c.restore(); }
       const last = 1 - lin(0.04, 0.4, share); // what stood on the door goes, it does not vanish
-      if (last > 0) { c.save(); c.scale(w / 800, w / 800); ['BEST', 'YEAR', 'EVER'].forEach((word, i) => type(c, word, -14, -250 + i * 290, { size: 290, align: 'center', color: P.cream, a: last })); c.restore(); }
+      if (last > 0) { c.save(); c.scale(w / 800, w / 800); ['BEST', 'YEAR', 'EVER'].forEach((word, i) => type(c, word, -40, -250 + i * 290, { size: 258, align: 'center', color: P.cream, a: last })); c.restore(); }
       c.save();
       c.globalAlpha *= settle(0.15, 0.7, share);
       c.scale(w / 640, h / 860);

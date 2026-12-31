@@ -1,5 +1,5 @@
 // The odds: three boards with a hundred paper rolls each (7.01 to 7.04), and the paid bill that the three turn their backs on (7.05 to 7.07).
-import { art, form, halo, H, lin, mix, orb, P, personF, personS, q4, rgba, ring, sh, spoken, type, W, words, xo } from '../../../../bausatz/index.mjs';
+import { art, form, halo, H, lin, mix, orb, P, personF, personS, q4, rgba, ring, s2, sh, spoken, type, W, words, xo } from '../../../../bausatz/index.mjs';
 import { chances, clipboard, clipPoint, placed, stamp, TONE, WHO } from './signs.mjs';
 import { filmed, longShadow, rect, track } from './s4_parts.mjs';
 import { tick } from './s3b_parts.mjs';
@@ -12,7 +12,7 @@ const BOARD = { x: 470, y: 96, w: 780, step: 70, r: 25 };
 const wallArt = () => ground('raffle wall', 5600, 1300, [[900, 560, 620, 1.3, 0.42], [2540, 560, 620, 1.3, 0.42], [4180, 560, 620, 1.3, 0.42]], { seed: 701, den: 0.75 });
 const panels = () => art('129i raffle panels', 5600, 1300, (c) => {
   for (let i = 0; i < 26; i++) { const x = i * 220; form(c, rect(x, 0, 5, 1060), rgba(DUSK.ink, 0.4)); form(c, rect(x + 5, 0, 3, 1060), rgba(DUSK.mint, 0.12)); }
-  form(c, rect(0, 800, 5600, 16), '#2f6a56', sh(0, 796, 0, 818, DUSK.mint, 0.5));
+  form(c, rect(0, 858, 5600, 16), '#2f6a56', sh(0, 854, 0, 876, DUSK.mint, 0.5));
   form(c, rect(0, 1112, 5600, 200), '#1a1c38', sh(0, 1100, 0, 1230, '#7d6a52', 0.75));
   form(c, rect(0, 1082, 5600, 32), '#143a34', sh(0, 1078, 0, 1110, DUSK.mint, 0.45));
 }, 0.75);
@@ -85,12 +85,11 @@ export const oddsShot = filmed(track((s) => [
 }, (t, s) => [1010, 470, 1500, mix(0.42, 0.62, lin(s.r('7.04') - 0.2, s.b, t))]);
 /** The third board on the screen */
 export const boardOutline = oddsShot.on(rect(2 * UNIT + BOARD.x, BOARD.y, BOARD.w, BOARD.w));
-export const drawBoard = (ctx, x, y, w) => stamp(ctx, 'raffle board', BOARD.w + 20, BOARD.w + 26, boardArt, x - w / 2, y - w / 2, w / BOARD.w, 1.5);
 
 // ── 7.05 to 7.07 · paid for, and nobody believes it ──
 const CLIP_AT = { x: 610, y: 610, w: 800, rot: -0.075 };
 const hallArt = () => ground('hall of the bill', 2300, 1300, [[1500, 500, 760, 1.2, 0.36], [700, 700, 620, 1, 0.26]], { seed: 705 });
-const PLACES = [['claude', 1262, 950, 560], ['astra', 1500, 990, 590], ['gemini', 1745, 940, 550]];
+const PLACES = [['claude', 1218, 948, 545], ['astra', 1404, 992, 580], ['gemini', 1592, 940, 540]];
 const HAND = (c, u) => { // PAID FOR, written across the sheet
   c.save();
   c.beginPath();
@@ -100,7 +99,7 @@ const HAND = (c, u) => { // PAID FOR, written across the sheet
   form(c, [[8, 34], [640, 22], [640, 30], [8, 44]], TONE.pen);
   c.restore();
 };
-export const paidShot = filmed(track((s) => [[s.a - 0.7, 760, 600, 1.2], [s.w('pay for') + 0.1, 860, 570, 1.08], [s.w('not one') - 0.1, 930, 560, 1.03, (u) => u], [s.w('What do they'), 990, 552, 0.99], [s.b + 0.7, 1060, 590, 1.12, (u) => u]]), (ctx, t, s) => {
+export const paidShot = filmed(track((s) => [[s.a - 0.7, 850, 590, 1.13], [s.w('pay for') + 0.1, 880, 570, 1.08], [s.w('not one') - 0.1, 930, 560, 1.03, (u) => u], [s.w('What do they'), 990, 552, 0.99], [s.b + 0.7, 1060, 590, 1.12, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(hallArt(), -200, -110, 2300, 1300);
   form(ctx, rect(-200, 905, 2300, 320), '#122b33', sh(900, 895, 900, 1080, '#5f8f6c', 0.6));
   const starts = [s.w('not one'), s.w('of them'), s.w('believes')];
@@ -115,13 +114,13 @@ export const paidShot = filmed(track((s) => [[s.a - 0.7, 760, 600, 1.2], [s.w('p
   // the three light it with their heads until they turn away
   PLACES.forEach(([who, x, y, h], i) => {
     const step = lin(starts[i] + 0.3, starts[2] + 2.1, t);
-    const [px, py, ph] = [x + 90 * step, y - 44 * step, h * (1 - 0.24 * step)];
+    const [px, py, ph] = [x + (50 + 42 * i) * step, y - 44 * step, h * (1 - 0.24 * step)];
     halo(ctx, px - 130, py - h * 0.72, 420, who === 'claude' ? '#e08a5c' : who === 'astra' ? '#cfe0ff' : '#6fa4ff', 0.34 * (1 - away[i]));
     longShadow(ctx, px, py + 4, h * 0.8, 0.55, 0.14, DUSK.ink, 0.5);
-    const pose = { t: t + i * 2, away: away[i], turn: -0.55, arms: away[i] > 0.5 ? 'pocket' : 'down', ph: step * 2.2, amp: 0.8 * Math.min(1, 6 * step, 6 * (1 - step)), on: 1 - 0.8 * lin(0.5, 1, away[i]), glow: 0, l: 1 - 0.7 * away[i], r: 0.3 };
+    const pose = { t: t + i * 2, away: away[i] > 0.5 ? 1 : 0, turn: -0.55 * (1 - away[i]), arms: away[i] > 0.5 ? 'pocket' : 'down', ph: step * 2.2, amp: 0.8 * Math.min(1, 6 * step, 6 * (1 - step)), on: 1 - 0.8 * lin(0.5, 1, away[i]), glow: 0, l: 1 - 0.7 * away[i], r: 0.3 };
     ctx.save();
     ctx.translate(px, py);
-    ctx.scale(ph / h, ph / h);
+    ctx.scale((ph / h) * (1 - 0.42 * Math.sin(Math.PI * away[i])), (ph / h) * (1 - 0.03 * Math.sin(Math.PI * away[i]))); // a turn on the heel
     held(ctx, `turns ${who}`, t, h, (c) => ai(c, who, 0, 0, h, pose), 15);
     ctx.restore();
   });
@@ -142,14 +141,19 @@ export const paidShot = filmed(track((s) => [[s.a - 0.7, 760, 600, 1.2], [s.w('p
 }, (t, s) => { const gone = lin(s.w('not one') + 0.2, s.w('believes') + 0.5, t); return [mix(960, 1010, gone), mix(500, 620, gone), mix(1450, 900, q4(lin(s.w('believes'), s.w('What do they') + 0.3, t))), mix(0.42, 0.86, gone)]; });
 /** The clipboard on the screen */
 export const clipOutline = paidShot.on([[10, 40], [990, 40], [990, 1290], [10, 1290]].map(([x, y]) => clipPoint(CLIP_AT, x, y)));
-/** What the board is on its way to the bill */
+/** What the board is on its way to the bill: the sheet is pulled down over it like a blind */
 export const boardToBill = (ctx, { x, y, w }, share, t) => {
-  if (share < 0.62) {
-    drawBoard(ctx, x, y, w * 1.02);
-    const k = (w * 1.02) / BOARD.w;
-    for (const i of ODDS[2].won) stamp(ctx, 'raffle roll won', 80, 80, rollArt(true), x - w * 0.51 + (75 + (i % 10) * BOARD.step - 52) * k, y - w * 0.51 + (75 + Math.floor(i / 10) * BOARD.step - 52) * k, 1.3 * k, 3);
-  }
-  const a = lin(0.3, 0.62, share);
-  if (a > 0) { ctx.save(); ctx.globalAlpha *= a; clipboard(ctx, x, y, w * 1.02, { rot: CLIP_AT.rot * share, bars: [0.9, 0.9], t, den: 1.5, shadow: 0 }); ctx.restore(); }
+  const wide = w * 1.02;
+  const time = share < 0.5 ? (share / 8) ** 0.25 : 1 - ((1 - share) / 8) ** 0.25; // q4 taken back
+  const down = s2(lin(0.06, 0.6, time));
+  if (down <= 0) return;
+  const [top, bottom] = [y - 0.72 * wide, mix(y - 0.72 * wide, y + 0.74 * wide, down)];
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - wide, top, 2 * wide, bottom - top);
+  ctx.clip();
+  clipboard(ctx, x, y, wide, { rot: CLIP_AT.rot * share, bars: [0.9, 0.9], t, den: 1.5, shadow: 0 });
+  ctx.restore();
+  if (down < 1) form(ctx, (c) => { c.moveTo(x - wide * 0.5, bottom - 16); c.quadraticCurveTo(x, bottom - 4, x + wide * 0.5, bottom - 16); c.lineTo(x + wide * 0.5, bottom + 12); c.quadraticCurveTo(x, bottom + 34, x - wide * 0.5, bottom + 12); c.closePath(); }, '#fff6dc', sh(0, bottom + 34, 0, bottom - 12, '#8f7f9a', 0.7)); // its lower edge curls up
 };
 export const FULL = rect(0, 0, W, H);

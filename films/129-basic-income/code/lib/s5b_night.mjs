@@ -1,6 +1,7 @@
 // What the machine has read (5.47 to 5.51): the hall of manuals, the angry reviews, two strangers at one in the morning, a third one, and your old post.
 import { art, clamp, form, halo, limb, lin, mix, orb, P, personS, plate, q4, rgba, s2, scrawl, sh, stage, type, W, H, words, xo } from '../../../../bausatz/index.mjs';
-import { chances, crowd, machine, placed, waterDrop } from './signs.mjs';
+import { hand, mixPose, POSE, turnTo } from '../../../../bausatz/hands.mjs';
+import { chances, crowd, machine, placed, waterDrop, WHO } from './signs.mjs';
 import { filmed, inside, pool, rect, settle, track } from './s4_parts.mjs';
 import { night, OAK, PRINT, SEA, sheet, smallPrint, under } from './s5b_parts.mjs';
 
@@ -71,8 +72,8 @@ export const hallShot = (ctx, t, s) => {
 };
 
 // ── 5.49, 5.50 · two windows ──
-const LEFT = [300, 330, 400, 320];
-const RIGHT = [2560, 270, 400, 320];
+const LEFT = [280, 250, 500, 400];
+const RIGHT = [2500, 190, 500, 400];
 const THIRD = [1552, 1042, 96, 84];
 export const leftPane = rect(...LEFT);
 const landArt = () => art('129f two cities', 3800, 2300, (c) => { // origin −270 / −500
@@ -89,11 +90,12 @@ const landArt = () => art('129f two cities', 3800, 2300, (c) => { // origin −2
   // two blocks of flats, one in each city
   const block = (x, y, w, tone, lit) => { form(c, rect(x, y, w, 1500), tone, sh(lit > 0 ? x + w + 30 : x - 30, 0, lit > 0 ? x + w - 260 : x + 260, 0, '#6fb8ae', 0.45), sh(0, y - 30, 0, y + 260, SEA.ink, 0.3)); form(c, rect(x - 14, y - 26, w + 28, 34), tone, sh(0, y - 32, 0, y + 8, SEA.foam, 0.6)); };
   block(-270, 40, 1080, '#143650', 1); block(2450, -30, 1100, '#2c2f58', -1);
-  for (const [x0, list] of [[-270, [[-120, 330], [-120, 760], [300, 760], [-120, -0], [300, 1180], [-120, 1180]]], [2450, [[3090, 270], [2560, 700], [3090, 700], [2560, 1120], [3090, 1120]]]]) for (const [x, y] of list) { if (y < 50 && x0 < 0) continue; form(c, rect(x - 14, y - 14, 428, 348), rgba(SEA.ink, 0.35)); form(c, rect(x, y, 400, 320), '#0c1c36', sh(x, y, x + 300, y + 300, '#2f6a86', 0.5)); form(c, rect(x + 194, y, 12, 320), '#2a4a66'); form(c, rect(x - 24, y + 324, 448, 22), '#3f6a80'); }
+  for (const [x0, list] of [[-270, [[-190, 330], [-120, 760], [300, 760], [-120, -0], [300, 1180], [-120, 1180]]], [2450, [[3110, 270], [2560, 700], [3090, 700], [2560, 1120], [3090, 1120]]]]) for (const [x, y] of list) { if (y < 50 && x0 < 0) continue; form(c, rect(x - 14, y - 14, 428, 348), rgba(SEA.ink, 0.35)); form(c, rect(x, y, 400, 320), '#0c1c36', sh(x, y, x + 300, y + 300, '#2f6a86', 0.5)); form(c, rect(x + 194, y, 12, 320), '#2a4a66'); form(c, rect(x - 24, y + 324, 448, 22), '#3f6a80'); }
 }, 0.75);
-const angry = (ctx, t, [x, y, w, h], who, flip, on) => { // someone at a laptop behind the pane
-  form(ctx, rect(x - 18, y - 18, w + 36, h + 36), P.cream, sh(x, y - 30, x + w, y + h, '#ffffff', 0.5), sh(x + w, y + h + 40, x, y, '#5f8a92', 0.6));
-  inside(ctx, rect(x, y, w, h), (c) => {
+const angry = (ctx, t, [px, py, wide], who, flip, on) => placed(ctx, px, py, wide / 400, 0, (area) => { // someone at a laptop behind the pane
+  const [x, y, w, h] = [0, 0, 400, 320];
+  form(area, rect(x - 18, y - 18, w + 36, h + 36), P.cream, sh(x, y - 30, x + w, y + h, '#ffffff', 0.5), sh(x + w, y + h + 40, x, y, '#5f8a92', 0.6));
+  inside(area, rect(x, y, w, h), (c) => {
     form(c, rect(x, y, w, h), '#0c1c36');
     c.save(); c.globalAlpha *= on;
     form(c, rect(x, y, w, h), flip ? '#a86a4a' : '#b8843c', orb(x + w * 0.5, y + h * 0.35, w * 0.7, P.g0, 0.85));
@@ -106,18 +108,18 @@ const angry = (ctx, t, [x, y, w, h], who, flip, on) => { // someone at a laptop 
     c.restore();
     form(c, rect(x + w / 2 - 5, y, 10, h), P.cream);
   });
-};
-/** A bubble full of anger: scribbles, exclamation marks */
+});
+/** A bubble full of anger: scribbles, exclamation marks, and the seal, which one of them wants up and the other one down */
 const bubble = (i, flip) => art(`129f bubble ${i} ${flip}`, 380, 290, (c) => {
   c.translate(190, 130);
   c.scale(flip ? -1 : 1, 1);
-  form(c, (q) => { q.roundRect(-165, -105, 330, 200, 46); q.moveTo(-100, 80); q.lineTo(-150, 146); q.lineTo(-40, 90); }, flip ? '#c9745a' : '#5fb0a4', sh(-180, -130, 40, 60, flip ? '#ffd9b8' : SEA.foam, 0.9), sh(190, 150, 30, 20, flip ? '#7a3a44' : '#1f5a6a', 0.7));
+  form(c, (q) => { q.roundRect(-165, -105, 330, 200, 46); q.moveTo(-100, 80); q.lineTo(-150, 146); q.lineTo(-40, 90); }, flip ? '#8674c4' : '#5fb0a4', sh(-180, -130, 40, 60, flip ? '#e6dcff' : SEA.foam, 0.9), sh(190, 150, 30, 20, flip ? '#33285e' : '#1f5a6a', 0.7));
   c.scale(flip ? -1 : 1, 1);
-  if (i % 3 === 0) type(c, i % 2 ? 'NO!' : 'YES!', 0, 42, { size: 126, align: 'center', color: PRINT });
+  if (i % 3 === 0) { const dir = flip ? 1 : -1; form(c, (q) => q.roundRect(-112, dir * 44 - 22, 224, 26, 12), PRINT); form(c, [[-14, dir * -66 - 5], [14, dir * -66 - 5], [14, dir * -20 - 5], [44, dir * -20 - 5], [0, dir * 26 - 5], [-44, dir * -20 - 5], [-14, dir * -20 - 5]], PRINT); }
   else if (i % 3 === 1) smallPrint(c, -120, -56, 240, 4, { step: 32, thick: 13, a: 0.8, seed: i });
   else { for (const x of [-60, 0, 60]) { form(c, (q) => { q.moveTo(x - 15, -70); q.lineTo(x + 15, -70); q.lineTo(x + 7, 24); q.lineTo(x - 7, 24); }, PRINT); form(c, (q) => q.arc(x, 50, 12, 0, 7), PRINT); } }
 }, 1);
-const FLIGHTS = Array.from({ length: 15 }, (_, i) => ({ i, flip: i % 2 === 1, high: 260 + 330 * ((i * 0.618) % 1), slow: 1.5 + 0.35 * ((i * 0.37) % 1) }));
+const FLIGHTS = Array.from({ length: 15 }, (_, i) => ({ i, flip: i % 2 === 1, high: 200 + 230 * ((i * 0.618) % 1), slow: 1.5 + 0.35 * ((i * 0.37) % 1) }));
 const flight = ({ i, flip, high, slow }, t, s) => {
   const start = s.w('strangers') - 0.55 + i * 0.37;
   const u = (t - start) / slow;
@@ -128,7 +130,7 @@ const flight = ({ i, flip, high, slow }, t, s) => {
   const v = fall > 0 ? (quiet - start) / slow : u;
   return { x: mix(x0, x1, v) + 60 * fall, y: mix(430, 380, v) - high * Math.sin(Math.PI * v) + 1100 * fall * fall, size: 0.55 + 0.75 * Math.sin(Math.PI * v), rot: 0.1 * Math.sin(i * 3) + (flip ? -1 : 1) * 1.1 * fall, a: Math.min(1, u * 8, (1 - u) * 8) };
 };
-export const windowsShot = filmed(track((s) => [[s.a - 0.7, 500, 480, 3.1], [s.a + 0.35, 520, 480, 2.5, (u) => u], [s.w('one in') + 0.35, 1620, 500, 0.66], [s.w('leaks') + 0.2, 1630, 540, 0.635, (u) => u], [s.w('third one') + 0.45, 1610, 930, 1.5], [s.w('typed it') + 0.1, 1850, 880, 1.24], [s.w('never heard') + 0.2, 1850, 870, 1.16, (u) => u], [s.b + 0.8, 1780, 890, 1.22, (u) => u]]), (ctx, t, s) => {
+export const windowsShot = filmed(track((s) => [[s.a - 0.7, 515, 450, 2.55], [s.a + 0.35, 535, 450, 2.1, (u) => u], [s.w('one in') + 0.35, 1620, 500, 0.66], [s.w('leaks') + 0.2, 1630, 540, 0.635, (u) => u], [s.w('third one') + 0.4, 1640, 1030, 2.5], [s.w('who knew') + 0.1, 1665, 1022, 2.4, (u) => u], [s.w('typed it') + 0.25, 1830, 975, 1.62], [s.w('never heard') + 0.2, 1836, 965, 1.52, (u) => u], [s.b + 0.8, 1800, 960, 1.36, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(landArt(), -270, -500, 3800, 2300);
   angry(ctx, t, LEFT, crowd(4), false, 1);
   angry(ctx, t, RIGHT, crowd(13), true, lin(s.w('strangers') - 0.6, s.w('strangers') - 0.3, t));
@@ -154,12 +156,13 @@ export const windowsShot = filmed(track((s) => [[s.a - 0.7, 500, 480, 3.1], [s.a
   if (on > 0) inside(ctx, rect(x, y, w, h), (c) => { c.save(); c.globalAlpha *= on; form(c, rect(x, y, w, h), P.g2, orb(x + 50, y + 26, 90, P.g0, 0.9)); personS(c, x + 34, y + h + 66, 140, { t, ...crowd(7), arms: 'desk', bow: 0.12, nod: -0.2, l: 0.3, r: 1, front: 1 }); c.restore(); });
   form(ctx, rect(x + 45, y, 6, h), '#8fb0b4');
   // one quiet line comes out of it
-  const say = lin(s.w('who knew') + 0.1, s.w('nothing') + 0.2, t);
+  const say = lin(s.w('the answer') - 0.15, s.w('typed it') + 0.2, t);
+  const free = lin(s.w('for nothing') - 0.05, s.w('nothing') + 0.5, t);
   if (say > 0) {
-    const text = 'Turn the seal around.';
     const tail = settle(0, 0.25, say);
     ctx.save(); Object.assign(ctx, { strokeStyle: P.g1, lineWidth: 5, lineCap: 'round' }); ctx.beginPath(); ctx.moveTo(x + w + 4, y + 30); for (let i = 1; i <= 20; i++) { const u = (i / 20) * tail; ctx.lineTo(x + w + 4 + 90 * u, y + 30 - 240 * s2(u)); } ctx.stroke(); ctx.restore();
-    scrawl(ctx, text, x + w + 100, y - 200 + 5 * Math.sin(t * 1.5), 36, { color: P.g0, u: lin(0.2, 1, say), lw: 0.13, glow: 0.4 });
+    scrawl(ctx, 'the answer', x + w + 100, y - 178 + 4 * Math.sin(t * 1.5), 52, { color: P.g0, u: lin(0.2, 1, say), lw: 0.13, glow: 0.4 });
+    scrawl(ctx, 'for nothing', x + w + 130, y - 50 + 4 * Math.sin(t * 1.5 + 0.8), 52, { color: '#a9e4d2', u: free, lw: 0.13, glow: 0.3 });
   }
 });
 
@@ -189,7 +192,7 @@ const toiletArt = () => art('129f toilet', 2400, 3000, (c) => { // origin −240
   const u = chances(552, 400);
   for (let i = 0; i < 130; i++) placed(c, 300 + 1480 * u[i], 2560 + 130 * u[i + 130] - 90 * Math.sin(Math.PI * u[i]), 0.6 + 0.5 * u[i + 200], (u[i + 60] - 0.5) * 1.1, (q) => { sheet(q, -60, -44, 120, 88, { off: 5, shadow: 0.35, base: ['#e2d6b8', '#cfe0d6', '#e6cfa8'][i % 3] }); smallPrint(q, -44, -22, 88, 3, { step: 20, thick: 6, a: 0.4, seed: i }); });
 }, 0.75);
-export const flushShot = filmed(track((s) => [[s.a - 0.7, 930, 300, 1.02], [s.w('how to') - 0.1, 950, 330, 1.08, (u) => u], [s.w('toilet') + 0.05, 990, 400, 1.12, (u) => u], [s.w('it may') + 0.25, 860, 1180, 1.1], [s.w('read that') + 0.35, 1030, 2150, 1.0], [s.b + 0.7, 1040, 2190, 1.08, (u) => u]]), (ctx, t, s) => {
+export const flushShot = filmed(track((s) => [[s.a - 0.7, 960, 330, 0.96], [s.w('how to') - 0.1, 950, 316, 1.02, (u) => u], [s.w('toilet') + 0.05, 960, 330, 1.03, (u) => u], [s.w('it may') + 0.25, 860, 1180, 1.1], [s.w('read that') + 0.35, 1030, 2150, 1.0], [s.b + 0.7, 1040, 2190, 1.08, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(toiletArt(), -240, -300, 2400, 3000);
   const gulp = s.w('toilet') + 0.1;
   const down = lin(gulp, s.w('read that') + 0.15, t);
@@ -215,6 +218,14 @@ export const flushShot = filmed(track((s) => [[s.a - 0.7, 930, 300, 1.02], [s.w(
   placed(ctx, x, y, big, 0.03 * Math.sin(t * 1.7) + 7 * down * (1 - lands) * Math.min(1, down * 3), (c) => {
     sheet(c, -430, -150, 860, 270, { off: 12 });
     words(c, t, [{ w: 'HOW', t: s.w('how to') }, { w: 'TO', t: s.w('to fix') }, { w: 'FIX', t: s.w('fix a') }, { w: 'A', t: s.w('a toilet') }, { w: 'TOILET', t: s.w('toilet') }], 0, 14, { size: 104, align: 'center', color: PRINT });
-    smallPrint(c, -370, 50, 640, 2, { step: 28, thick: 8, a: 0.4 });
+    if (down <= 0.12) { // before that, somebody writes it: two lines of hasty handwriting
+      const wrote = lin(s.a - 0.3, s.w('how to') + 0.2, t);
+      c.save(); Object.assign(c, { strokeStyle: '#2b46a8', lineWidth: 7, lineCap: 'round', lineJoin: 'round' });
+      for (const row of [0, 1]) { const to = lin(row * 0.5, row * 0.5 + 0.5, wrote); if (to <= 0) continue; c.beginPath(); for (let n = 0; n <= 150 * to; n++) { if (n % 25 > 20) { c.stroke(); c.beginPath(); continue; } c.lineTo(-370 + n * (row ? 3.6 : 4.8), 58 + row * 40 + 11 * Math.sin(n * 0.9 + row) * (0.6 + 0.4 * Math.sin(n * 0.37))); } c.stroke(); }
+      c.restore();
+    } else smallPrint(c, -370, 50, 640, 2, { step: 28, thick: 8, a: 0.4 });
   });
+  // your hand holds it, until it goes
+  const off = settle(gulp - 0.25, gulp + 0.25, t);
+  if (off < 1) hand(ctx, 1452 + 520 * off, 168 + 160 * off + float, 420, { look: WHO.you.look, side: 'right', pose: mixPose(POSE.pinch, POSE.open, off), ...turnTo([-0.96, -0.2, 0.15], [0.1, 0.85, -0.45]), elbow: [2300, 700], t, l: 0.7, r: 0.5, top: 0.8, shade: 0.6 });
 });
