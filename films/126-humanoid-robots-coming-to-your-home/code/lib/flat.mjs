@@ -2,11 +2,12 @@
 //
 //   flat(ctx, t, { paper: 'dots', tilt: 0 });            the whole room, 2.01 and 2.02
 //   roll(ctx, x, { paper: 'flowers', t });               the giant roll of wallpaper that goes over the picture and leaves another room behind it
+//   flat(ctx, t, { paper, on: (c, S) => paperer(c, S, t) })   with somebody on a ladder who smooths the new paper onto the wall
 //   wallpaper(ctx, 'stripes', { x: 0, y: 0, w: 900, h: 700, size: 1 });   a flat piece of wallpaper, for a close look at the wall (2.06) or for a fresh strip on it (2.63)
 //   fan(ctx, x, y, r, turn, { squash }) · gecko(ctx, x, y, size, { way, step }) · tripod(ctx, x, y, k, { dot })
 //
 // paper = 'plain' | 'dots' | 'stripes' | 'flowers', always in this order: that is how often the wall was changed. PAPERS has their colours [dark, base, lit].
-import { art, blob, clamp, form, halo, limb, mix, osc, P, plate, prng, rgba, scaled, sh, stage, trace, W, H } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, dress, form, halo, limb, mix, osc, P, personF, plate, prng, rgba, scaled, sh, stage, trace, W, H } from '../../../../bausatz/index.mjs';
 
 /** Colours of each wallpaper: ground in the shade, ground, ground in the light, and what is printed on it */
 export const PAPERS = {
@@ -241,7 +242,7 @@ export function fan(ctx, x, y, r, turn, { squash = 0.13, blades = 3, colours = [
     const outline = [[0.07, -0.025], [0.16, -0.1], [0.94, -0.15], [1, -0.09], [1, 0.09], [0.94, 0.15], [0.16, 0.1], [0.07, 0.025]].map(([away, aside]) => at(angle, away * r, aside * r));
     const [a, b] = [at(angle, 0.6 * r, -0.13 * r), at(angle, 0.6 * r, 0.05 * r)];
     if (squash < 0.6) form(ctx, outline.map(([px, py]) => [px, py + 0.012 * r]), dark); // its thickness
-    form(ctx, outline, base, sh(...a, ...b, lit, squash < 0.6 ? 0.55 : 0.7), sh(...at(angle, 0.05 * r), ...at(angle, 0.7 * r), dark, 0.75));
+    form(ctx, outline, base, squash < 0.6 ? sh(x, y + 0.13 * r, x, y - 0.02 * r, lit, 0.55) : sh(...a, ...b, lit, 0.7), sh(...at(angle, 0.05 * r), ...at(angle, 0.7 * r), dark, 0.75));
   };
   all.filter((angle) => Math.sin(angle) < 0).forEach(blade);
   hub();
@@ -299,4 +300,31 @@ export function flat(ctx, t, { paper = 'plain', tilt = 0, drift = 0, lizard = nu
   tripod(ctx, ...S.pt(-2.3, 0, -2.9), S.k(-2.9), { dot: clamp(1.6 * Math.sin(t * 4.4)) });
   if (wind) fan(ctx, WIDE / 2 + 20 + osc(t, 3), 64, 1420, 1.5 * t);
   ctx.restore();
+}
+
+/** Somebody on a ladder smooths the new strip onto the wall between the windows. For `on` of flat(): paperer(c, S, t). Grey-blue overall, one of the crew */
+export function paperer(c, S, t) {
+  const [Z, foot] = [-0.9, -1.55];
+  const k = S.k(Z);
+  const at = (x, y) => S.pt(foot + x, y, Z);
+  const wood = ['#a8683f', '#ffd08a'];
+  const plank = (a, b, wide) => form(c, (q) => blob(q, limb([at(...a), at(...b)], [wide * k, wide * k], 4)), wood[0], sh(at(...a)[0] - 0.05 * k, 0, at(...a)[0] + 0.03 * k, 0, wood[1], 0.6));
+  form(c, (q) => q.ellipse(...at(0.05, 0), 0.62 * k, 0.09 * k, 0, 0, 7), rgba('#241748', 0.55));
+  plank([0.52, 0], [0.12, 1.5], 0.018);
+  plank([-0.46, 0], [-0.12, 1.5], 0.024);
+  plank([0.3, 0], [0.06, 1.5], 0.024);
+  for (const y of [0.3, 0.6, 0.9, 1.2]) plank([-0.46 + 0.227 * y, y], [0.3 - 0.16 * y, y], 0.017);
+  const look = dress(['#5f6fae', '#ffe0a8', '#2c3470'], 'tan', { hair: '#3a2a4c' });
+  const [x, y] = at(-0.08, 0.92);
+  const h = 1.62 * k;
+  const reach = Math.sin(2.6 * t);
+  const palm = at(0.36 + 0.03 * reach, 2.32 + 0.2 * reach);
+  personF(c, x, y, h, { t, back: 1, look, hair: 'short', arms: 'none', turn: 0.3, nod: -0.4, l: 0.9, r: 0.2, shade: 0.6 });
+  for (const [side, to] of [[-1, at(-0.38, 1.62)], [1, palm]]) {
+    const from = [x + side * 0.095 * h, y - 0.755 * h];
+    const bend = [mix(from[0], to[0], 0.5) + side * 0.03 * h, mix(from[1], to[1], 0.45) + 0.02 * h];
+    form(c, (q) => blob(q, limb([from, bend, to], [0.045 * h, 0.037 * h, 0.027 * h], 8)), look.coat[0], sh(from[0] - 0.05 * h, 0, from[0] + 0.03 * h, 0, look.coat[1], 0.6));
+    form(c, (q) => q.arc(to[0], to[1], 0.03 * h, 0, 7), look.skin[0]);
+  }
+  form(c, (q) => q.roundRect(palm[0] - 0.13 * k, palm[1] - 0.05 * k, 0.26 * k, 0.05 * k, 0.012 * k), '#e9dcc0', sh(palm[0] - 0.13 * k, 0, palm[0] + 0.1 * k, 0, '#fff6dc', 0.7)); // the brush
 }
