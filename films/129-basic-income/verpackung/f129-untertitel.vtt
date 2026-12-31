@@ -1,0 +1,3080 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:01.500 line:86% position:50% align:center
+Machines are learning
+
+00:00:01.540 --> 00:00:02.190 line:86% position:50% align:center
+to do the work
+
+00:00:02.230 --> 00:00:03.500 line:86% position:50% align:center
+that pays your rent.
+
+00:00:03.610 --> 00:00:04.580 line:86% position:50% align:center
+And almost everything
+
+00:00:04.620 --> 00:00:06.410 line:86% position:50% align:center
+in America hangs on a paycheck.
+
+00:00:06.650 --> 00:00:08.570 line:86% position:50% align:center
+The apartment does, and the car,
+
+00:00:08.610 --> 00:00:09.600 line:86% position:50% align:center
+and for a lot of us,
+
+00:00:09.640 --> 00:00:10.740 line:86% position:50% align:center
+even the doctor.
+
+00:00:11.140 --> 00:00:12.760 line:86% position:50% align:center
+Normally, if you lose a job,
+
+00:00:12.800 --> 00:00:14.180 line:86% position:50% align:center
+you go and find another one.
+
+00:00:14.290 --> 00:00:15.430 line:86% position:50% align:center
+But once a machine has learned
+
+00:00:15.470 --> 00:00:16.880 line:86% position:50% align:center
+yours, it could be doing
+
+00:00:16.920 --> 00:00:18.440 line:86% position:50% align:center
+it everywhere at once.
+
+00:00:18.740 --> 00:00:19.750 line:86% position:50% align:center
+Dario Amodei,
+
+00:00:19.790 --> 00:00:21.320 line:86% position:50% align:center
+whose company built Claude,
+
+00:00:21.360 --> 00:00:23.310 line:86% position:50% align:center
+warns that half of all entry-level
+
+00:00:23.350 --> 00:00:25.910 line:86% position:50% align:center
+office jobs could be gone by 2030.
+
+00:00:26.410 --> 00:00:27.800 line:86% position:50% align:center
+He calls a basic income
+
+00:00:27.840 --> 00:00:29.210 line:86% position:50% align:center
+one possible answer.
+
+00:00:29.330 --> 00:00:31.320 line:86% position:50% align:center
+Money for everyone, every month.
+
+00:00:31.580 --> 00:00:32.980 line:86% position:50% align:center
+Elon Musk wants Washington
+
+00:00:33.020 --> 00:00:34.710 line:86% position:50% align:center
+to send everyone checks.
+
+00:00:34.960 --> 00:00:36.200 line:86% position:50% align:center
+But that’s where it stops.
+
+00:00:36.240 --> 00:00:38.020 line:86% position:50% align:center
+There’s no amount, and no math.
+
+00:00:38.200 --> 00:00:39.180 line:86% position:50% align:center
+And you can’t start building
+
+00:00:39.220 --> 00:00:40.760 line:86% position:50% align:center
+one the week the rent is due.
+
+00:00:41.080 --> 00:00:42.850 line:86% position:50% align:center
+So I ran an experiment.
+
+00:00:43.000 --> 00:00:44.430 line:86% position:50% align:center
+I asked the machines.
+
+00:00:44.930 --> 00:00:46.640 line:86% position:50% align:center
+I gave three of the most powerful
+
+00:00:46.680 --> 00:00:47.970 line:86% position:50% align:center
+artificial intelligences
+
+00:00:48.010 --> 00:00:49.350 line:86% position:50% align:center
+in the world, Claude,
+
+00:00:49.390 --> 00:00:52.050 line:86% position:50% align:center
+Astra and Gemini, one task.
+
+00:00:52.270 --> 00:00:53.600 line:86% position:50% align:center
+Find a way to pay everyone
+
+00:00:53.640 --> 00:00:55.450 line:86% position:50% align:center
+in America enough to live on,
+
+00:00:55.490 --> 00:00:57.040 line:86% position:50% align:center
+every month, for good.
+
+00:00:57.230 --> 00:00:57.630 line:86% position:50% align:center
+And show me
+
+00:00:57.670 --> 00:00:59.400 line:86% position:50% align:center
+where every dollar comes from.
+
+00:00:59.630 --> 00:01:00.960 line:86% position:50% align:center
+I didn’t want an essay.
+
+00:01:01.000 --> 00:01:02.180 line:86% position:50% align:center
+I wanted a bill, like the
+
+00:01:02.220 --> 00:01:03.720 line:86% position:50% align:center
+one you get from a mechanic.
+
+00:01:03.850 --> 00:01:04.870 line:86% position:50% align:center
+This much goes out,
+
+00:01:04.910 --> 00:01:06.010 line:86% position:50% align:center
+this much comes in,
+
+00:01:06.050 --> 00:01:07.360 line:86% position:50% align:center
+and here’s who pays.
+
+00:01:07.860 --> 00:01:09.790 line:86% position:50% align:center
+I half expected excuses.
+
+00:01:09.830 --> 00:01:11.700 line:86% position:50% align:center
+Three long, polite answers
+
+00:01:11.740 --> 00:01:12.880 line:86% position:50% align:center
+about how complicated
+
+00:01:12.920 --> 00:01:13.920 line:86% position:50% align:center
+everything is.
+
+00:01:14.300 --> 00:01:14.960 line:86% position:50% align:center
+What I was afraid
+
+00:01:15.000 --> 00:01:16.740 line:86% position:50% align:center
+of was a clear no.
+
+00:01:17.090 --> 00:01:18.660 line:86% position:50% align:center
+Say some of the smartest machines
+
+00:01:18.700 --> 00:01:19.970 line:86% position:50% align:center
+we’ve ever built sit down
+
+00:01:20.010 --> 00:01:20.380 line:86% position:50% align:center
+with this,
+
+00:01:20.420 --> 00:01:22.190 line:86% position:50% align:center
+and they can’t find a way.
+
+00:01:22.570 --> 00:01:23.400 line:86% position:50% align:center
+What do you tell everyone
+
+00:01:23.440 --> 00:01:24.790 line:86% position:50% align:center
+whose paycheck stops?
+
+00:01:24.840 --> 00:01:26.190 line:86% position:50% align:center
+“Sorry, we checked”?
+
+00:01:26.570 --> 00:01:27.430 line:86% position:50% align:center
+I really didn’t want
+
+00:01:27.470 --> 00:01:28.470 line:86% position:50% align:center
+to make that film.
+
+00:01:29.500 --> 00:01:31.310 line:86% position:50% align:center
+I’d set the amount myself.
+
+00:01:31.410 --> 00:01:33.710 line:86% position:50% align:center
+$2,500 a month for every adult,
+
+00:01:33.750 --> 00:01:35.130 line:86% position:50% align:center
+starting in 2030,
+
+00:01:35.170 --> 00:01:37.270 line:86% position:50% align:center
+and something extra for kids.
+
+00:01:37.420 --> 00:01:39.030 line:86% position:50% align:center
+That didn’t seem greedy to me.
+
+00:01:39.120 --> 00:01:40.570 line:86% position:50% align:center
+It’s rent, and groceries,
+
+00:01:40.610 --> 00:01:42.350 line:86% position:50% align:center
+and a car that hopefully starts.
+
+00:01:42.630 --> 00:01:44.320 line:86% position:50% align:center
+Then I had my answer.
+
+00:01:44.500 --> 00:01:45.950 line:86% position:50% align:center
+They couldn’t make it add up.
+
+00:01:46.040 --> 00:01:46.800 line:86% position:50% align:center
+Not without betting
+
+00:01:46.840 --> 00:01:48.300 line:86% position:50% align:center
+on an economic boom.
+
+00:01:49.550 --> 00:01:50.380 line:86% position:50% align:center
+I’d been getting ready
+
+00:01:50.420 --> 00:01:51.940 line:86% position:50% align:center
+for the big arguments.
+
+00:01:52.090 --> 00:01:53.300 line:86% position:50% align:center
+Whether it’s fair.
+
+00:01:53.370 --> 00:01:55.130 line:86% position:50% align:center
+Whether anybody deserves it.
+
+00:01:55.540 --> 00:01:56.820 line:86% position:50% align:center
+We never even got there,
+
+00:01:56.860 --> 00:01:57.840 line:86% position:50% align:center
+because more money went
+
+00:01:57.880 --> 00:01:59.170 line:86% position:50% align:center
+out than came in.
+
+00:01:59.410 --> 00:02:00.880 line:86% position:50% align:center
+And suddenly I had a theory
+
+00:02:00.920 --> 00:02:01.810 line:86% position:50% align:center
+about why people
+
+00:02:01.850 --> 00:02:02.940 line:86% position:50% align:center
+leave out the math.
+
+00:02:03.350 --> 00:02:05.170 line:86% position:50% align:center
+So can it be done at all?
+
+00:02:05.360 --> 00:02:06.250 line:86% position:50% align:center
+Is there any amount
+
+00:02:06.290 --> 00:02:07.200 line:86% position:50% align:center
+you could really live
+
+00:02:07.240 --> 00:02:09.190 line:86% position:50% align:center
+on that a country can keep paying?
+
+00:02:10.640 --> 00:02:11.700 line:86% position:50% align:center
+I started over,
+
+00:02:11.740 --> 00:02:13.310 line:86% position:50% align:center
+in fresh conversations,
+
+00:02:13.350 --> 00:02:14.120 line:86% position:50% align:center
+and this time
+
+00:02:14.160 --> 00:02:15.630 line:86% position:50% align:center
+I left the amount to them.
+
+00:02:15.860 --> 00:02:16.590 line:86% position:50% align:center
+I only told them
+
+00:02:16.630 --> 00:02:18.070 line:86% position:50% align:center
+what the money has to do.
+
+00:02:18.290 --> 00:02:20.130 line:86% position:50% align:center
+By 2030, it has to be enough
+
+00:02:20.170 --> 00:02:21.740 line:86% position:50% align:center
+for everyone in America to live
+
+00:02:21.780 --> 00:02:23.870 line:86% position:50% align:center
+a decent life, with dignity.
+
+00:02:24.120 --> 00:02:25.530 line:86% position:50% align:center
+And it has to last.
+
+00:02:25.780 --> 00:02:27.080 line:86% position:50% align:center
+This time, they came back
+
+00:02:27.120 --> 00:02:28.550 line:86% position:50% align:center
+with a plan that works.
+
+00:02:29.050 --> 00:02:30.270 line:86% position:50% align:center
+If you live alone,
+
+00:02:30.310 --> 00:02:33.400 line:86% position:50% align:center
+it sends you $2,300, every month.
+
+00:02:33.670 --> 00:02:34.200 line:86% position:50% align:center
+That’s close
+
+00:02:34.240 --> 00:02:35.450 line:86% position:50% align:center
+to what I’d asked for.
+
+00:02:35.760 --> 00:02:37.360 line:86% position:50% align:center
+But I’d wanted 2,500
+
+00:02:37.400 --> 00:02:38.430 line:86% position:50% align:center
+for every adult,
+
+00:02:38.470 --> 00:02:40.480 line:86% position:50% align:center
+so 5,000 for a couple.
+
+00:02:40.820 --> 00:02:42.990 line:86% position:50% align:center
+This plan sends a couple 3,400,
+
+00:02:43.030 --> 00:02:44.390 line:86% position:50% align:center
+because they share the rent.
+
+00:02:44.490 --> 00:02:46.740 line:86% position:50% align:center
+With two kids, it’s 4,800.
+
+00:02:47.000 --> 00:02:48.030 line:86% position:50% align:center
+You still go to work,
+
+00:02:48.070 --> 00:02:49.500 line:86% position:50% align:center
+and you still get paid.
+
+00:02:50.000 --> 00:02:51.100 line:86% position:50% align:center
+You’d get the money even
+
+00:02:51.140 --> 00:02:52.500 line:86% position:50% align:center
+if your job is safe,
+
+00:02:52.540 --> 00:02:53.670 line:86% position:50% align:center
+because plenty of people
+
+00:02:53.710 --> 00:02:55.090 line:86% position:50% align:center
+have a job and still live
+
+00:02:55.130 --> 00:02:56.410 line:86% position:50% align:center
+paycheck to paycheck.
+
+00:02:56.670 --> 00:02:57.770 line:86% position:50% align:center
+You don’t apply for it,
+
+00:02:57.810 --> 00:02:58.970 line:86% position:50% align:center
+and you don’t have to prove
+
+00:02:59.010 --> 00:03:00.050 line:86% position:50% align:center
+that you deserve it.
+
+00:03:00.550 --> 00:03:01.780 line:86% position:50% align:center
+If it’s just you,
+
+00:03:01.820 --> 00:03:03.030 line:86% position:50% align:center
+about half is for rent
+
+00:03:03.070 --> 00:03:04.030 line:86% position:50% align:center
+and utilities,
+
+00:03:04.070 --> 00:03:05.040 line:86% position:50% align:center
+and that part follows
+
+00:03:05.080 --> 00:03:06.530 line:86% position:50% align:center
+what rents are where you live.
+
+00:03:06.930 --> 00:03:08.830 line:86% position:50% align:center
+In case your landlord gets ideas,
+
+00:03:08.870 --> 00:03:09.880 line:86% position:50% align:center
+the plan also pays
+
+00:03:09.920 --> 00:03:10.790 line:86% position:50% align:center
+for about a million
+
+00:03:10.830 --> 00:03:12.050 line:86% position:50% align:center
+extra homes a year,
+
+00:03:12.090 --> 00:03:13.730 line:86% position:50% align:center
+so there’s somewhere else to go.
+
+00:03:14.110 --> 00:03:16.090 line:86% position:50% align:center
+Then come groceries, the bus,
+
+00:03:16.130 --> 00:03:17.610 line:86% position:50% align:center
+your phone, new shoes
+
+00:03:17.650 --> 00:03:18.870 line:86% position:50% align:center
+when the old ones give out.
+
+00:03:19.210 --> 00:03:20.080 line:86% position:50% align:center
+And something’s left
+
+00:03:20.120 --> 00:03:21.550 line:86% position:50% align:center
+for an evening with friends.
+
+00:03:21.690 --> 00:03:22.850 line:86% position:50% align:center
+It won’t make you rich,
+
+00:03:22.890 --> 00:03:23.720 line:86% position:50% align:center
+but you could take
+
+00:03:23.760 --> 00:03:25.130 line:86% position:50% align:center
+the job you’ve always wanted,
+
+00:03:25.220 --> 00:03:26.960 line:86% position:50% align:center
+the one that pays a little less.
+
+00:03:27.460 --> 00:03:29.420 line:86% position:50% align:center
+A millionaire gets the money, too.
+
+00:03:29.650 --> 00:03:30.900 line:86% position:50% align:center
+That annoyed me,
+
+00:03:30.940 --> 00:03:32.800 line:86% position:50% align:center
+until I saw what happens next.
+
+00:03:32.970 --> 00:03:33.980 line:86% position:50% align:center
+The millionaire pays
+
+00:03:34.020 --> 00:03:35.240 line:86% position:50% align:center
+all of it back.
+
+00:03:35.740 --> 00:03:37.720 line:86% position:50% align:center
+Most of us would pay back some.
+
+00:03:37.900 --> 00:03:38.780 line:86% position:50% align:center
+Say you live alone
+
+00:03:38.820 --> 00:03:40.840 line:86% position:50% align:center
+and make $40,000 a year.
+
+00:03:41.030 --> 00:03:43.550 line:86% position:50% align:center
+The plan sends you almost 28,000.
+
+00:03:43.810 --> 00:03:45.470 line:86% position:50% align:center
+Out of every dollar you earn,
+
+00:03:45.510 --> 00:03:47.280 line:86% position:50% align:center
+a third goes back into the pot,
+
+00:03:47.320 --> 00:03:49.110 line:86% position:50% align:center
+on top of the taxes you pay now.
+
+00:03:49.420 --> 00:03:51.590 line:86% position:50% align:center
+For you, that’s about 13,000.
+
+00:03:51.930 --> 00:03:53.580 line:86% position:50% align:center
+There’s also a new sales tax,
+
+00:03:53.620 --> 00:03:55.510 line:86% position:50% align:center
+10%, for everyone, and people
+
+00:03:55.550 --> 00:03:57.330 line:86% position:50% align:center
+with high incomes pay extra.
+
+00:03:57.650 --> 00:03:59.010 line:86% position:50% align:center
+When all of that is paid,
+
+00:03:59.050 --> 00:04:01.590 line:86% position:50% align:center
+you’re still about $11,000 ahead.
+
+00:04:02.090 --> 00:04:03.550 line:86% position:50% align:center
+Not everybody is.
+
+00:04:03.760 --> 00:04:04.650 line:86% position:50% align:center
+Take a couple that makes
+
+00:04:04.690 --> 00:04:06.530 line:86% position:50% align:center
+120,000 a year.
+
+00:04:06.830 --> 00:04:07.760 line:86% position:50% align:center
+By Claude’s math,
+
+00:04:07.800 --> 00:04:09.770 line:86% position:50% align:center
+they end the year with about 4,800
+
+00:04:09.810 --> 00:04:11.340 line:86% position:50% align:center
+less than they would today.
+
+00:04:11.730 --> 00:04:13.240 line:86% position:50% align:center
+I’d rather you heard that from me.
+
+00:04:13.590 --> 00:04:15.490 line:86% position:50% align:center
+So why send it to everybody,
+
+00:04:15.530 --> 00:04:16.080 line:86% position:50% align:center
+just to collect
+
+00:04:16.120 --> 00:04:17.450 line:86% position:50% align:center
+so much of it again?
+
+00:04:17.670 --> 00:04:18.720 line:86% position:50% align:center
+Because nobody can tell
+
+00:04:18.760 --> 00:04:20.140 line:86% position:50% align:center
+you in advance which morning
+
+00:04:20.180 --> 00:04:21.380 line:86% position:50% align:center
+you’re going to need it.
+
+00:04:21.640 --> 00:04:23.060 line:86% position:50% align:center
+With the jobs we have today,
+
+00:04:23.100 --> 00:04:24.240 line:86% position:50% align:center
+the plan holds.
+
+00:04:24.390 --> 00:04:25.390 line:86% position:50% align:center
+On paper.
+
+00:04:25.720 --> 00:04:28.200 line:86% position:50% align:center
+On paper, every diet works, too.
+
+00:04:28.530 --> 00:04:29.300 line:86% position:50% align:center
+And take all
+
+00:04:29.340 --> 00:04:30.870 line:86% position:50% align:center
+of this with a grain of salt.
+
+00:04:31.020 --> 00:04:32.720 line:86% position:50% align:center
+These are answers from machines,
+
+00:04:32.760 --> 00:04:34.150 line:86% position:50% align:center
+and they can be wrong.
+
+00:04:34.370 --> 00:04:35.450 line:86% position:50% align:center
+So check it with me,
+
+00:04:35.490 --> 00:04:36.930 line:86% position:50% align:center
+and make up your own mind.
+
+00:04:37.110 --> 00:04:38.310 line:86% position:50% align:center
+You’d be building your life
+
+00:04:38.350 --> 00:04:39.350 line:86% position:50% align:center
+on this thing.
+
+00:04:39.440 --> 00:04:40.640 line:86% position:50% align:center
+If I could knock it over,
+
+00:04:40.680 --> 00:04:41.780 line:86% position:50% align:center
+I wanted to do it now,
+
+00:04:41.820 --> 00:04:43.600 line:86% position:50% align:center
+while nobody was living on it.
+
+00:04:44.100 --> 00:04:44.560 line:86% position:50% align:center
+I started
+
+00:04:44.600 --> 00:04:46.210 line:86% position:50% align:center
+with what everybody asks,
+
+00:04:46.250 --> 00:04:48.070 line:86% position:50% align:center
+usually about five seconds in.
+
+00:04:48.190 --> 00:04:49.310 line:86% position:50% align:center
+I’d ask it, too.
+
+00:04:49.640 --> 00:04:50.760 line:86% position:50% align:center
+The biggest share of the money
+
+00:04:50.800 --> 00:04:51.620 line:86% position:50% align:center
+in that pot comes
+
+00:04:51.660 --> 00:04:52.870 line:86% position:50% align:center
+out of paychecks.
+
+00:04:52.940 --> 00:04:53.770 line:86% position:50% align:center
+If enough people stay
+
+00:04:53.810 --> 00:04:54.930 line:86% position:50% align:center
+in bed, there’s nothing
+
+00:04:54.970 --> 00:04:56.080 line:86% position:50% align:center
+left to pay them with.
+
+00:04:56.350 --> 00:04:58.120 line:86% position:50% align:center
+So if the money comes anyway,
+
+00:04:58.160 --> 00:04:59.710 line:86% position:50% align:center
+who’s going to work on Monday?
+
+00:05:01.160 --> 00:05:02.460 line:86% position:50% align:center
+Somebody had already asked
+
+00:05:02.500 --> 00:05:03.570 line:86% position:50% align:center
+something like that,
+
+00:05:03.610 --> 00:05:05.430 line:86% position:50% align:center
+in very large letters.
+
+00:05:05.680 --> 00:05:07.850 line:86% position:50% align:center
+In 2016, the biggest poster
+
+00:05:07.890 --> 00:05:08.710 line:86% position:50% align:center
+in the world lay
+
+00:05:08.750 --> 00:05:10.100 line:86% position:50% align:center
+on the ground in Geneva,
+
+00:05:10.140 --> 00:05:12.030 line:86% position:50% align:center
+larger than a football field.
+
+00:05:12.130 --> 00:05:12.890 line:86% position:50% align:center
+It said,
+
+00:05:12.930 --> 00:05:14.570 line:86% position:50% align:center
+“What would you do if your income
+
+00:05:14.610 --> 00:05:15.730 line:86% position:50% align:center
+were taken care of?”
+
+00:05:16.040 --> 00:05:17.790 line:86% position:50% align:center
+Soon after that, the Swiss voted
+
+00:05:17.830 --> 00:05:19.260 line:86% position:50% align:center
+on a basic income.
+
+00:05:19.430 --> 00:05:21.780 line:86% position:50% align:center
+About three out of four said no.
+
+00:05:22.280 --> 00:05:23.430 line:86% position:50% align:center
+I think a lot of them read
+
+00:05:23.470 --> 00:05:25.330 line:86% position:50% align:center
+a slightly different poster.
+
+00:05:25.500 --> 00:05:26.920 line:86% position:50% align:center
+What would everybody else do?
+
+00:05:27.050 --> 00:05:28.960 line:86% position:50% align:center
+Because I know how I’d turn out.
+
+00:05:29.030 --> 00:05:30.070 line:86% position:50% align:center
+I’d be great.
+
+00:05:30.130 --> 00:05:31.380 line:86% position:50% align:center
+I’d be up at six.
+
+00:05:31.420 --> 00:05:32.450 line:86% position:50% align:center
+It’s the rest of you I’m
+
+00:05:32.490 --> 00:05:33.490 line:86% position:50% align:center
+worried about.
+
+00:05:33.680 --> 00:05:35.370 line:86% position:50% align:center
+I could have asked the machines.
+
+00:05:35.560 --> 00:05:36.360 line:86% position:50% align:center
+But there are people
+
+00:05:36.400 --> 00:05:38.370 line:86% position:50% align:center
+who really have been sent money,
+
+00:05:38.410 --> 00:05:40.360 line:86% position:50% align:center
+every month, with no conditions.
+
+00:05:40.650 --> 00:05:42.150 line:86% position:50% align:center
+It was less than in this plan,
+
+00:05:42.190 --> 00:05:43.790 line:86% position:50% align:center
+and it stopped after a while.
+
+00:05:44.010 --> 00:05:45.640 line:86% position:50% align:center
+I’d still rather go by them.
+
+00:05:46.140 --> 00:05:47.440 line:86% position:50% align:center
+Tomas lived in Stockton,
+
+00:05:47.480 --> 00:05:49.020 line:86% position:50% align:center
+California, and he got
+
+00:05:49.060 --> 00:05:50.700 line:86% position:50% align:center
+$500 a month.
+
+00:05:51.060 --> 00:05:52.850 line:86% position:50% align:center
+He had a chance at a better job.
+
+00:05:53.200 --> 00:05:54.860 line:86% position:50% align:center
+But he was paid by the hour,
+
+00:05:54.900 --> 00:05:55.800 line:86% position:50% align:center
+and taking the day
+
+00:05:55.840 --> 00:05:56.750 line:86% position:50% align:center
+off for the interview
+
+00:05:56.790 --> 00:05:58.900 line:86% position:50% align:center
+would have cost him $200.
+
+00:05:59.290 --> 00:06:00.670 line:86% position:50% align:center
+When the first payment came,
+
+00:06:00.760 --> 00:06:01.760 line:86% position:50% align:center
+he went.
+
+00:06:01.810 --> 00:06:02.730 line:86% position:50% align:center
+Michael Tubbs,
+
+00:06:02.770 --> 00:06:03.720 line:86% position:50% align:center
+the mayor back then,
+
+00:06:03.760 --> 00:06:05.550 line:86% position:50% align:center
+tells it in Tomas’s words.
+
+00:06:06.830 --> 00:06:08.110 line:86% position:50% align:center
+But with the $500,
+
+00:06:08.150 --> 00:06:09.470 line:86% position:50% align:center
+I was able to be entrepreneurial.
+
+00:06:09.510 --> 00:06:11.390 line:86% position:50% align:center
+I was able to take time off work,
+
+00:06:11.430 --> 00:06:12.640 line:86% position:50% align:center
+take a risk, bet on myself,
+
+00:06:12.680 --> 00:06:13.890 line:86% position:50% align:center
+and now I have a better job
+
+00:06:13.930 --> 00:06:15.870 line:86% position:50% align:center
+with more benefits, less hours,
+
+00:06:15.910 --> 00:06:16.450 line:86% position:50% align:center
+and I’m able to do more
+
+00:06:16.490 --> 00:06:17.490 line:86% position:50% align:center
+with my kids.
+
+00:06:18.100 --> 00:06:19.770 line:86% position:50% align:center
+That’s almost too good.
+
+00:06:20.030 --> 00:06:20.750 line:86% position:50% align:center
+Had I just picked
+
+00:06:20.790 --> 00:06:22.160 line:86% position:50% align:center
+the nicest story?
+
+00:06:22.440 --> 00:06:24.150 line:86% position:50% align:center
+There was a much bigger study.
+
+00:06:24.250 --> 00:06:26.250 line:86% position:50% align:center
+A thousand people got $1,000
+
+00:06:26.290 --> 00:06:28.040 line:86% position:50% align:center
+a month, for three years.
+
+00:06:28.170 --> 00:06:29.360 line:86% position:50% align:center
+Heather was one of them.
+
+00:06:29.580 --> 00:06:31.000 line:86% position:50% align:center
+When it began, she was getting
+
+00:06:31.040 --> 00:06:32.760 line:86% position:50% align:center
+out of an abusive relationship,
+
+00:06:32.800 --> 00:06:33.850 line:86% position:50% align:center
+and she had just lost
+
+00:06:33.890 --> 00:06:35.750 line:86% position:50% align:center
+her father, and her job.
+
+00:06:35.980 --> 00:06:37.670 line:86% position:50% align:center
+“If I hadn’t have had that money,”
+
+00:06:37.710 --> 00:06:38.900 line:86% position:50% align:center
+she says, “I would’ve
+
+00:06:38.940 --> 00:06:40.190 line:86% position:50% align:center
+lost my apartment.”
+
+00:06:40.690 --> 00:06:42.540 line:86% position:50% align:center
+Later, she bought herself a tattoo
+
+00:06:42.580 --> 00:06:44.140 line:86% position:50% align:center
+machine, and now she’s hoping
+
+00:06:44.180 --> 00:06:45.440 line:86% position:50% align:center
+to make a living from it.
+
+00:06:45.650 --> 00:06:47.390 line:86% position:50% align:center
+“I survived,” she says,
+
+00:06:47.510 --> 00:06:48.710 line:86% position:50% align:center
+“I learned a new skill,
+
+00:06:48.750 --> 00:06:49.520 line:86% position:50% align:center
+and I learned
+
+00:06:49.560 --> 00:06:50.640 line:86% position:50% align:center
+that there are really good
+
+00:06:50.680 --> 00:06:51.920 line:86% position:50% align:center
+people in this world.”
+
+00:06:52.420 --> 00:06:54.560 line:86% position:50% align:center
+I wish they all sounded like that.
+
+00:06:55.150 --> 00:06:56.990 line:86% position:50% align:center
+Nikisha was in the same study.
+
+00:06:57.120 --> 00:06:58.280 line:86% position:50% align:center
+She has three children,
+
+00:06:58.320 --> 00:06:59.680 line:86% position:50% align:center
+and she lives out in the country,
+
+00:06:59.720 --> 00:07:01.230 line:86% position:50% align:center
+where the better jobs were an hour
+
+00:07:01.270 --> 00:07:02.340 line:86% position:50% align:center
+and a half away.
+
+00:07:02.630 --> 00:07:04.190 line:86% position:50% align:center
+The ones nearby didn’t pay enough
+
+00:07:04.230 --> 00:07:05.500 line:86% position:50% align:center
+to cover child care.
+
+00:07:05.800 --> 00:07:07.280 line:86% position:50% align:center
+“I was grateful to receive it,”
+
+00:07:07.320 --> 00:07:09.300 line:86% position:50% align:center
+she says, “but I don’t really feel
+
+00:07:09.340 --> 00:07:10.220 line:86% position:50% align:center
+like it made a major
+
+00:07:10.260 --> 00:07:11.600 line:86% position:50% align:center
+difference in my life.”
+
+00:07:12.100 --> 00:07:13.710 line:86% position:50% align:center
+That one stayed with me.
+
+00:07:13.940 --> 00:07:16.710 line:86% position:50% align:center
+$1,000, and three kids.
+
+00:07:17.170 --> 00:07:18.270 line:86% position:50% align:center
+So would this plan
+
+00:07:18.310 --> 00:07:19.290 line:86% position:50% align:center
+make a difference,
+
+00:07:19.330 --> 00:07:20.930 line:86% position:50% align:center
+if you’re on your own with a child
+
+00:07:20.970 --> 00:07:22.080 line:86% position:50% align:center
+and the pay is low?
+
+00:07:22.370 --> 00:07:24.850 line:86% position:50% align:center
+Say you make $25,000 a year.
+
+00:07:24.980 --> 00:07:26.130 line:86% position:50% align:center
+For the two of you, the plan
+
+00:07:26.170 --> 00:07:27.840 line:86% position:50% align:center
+sends 3,000 a month.
+
+00:07:28.050 --> 00:07:29.790 line:86% position:50% align:center
+That sounded too good to me.
+
+00:07:30.060 --> 00:07:31.340 line:86% position:50% align:center
+When there’s new help, somebody
+
+00:07:31.380 --> 00:07:33.300 line:86% position:50% align:center
+usually cancels the old help.
+
+00:07:33.800 --> 00:07:36.050 line:86% position:50% align:center
+So we did the math the mean way.
+
+00:07:36.190 --> 00:07:37.880 line:86% position:50% align:center
+The food assistance is gone.
+
+00:07:37.940 --> 00:07:39.490 line:86% position:50% align:center
+Two tax credits are gone.
+
+00:07:39.530 --> 00:07:41.050 line:86% position:50% align:center
+A third of your wages goes back
+
+00:07:41.090 --> 00:07:42.720 line:86% position:50% align:center
+to the pot, and the new sales
+
+00:07:42.760 --> 00:07:44.390 line:86% position:50% align:center
+tax sits on what you buy.
+
+00:07:44.660 --> 00:07:45.540 line:86% position:50% align:center
+You’re still ahead,
+
+00:07:45.580 --> 00:07:47.350 line:86% position:50% align:center
+by at least 9,000 a year.
+
+00:07:47.550 --> 00:07:48.570 line:86% position:50% align:center
+So when the transmission
+
+00:07:48.610 --> 00:07:50.470 line:86% position:50% align:center
+in your car goes, you swear,
+
+00:07:50.510 --> 00:07:51.550 line:86% position:50% align:center
+you get it fixed,
+
+00:07:51.590 --> 00:07:53.010 line:86% position:50% align:center
+and that’s the end of the story.
+
+00:07:53.350 --> 00:07:54.700 line:86% position:50% align:center
+Today, that story can go
+
+00:07:54.740 --> 00:07:55.940 line:86% position:50% align:center
+on for years.
+
+00:07:56.140 --> 00:07:57.070 line:86% position:50% align:center
+Good for you.
+
+00:07:57.110 --> 00:07:58.610 line:86% position:50% align:center
+But if you can get by on less
+
+00:07:58.650 --> 00:08:00.670 line:86% position:50% align:center
+work, wouldn’t you do less?
+
+00:08:01.170 --> 00:08:02.170 line:86% position:50% align:center
+People did.
+
+00:08:02.390 --> 00:08:04.340 line:86% position:50% align:center
+On average, in that big study,
+
+00:08:04.380 --> 00:08:05.710 line:86% position:50% align:center
+they worked one to two hours
+
+00:08:05.750 --> 00:08:06.840 line:86% position:50% align:center
+a week less.
+
+00:08:07.170 --> 00:08:08.410 line:86% position:50% align:center
+Out of every hundred,
+
+00:08:08.450 --> 00:08:10.540 line:86% position:50% align:center
+about four fewer had a job.
+
+00:08:10.890 --> 00:08:11.740 line:86% position:50% align:center
+I was hoping they’d spent
+
+00:08:11.780 --> 00:08:12.590 line:86% position:50% align:center
+the time on something
+
+00:08:12.630 --> 00:08:13.950 line:86% position:50% align:center
+I could put in a film.
+
+00:08:14.170 --> 00:08:15.760 line:86% position:50% align:center
+Mostly, they took it easy.
+
+00:08:16.020 --> 00:08:16.840 line:86% position:50% align:center
+Okay.
+
+00:08:16.880 --> 00:08:19.010 line:86% position:50% align:center
+But one to two hours a week?
+
+00:08:19.180 --> 00:08:20.040 line:86% position:50% align:center
+If I took that off,
+
+00:08:20.080 --> 00:08:21.440 line:86% position:50% align:center
+I wouldn’t even mention it.
+
+00:08:21.740 --> 00:08:23.800 line:86% position:50% align:center
+And in a smaller trial in Germany,
+
+00:08:23.840 --> 00:08:25.470 line:86% position:50% align:center
+people went on working.
+
+00:08:25.580 --> 00:08:26.900 line:86% position:50% align:center
+They saw more of their friends,
+
+00:08:26.940 --> 00:08:28.390 line:86% position:50% align:center
+and they spent more than twice
+
+00:08:28.430 --> 00:08:29.600 line:86% position:50% align:center
+as much on others.
+
+00:08:30.100 --> 00:08:31.640 line:86% position:50% align:center
+Would it be more if the payment
+
+00:08:31.680 --> 00:08:33.780 line:86% position:50% align:center
+were bigger, and never stopped?
+
+00:08:34.110 --> 00:08:35.590 line:86% position:50% align:center
+I think so, yes.
+
+00:08:35.640 --> 00:08:37.140 line:86% position:50% align:center
+Some people would just quit.
+
+00:08:37.400 --> 00:08:38.850 line:86% position:50% align:center
+And some things would cost more,
+
+00:08:38.890 --> 00:08:40.150 line:86% position:50% align:center
+because nobody has to take
+
+00:08:40.190 --> 00:08:41.200 line:86% position:50% align:center
+the night shift anymore
+
+00:08:41.240 --> 00:08:42.730 line:86% position:50% align:center
+just to keep the apartment.
+
+00:08:43.030 --> 00:08:44.070 line:86% position:50% align:center
+I could live with that.
+
+00:08:44.350 --> 00:08:45.640 line:86% position:50% align:center
+I’d gone looking for a whole
+
+00:08:45.680 --> 00:08:46.990 line:86% position:50% align:center
+country that stays in bed,
+
+00:08:47.030 --> 00:08:48.480 line:86% position:50% align:center
+and I couldn’t find it.
+
+00:08:48.940 --> 00:08:49.710 line:86% position:50% align:center
+There’s another worry,
+
+00:08:49.750 --> 00:08:50.920 line:86% position:50% align:center
+though, and I can’t
+
+00:08:50.960 --> 00:08:52.280 line:86% position:50% align:center
+do the math on that one.
+
+00:08:52.650 --> 00:08:53.310 line:86% position:50% align:center
+What if the money
+
+00:08:53.350 --> 00:08:54.710 line:86% position:50% align:center
+does somebody harm?
+
+00:08:56.160 --> 00:08:57.900 line:86% position:50% align:center
+In March of 2024,
+
+00:08:57.940 --> 00:08:59.480 line:86% position:50% align:center
+lawmakers in Minnesota hold
+
+00:08:59.520 --> 00:09:00.630 line:86% position:50% align:center
+a hearing about sending
+
+00:09:00.670 --> 00:09:02.150 line:86% position:50% align:center
+people money like this.
+
+00:09:02.450 --> 00:09:04.220 line:86% position:50% align:center
+One of them is Ben Davis.
+
+00:09:04.320 --> 00:09:05.660 line:86% position:50% align:center
+He worked in addiction recovery
+
+00:09:05.700 --> 00:09:07.040 line:86% position:50% align:center
+for twelve years.
+
+00:09:08.630 --> 00:09:09.810 line:86% position:50% align:center
+I can just tell you
+
+00:09:09.850 --> 00:09:10.860 line:86% position:50% align:center
+that this program
+
+00:09:10.900 --> 00:09:12.690 line:86% position:50% align:center
+absolutely will be abused.
+
+00:09:13.590 --> 00:09:14.590 line:86% position:50% align:center
+I believe him.
+
+00:09:14.680 --> 00:09:16.510 line:86% position:50% align:center
+If you send money to everyone,
+
+00:09:16.550 --> 00:09:18.240 line:86% position:50% align:center
+some of it will be abused,
+
+00:09:18.280 --> 00:09:19.490 line:86% position:50% align:center
+and it will do harm.
+
+00:09:19.840 --> 00:09:20.880 line:86% position:50% align:center
+Those people need somebody
+
+00:09:20.920 --> 00:09:22.350 line:86% position:50% align:center
+who shows up in person,
+
+00:09:22.390 --> 00:09:23.460 line:86% position:50% align:center
+and that has to be paid
+
+00:09:23.500 --> 00:09:24.500 line:86% position:50% align:center
+for as well.
+
+00:09:24.830 --> 00:09:26.000 line:86% position:50% align:center
+I still wouldn’t take the rent
+
+00:09:26.040 --> 00:09:27.770 line:86% position:50% align:center
+away from everyone else over it.
+
+00:09:28.230 --> 00:09:29.310 line:86% position:50% align:center
+In the same hearing,
+
+00:09:29.350 --> 00:09:31.210 line:86% position:50% align:center
+LeAndra Estis speaks.
+
+00:09:31.280 --> 00:09:32.510 line:86% position:50% align:center
+She’s from Saint Paul,
+
+00:09:32.550 --> 00:09:34.750 line:86% position:50% align:center
+she got 500 a month, and she tells
+
+00:09:34.790 --> 00:09:35.860 line:86% position:50% align:center
+them what she bought.
+
+00:09:36.260 --> 00:09:37.370 line:86% position:50% align:center
+New tires.
+
+00:09:37.500 --> 00:09:38.420 line:86% position:50% align:center
+And a sofa.
+
+00:09:38.460 --> 00:09:39.460 line:86% position:50% align:center
+A big one.
+
+00:09:39.920 --> 00:09:40.920 line:86% position:50% align:center
+I winced.
+
+00:09:41.160 --> 00:09:42.540 line:86% position:50% align:center
+Tires, of course.
+
+00:09:42.640 --> 00:09:43.680 line:86% position:50% align:center
+But a sofa?
+
+00:09:43.960 --> 00:09:45.510 line:86% position:50% align:center
+I could already hear what people
+
+00:09:45.550 --> 00:09:47.400 line:86% position:50% align:center
+were going to say about that sofa.
+
+00:09:48.650 --> 00:09:50.370 line:86% position:50% align:center
+Then she talks about her brother.
+
+00:09:50.560 --> 00:09:52.290 line:86% position:50% align:center
+He had pancreatic cancer.
+
+00:09:52.430 --> 00:09:53.880 line:86% position:50% align:center
+They gave him six months.
+
+00:09:54.050 --> 00:09:55.260 line:86% position:50% align:center
+He died after five.
+
+00:09:55.780 --> 00:09:56.960 line:86% position:50% align:center
+LeAndra is the only
+
+00:09:57.000 --> 00:09:59.010 line:86% position:50% align:center
+one in her family who has a house.
+
+00:09:59.110 --> 00:10:00.870 line:86% position:50% align:center
+So that’s where they all came.
+
+00:10:02.170 --> 00:10:03.500 line:86% position:50% align:center
+But during those five months,
+
+00:10:03.540 --> 00:10:06.750 line:86% position:50% align:center
+we were able to gather at my home,
+
+00:10:06.790 --> 00:10:08.520 line:86% position:50% align:center
+and I was able to have a sofa.
+
+00:10:09.420 --> 00:10:11.050 line:86% position:50% align:center
+I’d vote for that sofa.
+
+00:10:11.160 --> 00:10:12.880 line:86% position:50% align:center
+And as far as I can tell,
+
+00:10:12.920 --> 00:10:13.870 line:86% position:50% align:center
+most people would still
+
+00:10:13.910 --> 00:10:15.150 line:86% position:50% align:center
+show up on Monday.
+
+00:10:15.410 --> 00:10:17.040 line:86% position:50% align:center
+But show up for what?
+
+00:10:17.200 --> 00:10:18.360 line:86% position:50% align:center
+I’d spent all this time
+
+00:10:18.400 --> 00:10:19.620 line:86% position:50% align:center
+worrying that they’d walk away
+
+00:10:19.660 --> 00:10:20.710 line:86% position:50% align:center
+from their work.
+
+00:10:20.960 --> 00:10:22.000 line:86% position:50% align:center
+I’d only started this whole
+
+00:10:22.040 --> 00:10:22.900 line:86% position:50% align:center
+thing because the work
+
+00:10:22.940 --> 00:10:24.400 line:86% position:50% align:center
+might walk away from them.
+
+00:10:25.450 --> 00:10:27.140 line:86% position:50% align:center
+You get there, and your badge
+
+00:10:27.180 --> 00:10:28.800 line:86% position:50% align:center
+no longer opens the door.
+
+00:10:29.030 --> 00:10:30.690 line:86% position:50% align:center
+Inside, a machine is doing
+
+00:10:30.730 --> 00:10:32.100 line:86% position:50% align:center
+what you did on Friday.
+
+00:10:32.340 --> 00:10:33.870 line:86% position:50% align:center
+Today, that’s when the forms
+
+00:10:33.910 --> 00:10:35.760 line:86% position:50% align:center
+start, and the phone calls.
+
+00:10:36.030 --> 00:10:36.900 line:86% position:50% align:center
+Under this plan,
+
+00:10:36.940 --> 00:10:38.460 line:86% position:50% align:center
+when your wages stop,
+
+00:10:38.500 --> 00:10:40.490 line:86% position:50% align:center
+the third you pay in stops, too.
+
+00:10:40.660 --> 00:10:41.830 line:86% position:50% align:center
+And the next payment comes
+
+00:10:41.870 --> 00:10:43.080 line:86% position:50% align:center
+just like the last one.
+
+00:10:43.300 --> 00:10:45.320 line:86% position:50% align:center
+As Gemini puts it, “no form
+
+00:10:45.360 --> 00:10:46.980 line:86% position:50% align:center
+asks why you were laid off.”
+
+00:10:47.330 --> 00:10:48.300 line:86% position:50% align:center
+If your health insurance
+
+00:10:48.340 --> 00:10:49.490 line:86% position:50% align:center
+goes with the job,
+
+00:10:49.530 --> 00:10:50.680 line:86% position:50% align:center
+you get a public one.
+
+00:10:51.180 --> 00:10:53.220 line:86% position:50% align:center
+So for you, that morning,
+
+00:10:53.260 --> 00:10:55.000 line:86% position:50% align:center
+the plan does what it promised.
+
+00:10:55.170 --> 00:10:56.250 line:86% position:50% align:center
+Then I did it to half the
+
+00:10:56.290 --> 00:10:57.750 line:86% position:50% align:center
+paychecks in the country.
+
+00:10:58.020 --> 00:10:59.870 line:86% position:50% align:center
+Take away half of all the pay,
+
+00:10:59.910 --> 00:11:01.300 line:86% position:50% align:center
+let machines do that work,
+
+00:11:01.340 --> 00:11:02.730 line:86% position:50% align:center
+and run the plan again.
+
+00:11:02.880 --> 00:11:04.420 line:86% position:50% align:center
+The payments still went out.
+
+00:11:04.620 --> 00:11:06.570 line:86% position:50% align:center
+But that pot lives on paychecks,
+
+00:11:06.610 --> 00:11:08.350 line:86% position:50% align:center
+and far less came back in.
+
+00:11:08.610 --> 00:11:10.270 line:86% position:50% align:center
+Every year, it was trillions
+
+00:11:10.310 --> 00:11:11.450 line:86% position:50% align:center
+of dollars short.
+
+00:11:12.700 --> 00:11:13.740 line:86% position:50% align:center
+Trillions.
+
+00:11:13.970 --> 00:11:15.190 line:86% position:50% align:center
+I’d been so careful
+
+00:11:15.230 --> 00:11:16.300 line:86% position:50% align:center
+about the people.
+
+00:11:16.460 --> 00:11:17.710 line:86% position:50% align:center
+Whether they’d get up,
+
+00:11:17.750 --> 00:11:19.180 line:86% position:50% align:center
+whether they’d spend it right.
+
+00:11:19.550 --> 00:11:20.590 line:86% position:50% align:center
+And then it broke on a day
+
+00:11:20.630 --> 00:11:22.060 line:86% position:50% align:center
+when every single one of them
+
+00:11:22.100 --> 00:11:23.100 line:86% position:50% align:center
+would have come in.
+
+00:11:23.380 --> 00:11:25.000 line:86% position:50% align:center
+What I had was a basic income
+
+00:11:25.040 --> 00:11:26.130 line:86% position:50% align:center
+that works fine as long
+
+00:11:26.170 --> 00:11:27.950 line:86% position:50% align:center
+as not too many people need it.
+
+00:11:28.450 --> 00:11:30.060 line:86% position:50% align:center
+Tax the billionaires, then.
+
+00:11:30.340 --> 00:11:31.220 line:86% position:50% align:center
+Maybe you’ve been yelling
+
+00:11:31.260 --> 00:11:32.630 line:86% position:50% align:center
+that at me for a while.
+
+00:11:32.830 --> 00:11:34.220 line:86% position:50% align:center
+I’d have started there, too.
+
+00:11:34.480 --> 00:11:35.970 line:86% position:50% align:center
+But all three have done the math
+
+00:11:36.010 --> 00:11:38.110 line:86% position:50% align:center
+on that, and a yearly tax on huge
+
+00:11:38.150 --> 00:11:40.050 line:86% position:50% align:center
+fortunes covers maybe a quarter
+
+00:11:40.090 --> 00:11:41.830 line:86% position:50% align:center
+of what’s missing, at best.
+
+00:11:42.090 --> 00:11:43.460 line:86% position:50% align:center
+And it’s hard to collect,
+
+00:11:43.500 --> 00:11:45.110 line:86% position:50% align:center
+and a court might throw it out.
+
+00:11:45.370 --> 00:11:46.260 line:86% position:50% align:center
+So none of them put
+
+00:11:46.300 --> 00:11:47.300 line:86% position:50% align:center
+it in the plan.
+
+00:11:47.580 --> 00:11:48.930 line:86% position:50% align:center
+A tax on trading stocks
+
+00:11:48.970 --> 00:11:50.490 line:86% position:50% align:center
+would bring in even less.
+
+00:11:50.990 --> 00:11:52.770 line:86% position:50% align:center
+The people who still have a job?
+
+00:11:52.990 --> 00:11:54.370 line:86% position:50% align:center
+They’d have to carry themselves
+
+00:11:54.410 --> 00:11:55.810 line:86% position:50% align:center
+and everybody else.
+
+00:11:56.070 --> 00:11:56.640 line:86% position:50% align:center
+I wouldn’t even know
+
+00:11:56.680 --> 00:11:57.740 line:86% position:50% align:center
+how to ask them.
+
+00:11:58.000 --> 00:11:59.120 line:86% position:50% align:center
+And if you shrink the payment
+
+00:11:59.160 --> 00:12:00.220 line:86% position:50% align:center
+until it fits,
+
+00:12:00.260 --> 00:12:01.560 line:86% position:50% align:center
+nobody can live on it,
+
+00:12:01.600 --> 00:12:02.980 line:86% position:50% align:center
+and then why bother?
+
+00:12:03.480 --> 00:12:04.500 line:86% position:50% align:center
+This was the one day
+
+00:12:04.540 --> 00:12:05.970 line:86% position:50% align:center
+the whole thing was for.
+
+00:12:06.180 --> 00:12:07.630 line:86% position:50% align:center
+The machines take the work,
+
+00:12:07.670 --> 00:12:08.940 line:86% position:50% align:center
+the paychecks stop,
+
+00:12:08.980 --> 00:12:10.000 line:86% position:50% align:center
+and a few months later,
+
+00:12:10.040 --> 00:12:11.120 line:86% position:50% align:center
+the money that was supposed
+
+00:12:11.160 --> 00:12:12.860 line:86% position:50% align:center
+to catch you runs out, too.
+
+00:12:13.280 --> 00:12:14.450 line:86% position:50% align:center
+And the more work the machines
+
+00:12:14.490 --> 00:12:16.540 line:86% position:50% align:center
+take over, the bigger the hole.
+
+00:12:16.950 --> 00:12:17.910 line:86% position:50% align:center
+It looked like the clear
+
+00:12:17.950 --> 00:12:19.540 line:86% position:50% align:center
+no I’d been afraid of,
+
+00:12:19.650 --> 00:12:21.080 line:86% position:50% align:center
+only with more decimals.
+
+00:12:21.440 --> 00:12:22.120 line:86% position:50% align:center
+Where do you find
+
+00:12:22.160 --> 00:12:23.600 line:86% position:50% align:center
+trillions of dollars,
+
+00:12:23.640 --> 00:12:25.500 line:86% position:50% align:center
+every single year, in a country
+
+00:12:25.540 --> 00:12:27.350 line:86% position:50% align:center
+where half the pay is gone?
+
+00:12:28.800 --> 00:12:30.270 line:86% position:50% align:center
+The machines went looking,
+
+00:12:30.360 --> 00:12:31.470 line:86% position:50% align:center
+each one alone.
+
+00:12:31.750 --> 00:12:32.500 line:86% position:50% align:center
+I’d kept saying
+
+00:12:32.540 --> 00:12:33.930 line:86% position:50% align:center
+that the pay was gone.
+
+00:12:34.220 --> 00:12:35.220 line:86% position:50% align:center
+Gone where?
+
+00:12:35.450 --> 00:12:36.570 line:86% position:50% align:center
+Go back to that door,
+
+00:12:36.610 --> 00:12:38.000 line:86% position:50% align:center
+and look through the glass.
+
+00:12:38.050 --> 00:12:39.080 line:86% position:50% align:center
+The lights are on.
+
+00:12:39.180 --> 00:12:40.830 line:86% position:50% align:center
+Your work still gets done.
+
+00:12:40.920 --> 00:12:42.320 line:86% position:50% align:center
+The packages still go out,
+
+00:12:42.360 --> 00:12:44.240 line:86% position:50% align:center
+and customers still pay for them.
+
+00:12:44.310 --> 00:12:46.220 line:86% position:50% align:center
+So your wage didn’t disappear.
+
+00:12:46.340 --> 00:12:47.000 line:86% position:50% align:center
+Whoever owns
+
+00:12:47.040 --> 00:12:48.460 line:86% position:50% align:center
+the machine has it now.
+
+00:12:48.960 --> 00:12:50.480 line:86% position:50% align:center
+All three found it there.
+
+00:12:50.660 --> 00:12:52.400 line:86% position:50% align:center
+So Claude rebuilt its plan
+
+00:12:52.440 --> 00:12:53.530 line:86% position:50% align:center
+and went to get it.
+
+00:12:53.700 --> 00:12:54.770 line:86% position:50% align:center
+In its own words:
+
+00:12:55.090 --> 00:12:56.950 line:86% position:50% align:center
+“If a machine took over your work,
+
+00:12:56.990 --> 00:12:58.290 line:86% position:50% align:center
+its owner pays a large
+
+00:12:58.330 --> 00:12:59.450 line:86% position:50% align:center
+part of what it earns
+
+00:12:59.490 --> 00:13:00.830 line:86% position:50% align:center
+into the common pot.”
+
+00:13:01.070 --> 00:13:02.200 line:86% position:50% align:center
+The more work the machines
+
+00:13:02.240 --> 00:13:04.210 line:86% position:50% align:center
+take over, the more goes in.
+
+00:13:04.330 --> 00:13:05.140 line:86% position:50% align:center
+But that owner
+
+00:13:05.180 --> 00:13:06.510 line:86% position:50% align:center
+isn’t going to like it.
+
+00:13:06.590 --> 00:13:08.040 line:86% position:50% align:center
+So let’s make it you.
+
+00:13:08.260 --> 00:13:09.180 line:86% position:50% align:center
+You own a company
+
+00:13:09.220 --> 00:13:10.760 line:86% position:50% align:center
+that makes shower doors.
+
+00:13:11.260 --> 00:13:12.050 line:86% position:50% align:center
+You didn’t set out
+
+00:13:12.090 --> 00:13:13.500 line:86% position:50% align:center
+to replace anybody.
+
+00:13:13.570 --> 00:13:14.190 line:86% position:50% align:center
+Your competitor
+
+00:13:14.230 --> 00:13:15.110 line:86% position:50% align:center
+bought the machines,
+
+00:13:15.150 --> 00:13:16.670 line:86% position:50% align:center
+so you bought the machines,
+
+00:13:16.710 --> 00:13:17.890 line:86% position:50% align:center
+and it turned into the best
+
+00:13:17.930 --> 00:13:19.200 line:86% position:50% align:center
+year you’ve ever had.
+
+00:13:19.480 --> 00:13:20.860 line:86% position:50% align:center
+Then a letter comes, and it wants
+
+00:13:20.900 --> 00:13:22.650 line:86% position:50% align:center
+a large piece of that year.
+
+00:13:22.810 --> 00:13:24.200 line:86% position:50% align:center
+I’d be furious.
+
+00:13:24.300 --> 00:13:25.460 line:86% position:50% align:center
+I’d think I was being punished
+
+00:13:25.500 --> 00:13:26.660 line:86% position:50% align:center
+for getting it right.
+
+00:13:27.160 --> 00:13:29.030 line:86% position:50% align:center
+If half the pay disappears,
+
+00:13:29.070 --> 00:13:30.140 line:86% position:50% align:center
+owners like you bring
+
+00:13:30.180 --> 00:13:31.220 line:86% position:50% align:center
+in about two-thirds
+
+00:13:31.260 --> 00:13:32.260 line:86% position:50% align:center
+of the new money.
+
+00:13:32.550 --> 00:13:33.450 line:86% position:50% align:center
+I expected the plan
+
+00:13:33.490 --> 00:13:34.830 line:86% position:50% align:center
+to break right there.
+
+00:13:34.990 --> 00:13:36.570 line:86% position:50% align:center
+But you used to pay those wages,
+
+00:13:36.610 --> 00:13:37.810 line:86% position:50% align:center
+and now you don’t.
+
+00:13:37.950 --> 00:13:39.850 line:86% position:50% align:center
+Even after the whole bill, owners
+
+00:13:39.890 --> 00:13:41.550 line:86% position:50% align:center
+keep more than they do today.
+
+00:13:41.820 --> 00:13:43.150 line:86% position:50% align:center
+As long as nearly everyone still
+
+00:13:43.190 --> 00:13:45.370 line:86% position:50% align:center
+has a job, though, you keep less.
+
+00:13:45.610 --> 00:13:47.000 line:86% position:50% align:center
+You’d be paying for a disaster
+
+00:13:47.040 --> 00:13:48.290 line:86% position:50% align:center
+that hasn’t happened.
+
+00:13:48.480 --> 00:13:50.190 line:86% position:50% align:center
+If I were you, I’d tell them,
+
+00:13:50.230 --> 00:13:51.110 line:86% position:50% align:center
+fine, call me
+
+00:13:51.150 --> 00:13:52.340 line:86% position:50% align:center
+when the jobs are gone.
+
+00:13:52.840 --> 00:13:54.990 line:86% position:50% align:center
+Then I tried to picture that call.
+
+00:13:55.200 --> 00:13:56.080 line:86% position:50% align:center
+Millions of people
+
+00:13:56.120 --> 00:13:57.210 line:86% position:50% align:center
+are out of work,
+
+00:13:57.250 --> 00:13:58.880 line:86% position:50% align:center
+the rent is due on Friday,
+
+00:13:59.000 --> 00:14:00.430 line:86% position:50% align:center
+and Congress is just starting
+
+00:14:00.470 --> 00:14:01.610 line:86% position:50% align:center
+to argue about it.
+
+00:14:01.980 --> 00:14:02.590 line:86% position:50% align:center
+Claude’s plan
+
+00:14:02.630 --> 00:14:04.430 line:86% position:50% align:center
+has the argument beforehand.
+
+00:14:04.550 --> 00:14:07.090 line:86% position:50% align:center
+Its tax on profits starts at 12%.
+
+00:14:07.280 --> 00:14:08.580 line:86% position:50% align:center
+If wages disappear,
+
+00:14:08.620 --> 00:14:10.980 line:86% position:50% align:center
+it climbs by itself, up to 45,
+
+00:14:11.020 --> 00:14:12.390 line:86% position:50% align:center
+without another vote.
+
+00:14:12.630 --> 00:14:13.750 line:86% position:50% align:center
+And if all of this turns out
+
+00:14:13.790 --> 00:14:14.970 line:86% position:50% align:center
+to be exaggerated,
+
+00:14:15.030 --> 00:14:16.220 line:86% position:50% align:center
+it never climbs.
+
+00:14:16.720 --> 00:14:18.750 line:86% position:50% align:center
+In your place, I’d move.
+
+00:14:18.900 --> 00:14:20.180 line:86% position:50% align:center
+At least the mailbox,
+
+00:14:20.220 --> 00:14:21.100 line:86% position:50% align:center
+to one of those islands
+
+00:14:21.140 --> 00:14:22.440 line:86% position:50% align:center
+that seem to have more companies
+
+00:14:22.480 --> 00:14:23.480 line:86% position:50% align:center
+than people.
+
+00:14:23.640 --> 00:14:25.450 line:86% position:50% align:center
+All three had seen that coming.
+
+00:14:25.530 --> 00:14:26.000 line:86% position:50% align:center
+They only look
+
+00:14:26.040 --> 00:14:27.580 line:86% position:50% align:center
+at where the shower doors go.
+
+00:14:27.830 --> 00:14:29.790 line:86% position:50% align:center
+Somebody in Ohio slides one open,
+
+00:14:29.830 --> 00:14:31.460 line:86% position:50% align:center
+soaking wet, and you made
+
+00:14:31.500 --> 00:14:32.810 line:86% position:50% align:center
+that money in America.
+
+00:14:33.070 --> 00:14:34.400 line:86% position:50% align:center
+But why should you pay at all?
+
+00:14:34.440 --> 00:14:35.690 line:86% position:50% align:center
+You took out the loan.
+
+00:14:35.780 --> 00:14:36.340 line:86% position:50% align:center
+What does somebody
+
+00:14:36.380 --> 00:14:37.320 line:86% position:50% align:center
+three states away
+
+00:14:37.360 --> 00:14:39.270 line:86% position:50% align:center
+have to do with your shower doors?
+
+00:14:39.770 --> 00:14:41.150 line:86% position:50% align:center
+I was on your side.
+
+00:14:41.330 --> 00:14:42.370 line:86% position:50% align:center
+What changed my mind
+
+00:14:42.410 --> 00:14:44.340 line:86% position:50% align:center
+was a stupid little question.
+
+00:14:44.640 --> 00:14:45.600 line:86% position:50% align:center
+How does the machine know
+
+00:14:45.640 --> 00:14:47.140 line:86% position:50% align:center
+what a shower door is?
+
+00:14:47.390 --> 00:14:48.360 line:86% position:50% align:center
+Nobody at your company
+
+00:14:48.400 --> 00:14:49.550 line:86% position:50% align:center
+sat down with it.
+
+00:14:49.780 --> 00:14:50.810 line:86% position:50% align:center
+It had read manuals
+
+00:14:50.850 --> 00:14:52.560 line:86% position:50% align:center
+that somebody once had to write,
+
+00:14:52.600 --> 00:14:54.100 line:86% position:50% align:center
+probably on a deadline.
+
+00:14:54.360 --> 00:14:55.600 line:86% position:50% align:center
+Angry reviews.
+
+00:14:55.640 --> 00:14:56.860 line:86% position:50% align:center
+Two strangers arguing
+
+00:14:56.900 --> 00:14:57.720 line:86% position:50% align:center
+at one in the morning
+
+00:14:57.760 --> 00:14:59.660 line:86% position:50% align:center
+about why the bottom seal leaks.
+
+00:14:59.880 --> 00:15:00.630 line:86% position:50% align:center
+And a third one,
+
+00:15:00.670 --> 00:15:01.630 line:86% position:50% align:center
+who knew the answer,
+
+00:15:01.670 --> 00:15:03.190 line:86% position:50% align:center
+typed it out for nothing,
+
+00:15:03.230 --> 00:15:04.900 line:86% position:50% align:center
+and was never heard from again.
+
+00:15:05.400 --> 00:15:06.830 line:86% position:50% align:center
+If you’ve ever told a stranger
+
+00:15:06.870 --> 00:15:08.660 line:86% position:50% align:center
+online how to fix a toilet,
+
+00:15:08.700 --> 00:15:10.190 line:86% position:50% align:center
+it may have read that, too.
+
+00:15:10.700 --> 00:15:12.440 line:86% position:50% align:center
+This next part is me talking,
+
+00:15:12.480 --> 00:15:14.030 line:86% position:50% align:center
+don’t blame the machines for it.
+
+00:15:14.280 --> 00:15:15.400 line:86% position:50% align:center
+You paid for the thing,
+
+00:15:15.440 --> 00:15:16.100 line:86% position:50% align:center
+and you should make
+
+00:15:16.140 --> 00:15:17.210 line:86% position:50% align:center
+good money with it.
+
+00:15:17.350 --> 00:15:19.000 line:86% position:50% align:center
+But a lot of what it can do came
+
+00:15:19.040 --> 00:15:20.180 line:86% position:50% align:center
+from everyone else,
+
+00:15:20.220 --> 00:15:21.800 line:86% position:50% align:center
+and they’ve never seen a cent.
+
+00:15:22.040 --> 00:15:23.350 line:86% position:50% align:center
+If some of the profit goes back
+
+00:15:23.390 --> 00:15:25.360 line:86% position:50% align:center
+to them, I’d call that back pay.
+
+00:15:25.860 --> 00:15:26.940 line:86% position:50% align:center
+Now I knew who should
+
+00:15:26.980 --> 00:15:28.420 line:86% position:50% align:center
+pay, and why.
+
+00:15:28.720 --> 00:15:30.000 line:86% position:50% align:center
+But being fair doesn’t
+
+00:15:30.040 --> 00:15:31.530 line:86% position:50% align:center
+cover anybody’s rent.
+
+00:15:31.740 --> 00:15:33.220 line:86% position:50% align:center
+Trillions were missing.
+
+00:15:33.540 --> 00:15:34.540 line:86% position:50% align:center
+Is this enough?
+
+00:15:35.910 --> 00:15:36.800 line:86% position:50% align:center
+I had each of them
+
+00:15:36.840 --> 00:15:37.990 line:86% position:50% align:center
+lay out every dollar
+
+00:15:38.030 --> 00:15:39.850 line:86% position:50% align:center
+in and every dollar out,
+
+00:15:39.890 --> 00:15:41.890 line:86% position:50% align:center
+with half of all pay gone.
+
+00:15:42.110 --> 00:15:43.240 line:86% position:50% align:center
+Then I had every sum
+
+00:15:43.280 --> 00:15:44.280 line:86% position:50% align:center
+checked again.
+
+00:15:44.390 --> 00:15:45.600 line:86% position:50% align:center
+The machines do the work,
+
+00:15:45.640 --> 00:15:46.970 line:86% position:50% align:center
+and their owners pay in.
+
+00:15:48.220 --> 00:15:49.030 line:86% position:50% align:center
+It’s enough.
+
+00:15:49.070 --> 00:15:51.240 line:86% position:50% align:center
+You still get your $2,300.
+
+00:15:51.340 --> 00:15:52.680 line:86% position:50% align:center
+I could have stopped there.
+
+00:15:52.750 --> 00:15:53.750 line:86% position:50% align:center
+But so far,
+
+00:15:53.790 --> 00:15:54.790 line:86% position:50% align:center
+I’d only looked at people
+
+00:15:54.830 --> 00:15:56.880 line:86% position:50% align:center
+who still work, or want to.
+
+00:15:56.960 --> 00:15:58.470 line:86% position:50% align:center
+So I took two who are done
+
+00:15:58.510 --> 00:15:59.510 line:86% position:50% align:center
+with that.
+
+00:15:59.620 --> 00:16:00.540 line:86% position:50% align:center
+They’re married,
+
+00:16:00.580 --> 00:16:01.860 line:86% position:50% align:center
+and they’re retired.
+
+00:16:02.000 --> 00:16:03.650 line:86% position:50% align:center
+Both get what the average retired
+
+00:16:03.690 --> 00:16:05.300 line:86% position:50% align:center
+worker gets, and together
+
+00:16:05.340 --> 00:16:07.830 line:86% position:50% align:center
+that’s about $4,200 a month.
+
+00:16:08.170 --> 00:16:09.110 line:86% position:50% align:center
+The plan guarantees
+
+00:16:09.150 --> 00:16:10.700 line:86% position:50% align:center
+a couple 3,400.
+
+00:16:10.860 --> 00:16:12.200 line:86% position:50% align:center
+Social Security counts toward
+
+00:16:12.240 --> 00:16:14.250 line:86% position:50% align:center
+that, so they get nothing on top.
+
+00:16:14.520 --> 00:16:15.270 line:86% position:50% align:center
+Okay.
+
+00:16:15.310 --> 00:16:16.570 line:86% position:50% align:center
+That seemed fair to me.
+
+00:16:17.070 --> 00:16:19.720 line:86% position:50% align:center
+Then I remembered the sales tax.
+
+00:16:19.850 --> 00:16:21.540 line:86% position:50% align:center
+It doesn’t ask how old you are.
+
+00:16:21.750 --> 00:16:23.040 line:86% position:50% align:center
+It’s on the new washing machine,
+
+00:16:23.080 --> 00:16:24.180 line:86% position:50% align:center
+and on the train set
+
+00:16:24.220 --> 00:16:25.300 line:86% position:50% align:center
+for the grandson.
+
+00:16:25.550 --> 00:16:26.690 line:86% position:50% align:center
+For these two, it comes
+
+00:16:26.730 --> 00:16:29.560 line:86% position:50% align:center
+to about $280, every month.
+
+00:16:29.970 --> 00:16:30.700 line:86% position:50% align:center
+I looked for the place
+
+00:16:30.740 --> 00:16:31.950 line:86% position:50% align:center
+where they get that back.
+
+00:16:32.150 --> 00:16:33.160 line:86% position:50% align:center
+There isn’t one.
+
+00:16:34.410 --> 00:16:35.310 line:86% position:50% align:center
+Great.
+
+00:16:35.350 --> 00:16:36.550 line:86% position:50% align:center
+The plan that was going to catch
+
+00:16:36.590 --> 00:16:37.570 line:86% position:50% align:center
+everybody just sent
+
+00:16:37.610 --> 00:16:38.740 line:86% position:50% align:center
+these two a bill.
+
+00:16:38.970 --> 00:16:40.280 line:86% position:50% align:center
+Try winning an election against
+
+00:16:40.320 --> 00:16:41.890 line:86% position:50% align:center
+everybody’s grandparents.
+
+00:16:42.390 --> 00:16:44.220 line:86% position:50% align:center
+I went back to all three with it.
+
+00:16:44.320 --> 00:16:45.580 line:86% position:50% align:center
+Separately, so they couldn’t
+
+00:16:45.620 --> 00:16:46.890 line:86% position:50% align:center
+copy from each other.
+
+00:16:47.090 --> 00:16:48.690 line:86% position:50% align:center
+Would they even see the problem?
+
+00:16:48.940 --> 00:16:50.540 line:86% position:50% align:center
+All three said I was right.
+
+00:16:50.720 --> 00:16:52.840 line:86% position:50% align:center
+Then each of them fixed it, alone.
+
+00:16:53.170 --> 00:16:53.680 line:86% position:50% align:center
+They came back
+
+00:16:53.720 --> 00:16:54.920 line:86% position:50% align:center
+with the same repair,
+
+00:16:54.960 --> 00:16:56.090 line:86% position:50% align:center
+and it’s almost stupid
+
+00:16:56.130 --> 00:16:57.280 line:86% position:50% align:center
+how simple it is.
+
+00:16:57.780 --> 00:16:59.680 line:86% position:50% align:center
+Social Security already goes up
+
+00:16:59.720 --> 00:17:01.010 line:86% position:50% align:center
+when prices go up.
+
+00:17:01.150 --> 00:17:01.920 line:86% position:50% align:center
+It just takes up
+
+00:17:01.960 --> 00:17:03.330 line:86% position:50% align:center
+to a year to catch up.
+
+00:17:03.440 --> 00:17:04.550 line:86% position:50% align:center
+So don’t wait.
+
+00:17:04.640 --> 00:17:06.540 line:86% position:50% align:center
+On the day the sales tax begins,
+
+00:17:06.580 --> 00:17:08.600 line:86% position:50% align:center
+Social Security goes up with it.
+
+00:17:08.780 --> 00:17:09.860 line:86% position:50% align:center
+That leaves the two of them
+
+00:17:09.900 --> 00:17:10.790 line:86% position:50% align:center
+at least as well
+
+00:17:10.830 --> 00:17:12.060 line:86% position:50% align:center
+off as they are now.
+
+00:17:12.280 --> 00:17:15.120 line:86% position:50% align:center
+It can cost up to $190 billion
+
+00:17:15.160 --> 00:17:17.070 line:86% position:50% align:center
+a year, which is a lot to spend
+
+00:17:17.110 --> 00:17:18.470 line:86% position:50% align:center
+on a couple I made up.
+
+00:17:18.720 --> 00:17:19.640 line:86% position:50% align:center
+But each of them found
+
+00:17:19.680 --> 00:17:20.800 line:86% position:50% align:center
+a way to pay for it,
+
+00:17:20.840 --> 00:17:21.840 line:86% position:50% align:center
+and I had everything
+
+00:17:21.880 --> 00:17:22.880 line:86% position:50% align:center
+added up again.
+
+00:17:23.070 --> 00:17:23.900 line:86% position:50% align:center
+It holds.
+
+00:17:23.940 --> 00:17:25.940 line:86% position:50% align:center
+Even with half of all pay gone.
+
+00:17:26.440 --> 00:17:27.450 line:86% position:50% align:center
+I’d even had them check
+
+00:17:27.490 --> 00:17:28.570 line:86% position:50% align:center
+each other’s work.
+
+00:17:28.800 --> 00:17:29.510 line:86% position:50% align:center
+Here’s your plan,
+
+00:17:29.550 --> 00:17:30.910 line:86% position:50% align:center
+here are the other two,
+
+00:17:31.030 --> 00:17:32.630 line:86% position:50% align:center
+please be merciless.
+
+00:17:32.960 --> 00:17:34.080 line:86% position:50% align:center
+Claude had caught a mistake
+
+00:17:34.120 --> 00:17:35.330 line:86% position:50% align:center
+in its own that way.
+
+00:17:35.470 --> 00:17:37.080 line:86% position:50% align:center
+It had counted on far more money
+
+00:17:37.120 --> 00:17:38.850 line:86% position:50% align:center
+than people would ever pay in.
+
+00:17:39.100 --> 00:17:40.290 line:86% position:50% align:center
+“It did not balance,”
+
+00:17:40.330 --> 00:17:41.970 line:86% position:50% align:center
+it admitted, and fixed it.
+
+00:17:42.220 --> 00:17:43.180 line:86% position:50% align:center
+Then they voted,
+
+00:17:43.220 --> 00:17:44.560 line:86% position:50% align:center
+nobody could pick itself,
+
+00:17:44.600 --> 00:17:46.490 line:86% position:50% align:center
+and that repaired plan won.
+
+00:17:46.990 --> 00:17:48.170 line:86% position:50% align:center
+And after all that,
+
+00:17:48.210 --> 00:17:49.980 line:86% position:50% align:center
+three very clever machines
+
+00:17:50.020 --> 00:17:51.190 line:86% position:50% align:center
+had still walked right
+
+00:17:51.230 --> 00:17:52.920 line:86% position:50% align:center
+past two retired people.
+
+00:17:53.370 --> 00:17:54.550 line:86% position:50% align:center
+I want superintelligence
+
+00:17:54.590 --> 00:17:56.120 line:86% position:50% align:center
+to go well for everybody,
+
+00:17:56.160 --> 00:17:57.540 line:86% position:50% align:center
+so I’m going to keep looking
+
+00:17:57.580 --> 00:17:59.100 line:86% position:50% align:center
+for whoever got left out.
+
+00:17:59.390 --> 00:18:01.060 line:86% position:50% align:center
+And I’m going to miss people, too.
+
+00:18:01.370 --> 00:18:02.500 line:86% position:50% align:center
+How about you subscribe,
+
+00:18:02.540 --> 00:18:03.540 line:86% position:50% align:center
+and tell me who?
+
+00:18:03.880 --> 00:18:04.860 line:86% position:50% align:center
+Want to learn how films
+
+00:18:04.900 --> 00:18:06.000 line:86% position:50% align:center
+like this are made?
+
+00:18:06.190 --> 00:18:07.780 line:86% position:50% align:center
+I will share my knowledge soon.
+
+00:18:07.940 --> 00:18:08.480 line:86% position:50% align:center
+The waitlist
+
+00:18:08.520 --> 00:18:09.870 line:86% position:50% align:center
+is in the pinned comment.
+
+00:18:10.370 --> 00:18:12.040 line:86% position:50% align:center
+Can you still break the plan?
+
+00:18:12.220 --> 00:18:12.990 line:86% position:50% align:center
+Sure.
+
+00:18:13.030 --> 00:18:14.470 line:86% position:50% align:center
+I took Claude’s, and threw
+
+00:18:14.510 --> 00:18:16.050 line:86% position:50% align:center
+everything at it at once.
+
+00:18:16.330 --> 00:18:17.510 line:86% position:50% align:center
+Half the wages gone,
+
+00:18:17.550 --> 00:18:18.790 line:86% position:50% align:center
+some of the profits slip away
+
+00:18:18.830 --> 00:18:20.200 line:86% position:50% align:center
+after all, and the country
+
+00:18:20.240 --> 00:18:21.980 line:86% position:50% align:center
+produces a tenth less.
+
+00:18:22.340 --> 00:18:23.890 line:86% position:50% align:center
+Then your 2,300 shrinks
+
+00:18:23.930 --> 00:18:25.470 line:86% position:50% align:center
+to about 1,300.
+
+00:18:25.830 --> 00:18:27.450 line:86% position:50% align:center
+“No tax rate replaces goods
+
+00:18:27.490 --> 00:18:28.660 line:86% position:50% align:center
+that were never made,”
+
+00:18:28.700 --> 00:18:29.600 line:86% position:50% align:center
+says Claude,
+
+00:18:29.640 --> 00:18:31.240 line:86% position:50% align:center
+and I can’t argue with that.
+
+00:18:31.740 --> 00:18:33.290 line:86% position:50% align:center
+And even when it holds,
+
+00:18:33.330 --> 00:18:34.650 line:86% position:50% align:center
+some people lose.
+
+00:18:34.850 --> 00:18:35.770 line:86% position:50% align:center
+That couple with the good
+
+00:18:35.810 --> 00:18:37.020 line:86% position:50% align:center
+salaries does.
+
+00:18:37.280 --> 00:18:38.710 line:86% position:50% align:center
+If you’re old and live mostly
+
+00:18:38.750 --> 00:18:40.410 line:86% position:50% align:center
+on savings, or on a private
+
+00:18:40.450 --> 00:18:42.110 line:86% position:50% align:center
+pension, you can, too.
+
+00:18:42.450 --> 00:18:42.840 line:86% position:50% align:center
+They’re allowed
+
+00:18:42.880 --> 00:18:44.200 line:86% position:50% align:center
+to be angry about that.
+
+00:18:44.450 --> 00:18:45.840 line:86% position:50% align:center
+But if the good job goes,
+
+00:18:45.880 --> 00:18:47.360 line:86% position:50% align:center
+or the savings run out,
+
+00:18:47.510 --> 00:18:49.240 line:86% position:50% align:center
+the money is there for them, too.
+
+00:18:50.290 --> 00:18:52.040 line:86% position:50% align:center
+And somewhere in there I noticed
+
+00:18:52.080 --> 00:18:53.970 line:86% position:50% align:center
+that I wanted this to exist.
+
+00:18:54.220 --> 00:18:55.390 line:86% position:50% align:center
+It isn’t perfect.
+
+00:18:55.600 --> 00:18:57.310 line:86% position:50% align:center
+But half the paychecks were gone,
+
+00:18:57.350 --> 00:18:58.640 line:86% position:50% align:center
+and the money still came.
+
+00:18:58.930 --> 00:19:00.090 line:86% position:50% align:center
+So for a minute,
+
+00:19:00.240 --> 00:19:01.140 line:86% position:50% align:center
+I stopped checking
+
+00:19:01.180 --> 00:19:02.500 line:86% position:50% align:center
+and just let it run.
+
+00:19:02.900 --> 00:19:03.710 line:86% position:50% align:center
+What could happen,
+
+00:19:03.750 --> 00:19:05.330 line:86% position:50% align:center
+if that money really came?
+
+00:19:05.520 --> 00:19:07.330 line:86% position:50% align:center
+Every month, to everyone?
+
+00:19:07.830 --> 00:19:09.550 line:86% position:50% align:center
+Bosses have to be nice.
+
+00:19:09.590 --> 00:19:10.590 line:86% position:50% align:center
+Really nice,
+
+00:19:10.630 --> 00:19:12.310 line:86% position:50% align:center
+a fruit basket won’t do it.
+
+00:19:12.370 --> 00:19:13.250 line:86% position:50% align:center
+Rotten boss?
+
+00:19:13.290 --> 00:19:14.290 line:86% position:50% align:center
+Bye.
+
+00:19:14.400 --> 00:19:15.290 line:86% position:50% align:center
+Same for the boyfriend
+
+00:19:15.330 --> 00:19:16.740 line:86% position:50% align:center
+you only kept for the rent.
+
+00:19:16.880 --> 00:19:18.500 line:86% position:50% align:center
+Scrubbing toilets pays better,
+
+00:19:18.540 --> 00:19:19.770 line:86% position:50% align:center
+or a machine does it.
+
+00:19:20.030 --> 00:19:20.900 line:86% position:50% align:center
+Four-day week?
+
+00:19:20.940 --> 00:19:21.880 line:86% position:50% align:center
+Just take it.
+
+00:19:21.920 --> 00:19:22.760 line:86% position:50% align:center
+Sleep!
+
+00:19:22.800 --> 00:19:24.290 line:86% position:50% align:center
+No more math in bed.
+
+00:19:24.520 --> 00:19:25.660 line:86% position:50% align:center
+Time for the kids.
+
+00:19:25.700 --> 00:19:27.850 line:86% position:50% align:center
+The entire recorder concert.
+
+00:19:28.110 --> 00:19:28.960 line:86% position:50% align:center
+Time for your father
+
+00:19:29.000 --> 00:19:30.340 line:86% position:50% align:center
+and his remote control.
+
+00:19:30.840 --> 00:19:32.030 line:86% position:50% align:center
+And if he needs help washing
+
+00:19:32.070 --> 00:19:33.610 line:86% position:50% align:center
+his hair, you do it,
+
+00:19:33.650 --> 00:19:35.090 line:86% position:50% align:center
+and the money still comes.
+
+00:19:35.250 --> 00:19:36.630 line:86% position:50% align:center
+Oh, and friends!
+
+00:19:36.740 --> 00:19:38.130 line:86% position:50% align:center
+Actually seeing them,
+
+00:19:38.170 --> 00:19:40.810 line:86% position:50% align:center
+after two years of texting “soon.”
+
+00:19:41.090 --> 00:19:42.560 line:86% position:50% align:center
+A company buys a machine,
+
+00:19:42.600 --> 00:19:44.770 line:86% position:50% align:center
+and nobody keys the boss’s car.
+
+00:19:44.920 --> 00:19:46.330 line:86% position:50% align:center
+The customers still have money,
+
+00:19:46.370 --> 00:19:47.350 line:86% position:50% align:center
+which is handy.
+
+00:19:47.390 --> 00:19:49.390 line:86% position:50% align:center
+The little town gets its bar back.
+
+00:19:49.530 --> 00:19:50.730 line:86% position:50% align:center
+Then a band.
+
+00:19:50.870 --> 00:19:52.520 line:86% position:50% align:center
+Back to school at fifty.
+
+00:19:52.660 --> 00:19:53.220 line:86% position:50% align:center
+Everyone thinks
+
+00:19:53.260 --> 00:19:54.430 line:86% position:50% align:center
+you’re the professor.
+
+00:19:54.520 --> 00:19:55.540 line:86% position:50% align:center
+Start a company.
+
+00:19:55.730 --> 00:19:56.730 line:86% position:50% align:center
+Hot sauce.
+
+00:19:57.190 --> 00:19:58.180 line:86% position:50% align:center
+It fails.
+
+00:19:58.220 --> 00:19:59.260 line:86% position:50% align:center
+You still eat.
+
+00:19:59.540 --> 00:20:00.570 line:86% position:50% align:center
+Every kid starts out
+
+00:20:00.610 --> 00:20:01.670 line:86% position:50% align:center
+with the rent paid.
+
+00:20:01.810 --> 00:20:02.590 line:86% position:50% align:center
+No office,
+
+00:20:02.630 --> 00:20:04.470 line:86% position:50% align:center
+no form, no waiting room.
+
+00:20:04.760 --> 00:20:06.710 line:86% position:50% align:center
+Somebody finally spends ten years
+
+00:20:06.750 --> 00:20:08.210 line:86% position:50% align:center
+on a disease that’s too rare
+
+00:20:08.250 --> 00:20:09.790 line:86% position:50% align:center
+to make anyone a dime.
+
+00:20:10.130 --> 00:20:10.840 line:86% position:50% align:center
+The shopping carts
+
+00:20:10.880 --> 00:20:11.960 line:86% position:50% align:center
+come out of the river.
+
+00:20:12.240 --> 00:20:13.710 line:86% position:50% align:center
+Somebody paints the same horse
+
+00:20:13.750 --> 00:20:15.070 line:86% position:50% align:center
+for four years.
+
+00:20:15.420 --> 00:20:16.260 line:86% position:50% align:center
+You take your sister out
+
+00:20:16.300 --> 00:20:16.850 line:86% position:50% align:center
+to dinner,
+
+00:20:16.890 --> 00:20:18.330 line:86% position:50% align:center
+and she asks what’s wrong.
+
+00:20:18.830 --> 00:20:20.380 line:86% position:50% align:center
+Thanksgiving makes it all the way
+
+00:20:20.420 --> 00:20:22.470 line:86% position:50% align:center
+to the pie without politics.
+
+00:20:22.630 --> 00:20:23.470 line:86% position:50% align:center
+The little town gets
+
+00:20:23.510 --> 00:20:25.240 line:86% position:50% align:center
+a second band, sadly.
+
+00:20:25.520 --> 00:20:26.480 line:86% position:50% align:center
+And when a machine learns
+
+00:20:26.520 --> 00:20:28.570 line:86% position:50% align:center
+a new job, everybody gets a cut,
+
+00:20:28.610 --> 00:20:30.740 line:86% position:50% align:center
+so the whole street opens a beer.
+
+00:20:30.970 --> 00:20:32.390 line:86% position:50% align:center
+And right about there,
+
+00:20:32.430 --> 00:20:33.740 line:86% position:50% align:center
+I heard myself.
+
+00:20:33.920 --> 00:20:35.610 line:86% position:50% align:center
+A whole street, drinking
+
+00:20:35.650 --> 00:20:37.780 line:86% position:50% align:center
+to a law that nobody has passed.
+
+00:20:38.540 --> 00:20:39.290 line:86% position:50% align:center
+There’s one question
+
+00:20:39.330 --> 00:20:40.850 line:86% position:50% align:center
+I haven’t told you about yet.
+
+00:20:41.110 --> 00:20:42.660 line:86% position:50% align:center
+I’d asked all three of them.
+
+00:20:43.060 --> 00:20:45.500 line:86% position:50% align:center
+Will America really do it by 2030?
+
+00:20:46.950 --> 00:20:49.540 line:86% position:50% align:center
+Claude says the chance is 2%.
+
+00:20:49.580 --> 00:20:51.170 line:86% position:50% align:center
+Astra says 2%.
+
+00:20:51.370 --> 00:20:53.460 line:86% position:50% align:center
+Gemini says less than five.
+
+00:20:53.830 --> 00:20:55.410 line:86% position:50% align:center
+I had to read that again.
+
+00:20:55.640 --> 00:20:57.270 line:86% position:50% align:center
+They’d shown me how to pay for it.
+
+00:20:57.350 --> 00:20:58.290 line:86% position:50% align:center
+And not one of them
+
+00:20:58.330 --> 00:20:59.570 line:86% position:50% align:center
+believes we’ll do it.
+
+00:20:59.890 --> 00:21:01.460 line:86% position:50% align:center
+What do they know about us?
+
+00:21:01.760 --> 00:21:03.810 line:86% position:50% align:center
+My first guess was a campaign ad.
+
+00:21:03.930 --> 00:21:05.690 line:86% position:50% align:center
+Thirty seconds, scary music,
+
+00:21:05.730 --> 00:21:06.780 line:86% position:50% align:center
+and somebody’s cousin
+
+00:21:06.820 --> 00:21:08.280 line:86% position:50% align:center
+on a brand-new sofa.
+
+00:21:08.590 --> 00:21:09.740 line:86% position:50% align:center
+When does a whole country
+
+00:21:09.780 --> 00:21:11.390 line:86% position:50% align:center
+ever agree on anything?
+
+00:21:11.890 --> 00:21:12.850 line:86% position:50% align:center
+The best I could come up
+
+00:21:12.890 --> 00:21:14.650 line:86% position:50% align:center
+with was 2020.
+
+00:21:14.860 --> 00:21:16.970 line:86% position:50% align:center
+The Senate approved $2 trillion
+
+00:21:17.010 --> 00:21:19.230 line:86% position:50% align:center
+in aid, 96 to zero.
+
+00:21:19.410 --> 00:21:20.290 line:86% position:50% align:center
+I don’t think those people
+
+00:21:20.330 --> 00:21:22.720 line:86% position:50% align:center
+could agree on lunch 96 to zero.
+
+00:21:22.800 --> 00:21:24.950 line:86% position:50% align:center
+So we can do it, and fast.
+
+00:21:25.100 --> 00:21:26.980 line:86% position:50% align:center
+Then why only 2%?
+
+00:21:27.280 --> 00:21:28.900 line:86% position:50% align:center
+It turned out they’d told me.
+
+00:21:29.130 --> 00:21:30.630 line:86% position:50% align:center
+Claude had said it early on.
+
+00:21:30.830 --> 00:21:32.810 line:86% position:50% align:center
+The biggest risk is politics,
+
+00:21:32.850 --> 00:21:34.720 line:86% position:50% align:center
+because the new taxes “must pass
+
+00:21:34.760 --> 00:21:36.030 line:86% position:50% align:center
+before most people see
+
+00:21:36.070 --> 00:21:37.150 line:86% position:50% align:center
+why they need them.”
+
+00:21:37.330 --> 00:21:38.800 line:86% position:50% align:center
+Gemini puts it shorter.
+
+00:21:38.940 --> 00:21:41.010 line:86% position:50% align:center
+“Very unlikely before a shock.”
+
+00:21:41.510 --> 00:21:42.510 line:86% position:50% align:center
+Before.
+
+00:21:42.570 --> 00:21:44.410 line:86% position:50% align:center
+They both say before.
+
+00:21:44.750 --> 00:21:47.040 line:86% position:50% align:center
+By 2030, most people will probably
+
+00:21:47.080 --> 00:21:48.460 line:86% position:50% align:center
+still have their jobs.
+
+00:21:48.650 --> 00:21:50.290 line:86% position:50% align:center
+They’d be voting for a new tax,
+
+00:21:50.330 --> 00:21:51.020 line:86% position:50% align:center
+against something
+
+00:21:51.060 --> 00:21:52.240 line:86% position:50% align:center
+they’ve only heard about.
+
+00:21:52.560 --> 00:21:53.830 line:86% position:50% align:center
+And I know what they’ll say,
+
+00:21:53.870 --> 00:21:55.350 line:86% position:50% align:center
+because I said it myself, back
+
+00:21:55.390 --> 00:21:57.040 line:86% position:50% align:center
+when we were making shower doors.
+
+00:21:57.390 --> 00:21:58.890 line:86% position:50% align:center
+Call me when the jobs are gone.
+
+00:21:59.390 --> 00:22:01.250 line:86% position:50% align:center
+So that’s what they know about us.
+
+00:22:01.460 --> 00:22:02.980 line:86% position:50% align:center
+It has to hurt first.
+
+00:22:03.480 --> 00:22:04.790 line:86% position:50% align:center
+But once it does,
+
+00:22:04.840 --> 00:22:06.410 line:86% position:50% align:center
+nobody has a year to sit down
+
+00:22:06.450 --> 00:22:07.640 line:86% position:50% align:center
+and work something out.
+
+00:22:07.810 --> 00:22:09.020 line:86% position:50% align:center
+You take what’s there.
+
+00:22:09.330 --> 00:22:10.770 line:86% position:50% align:center
+Claude had a line about that,
+
+00:22:10.810 --> 00:22:12.330 line:86% position:50% align:center
+and I’d read right past it.
+
+00:22:12.670 --> 00:22:13.640 line:86% position:50% align:center
+“In a crisis,
+
+00:22:13.680 --> 00:22:15.630 line:86% position:50% align:center
+ready plans pass fast.”
+
+00:22:15.960 --> 00:22:17.210 line:86% position:50% align:center
+Ready plans.
+
+00:22:17.410 --> 00:22:18.430 line:86% position:50% align:center
+That’s what I’d been missing
+
+00:22:18.470 --> 00:22:20.080 line:86% position:50% align:center
+in all that talk about checks.
+
+00:22:20.250 --> 00:22:22.020 line:86% position:50% align:center
+No amount, and no math.
+
+00:22:22.360 --> 00:22:24.430 line:86% position:50% align:center
+Well, now I have one with both,
+
+00:22:24.470 --> 00:22:25.590 line:86% position:50% align:center
+and two ugly holes
+
+00:22:25.630 --> 00:22:26.970 line:86% position:50% align:center
+that have already been fixed.
+
+00:22:27.250 --> 00:22:28.180 line:86% position:50% align:center
+It comes from machines,
+
+00:22:28.220 --> 00:22:29.790 line:86% position:50% align:center
+so please, pick it apart.
+
+00:22:30.070 --> 00:22:31.260 line:86% position:50% align:center
+I think every country is going
+
+00:22:31.300 --> 00:22:33.070 line:86% position:50% align:center
+to need one, sooner or later.
+
+00:22:33.570 --> 00:22:35.120 line:86% position:50% align:center
+Claude would begin small,
+
+00:22:35.160 --> 00:22:36.400 line:86% position:50% align:center
+with a million people,
+
+00:22:36.440 --> 00:22:37.550 line:86% position:50% align:center
+in the places the machines
+
+00:22:37.590 --> 00:22:38.650 line:86% position:50% align:center
+reach first.
+
+00:22:38.940 --> 00:22:39.870 line:86% position:50% align:center
+The people we elect
+
+00:22:39.910 --> 00:22:41.180 line:86% position:50% align:center
+could start on that now,
+
+00:22:41.220 --> 00:22:42.530 line:86% position:50% align:center
+while it doesn’t hurt yet.
+
+00:22:42.850 --> 00:22:43.470 line:86% position:50% align:center
+Claude even wrote
+
+00:22:43.510 --> 00:22:44.690 line:86% position:50% align:center
+them the short version.
+
+00:22:45.020 --> 00:22:46.790 line:86% position:50% align:center
+“Pay everyone first and settle up
+
+00:22:46.830 --> 00:22:48.440 line:86% position:50% align:center
+later, so the money is already
+
+00:22:48.480 --> 00:22:50.510 line:86% position:50% align:center
+there on the day the job is gone.”
+
+00:22:51.760 --> 00:22:52.630 line:86% position:50% align:center
+Okay.
+
+00:22:52.670 --> 00:22:53.750 line:86% position:50% align:center
+Say it’s there.
+
+00:22:53.880 --> 00:22:54.800 line:86% position:50% align:center
+The job is gone,
+
+00:22:54.840 --> 00:22:56.310 line:86% position:50% align:center
+and the rent is paid.
+
+00:22:56.650 --> 00:22:57.470 line:86% position:50% align:center
+What do you do on the day
+
+00:22:57.510 --> 00:22:58.510 line:86% position:50% align:center
+after that?
+
+00:22:58.980 --> 00:23:00.230 line:86% position:50% align:center
+One man took that question
+
+00:23:00.270 --> 00:23:02.250 line:86% position:50% align:center
+seriously long before anybody
+
+00:23:02.290 --> 00:23:03.750 line:86% position:50% align:center
+printed it on a poster.
+
+00:23:04.090 --> 00:23:06.100 line:86% position:50% align:center
+His name was Frithjof Bergmann,
+
+00:23:06.140 --> 00:23:07.180 line:86% position:50% align:center
+and he taught philosophy
+
+00:23:07.220 --> 00:23:08.880 line:86% position:50% align:center
+at the University of Michigan.
+
+00:23:09.140 --> 00:23:10.380 line:86% position:50% align:center
+In the 1980s,
+
+00:23:10.420 --> 00:23:12.130 line:86% position:50% align:center
+General Motors wanted machines
+
+00:23:12.170 --> 00:23:13.610 line:86% position:50% align:center
+to take over much of the work
+
+00:23:13.650 --> 00:23:15.020 line:86% position:50% align:center
+in its plants in Flint.
+
+00:23:15.320 --> 00:23:16.270 line:86% position:50% align:center
+Normally that means
+
+00:23:16.310 --> 00:23:17.810 line:86% position:50% align:center
+half the people go home.
+
+00:23:18.310 --> 00:23:20.510 line:86% position:50% align:center
+Bergmann said, keep all of them.
+
+00:23:20.700 --> 00:23:21.870 line:86% position:50% align:center
+For six months of the year,
+
+00:23:21.910 --> 00:23:23.140 line:86% position:50% align:center
+they work in the plant.
+
+00:23:23.360 --> 00:23:24.260 line:86% position:50% align:center
+In the other six,
+
+00:23:24.300 --> 00:23:25.480 line:86% position:50% align:center
+they find out what they,
+
+00:23:25.520 --> 00:23:26.970 line:86% position:50% align:center
+in his words, “really,
+
+00:23:27.010 --> 00:23:28.150 line:86% position:50% align:center
+really want.”
+
+00:23:28.620 --> 00:23:30.120 line:86% position:50% align:center
+He said “really” twice.
+
+00:23:30.370 --> 00:23:31.720 line:86% position:50% align:center
+If you only say it once,
+
+00:23:31.760 --> 00:23:32.620 line:86% position:50% align:center
+I think you get the answer
+
+00:23:32.660 --> 00:23:34.020 line:86% position:50% align:center
+people give at parties.
+
+00:23:34.340 --> 00:23:35.770 line:86% position:50% align:center
+The plants never did it.
+
+00:23:36.170 --> 00:23:37.120 line:86% position:50% align:center
+Bergmann asked people
+
+00:23:37.160 --> 00:23:38.270 line:86% position:50% align:center
+in Flint anyway.
+
+00:23:38.490 --> 00:23:40.040 line:86% position:50% align:center
+Many of them had no idea.
+
+00:23:40.270 --> 00:23:41.840 line:86% position:50% align:center
+Well, who’d ever asked them?
+
+00:23:42.340 --> 00:23:43.670 line:86% position:50% align:center
+But with some help,
+
+00:23:43.710 --> 00:23:44.850 line:86% position:50% align:center
+they found things.
+
+00:23:44.990 --> 00:23:46.790 line:86% position:50% align:center
+Some opened small businesses.
+
+00:23:47.010 --> 00:23:48.560 line:86% position:50% align:center
+One woman he worked with found out
+
+00:23:48.600 --> 00:23:50.090 line:86% position:50% align:center
+that she liked working with wood,
+
+00:23:50.130 --> 00:23:51.410 line:86% position:50% align:center
+and became a carpenter.
+
+00:23:51.580 --> 00:23:52.610 line:86% position:50% align:center
+And a man from the assembly
+
+00:23:52.650 --> 00:23:54.350 line:86% position:50% align:center
+line opened a yoga studio.
+
+00:23:54.390 --> 00:23:55.610 line:86% position:50% align:center
+In Flint, Michigan.
+
+00:23:55.900 --> 00:23:57.050 line:86% position:50% align:center
+That was one town.
+
+00:23:57.230 --> 00:23:58.310 line:86% position:50% align:center
+This time, the machines
+
+00:23:58.350 --> 00:23:59.910 line:86% position:50% align:center
+could be coming to all of them,
+
+00:24:00.080 --> 00:24:01.990 line:86% position:50% align:center
+and Bergmann isn’t around to ask.
+
+00:24:02.230 --> 00:24:03.870 line:86% position:50% align:center
+He died in 2021.
+
+00:24:04.370 --> 00:24:06.310 line:86% position:50% align:center
+You drive a truck, for example.
+
+00:24:06.510 --> 00:24:07.660 line:86% position:50% align:center
+One morning, the truck
+
+00:24:07.700 --> 00:24:08.810 line:86% position:50% align:center
+leaves without you.
+
+00:24:09.060 --> 00:24:10.020 line:86% position:50% align:center
+It backs out of the yard
+
+00:24:10.060 --> 00:24:11.240 line:86% position:50% align:center
+on its own, a little
+
+00:24:11.280 --> 00:24:12.470 line:86% position:50% align:center
+better than you do it.
+
+00:24:12.780 --> 00:24:14.090 line:86% position:50% align:center
+Your money comes anyway.
+
+00:24:14.250 --> 00:24:15.490 line:86% position:50% align:center
+So you sleep.
+
+00:24:15.850 --> 00:24:17.390 line:86% position:50% align:center
+Then you fix the faucet,
+
+00:24:17.430 --> 00:24:18.260 line:86% position:50% align:center
+and the gate,
+
+00:24:18.300 --> 00:24:19.520 line:86% position:50% align:center
+and everything else in the house
+
+00:24:19.560 --> 00:24:21.290 line:86% position:50% align:center
+that’s been broken for years.
+
+00:24:21.650 --> 00:24:22.730 line:86% position:50% align:center
+At some point you’re standing
+
+00:24:22.770 --> 00:24:24.540 line:86% position:50% align:center
+in the hallway with a screwdriver,
+
+00:24:24.580 --> 00:24:26.310 line:86% position:50% align:center
+and there’s nothing left to fix.
+
+00:24:26.810 --> 00:24:27.430 line:86% position:50% align:center
+That scares me
+
+00:24:27.470 --> 00:24:29.160 line:86% position:50% align:center
+more than the taxes do.
+
+00:24:29.490 --> 00:24:30.330 line:86% position:50% align:center
+When you didn’t show up
+
+00:24:30.370 --> 00:24:31.310 line:86% position:50% align:center
+at the loading dock,
+
+00:24:31.350 --> 00:24:33.340 line:86% position:50% align:center
+somebody called and yelled at you.
+
+00:24:33.570 --> 00:24:34.850 line:86% position:50% align:center
+Now nobody yells.
+
+00:24:35.050 --> 00:24:36.140 line:86% position:50% align:center
+So whatever Bergmann
+
+00:24:36.180 --> 00:24:37.390 line:86% position:50% align:center
+was doing in Flint,
+
+00:24:37.430 --> 00:24:38.830 line:86% position:50% align:center
+I’d want that in the plan.
+
+00:24:38.950 --> 00:24:39.800 line:86% position:50% align:center
+Somebody who finds
+
+00:24:39.840 --> 00:24:40.860 line:86% position:50% align:center
+you in that hallway,
+
+00:24:40.900 --> 00:24:43.090 line:86% position:50% align:center
+and has time, and asks.
+
+00:24:43.420 --> 00:24:44.330 line:86% position:50% align:center
+My guess is,
+
+00:24:44.370 --> 00:24:45.650 line:86% position:50% align:center
+you’d come up with something.
+
+00:24:46.170 --> 00:24:46.740 line:86% position:50% align:center
+I had to think
+
+00:24:46.780 --> 00:24:47.840 line:86% position:50% align:center
+of those two strangers
+
+00:24:47.880 --> 00:24:48.730 line:86% position:50% align:center
+at one in the morning,
+
+00:24:48.770 --> 00:24:50.610 line:86% position:50% align:center
+fighting about a shower door.
+
+00:24:50.810 --> 00:24:52.290 line:86% position:50% align:center
+Nobody paid them for that.
+
+00:24:52.450 --> 00:24:53.580 line:86% position:50% align:center
+It just drove them nuts
+
+00:24:53.620 --> 00:24:54.940 line:86% position:50% align:center
+that the thing leaks.
+
+00:24:55.440 --> 00:24:56.690 line:86% position:50% align:center
+Now imagine a company
+
+00:24:56.730 --> 00:24:58.120 line:86% position:50% align:center
+full of those two.
+
+00:24:58.380 --> 00:24:59.590 line:86% position:50% align:center
+The woman at the next desk
+
+00:24:59.630 --> 00:25:01.000 line:86% position:50% align:center
+had an idea about the seal
+
+00:25:01.040 --> 00:25:02.420 line:86% position:50% align:center
+last night, and she’s been waiting
+
+00:25:02.460 --> 00:25:04.110 line:86% position:50% align:center
+since seven to show you.
+
+00:25:04.310 --> 00:25:05.720 line:86% position:50% align:center
+Everybody in the building is there
+
+00:25:05.760 --> 00:25:07.220 line:86% position:50% align:center
+because they want to be,
+
+00:25:07.300 --> 00:25:08.170 line:86% position:50% align:center
+and you get to walk
+
+00:25:08.210 --> 00:25:09.990 line:86% position:50% align:center
+into that on a Monday morning.
+
+00:25:10.090 --> 00:25:11.490 line:86% position:50% align:center
+I’d apply tomorrow.
+
+00:25:12.740 --> 00:25:14.050 line:86% position:50% align:center
+That morning again.
+
+00:25:14.250 --> 00:25:15.650 line:86% position:50% align:center
+You’re at work, and your badge
+
+00:25:15.690 --> 00:25:16.860 line:86% position:50% align:center
+won’t open the door.
+
+00:25:17.360 --> 00:25:18.840 line:86% position:50% align:center
+You try it a second time.
+
+00:25:19.100 --> 00:25:20.470 line:86% position:50% align:center
+The light stays red.
+
+00:25:20.790 --> 00:25:23.120 line:86% position:50% align:center
+It’s a horrible moment, even now.
+
+00:25:23.450 --> 00:25:24.310 line:86% position:50% align:center
+Somebody’s going to bring
+
+00:25:24.350 --> 00:25:26.030 line:86% position:50% align:center
+your mug out in a box.
+
+00:25:26.230 --> 00:25:26.800 line:86% position:50% align:center
+But you don’t sit
+
+00:25:26.840 --> 00:25:27.780 line:86% position:50% align:center
+in the car and count
+
+00:25:27.820 --> 00:25:29.220 line:86% position:50% align:center
+how many months you’ve got.
+
+00:25:29.390 --> 00:25:30.390 line:86% position:50% align:center
+You drive home.
+
+00:25:30.500 --> 00:25:31.850 line:86% position:50% align:center
+Your key still fits.
+
+00:25:32.080 --> 00:25:33.860 line:86% position:50% align:center
+It’s twenty past ten on a Monday,
+
+00:25:33.900 --> 00:25:35.070 line:86% position:50% align:center
+you’ve got your jacket on,
+
+00:25:35.110 --> 00:25:35.890 line:86% position:50% align:center
+and there’s nothing
+
+00:25:35.930 --> 00:25:36.930 line:86% position:50% align:center
+you have to do.
+
+00:25:37.380 --> 00:25:38.270 line:86% position:50% align:center
+I keep coming back
+
+00:25:38.310 --> 00:25:40.070 line:86% position:50% align:center
+to that poster in Geneva.
+
+00:25:40.190 --> 00:25:41.770 line:86% position:50% align:center
+This whole time, I’ve been working
+
+00:25:41.810 --> 00:25:43.200 line:86% position:50% align:center
+on the second half of it.
+
+00:25:43.540 --> 00:25:44.240 line:86% position:50% align:center
+“If your income
+
+00:25:44.280 --> 00:25:45.420 line:86% position:50% align:center
+were taken care of.”
+
+00:25:45.800 --> 00:25:46.500 line:86% position:50% align:center
+You can do that part
+
+00:25:46.540 --> 00:25:47.640 line:86% position:50% align:center
+with a calculator.
+
+00:25:47.720 --> 00:25:49.390 line:86% position:50% align:center
+The first half, you can’t.
+
+00:25:49.720 --> 00:25:51.360 line:86% position:50% align:center
+So I tried it on myself.
+
+00:25:51.480 --> 00:25:52.760 line:86% position:50% align:center
+I had an answer right away,
+
+00:25:52.800 --> 00:25:54.110 line:86% position:50% align:center
+and it sounded great.
+
+00:25:54.150 --> 00:25:55.590 line:86% position:50% align:center
+It sounded like a brochure.
+
+00:25:56.000 --> 00:25:56.860 line:86% position:50% align:center
+Then I tried it again
+
+00:25:56.900 --> 00:25:58.760 line:86% position:50% align:center
+with Bergmann’s second “really,”
+
+00:25:58.800 --> 00:26:00.760 line:86% position:50% align:center
+and I’m still working on that one.
+
+00:26:01.020 --> 00:26:02.790 line:86% position:50% align:center
+I get about 80 years here.
+
+00:26:02.930 --> 00:26:03.970 line:86% position:50% align:center
+I’d hate to find the answer
+
+00:26:04.010 --> 00:26:05.040 line:86% position:50% align:center
+in the last one.
+
+00:26:05.540 --> 00:26:06.390 line:86% position:50% align:center
+And you?
+
+00:26:06.430 --> 00:26:07.850 line:86% position:50% align:center
+Say your rent is paid.
+
+00:26:08.030 --> 00:26:09.860 line:86% position:50% align:center
+This month, and next month,
+
+00:26:09.900 --> 00:26:11.100 line:86% position:50% align:center
+and from then on.
+
+00:26:11.490 --> 00:26:12.910 line:86% position:50% align:center
+It’s twenty past ten.
+
+00:26:13.110 --> 00:26:14.110 line:86% position:50% align:center
+What would you do?
+
+00:26:15.320 --> 00:26:17.500 line:86% position:50% align:center
+What would you really, really do?
+
+00:26:18.750 --> 00:26:19.750 line:86% position:50% align:center
+No rush.
+
+00:26:19.790 --> 00:26:21.080 line:86% position:50% align:center
+I want superintelligence
+
+00:26:21.120 --> 00:26:22.920 line:86% position:50% align:center
+to go so well that everyone
+
+00:26:22.960 --> 00:26:24.510 line:86% position:50% align:center
+gets the time to answer that,
+
+00:26:24.550 --> 00:26:26.750 line:86% position:50% align:center
+and this channel is my part of it.
+
+00:26:27.090 --> 00:26:27.980 line:86% position:50% align:center
+Could you subscribe
+
+00:26:28.020 --> 00:26:29.130 line:86% position:50% align:center
+while you think it over?
+
+00:26:29.630 --> 00:26:30.610 line:86% position:50% align:center
+Want to learn how films
+
+00:26:30.650 --> 00:26:31.750 line:86% position:50% align:center
+like this are made?
+
+00:26:31.940 --> 00:26:33.530 line:86% position:50% align:center
+I will share my knowledge soon.
+
+00:26:33.690 --> 00:26:34.230 line:86% position:50% align:center
+The waitlist
+
+00:26:34.270 --> 00:26:35.620 line:86% position:50% align:center
+is in the pinned comment.
+

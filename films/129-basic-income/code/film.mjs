@@ -7,5 +7,5 @@ export const build = () => createFilm({
   dir: import.meta.url,
   chunks: ['hook', 's1', 's2', 's3a', 's3b', 's4', 's5a', 's5b', 's5c', 's5d', 's6', 's7', 'sa', 'sb'],
   typeGlides: true,
-  clips: { G1: { row: '3.02' }, C3: { row: '3.21' }, C2: { row: '3.73' }, C1: { row: '3.93' } },
+  clips: { G1: { row: '3.02', named: [0, 6.1] }, C3: { row: '3.21', leave: 0.8 }, C2: { row: '3.73', name: 'right', leave: 0.8 }, C1: { row: '3.93', leave: 0.8 } },
 });

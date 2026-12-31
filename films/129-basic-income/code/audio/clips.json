@@ -5,42 +5,101 @@
    "speaker": "Michael Tubbs",
    "role": "former Mayor of Stockton",
    "url": "https://www.youtube.com/watch?v=8Pgl1u12Bbc",
-   "in": null,
-   "out": null,
+   "in": 97.57,
+   "out": 108.57,
    "slot_start": 366.2,
    "slot_end": 377.2,
    "ampel": "gruen",
    "einordnung": "Michael Tubbs, the mayor back then, tells it in Tomas's words.",
-   "transcript": "I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
-   "cues": []
+   "transcript": "But with the $500, I was able to be entrepreneurial. I was able to take time off work, take a risk, bet on myself, and now I have a better job with more benefits, less hours, and I'm able to do more with my kids.",
+   "cues": [
+    [
+     366.83,
+     "But with the $500,"
+    ],
+    [
+     368.15,
+     "I was able to be entrepreneurial."
+    ],
+    [
+     369.51,
+     "I was able to take time off work,"
+    ],
+    [
+     371.43,
+     "take a risk, bet on myself,"
+    ],
+    [
+     372.68,
+     "and now I have a better job"
+    ],
+    [
+     373.93,
+     "with more benefits, less hours,"
+    ],
+    [
+     375.91,
+     "and I'm able to do more"
+    ],
+    [
+     376.49,
+     "with my kids."
+    ]
+   ]
   },
   {
    "id": "C2",
    "speaker": "Ben Davis",
    "role": "Minnesota State Representative",
    "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
-   "in": null,
-   "out": null,
+   "in": 1865.64,
+   "out": 1870.64,
    "slot_start": 547.69,
    "slot_end": 552.69,
    "ampel": "gelb",
    "einordnung": "One of them is Ben Davis. He worked in addiction recovery for twelve years.",
    "transcript": "I can just tell you that this program absolutely will be abused.",
-   "cues": []
+   "cues": [
+    [
+     548.63,
+     "I can just tell you"
+    ],
+    [
+     549.85,
+     "that this program"
+    ],
+    [
+     550.9,
+     "absolutely will be abused."
+    ]
+   ]
   },
   {
    "id": "C1",
    "speaker": "LeAndra Estis",
    "role": "received $500 a month, Saint Paul",
    "url": "https://www.youtube.com/watch?v=XV7R-tkdnjI",
-   "in": null,
-   "out": null,
+   "in": 747.53,
+   "out": 754.53,
    "slot_start": 601.52,
    "slot_end": 608.52,
    "ampel": "gelb",
    "einordnung": "LeAndra is the only one in her family who has a house. So that's where they all came.",
-   "transcript": "During those five months we were able to gather at my home, and I was able to have a sofa.",
-   "cues": []
+   "transcript": "But during those five months, we were able to gather at my home, and I was able to have a sofa.",
+   "cues": [
+    [
+     602.17,
+     "But during those five months,"
+    ],
+    [
+     603.54,
+     "we were able to gather at my home,"
+    ],
+    [
+     606.79,
+     "and I was able to have a sofa."
+    ]
+   ]
   }
  ]
 }

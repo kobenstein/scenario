@@ -1,0 +1,38 @@
+Universal basic income, enough to live on, every month, for good: I asked three of the most powerful AIs, Claude, Gemini and GPT Astra, from the makers of ChatGPT, to find a way to pay for it. Then I cut half of all paychecks in America and ran their plan again. So can basic income really work when AI takes the jobs?
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film: a basic income plan with every dollar in and every dollar out, what happened when real people got money every month, who pays when machines do the work, who loses, and why the AIs themselves give their plan about a 2% chance by 2030.
+
+This was an experiment on paper. All three got the same task, planned alone, checked each other's work and voted. Nobody could vote for itself. Every quote from an AI is real. The numbers are their estimates, not a forecast and not financial advice.
+
+Every animation in this film was built from scratch for it, in code. Clips marked ORIGINAL FOOTAGE are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+CHAPTERS
+{{KAPITEL}}
+
+SOURCES
+
+AI and jobs
+• Dario Amodei on entry-level office jobs, Axios 2025: https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic
+• His essay on policy, 2026: https://darioamodei.com/post/policy-on-the-ai-exponential
+• Elon Musk on checks for everyone, Washington Times 2026: https://www.washingtontimes.com/news/2026/apr/17/elon-musk-proposes-universal-high-income-answer-ai-driven-job-losses/
+
+People who got the money
+• The poster in Geneva, Guinness World Records: https://guinnessworldrecords.com/news/charity/2016/5/swiss-group-creates-largest-poster-ever-to-support-vote-for-basic-income-429715
+• $1,000 a month for three years, QJE 2026: https://gwern.net/doc/economics/2026-vivalt.pdf
+• Heather: https://www.openresearchlab.org/projects/unconditional-cash-study/participant-stories/heather
+• Nikisha: https://www.openresearchlab.org/projects/unconditional-cash-study/participant-stories/nikisha
+• The trial in Germany, DIW 2025 (German): https://www.diw.de/de/diw_01.c.945347.de
+• The Minnesota hearing: https://www.house.mn.gov/Committees/minutes/93005/100719
+
+Frithjof Bergmann and New Work
+• Interview, Context: https://www.context.org/?p=960
+• Flint, Belt Magazine: https://beltmag.com/rise-fall-center-new-work-flint-bergmann-gull/
+
+ORIGINAL FOOTAGE
+{{CLIPS}}
+
+Disclosure: Researched and written with the help of Claude, an AI model made by Anthropic, and also one of the three AIs in this film. Its plan won a vote in which no AI could pick itself. Facts as of Dec 30, 2026.
