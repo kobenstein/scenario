@@ -1,0 +1,3008 @@
+1
+00:00:00,730 --> 00:00:02,000
+Last summer, heat
+
+2
+00:00:02,040 --> 00:00:02,960
+killed an estimated
+
+3
+00:00:03,000 --> 00:00:05,930
+50,000 people in Europe's cities.
+
+4
+00:00:06,280 --> 00:00:08,220
+For most of them, researchers say,
+
+5
+00:00:08,390 --> 00:00:10,190
+the reason was climate change.
+
+6
+00:00:10,500 --> 00:00:12,710
+Heat doesn't look like a disaster.
+
+7
+00:00:12,910 --> 00:00:13,880
+It looks like a bedroom
+
+8
+00:00:13,920 --> 00:00:15,150
+with the curtains closed,
+
+9
+00:00:15,190 --> 00:00:17,120
+and a night that won't cool down.
+
+10
+00:00:17,440 --> 00:00:19,410
+And heat is only the start.
+
+11
+00:00:19,670 --> 00:00:21,510
+With it come failing harvests,
+
+12
+00:00:21,550 --> 00:00:23,210
+dry wells, floods,
+
+13
+00:00:23,250 --> 00:00:24,440
+and millions of people
+
+14
+00:00:24,480 --> 00:00:25,750
+who have to leave home.
+
+15
+00:00:26,360 --> 00:00:28,090
+Today, very few people
+
+16
+00:00:28,130 --> 00:00:28,840
+live in places
+
+17
+00:00:28,880 --> 00:00:30,270
+where even the average day
+
+18
+00:00:30,310 --> 00:00:31,730
+is dangerously hot.
+
+19
+00:00:32,020 --> 00:00:33,060
+On today's path,
+
+20
+00:00:33,100 --> 00:00:34,260
+by the end of the century,
+
+21
+00:00:34,300 --> 00:00:36,030
+it could be 2 billion.
+
+22
+00:00:36,280 --> 00:00:37,940
+So I took three rivals,
+
+23
+00:00:37,980 --> 00:00:38,710
+built by companies
+
+24
+00:00:38,750 --> 00:00:40,090
+that compete with each other:
+
+25
+00:00:40,290 --> 00:00:43,050
+Claude, Gemini, and GPT Astra,
+
+26
+00:00:43,090 --> 00:00:44,720
+from the makers of ChatGPT.
+
+27
+00:00:44,970 --> 00:00:45,360
+I gave them
+
+28
+00:00:45,400 --> 00:00:47,420
+an extra trillion dollars a year,
+
+29
+00:00:47,460 --> 00:00:49,070
+on paper, to keep the Earth
+
+30
+00:00:49,110 --> 00:00:50,250
+a place we can live.
+
+31
+00:00:50,920 --> 00:00:52,940
+First, each planned alone.
+
+32
+00:00:53,090 --> 00:00:53,790
+You might expect
+
+33
+00:00:53,830 --> 00:00:55,730
+a giant mirror in space.
+
+34
+00:00:55,990 --> 00:00:56,990
+But all three came back
+
+35
+00:00:57,030 --> 00:00:58,900
+with almost the same plan.
+
+36
+00:00:59,040 --> 00:00:59,550
+And still,
+
+37
+00:00:59,590 --> 00:01:00,920
+Claude gives the full plan
+
+38
+00:01:00,960 --> 00:01:02,760
+at most 1 chance in 10.
+
+39
+00:01:02,940 --> 00:01:04,520
+Why, if they all agree?
+
+40
+00:01:05,140 --> 00:01:06,250
+All three had been given
+
+41
+00:01:06,290 --> 00:01:07,500
+the same words.
+
+42
+00:01:07,730 --> 00:01:09,420
+"Your job: stop the planet
+
+43
+00:01:09,460 --> 00:01:10,800
+from getting any hotter,
+
+44
+00:01:10,840 --> 00:01:11,610
+and protect people
+
+45
+00:01:11,650 --> 00:01:12,350
+from the warming
+
+46
+00:01:12,390 --> 00:01:14,180
+that can no longer be avoided."
+
+47
+00:01:14,520 --> 00:01:16,000
+You'd probably jump on the first
+
+48
+00:01:16,040 --> 00:01:17,350
+half of that sentence.
+
+49
+00:01:17,530 --> 00:01:18,450
+Claude and Astra
+
+50
+00:01:18,490 --> 00:01:19,860
+begin with the second.
+
+51
+00:01:20,060 --> 00:01:21,190
+They begin with you,
+
+52
+00:01:21,260 --> 00:01:22,830
+on the hottest night of the year.
+
+53
+00:01:23,280 --> 00:01:24,100
+Your phone buzzes
+
+54
+00:01:24,140 --> 00:01:25,560
+before the heat arrives.
+
+55
+00:01:25,640 --> 00:01:27,210
+It tells you how bad it will get,
+
+56
+00:01:27,250 --> 00:01:28,250
+and where to go.
+
+57
+00:01:28,470 --> 00:01:29,070
+Down the street
+
+58
+00:01:29,110 --> 00:01:30,240
+there's a cool room,
+
+59
+00:01:30,280 --> 00:01:31,450
+open all night.
+
+60
+00:01:32,080 --> 00:01:34,060
+It doesn't sound like genius.
+
+61
+00:01:34,210 --> 00:01:34,860
+But countries with
+
+62
+00:01:34,900 --> 00:01:36,050
+good warning systems
+
+63
+00:01:36,090 --> 00:01:37,720
+lose about 6 times fewer
+
+64
+00:01:37,760 --> 00:01:39,180
+lives in disasters.
+
+65
+00:01:39,790 --> 00:01:42,230
+In 2021, a heat wave killed
+
+66
+00:01:42,270 --> 00:01:44,270
+people in Oregon and Washington.
+
+67
+00:01:44,470 --> 00:01:45,430
+Vivek Shandas,
+
+68
+00:01:45,470 --> 00:01:46,960
+a professor in Portland,
+
+69
+00:01:47,020 --> 00:01:48,150
+had seen it coming.
+
+70
+00:01:48,880 --> 00:01:50,740
+We knew who was going to die.
+
+71
+00:01:50,780 --> 00:01:52,410
+I wrote a report in 2009
+
+72
+00:01:52,450 --> 00:01:53,850
+stating as much.
+
+73
+00:01:54,770 --> 00:01:55,710
+And by the river,
+
+74
+00:01:55,750 --> 00:01:56,750
+a new wall is waiting
+
+75
+00:01:56,790 --> 00:01:57,910
+for the next flood.
+
+76
+00:01:58,050 --> 00:01:59,780
+You could never build that alone.
+
+77
+00:02:00,080 --> 00:02:01,440
+Astra put it like this:
+
+78
+00:02:01,570 --> 00:02:02,670
+"You can buy a new carpet
+
+79
+00:02:02,710 --> 00:02:03,690
+after a flood.
+
+80
+00:02:03,730 --> 00:02:05,520
+You cannot individually rebuild
+
+81
+00:02:05,560 --> 00:02:07,080
+your town's drainage system."
+
+82
+00:02:07,340 --> 00:02:08,850
+So about a quarter of the money
+
+83
+00:02:08,890 --> 00:02:10,570
+goes into protecting people,
+
+84
+00:02:10,610 --> 00:02:12,340
+most of it in poorer countries.
+
+85
+00:02:12,550 --> 00:02:14,150
+Astra puts in more than either
+
+86
+00:02:14,190 --> 00:02:15,190
+of the others.
+
+87
+00:02:15,770 --> 00:02:16,450
+But a warning
+
+88
+00:02:16,490 --> 00:02:18,370
+only gets you through this summer.
+
+89
+00:02:18,480 --> 00:02:20,540
+The next one can still be hotter.
+
+90
+00:02:20,910 --> 00:02:22,530
+To slow that down, the machines
+
+91
+00:02:22,570 --> 00:02:23,340
+went after something
+
+92
+00:02:23,380 --> 00:02:24,510
+you can't see.
+
+93
+00:02:24,740 --> 00:02:26,420
+Tonight, gas is escaping
+
+94
+00:02:26,460 --> 00:02:27,670
+from an old well,
+
+95
+00:02:27,710 --> 00:02:28,660
+from pipelines,
+
+96
+00:02:28,700 --> 00:02:30,010
+from garbage dumps.
+
+97
+00:02:30,180 --> 00:02:31,560
+It's methane, and it traps
+
+98
+00:02:31,600 --> 00:02:32,800
+a lot of heat.
+
+99
+00:02:33,110 --> 00:02:34,620
+But it has one weakness.
+
+100
+00:02:34,710 --> 00:02:37,220
+After about 12 years, it fades.
+
+101
+00:02:37,840 --> 00:02:39,640
+So you send out crews.
+
+102
+00:02:39,680 --> 00:02:41,470
+They find the holes and seal them.
+
+103
+00:02:41,600 --> 00:02:43,230
+They catch the gas at the dump.
+
+104
+00:02:43,340 --> 00:02:45,140
+You'd barely notice any of it.
+
+105
+00:02:45,290 --> 00:02:46,330
+But the air would,
+
+106
+00:02:46,420 --> 00:02:48,540
+within years instead of decades.
+
+107
+00:02:48,800 --> 00:02:50,090
+Claude did the math.
+
+108
+00:02:50,270 --> 00:02:51,710
+Done fast, this prevents
+
+109
+00:02:51,750 --> 00:02:52,830
+twice as much warming
+
+110
+00:02:52,870 --> 00:02:54,620
+by 2050 as all the money
+
+111
+00:02:54,660 --> 00:02:56,180
+it spends on CO2.
+
+112
+00:02:56,520 --> 00:02:57,620
+Then why not put the whole
+
+113
+00:02:57,660 --> 00:02:59,230
+trillion into leaks?
+
+114
+00:02:59,850 --> 00:03:01,330
+Because CO2 doesn't
+
+115
+00:03:01,370 --> 00:03:02,940
+fade in 12 years.
+
+116
+00:03:03,020 --> 00:03:04,450
+It stays for centuries,
+
+117
+00:03:04,490 --> 00:03:06,400
+and every year we add more.
+
+118
+00:03:06,790 --> 00:03:08,630
+Methane can slow the heat down.
+
+119
+00:03:08,750 --> 00:03:10,780
+CO2 decides where it ends.
+
+120
+00:03:10,910 --> 00:03:12,400
+Claude found a picture for it.
+
+121
+00:03:12,600 --> 00:03:13,810
+Think of a bathtub.
+
+122
+00:03:13,860 --> 00:03:15,090
+The tub is the air,
+
+123
+00:03:15,130 --> 00:03:16,880
+and the water is CO2.
+
+124
+00:03:17,070 --> 00:03:18,000
+Everything we burn
+
+125
+00:03:18,040 --> 00:03:19,360
+keeps the tap running.
+
+126
+00:03:19,570 --> 00:03:21,490
+Now turn the tap halfway down.
+
+127
+00:03:21,640 --> 00:03:22,980
+It feels like progress.
+
+128
+00:03:23,040 --> 00:03:24,110
+But Claude says:
+
+129
+00:03:24,160 --> 00:03:25,280
+"A half-closed tap
+
+130
+00:03:25,320 --> 00:03:26,990
+still fills the bath."
+
+131
+00:03:27,560 --> 00:03:28,820
+It has to be shut.
+
+132
+00:03:29,100 --> 00:03:30,000
+So this is where
+
+133
+00:03:30,040 --> 00:03:31,410
+the biggest share goes,
+
+134
+00:03:31,450 --> 00:03:32,820
+about half of the money.
+
+135
+00:03:33,100 --> 00:03:33,970
+You make electricity
+
+136
+00:03:34,010 --> 00:03:35,350
+without coal and gas,
+
+137
+00:03:35,390 --> 00:03:36,690
+from sun, wind,
+
+138
+00:03:36,730 --> 00:03:38,440
+water and nuclear power.
+
+139
+00:03:38,630 --> 00:03:39,660
+Then you plug in whatever
+
+140
+00:03:39,700 --> 00:03:40,770
+still burns something,
+
+141
+00:03:40,810 --> 00:03:42,200
+from your car to the furnace
+
+142
+00:03:42,240 --> 00:03:43,240
+in your basement.
+
+143
+00:03:43,440 --> 00:03:45,090
+One night you notice how quiet
+
+144
+00:03:45,130 --> 00:03:46,380
+the street has become.
+
+145
+00:03:47,010 --> 00:03:48,310
+It sounds finished.
+
+146
+00:03:48,600 --> 00:03:49,530
+But then the three got
+
+147
+00:03:49,570 --> 00:03:51,070
+to read each other's plans,
+
+148
+00:03:51,110 --> 00:03:52,000
+and Gemini found
+
+149
+00:03:52,040 --> 00:03:53,390
+a hole in Astra's.
+
+150
+00:03:53,650 --> 00:03:55,510
+Astra was paying for clean power,
+
+151
+00:03:55,550 --> 00:03:56,540
+and nothing to close
+
+152
+00:03:56,580 --> 00:03:58,070
+old coal plants early.
+
+153
+00:03:58,390 --> 00:03:59,620
+Astra saw it, too.
+
+154
+00:03:59,890 --> 00:04:00,910
+"Building clean power
+
+155
+00:04:00,950 --> 00:04:01,980
+doesn't necessarily
+
+156
+00:04:02,020 --> 00:04:03,860
+close a single coal plant."
+
+157
+00:04:04,040 --> 00:04:05,010
+And later:
+
+158
+00:04:05,050 --> 00:04:06,510
+"I paid to build clean power
+
+159
+00:04:06,550 --> 00:04:07,290
+without paying
+
+160
+00:04:07,330 --> 00:04:08,730
+to close coal plants."
+
+161
+00:04:08,900 --> 00:04:09,800
+Now Astra pays
+
+162
+00:04:09,840 --> 00:04:11,100
+to close them as well.
+
+163
+00:04:11,240 --> 00:04:12,600
+But somewhere, that tap
+
+164
+00:04:12,640 --> 00:04:13,970
+is a person's job.
+
+165
+00:04:14,600 --> 00:04:15,880
+Say it's yours.
+
+166
+00:04:15,970 --> 00:04:17,370
+You work at the coal plant,
+
+167
+00:04:17,410 --> 00:04:19,090
+like half the people you know.
+
+168
+00:04:19,460 --> 00:04:21,020
+Now somebody wants to buy it,
+
+169
+00:04:21,070 --> 00:04:22,280
+just to shut it down.
+
+170
+00:04:23,840 --> 00:04:25,090
+Claude's plan has a rule
+
+171
+00:04:25,130 --> 00:04:26,130
+for that day.
+
+172
+00:04:26,200 --> 00:04:27,970
+First, you get a contract,
+
+173
+00:04:28,010 --> 00:04:29,880
+and first pick of the new jobs.
+
+174
+00:04:30,030 --> 00:04:31,990
+Only then does the gate close.
+
+175
+00:04:32,350 --> 00:04:34,000
+And a little still drips in,
+
+176
+00:04:34,040 --> 00:04:35,690
+from farms and cement.
+
+177
+00:04:35,890 --> 00:04:37,080
+So something has to take
+
+178
+00:04:37,120 --> 00:04:38,120
+that back out.
+
+179
+00:04:38,380 --> 00:04:39,340
+Forests do it,
+
+180
+00:04:39,380 --> 00:04:40,660
+if you let them stand.
+
+181
+00:04:40,970 --> 00:04:42,590
+Later, machines join in
+
+182
+00:04:42,630 --> 00:04:43,690
+that pull CO2
+
+183
+00:04:43,730 --> 00:04:45,140
+straight out of the air,
+
+184
+00:04:45,180 --> 00:04:45,920
+even what came out
+
+185
+00:04:45,960 --> 00:04:47,540
+of the very first cars.
+
+186
+00:04:47,870 --> 00:04:50,290
+Once as much goes out as drips in,
+
+187
+00:04:50,330 --> 00:04:51,960
+the water stops rising.
+
+188
+00:04:52,220 --> 00:04:53,950
+The Earth stops getting hotter.
+
+189
+00:04:54,580 --> 00:04:56,170
+That's not just a picture.
+
+190
+00:04:56,350 --> 00:04:58,480
+Michael Mann, a climate scientist,
+
+191
+00:04:58,520 --> 00:04:59,610
+told the US Congress
+
+192
+00:04:59,650 --> 00:05:00,730
+the same thing.
+
+193
+00:05:01,460 --> 00:05:02,480
+And the net effect is that
+
+194
+00:05:02,520 --> 00:05:04,650
+if we stop burning fossil fuels
+
+195
+00:05:04,690 --> 00:05:05,690
+right now, if we bring
+
+196
+00:05:05,730 --> 00:05:07,080
+those emissions to zero,
+
+197
+00:05:07,120 --> 00:05:09,320
+the planet stops warming up.
+
+198
+00:05:10,140 --> 00:05:11,230
+Protect people.
+
+199
+00:05:11,350 --> 00:05:12,530
+Stop the leaks.
+
+200
+00:05:12,570 --> 00:05:13,720
+Shut the tap.
+
+201
+00:05:13,880 --> 00:05:15,300
+Catch the last drips.
+
+202
+00:05:15,470 --> 00:05:16,590
+That's the whole plan.
+
+203
+00:05:16,720 --> 00:05:18,320
+It fits on the back of your hand.
+
+204
+00:05:18,530 --> 00:05:19,270
+So where does
+
+205
+00:05:19,310 --> 00:05:21,100
+that 1 in 10 come from?
+
+206
+00:05:22,290 --> 00:05:23,600
+A plan can be simple
+
+207
+00:05:23,640 --> 00:05:25,030
+and still be wrong.
+
+208
+00:05:25,160 --> 00:05:26,440
+So I asked the machines
+
+209
+00:05:26,480 --> 00:05:27,480
+to attack it.
+
+210
+00:05:27,590 --> 00:05:28,540
+And the trouble starts
+
+211
+00:05:28,580 --> 00:05:29,720
+with the trillion.
+
+212
+00:05:29,860 --> 00:05:30,460
+It sounds like enough
+
+213
+00:05:30,500 --> 00:05:31,680
+to buy anything.
+
+214
+00:05:31,890 --> 00:05:33,790
+It doesn't even buy this plan.
+
+215
+00:05:33,980 --> 00:05:35,480
+The plan needs about three.
+
+216
+00:05:35,730 --> 00:05:37,010
+The second trillion is hiding
+
+217
+00:05:37,050 --> 00:05:38,610
+in basements like yours.
+
+218
+00:05:39,270 --> 00:05:40,370
+It's January,
+
+219
+00:05:40,410 --> 00:05:42,080
+and your furnace just died.
+
+220
+00:05:42,300 --> 00:05:43,270
+A repairman stands
+
+221
+00:05:43,310 --> 00:05:45,210
+on the stairs with two offers.
+
+222
+00:05:45,400 --> 00:05:46,720
+One is a new furnace
+
+223
+00:05:46,760 --> 00:05:47,970
+that burns gas.
+
+224
+00:05:48,100 --> 00:05:49,360
+The other is a heat pump
+
+225
+00:05:49,400 --> 00:05:50,930
+that burns nothing at all.
+
+226
+00:05:51,190 --> 00:05:51,760
+You're not thinking
+
+227
+00:05:51,800 --> 00:05:52,930
+about the planet.
+
+228
+00:05:53,030 --> 00:05:54,310
+You're wearing two sweaters,
+
+229
+00:05:54,350 --> 00:05:55,970
+and you're looking at the price.
+
+230
+00:05:56,570 --> 00:05:57,230
+If the clean one
+
+231
+00:05:57,270 --> 00:05:58,260
+is the better deal,
+
+232
+00:05:58,300 --> 00:05:59,260
+you take it.
+
+233
+00:05:59,300 --> 00:06:00,300
+And without noticing,
+
+234
+00:06:00,340 --> 00:06:00,870
+you've just put
+
+235
+00:06:00,910 --> 00:06:02,710
+your own money into the plan.
+
+236
+00:06:02,990 --> 00:06:04,100
+Enough nights like that,
+
+237
+00:06:04,140 --> 00:06:05,830
+in enough homes and companies,
+
+238
+00:06:05,870 --> 00:06:07,490
+and you have a trillion a year.
+
+239
+00:06:07,850 --> 00:06:08,550
+But the third one
+
+240
+00:06:08,590 --> 00:06:09,680
+is still missing.
+
+241
+00:06:10,000 --> 00:06:10,860
+And Claude would start
+
+242
+00:06:10,900 --> 00:06:12,370
+looking at the gas pump.
+
+243
+00:06:12,970 --> 00:06:14,360
+In 2026,
+
+244
+00:06:14,400 --> 00:06:15,530
+governments were on track
+
+245
+00:06:15,570 --> 00:06:17,350
+to spend about $1 trillion
+
+246
+00:06:17,390 --> 00:06:20,110
+making oil, gas and coal cheaper.
+
+247
+00:06:20,370 --> 00:06:21,580
+Claude would give most of that
+
+248
+00:06:21,620 --> 00:06:23,670
+to families like yours, in cash,
+
+249
+00:06:23,710 --> 00:06:24,460
+before filling up
+
+250
+00:06:24,500 --> 00:06:25,660
+gets more expensive.
+
+251
+00:06:25,970 --> 00:06:26,950
+Only a part would go
+
+252
+00:06:26,990 --> 00:06:27,990
+into the plan.
+
+253
+00:06:28,280 --> 00:06:30,100
+And if that money never comes?
+
+254
+00:06:30,270 --> 00:06:31,650
+The tap still closes.
+
+255
+00:06:31,730 --> 00:06:32,980
+It just closes later,
+
+256
+00:06:33,030 --> 00:06:33,890
+and until then,
+
+257
+00:06:33,930 --> 00:06:35,390
+the water keeps rising.
+
+258
+00:06:35,630 --> 00:06:37,900
+So I asked all three for a date.
+
+259
+00:06:38,130 --> 00:06:38,880
+When would the Earth
+
+260
+00:06:38,920 --> 00:06:40,240
+stop getting hotter?
+
+261
+00:06:41,810 --> 00:06:43,660
+Astra said 2050.
+
+262
+00:06:43,800 --> 00:06:44,950
+So did Gemini.
+
+263
+00:06:45,010 --> 00:06:46,510
+It's a beautiful answer.
+
+264
+00:06:46,830 --> 00:06:47,830
+A baby born tonight
+
+265
+00:06:47,870 --> 00:06:48,430
+would just be
+
+266
+00:06:48,470 --> 00:06:49,690
+starting out in life.
+
+267
+00:06:50,090 --> 00:06:51,700
+Claude was the odd one out.
+
+268
+00:06:51,740 --> 00:06:52,530
+Its date was more
+
+269
+00:06:52,570 --> 00:06:54,080
+than 10 years later.
+
+270
+00:06:54,350 --> 00:06:56,050
+Remember, these are rivals.
+
+271
+00:06:56,090 --> 00:06:57,170
+You'd expect each of them
+
+272
+00:06:57,210 --> 00:06:58,830
+to defend its own answer.
+
+273
+00:06:58,950 --> 00:07:00,520
+So I asked them to bet.
+
+274
+00:07:00,790 --> 00:07:01,510
+Whose date would you put
+
+275
+00:07:01,550 --> 00:07:02,550
+your money on?
+
+276
+00:07:02,720 --> 00:07:04,700
+Astra didn't protect itself.
+
+277
+00:07:04,890 --> 00:07:05,840
+"I'd bet on Claude's
+
+278
+00:07:05,880 --> 00:07:08,550
+2063 over our 2050."
+
+279
+00:07:08,780 --> 00:07:09,780
+And Gemini?
+
+280
+00:07:09,880 --> 00:07:12,470
+"I'd bet on Claude's early 2060s."
+
+281
+00:07:13,100 --> 00:07:14,260
+Two of the three machines
+
+282
+00:07:14,300 --> 00:07:16,160
+had just bet against themselves.
+
+283
+00:07:16,310 --> 00:07:16,970
+The reason was
+
+284
+00:07:17,010 --> 00:07:18,200
+other people's money:
+
+285
+00:07:18,340 --> 00:07:19,520
+their early date had counted
+
+286
+00:07:19,560 --> 00:07:21,430
+on far more of it showing up.
+
+287
+00:07:21,730 --> 00:07:22,740
+So picture what lies
+
+288
+00:07:22,780 --> 00:07:24,320
+between those two dates.
+
+289
+00:07:24,460 --> 00:07:25,940
+More than 10 summers,
+
+290
+00:07:25,980 --> 00:07:26,980
+and every one of them
+
+291
+00:07:27,020 --> 00:07:28,710
+has a chance to beat the last.
+
+292
+00:07:29,020 --> 00:07:29,870
+But that only explains
+
+293
+00:07:29,910 --> 00:07:31,500
+why the plan runs late.
+
+294
+00:07:31,700 --> 00:07:34,190
+Late is not the same as 1 in 10.
+
+295
+00:07:34,820 --> 00:07:36,850
+It's only partly the tools.
+
+296
+00:07:36,970 --> 00:07:37,820
+The machines that pull
+
+297
+00:07:37,860 --> 00:07:39,090
+CO2 out of the air
+
+298
+00:07:39,130 --> 00:07:40,280
+are still tiny,
+
+299
+00:07:40,320 --> 00:07:42,130
+and that does worry Claude.
+
+300
+00:07:42,410 --> 00:07:43,770
+But almost everything else
+
+301
+00:07:43,810 --> 00:07:44,350
+in this plan
+
+302
+00:07:44,390 --> 00:07:46,450
+already exists, somewhere.
+
+303
+00:07:46,690 --> 00:07:48,230
+Mostly, it's us.
+
+304
+00:07:48,700 --> 00:07:50,000
+Claude doubts that voters
+
+305
+00:07:50,040 --> 00:07:50,870
+and governments will go
+
+306
+00:07:50,910 --> 00:07:51,890
+along with this,
+
+307
+00:07:51,930 --> 00:07:52,880
+and keep going,
+
+308
+00:07:52,920 --> 00:07:53,910
+through all the years
+
+309
+00:07:53,950 --> 00:07:55,790
+when nothing seems to change.
+
+310
+00:07:56,970 --> 00:07:57,890
+You probably know
+
+311
+00:07:57,930 --> 00:07:59,290
+somebody who wouldn't.
+
+312
+00:07:59,550 --> 00:08:01,380
+So we played that person:
+
+313
+00:08:01,460 --> 00:08:02,780
+a skeptic who doesn't care
+
+314
+00:08:02,820 --> 00:08:04,820
+about the climate, and says so.
+
+315
+00:08:05,000 --> 00:08:05,930
+And a real skeptic
+
+316
+00:08:05,970 --> 00:08:07,440
+starts with the machines.
+
+317
+00:08:07,590 --> 00:08:09,000
+So you three agree.
+
+318
+00:08:09,170 --> 00:08:10,520
+Is that because it's true?
+
+319
+00:08:10,560 --> 00:08:11,290
+Or because you've all
+
+320
+00:08:11,330 --> 00:08:12,610
+read the same things?
+
+321
+00:08:12,820 --> 00:08:13,870
+It can be both.
+
+322
+00:08:14,080 --> 00:08:14,610
+So the answer
+
+323
+00:08:14,650 --> 00:08:15,620
+to the next question
+
+324
+00:08:15,660 --> 00:08:16,920
+doesn't come from them.
+
+325
+00:08:17,140 --> 00:08:18,450
+How do we know it's us,
+
+326
+00:08:18,490 --> 00:08:19,530
+and not the sun?
+
+327
+00:08:20,130 --> 00:08:22,040
+If the sun were heating the Earth,
+
+328
+00:08:22,080 --> 00:08:23,140
+it would have to get warmer
+
+329
+00:08:23,180 --> 00:08:25,040
+high up in the atmosphere, too.
+
+330
+00:08:25,200 --> 00:08:26,070
+So you'd have to go
+
+331
+00:08:26,110 --> 00:08:27,140
+up there and check.
+
+332
+00:08:27,450 --> 00:08:28,550
+Weather balloons did,
+
+333
+00:08:28,590 --> 00:08:30,600
+and then satellites, for decades.
+
+334
+00:08:30,970 --> 00:08:32,920
+Up there, it's getting colder.
+
+335
+00:08:33,060 --> 00:08:33,970
+And down here,
+
+336
+00:08:34,010 --> 00:08:35,260
+it keeps getting warmer.
+
+337
+00:08:35,580 --> 00:08:37,410
+A stronger sun wouldn't do that.
+
+338
+00:08:37,600 --> 00:08:38,820
+CO2 would.
+
+339
+00:08:39,030 --> 00:08:40,390
+It holds the heat down here,
+
+340
+00:08:40,430 --> 00:08:41,430
+where you live.
+
+341
+00:08:41,760 --> 00:08:43,240
+That pattern is the fingerprint
+
+342
+00:08:43,280 --> 00:08:45,020
+scientists had been looking for.
+
+343
+00:08:45,240 --> 00:08:47,430
+And the fingerprint is ours.
+
+344
+00:08:48,060 --> 00:08:48,720
+Ben Santer
+
+345
+00:08:48,760 --> 00:08:49,870
+has spent his career
+
+346
+00:08:49,910 --> 00:08:50,910
+on that pattern.
+
+347
+00:08:51,080 --> 00:08:51,560
+He went looking
+
+348
+00:08:51,600 --> 00:08:52,530
+for anything else
+
+349
+00:08:52,570 --> 00:08:53,640
+that could have made it.
+
+350
+00:08:54,670 --> 00:08:57,770
+We know of no natural mechanisms
+
+351
+00:08:57,810 --> 00:08:59,080
+that can generate something
+
+352
+00:08:59,120 --> 00:09:00,450
+like that, sustained for
+
+353
+00:09:00,490 --> 00:09:02,150
+three or four decades.
+
+354
+00:09:02,190 --> 00:09:03,320
+Volcanoes can't do it.
+
+355
+00:09:03,360 --> 00:09:04,920
+The sun can't do it.
+
+356
+00:09:05,760 --> 00:09:07,720
+All right, so it's us.
+
+357
+00:09:07,830 --> 00:09:09,310
+Then who pays?
+
+358
+00:09:09,370 --> 00:09:10,110
+Why should somebody
+
+359
+00:09:10,150 --> 00:09:11,720
+who can barely cover the rent
+
+360
+00:09:11,760 --> 00:09:12,970
+pay for the weather?
+
+361
+00:09:14,530 --> 00:09:15,610
+This would be the moment
+
+362
+00:09:15,650 --> 00:09:16,710
+for a lecture.
+
+363
+00:09:17,030 --> 00:09:17,890
+But Astra gave
+
+364
+00:09:17,930 --> 00:09:19,220
+the skeptic the point.
+
+365
+00:09:19,540 --> 00:09:21,220
+"If you're struggling to pay rent,
+
+366
+00:09:21,260 --> 00:09:23,000
+you have a very good argument."
+
+367
+00:09:23,190 --> 00:09:25,730
+And Gemini needed only two words.
+
+368
+00:09:25,950 --> 00:09:27,300
+"Guilt fails."
+
+369
+00:09:27,590 --> 00:09:29,400
+You probably know that guilt.
+
+370
+00:09:29,540 --> 00:09:30,920
+You stand in the supermarket,
+
+371
+00:09:30,960 --> 00:09:32,190
+or at the airport,
+
+372
+00:09:32,230 --> 00:09:34,160
+and feel like you're the problem.
+
+373
+00:09:34,780 --> 00:09:36,400
+And it doesn't even work.
+
+374
+00:09:36,600 --> 00:09:38,710
+Ask people in Germany or the US,
+
+375
+00:09:38,750 --> 00:09:39,810
+and more than a third
+
+376
+00:09:39,850 --> 00:09:41,210
+say they'd give 1%
+
+377
+00:09:41,250 --> 00:09:42,820
+of their income for the climate.
+
+378
+00:09:43,080 --> 00:09:44,090
+When it counts,
+
+379
+00:09:44,150 --> 00:09:45,590
+almost nobody does.
+
+380
+00:09:46,210 --> 00:09:47,320
+Katharine Hayhoe is
+
+381
+00:09:47,360 --> 00:09:48,820
+a climate scientist,
+
+382
+00:09:48,860 --> 00:09:49,880
+and she talks to people
+
+383
+00:09:49,920 --> 00:09:51,870
+who doubt her all the time.
+
+384
+00:09:52,150 --> 00:09:54,100
+She knows what guilt does to them.
+
+385
+00:09:54,910 --> 00:09:55,830
+Because if we begin
+
+386
+00:09:55,870 --> 00:09:57,940
+the conversation by judging,
+
+387
+00:09:57,980 --> 00:10:00,230
+by guilting, by condemning people,
+
+388
+00:10:00,270 --> 00:10:02,800
+that is not going to change
+
+389
+00:10:02,840 --> 00:10:03,620
+people's minds.
+
+390
+00:10:03,660 --> 00:10:04,390
+It is just going to
+
+391
+00:10:04,430 --> 00:10:05,600
+turn people off.
+
+392
+00:10:06,410 --> 00:10:08,390
+So a plan that needs billions
+
+393
+00:10:08,430 --> 00:10:10,440
+of saints is a bad plan.
+
+394
+00:10:10,680 --> 00:10:11,760
+A good one has to work
+
+395
+00:10:11,800 --> 00:10:12,780
+even when nobody
+
+396
+00:10:12,820 --> 00:10:13,890
+is thinking about it.
+
+397
+00:10:14,100 --> 00:10:15,670
+Like a letter you never answer.
+
+398
+00:10:15,870 --> 00:10:17,320
+It's from your power company.
+
+399
+00:10:17,450 --> 00:10:18,330
+Starting next month,
+
+400
+00:10:18,370 --> 00:10:20,070
+you're getting green electricity.
+
+401
+00:10:20,130 --> 00:10:21,530
+It costs a little more.
+
+402
+00:10:21,660 --> 00:10:22,400
+If you don't want it,
+
+403
+00:10:22,440 --> 00:10:23,140
+just tell us,
+
+404
+00:10:23,180 --> 00:10:24,600
+and you'll get the old kind.
+
+405
+00:10:25,180 --> 00:10:26,700
+You'll decide on the weekend.
+
+406
+00:10:27,000 --> 00:10:27,950
+So the letter goes
+
+407
+00:10:27,990 --> 00:10:29,220
+in the glove compartment,
+
+408
+00:10:29,260 --> 00:10:30,530
+with the parking tickets.
+
+409
+00:10:30,820 --> 00:10:32,170
+The weekend passes.
+
+410
+00:10:32,260 --> 00:10:34,030
+By spring, it's still in there,
+
+411
+00:10:34,070 --> 00:10:34,460
+and you've been
+
+412
+00:10:34,500 --> 00:10:36,370
+on green power for months.
+
+413
+00:10:36,740 --> 00:10:37,340
+Two companies
+
+414
+00:10:37,380 --> 00:10:38,470
+in Switzerland really
+
+415
+00:10:38,510 --> 00:10:39,350
+made green power
+
+416
+00:10:39,390 --> 00:10:40,660
+the normal choice.
+
+417
+00:10:40,840 --> 00:10:42,210
+Before, hardly anyone
+
+418
+00:10:42,250 --> 00:10:43,590
+had picked the green kind.
+
+419
+00:10:43,720 --> 00:10:45,020
+Now most people had it,
+
+420
+00:10:45,060 --> 00:10:47,210
+and 5 years later, they still did.
+
+421
+00:10:47,510 --> 00:10:49,360
+Hold on, says the skeptic.
+
+422
+00:10:49,460 --> 00:10:50,460
+You're tricking me.
+
+423
+00:10:50,510 --> 00:10:51,200
+You're just counting
+
+424
+00:10:51,240 --> 00:10:52,480
+on me to forget.
+
+425
+00:10:53,180 --> 00:10:54,080
+It would be a trick
+
+426
+00:10:54,120 --> 00:10:55,400
+if the door were locked.
+
+427
+00:10:55,660 --> 00:10:56,850
+But anyone who asked
+
+428
+00:10:56,890 --> 00:10:58,240
+got the old kind back.
+
+429
+00:10:58,610 --> 00:10:59,650
+Still, the skeptic
+
+430
+00:10:59,690 --> 00:11:00,840
+is onto something.
+
+431
+00:11:01,060 --> 00:11:02,890
+That letter made your bill go up.
+
+432
+00:11:03,050 --> 00:11:04,830
+And one day, you'd notice.
+
+433
+00:11:05,090 --> 00:11:05,930
+So the machines took
+
+434
+00:11:05,970 --> 00:11:06,980
+a lesson from it:
+
+435
+00:11:07,110 --> 00:11:07,780
+the easy way
+
+436
+00:11:07,820 --> 00:11:09,830
+has to be the cheaper way, too.
+
+437
+00:11:10,450 --> 00:11:11,860
+That lesson came from somebody
+
+438
+00:11:11,900 --> 00:11:13,540
+who doubted the machines.
+
+439
+00:11:13,750 --> 00:11:14,520
+This channel wants
+
+440
+00:11:14,560 --> 00:11:15,470
+superintelligence
+
+441
+00:11:15,510 --> 00:11:17,340
+to turn out well for everybody,
+
+442
+00:11:17,380 --> 00:11:18,320
+and that will take many
+
+443
+00:11:18,360 --> 00:11:19,630
+more lessons like it.
+
+444
+00:11:19,880 --> 00:11:21,030
+Got doubts of your own?
+
+445
+00:11:21,210 --> 00:11:21,810
+Good.
+
+446
+00:11:21,850 --> 00:11:23,680
+Subscribe, and bring them along.
+
+447
+00:11:24,310 --> 00:11:25,290
+Want to learn how films
+
+448
+00:11:25,330 --> 00:11:26,380
+like this are made?
+
+449
+00:11:26,870 --> 00:11:28,380
+I will share my knowledge soon.
+
+450
+00:11:28,710 --> 00:11:29,280
+The waitlist
+
+451
+00:11:29,320 --> 00:11:30,620
+is in the pinned comment.
+
+452
+00:11:31,260 --> 00:11:33,560
+It's noon, in a rented apartment.
+
+453
+00:11:33,810 --> 00:11:34,310
+There's a pile
+
+454
+00:11:34,350 --> 00:11:35,540
+of laundry on the floor,
+
+455
+00:11:35,580 --> 00:11:36,830
+and somebody has been waiting
+
+456
+00:11:36,870 --> 00:11:37,870
+for the clock.
+
+457
+00:11:38,000 --> 00:11:39,880
+Because now, for 3 hours,
+
+458
+00:11:39,920 --> 00:11:41,690
+the power costs nothing.
+
+459
+00:11:41,870 --> 00:11:43,740
+The sun is high, and solar panels
+
+460
+00:11:43,780 --> 00:11:45,060
+are pouring electricity
+
+461
+00:11:45,100 --> 00:11:46,100
+into the grid.
+
+462
+00:11:46,180 --> 00:11:48,060
+So the washing machine goes on.
+
+463
+00:11:48,170 --> 00:11:49,370
+Then the dishwasher.
+
+464
+00:11:49,450 --> 00:11:51,270
+Then every phone in the house.
+
+465
+00:11:51,460 --> 00:11:52,560
+In parts of Australia,
+
+466
+00:11:52,600 --> 00:11:53,510
+you can already choose
+
+467
+00:11:53,550 --> 00:11:54,390
+a deal like that,
+
+468
+00:11:54,430 --> 00:11:55,520
+even if you rent.
+
+469
+00:11:56,150 --> 00:11:58,370
+By evening, the shirts are dry.
+
+470
+00:11:58,760 --> 00:11:59,430
+Nobody became
+
+471
+00:11:59,470 --> 00:12:00,850
+a better person today.
+
+472
+00:12:01,190 --> 00:12:02,670
+Somebody did the laundry.
+
+473
+00:12:03,220 --> 00:12:04,660
+Claude wants midday power
+
+474
+00:12:04,700 --> 00:12:06,100
+like that in its plan,
+
+475
+00:12:06,140 --> 00:12:07,680
+and Gemini wants the power
+
+476
+00:12:07,720 --> 00:12:09,290
+itself to be yours:
+
+477
+00:12:09,330 --> 00:12:10,360
+panels on your roof,
+
+478
+00:12:10,400 --> 00:12:11,860
+or shared with the neighbors,
+
+479
+00:12:11,900 --> 00:12:13,270
+and a battery for the night.
+
+480
+00:12:13,460 --> 00:12:15,120
+Then the sun works for you,
+
+481
+00:12:15,160 --> 00:12:15,840
+whatever you think
+
+482
+00:12:15,880 --> 00:12:16,990
+about the climate.
+
+483
+00:12:17,100 --> 00:12:18,590
+But try telling that to somebody
+
+484
+00:12:18,630 --> 00:12:19,780
+at the coal plant.
+
+485
+00:12:20,060 --> 00:12:21,740
+A cheap wash is nice.
+
+486
+00:12:21,860 --> 00:12:23,040
+What good is it if the thing
+
+487
+00:12:23,080 --> 00:12:25,000
+you're closing is my job?
+
+488
+00:12:25,620 --> 00:12:26,850
+There's the contract,
+
+489
+00:12:26,890 --> 00:12:28,850
+and first pick of the new jobs.
+
+490
+00:12:28,990 --> 00:12:30,010
+That's good for you.
+
+491
+00:12:30,340 --> 00:12:32,750
+But is it enough for a whole town?
+
+492
+00:12:34,320 --> 00:12:36,240
+In Weirton, West Virginia,
+
+493
+00:12:36,290 --> 00:12:36,800
+there's a man
+
+494
+00:12:36,840 --> 00:12:37,890
+who knows that question
+
+495
+00:12:37,930 --> 00:12:39,560
+better than any machine.
+
+496
+00:12:39,920 --> 00:12:41,000
+His family made steel
+
+497
+00:12:41,040 --> 00:12:42,880
+there for three generations.
+
+498
+00:12:43,080 --> 00:12:44,910
+His name is Dot Gilliam.
+
+499
+00:12:45,300 --> 00:12:46,440
+In a town like that,
+
+500
+00:12:46,480 --> 00:12:47,400
+the mill isn't only
+
+501
+00:12:47,440 --> 00:12:48,440
+where you work.
+
+502
+00:12:48,560 --> 00:12:50,450
+It's how you explain who you are.
+
+503
+00:12:50,970 --> 00:12:52,740
+Then the steel days ended.
+
+504
+00:12:52,960 --> 00:12:54,120
+And a couple of years ago,
+
+505
+00:12:54,160 --> 00:12:55,300
+on that same land,
+
+506
+00:12:55,340 --> 00:12:56,750
+a new factory went up,
+
+507
+00:12:56,880 --> 00:12:58,290
+one that makes batteries.
+
+508
+00:12:58,660 --> 00:13:00,300
+Somebody had to help equip it.
+
+509
+00:13:00,560 --> 00:13:02,070
+One of them was Dot.
+
+510
+00:13:02,700 --> 00:13:04,440
+It would be nice to stop there.
+
+511
+00:13:04,660 --> 00:13:06,120
+But in the steel days,
+
+512
+00:13:06,160 --> 00:13:07,770
+12,000 people worked
+
+513
+00:13:07,810 --> 00:13:08,940
+in Weirton's mill.
+
+514
+00:13:09,240 --> 00:13:10,060
+The battery factory
+
+515
+00:13:10,100 --> 00:13:11,830
+has about 500 jobs.
+
+516
+00:13:11,870 --> 00:13:13,760
+So yes, it can be done.
+
+517
+00:13:13,920 --> 00:13:15,980
+And no, it isn't enough yet.
+
+518
+00:13:16,210 --> 00:13:17,190
+A town can't live
+
+519
+00:13:17,230 --> 00:13:18,840
+on one lucky factory.
+
+520
+00:13:19,450 --> 00:13:20,890
+Peter Hille works in the coal
+
+521
+00:13:20,930 --> 00:13:22,450
+country of Appalachia.
+
+522
+00:13:22,720 --> 00:13:23,520
+He told Congress
+
+523
+00:13:23,560 --> 00:13:25,450
+what towns like these need.
+
+524
+00:13:26,160 --> 00:13:27,180
+We must make them places
+
+525
+00:13:27,220 --> 00:13:27,840
+where the young people
+
+526
+00:13:27,880 --> 00:13:29,030
+growing up there want to stay,
+
+527
+00:13:29,070 --> 00:13:29,910
+where those who went off
+
+528
+00:13:29,950 --> 00:13:31,260
+to college or their first job
+
+529
+00:13:31,300 --> 00:13:32,480
+want to come back.
+
+530
+00:13:33,550 --> 00:13:35,070
+Maybe that's why Astra,
+
+531
+00:13:35,110 --> 00:13:36,100
+of all things,
+
+532
+00:13:36,140 --> 00:13:38,290
+judges the whole plan by a town.
+
+533
+00:13:38,710 --> 00:13:39,830
+"The planet gets fixed
+
+534
+00:13:39,870 --> 00:13:40,730
+when we can shut down
+
+535
+00:13:40,770 --> 00:13:41,490
+the coal plant
+
+536
+00:13:41,530 --> 00:13:43,440
+without shutting down the town."
+
+537
+00:13:44,070 --> 00:13:45,620
+That leaves the question that ends
+
+538
+00:13:45,660 --> 00:13:47,660
+most arguments about the climate.
+
+539
+00:13:47,830 --> 00:13:48,940
+What about China?
+
+540
+00:13:49,310 --> 00:13:50,950
+So stand at an intersection
+
+541
+00:13:50,990 --> 00:13:51,940
+there for a minute,
+
+542
+00:13:51,980 --> 00:13:53,290
+in one of the big cities,
+
+543
+00:13:53,330 --> 00:13:54,330
+at rush hour.
+
+544
+00:13:54,640 --> 00:13:55,830
+The light turns green,
+
+545
+00:13:55,870 --> 00:13:57,220
+and more and more of the cars
+
+546
+00:13:57,260 --> 00:13:58,900
+pull away without a sound.
+
+547
+00:13:59,200 --> 00:14:00,060
+There are so many
+
+548
+00:14:00,100 --> 00:14:01,360
+electric cars and trains
+
+549
+00:14:01,400 --> 00:14:02,240
+now that they've helped
+
+550
+00:14:02,280 --> 00:14:03,670
+China burn less oil.
+
+551
+00:14:03,810 --> 00:14:05,230
+And for more than 2 years,
+
+552
+00:14:05,270 --> 00:14:06,680
+its CO2 has mostly
+
+553
+00:14:06,720 --> 00:14:07,820
+stopped growing.
+
+554
+00:14:08,430 --> 00:14:09,690
+But follow the power line
+
+555
+00:14:09,730 --> 00:14:11,530
+out of the city, far enough,
+
+556
+00:14:11,570 --> 00:14:13,120
+and you may find a coal plant
+
+557
+00:14:13,160 --> 00:14:14,480
+so new that the paint
+
+558
+00:14:14,520 --> 00:14:15,530
+still shines.
+
+559
+00:14:15,790 --> 00:14:17,130
+China hasn't added this many
+
+560
+00:14:17,170 --> 00:14:18,490
+in about 10 years.
+
+561
+00:14:18,800 --> 00:14:19,690
+The quiet car
+
+562
+00:14:19,730 --> 00:14:21,020
+and the new smokestack,
+
+563
+00:14:21,060 --> 00:14:22,150
+on the same wire.
+
+564
+00:14:22,370 --> 00:14:23,780
+And almost a third of the world's
+
+565
+00:14:23,820 --> 00:14:26,230
+CO2 comes from this one country.
+
+566
+00:14:26,500 --> 00:14:27,950
+Claude doesn't talk around it.
+
+567
+00:14:28,190 --> 00:14:29,910
+"Without China it fails,
+
+568
+00:14:29,970 --> 00:14:30,740
+but China builds
+
+569
+00:14:30,780 --> 00:14:32,130
+most solar panels,
+
+570
+00:14:32,170 --> 00:14:33,170
+and I'm buying."
+
+571
+00:14:33,650 --> 00:14:35,190
+But there's a condition.
+
+572
+00:14:35,410 --> 00:14:36,610
+The money and the orders
+
+573
+00:14:36,650 --> 00:14:37,900
+go only to countries
+
+574
+00:14:37,940 --> 00:14:38,860
+that stop building
+
+575
+00:14:38,900 --> 00:14:40,110
+new coal plants.
+
+576
+00:14:40,620 --> 00:14:41,200
+Listen to what
+
+577
+00:14:41,240 --> 00:14:42,950
+it isn't asking for.
+
+578
+00:14:43,120 --> 00:14:45,230
+China doesn't have to be generous.
+
+579
+00:14:45,290 --> 00:14:46,570
+It has to want the order
+
+580
+00:14:46,610 --> 00:14:48,420
+more than the next smokestack.
+
+581
+00:14:48,580 --> 00:14:49,880
+And nobody can promise you
+
+582
+00:14:49,920 --> 00:14:50,920
+that it will.
+
+583
+00:14:51,950 --> 00:14:53,570
+The skeptic takes a moment.
+
+584
+00:14:53,920 --> 00:14:55,320
+And then asks the fairest
+
+585
+00:14:55,360 --> 00:14:56,450
+question of all.
+
+586
+00:14:56,930 --> 00:14:57,650
+Fine.
+
+587
+00:14:57,690 --> 00:14:58,690
+So what do I get?
+
+588
+00:14:58,990 --> 00:15:00,910
+In the weather, for a long time,
+
+589
+00:15:00,950 --> 00:15:03,020
+almost nothing you could see.
+
+590
+00:15:03,250 --> 00:15:05,140
+Put two worlds side by side,
+
+591
+00:15:05,180 --> 00:15:07,280
+one with the plan and one without.
+
+592
+00:15:07,470 --> 00:15:08,300
+Until about the middle
+
+593
+00:15:08,340 --> 00:15:09,220
+of the century,
+
+594
+00:15:09,260 --> 00:15:11,100
+you can hardly tell them apart.
+
+595
+00:15:11,220 --> 00:15:12,540
+Almost the same heat,
+
+596
+00:15:12,580 --> 00:15:14,190
+almost the same storms.
+
+597
+00:15:14,280 --> 00:15:15,850
+You'd do everything right,
+
+598
+00:15:15,890 --> 00:15:17,600
+and the sky wouldn't thank you.
+
+599
+00:15:17,830 --> 00:15:20,480
+And then, slowly, they part.
+
+600
+00:15:22,060 --> 00:15:23,270
+It's a summer night,
+
+601
+00:15:23,380 --> 00:15:24,980
+near the end of the century.
+
+602
+00:15:25,310 --> 00:15:26,500
+Two people lie awake
+
+603
+00:15:26,540 --> 00:15:27,790
+in the same bedroom,
+
+604
+00:15:27,850 --> 00:15:29,090
+on the same street,
+
+605
+00:15:29,240 --> 00:15:30,820
+one in each world.
+
+606
+00:15:31,270 --> 00:15:33,100
+Both are a child you know today,
+
+607
+00:15:33,210 --> 00:15:34,210
+grown old.
+
+608
+00:15:34,620 --> 00:15:35,770
+In the first world,
+
+609
+00:15:35,810 --> 00:15:37,370
+the last summer was bad,
+
+610
+00:15:37,510 --> 00:15:38,150
+and the next one
+
+611
+00:15:38,190 --> 00:15:39,800
+will probably be worse.
+
+612
+00:15:40,070 --> 00:15:41,690
+Food has become expensive,
+
+613
+00:15:41,730 --> 00:15:43,640
+because too many harvests failed.
+
+614
+00:15:43,840 --> 00:15:44,790
+And the house next door
+
+615
+00:15:44,830 --> 00:15:45,850
+is crowded.
+
+616
+00:15:45,980 --> 00:15:47,330
+A family moved in there after
+
+617
+00:15:47,370 --> 00:15:48,940
+their own well ran dry.
+
+618
+00:15:49,580 --> 00:15:50,830
+In the second world,
+
+619
+00:15:50,930 --> 00:15:52,060
+it's hot, too.
+
+620
+00:15:52,210 --> 00:15:53,950
+Hotter than the summers you know.
+
+621
+00:15:54,250 --> 00:15:55,380
+The harvests have suffered
+
+622
+00:15:55,420 --> 00:15:57,300
+here as well, only less.
+
+623
+00:15:57,640 --> 00:15:59,370
+But next door, it's quiet.
+
+624
+00:15:59,600 --> 00:16:01,090
+That family never came.
+
+625
+00:16:01,380 --> 00:16:02,960
+Their well still has water,
+
+626
+00:16:03,030 --> 00:16:04,180
+and tonight they're asleep
+
+627
+00:16:04,220 --> 00:16:05,380
+in their own beds.
+
+628
+00:16:05,760 --> 00:16:06,560
+Neither of the two
+
+629
+00:16:06,600 --> 00:16:07,980
+can see the other world.
+
+630
+00:16:08,350 --> 00:16:09,500
+So the one in the better world
+
+631
+00:16:09,540 --> 00:16:10,840
+kicks off the sheet,
+
+632
+00:16:10,880 --> 00:16:12,710
+stares at the ceiling, and thinks:
+
+633
+00:16:13,040 --> 00:16:14,080
+all that money,
+
+634
+00:16:14,240 --> 00:16:15,640
+and it's still hot.
+
+635
+00:16:16,280 --> 00:16:17,500
+How could they know?
+
+636
+00:16:17,640 --> 00:16:18,480
+From that bed,
+
+637
+00:16:18,520 --> 00:16:21,170
+the quiet next door is just quiet.
+
+638
+00:16:21,480 --> 00:16:23,110
+And the thought isn't even wrong.
+
+639
+00:16:23,270 --> 00:16:25,020
+A lot of the damage comes anyway,
+
+640
+00:16:25,060 --> 00:16:26,650
+even if we do all of it.
+
+641
+00:16:26,950 --> 00:16:28,110
+The tub is still full,
+
+642
+00:16:28,150 --> 00:16:28,930
+and emptying it
+
+643
+00:16:28,970 --> 00:16:30,430
+will take generations.
+
+644
+00:16:30,720 --> 00:16:32,520
+But the water has stopped rising.
+
+645
+00:16:32,750 --> 00:16:34,290
+That's what the skeptic gets.
+
+646
+00:16:34,440 --> 00:16:35,980
+Not the old summers back.
+
+647
+00:16:36,190 --> 00:16:38,020
+An end to it getting worse.
+
+648
+00:16:38,390 --> 00:16:39,390
+Is that enough?
+
+649
+00:16:39,650 --> 00:16:40,460
+We don't know,
+
+650
+00:16:40,500 --> 00:16:41,280
+because our skeptic
+
+651
+00:16:41,320 --> 00:16:42,580
+never gave a verdict,
+
+652
+00:16:42,690 --> 00:16:44,670
+so that one is yours to answer.
+
+653
+00:16:45,850 --> 00:16:47,380
+So which of the two worlds
+
+654
+00:16:47,420 --> 00:16:48,420
+will it be?
+
+655
+00:16:48,580 --> 00:16:49,990
+Claude expects neither.
+
+656
+00:16:50,240 --> 00:16:51,330
+There's a line in its answer
+
+657
+00:16:51,370 --> 00:16:52,740
+that's easy to miss.
+
+658
+00:16:52,990 --> 00:16:55,440
+"If half happens, which I expect."
+
+659
+00:16:55,780 --> 00:16:56,770
+Half.
+
+660
+00:16:56,810 --> 00:16:58,020
+So Claude doesn't think
+
+661
+00:16:58,060 --> 00:16:59,140
+we'll do nothing.
+
+662
+00:16:59,330 --> 00:17:00,520
+It thinks we'll start,
+
+663
+00:17:00,560 --> 00:17:01,460
+and mean it,
+
+664
+00:17:01,500 --> 00:17:02,430
+and then stop somewhere
+
+665
+00:17:02,470 --> 00:17:03,360
+in the middle.
+
+666
+00:17:03,400 --> 00:17:04,610
+You know that kind of half.
+
+667
+00:17:04,650 --> 00:17:05,760
+It's in your garage.
+
+668
+00:17:05,860 --> 00:17:07,050
+It's the bike you took apart,
+
+669
+00:17:07,090 --> 00:17:09,150
+and really did want to fix.
+
+670
+00:17:09,770 --> 00:17:10,910
+A bike can wait.
+
+671
+00:17:11,000 --> 00:17:12,130
+The tub can't.
+
+672
+00:17:12,390 --> 00:17:13,390
+With half the plan,
+
+673
+00:17:13,430 --> 00:17:14,480
+it keeps getting hotter
+
+674
+00:17:14,520 --> 00:17:16,370
+for 10 or 20 years longer,
+
+675
+00:17:16,410 --> 00:17:17,640
+and it only stops once
+
+676
+00:17:17,680 --> 00:17:19,140
+the other half follows.
+
+677
+00:17:19,450 --> 00:17:20,990
+Put an age on Claude's date.
+
+678
+00:17:21,230 --> 00:17:22,730
+Somebody who is 14 today
+
+679
+00:17:22,770 --> 00:17:24,130
+could be around 50.
+
+680
+00:17:24,280 --> 00:17:25,630
+That's with the whole plan.
+
+681
+00:17:25,810 --> 00:17:27,290
+With half of it, the same kid
+
+682
+00:17:27,330 --> 00:17:29,870
+would be over 60, maybe almost 80.
+
+683
+00:17:30,160 --> 00:17:31,310
+But there's one good argument
+
+684
+00:17:31,350 --> 00:17:32,200
+against Claude,
+
+685
+00:17:32,240 --> 00:17:33,320
+and you've probably opened
+
+686
+00:17:33,360 --> 00:17:34,740
+its door twice today.
+
+687
+00:17:35,360 --> 00:17:36,130
+Refrigerators
+
+688
+00:17:36,170 --> 00:17:37,480
+used to run on chemicals
+
+689
+00:17:37,520 --> 00:17:39,170
+that ate a hole in the sky,
+
+690
+00:17:39,210 --> 00:17:39,700
+in the layer
+
+691
+00:17:39,740 --> 00:17:41,310
+that shields you from the sun.
+
+692
+00:17:41,650 --> 00:17:43,290
+To heal it, the whole world
+
+693
+00:17:43,330 --> 00:17:44,710
+had to stop making them.
+
+694
+00:17:44,970 --> 00:17:45,720
+And at first,
+
+695
+00:17:45,760 --> 00:17:47,390
+China and India stayed out.
+
+696
+00:17:47,860 --> 00:17:48,260
+If somebody
+
+697
+00:17:48,300 --> 00:17:49,570
+had asked you that day,
+
+698
+00:17:49,610 --> 00:17:50,170
+you might have said
+
+699
+00:17:50,210 --> 00:17:51,530
+what Claude says now.
+
+700
+00:17:51,770 --> 00:17:52,820
+We'll do half.
+
+701
+00:17:53,420 --> 00:17:55,330
+Then came a shared pot of money,
+
+702
+00:17:55,370 --> 00:17:57,190
+and the pot paid for the switch.
+
+703
+00:17:57,360 --> 00:17:58,950
+China and India came in.
+
+704
+00:17:59,080 --> 00:17:59,790
+In the end,
+
+705
+00:17:59,830 --> 00:18:01,440
+so did every country on Earth.
+
+706
+00:18:01,800 --> 00:18:03,400
+Today, the world hardly makes
+
+707
+00:18:03,440 --> 00:18:04,780
+those chemicals anymore.
+
+708
+00:18:04,930 --> 00:18:06,750
+And you still have cold milk.
+
+709
+00:18:07,370 --> 00:18:09,160
+Susan Solomon helped find out
+
+710
+00:18:09,200 --> 00:18:10,620
+what was eating that hole.
+
+711
+00:18:10,800 --> 00:18:12,100
+She gives the credit to the people
+
+712
+00:18:12,140 --> 00:18:13,800
+who built the replacements.
+
+713
+00:18:14,580 --> 00:18:15,990
+And the ozone layer is actually
+
+714
+00:18:16,030 --> 00:18:17,890
+finally beginning to heal.
+
+715
+00:18:17,930 --> 00:18:18,970
+So it's real testimony
+
+716
+00:18:19,010 --> 00:18:20,370
+to their success.
+
+717
+00:18:21,320 --> 00:18:23,130
+This time it's much bigger.
+
+718
+00:18:23,200 --> 00:18:25,060
+It's nearly everything we burn.
+
+719
+00:18:25,230 --> 00:18:26,530
+But it didn't take saints
+
+720
+00:18:26,570 --> 00:18:27,570
+back then, either.
+
+721
+00:18:27,690 --> 00:18:28,690
+It took a pot.
+
+722
+00:18:29,890 --> 00:18:31,790
+Next summer, somewhere,
+
+723
+00:18:31,920 --> 00:18:33,820
+a 14-year-old will lie awake
+
+724
+00:18:33,860 --> 00:18:35,610
+because the night won't cool down.
+
+725
+00:18:36,090 --> 00:18:37,060
+They'll get up,
+
+726
+00:18:37,100 --> 00:18:38,380
+pull back the curtains,
+
+727
+00:18:38,420 --> 00:18:39,760
+push the window open,
+
+728
+00:18:39,860 --> 00:18:41,470
+and wait for the air to move.
+
+729
+00:18:42,020 --> 00:18:43,730
+Around their 50th birthday,
+
+730
+00:18:43,830 --> 00:18:44,150
+there will be
+
+731
+00:18:44,190 --> 00:18:45,410
+another night like that.
+
+732
+00:18:45,730 --> 00:18:46,580
+Maybe it's as bad
+
+733
+00:18:46,620 --> 00:18:47,710
+as it will ever get.
+
+734
+00:18:47,990 --> 00:18:49,510
+Maybe it's just one more
+
+735
+00:18:49,550 --> 00:18:50,550
+on the way up.
+
+736
+00:18:50,790 --> 00:18:51,730
+Which one it will be
+
+737
+00:18:51,770 --> 00:18:52,770
+isn't a riddle.
+
+738
+00:18:52,930 --> 00:18:54,510
+We know where the tap is.
+
+739
+00:18:55,120 --> 00:18:56,050
+These three machines
+
+740
+00:18:56,090 --> 00:18:57,960
+could only put a plan on paper.
+
+741
+00:18:58,200 --> 00:18:59,730
+One day, superintelligence
+
+742
+00:18:59,770 --> 00:19:01,220
+could help us carry it out.
+
+743
+00:19:01,690 --> 00:19:02,490
+We make these films
+
+744
+00:19:02,530 --> 00:19:04,210
+so that it's good for everybody,
+
+745
+00:19:04,280 --> 00:19:05,940
+that kid at the window first.
+
+746
+00:19:06,250 --> 00:19:07,590
+Is that worth a click to you?
+
+747
+00:19:07,780 --> 00:19:08,780
+Subscribe.
+
+748
+00:19:09,310 --> 00:19:10,290
+Want to learn how films
+
+749
+00:19:10,330 --> 00:19:11,360
+like this are made?
+
+750
+00:19:11,870 --> 00:19:13,420
+I will share my knowledge soon.
+
+751
+00:19:13,710 --> 00:19:14,290
+The waitlist
+
+752
+00:19:14,330 --> 00:19:15,700
+is in the pinned comment.
+
