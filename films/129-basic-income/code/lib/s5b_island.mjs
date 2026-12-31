@@ -40,7 +40,7 @@ const hill = (x) => 690 - 210 * Math.exp(-(((x - 2700) / 520) ** 2)) - 30 * Math
 const BOXES = Array.from({ length: 21 }, (_, i) => { const row = i % 3; const x = 2230 + i * 40 + 14 * Math.sin(i * 7); return { x, row, y: hill(x) + 26 + row * 46, post: 120 - row * 6, i }; }).sort((a, b) => a.y - b.y);
 const MINE = { x: 2168, post: 150 };
 const wave = (ctx, t, y, high, colour, speed, phase, front = 0) => form(ctx, (q) => { q.moveTo(-700, 1300); for (let x = -700; x <= 3900; x += 40) q.lineTo(x, y + 160 * lin(2240, 2560, x) * front + high * Math.sin(x * 0.0125 + t * speed + phase) + high * 0.5 * Math.sin(x * 0.031 - t * speed * 0.7)); q.lineTo(3900, 1300); }, colour, sh(0, y - high * 1.6, 0, y + 46, SEA.mint, 0.42));
-const boatAt = (t, s) => mix(760, 2010, s2(lin(s.a - 1.2, s.w('islands') + 0.05, t)) ** 1.15);
+const boatAt = (t, s) => mix(400, 2010, s2(lin(s.a - 1.2, s.w('islands') + 0.05, t)) ** 1.15);
 const follow = (way) => (t, s) => { const cam = way(t, s); return { ...cam, at: [mix(boatAt(t, s) + 210, cam.at[0], settle(s.w('one of') - 0.1, s.w('islands') + 0.35, t)), cam.at[1]] }; };
 export const islandShot = filmed(follow(track((s) => [[s.a - 0.8, 830, 470, 1.24], [s.w('move') + 0.2, 960, 470, 1.18, (u) => u], [s.w('mailbox') + 0.1, 1500, 490, 1.06], [s.w('islands') - 0.1, 2180, 470, 1.12], [s.w('companies than') + 0.1, 2440, 440, 1.02], [s.w('people') + 0.2, 2560, 450, 1.0, (u) => u], [s.w('all three') + 0.35, 3080, 640, 1.36], [s.b + 0.7, 3110, 646, 1.42, (u) => u]])), (ctx, t, s) => {
   ctx.drawImage(skyArt(), -700, -400, 4600, 1700);

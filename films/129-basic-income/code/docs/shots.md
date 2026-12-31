@@ -156,7 +156,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.33 | 6:57.1 | 5.5 | E | She has three children, and she lives out in the country, where the better jobs were an hour and a half away. | ⇐ Die Straße als Lineal von oben, 1½ HOURS als Maßlinie | N* |
 | 3.34 | 7:02.6 | 3.2 | E | The ones nearby didn't pay enough to cover child care. | Der Streifen PAY ist kürzer als CHILD CARE | B |
 | 3.35 | 7:05.8 | 6.3 | E | "I was grateful to receive it," she says, "but I don't really feel like it made a major difference in my life." | Drei Tafeln, die letzte: “it made a major difference in my life.” | B* |
-| 3.36 | 7:12.1 | 1.8 | S | That one stayed with me. | ⇐ Die Fotos der anderen Geschichten fallen von der Pinnwand, eins bleibt | N |
+| 3.36 | 7:12.1 | 1.8 | S | That one stayed with me. | ⇐ Die Polaroids fallen, die Kamera bleibt auf Nikishas Zettel: “… I don’t really feel like it made a major difference in my life.” | N |
 | 3.37 | 7:13.9 | 3.2 | E | A thousand dollars, and three kids. | Ein Umschlag, daneben drei Kinderteller; er deckt gerade einen | B |
 | 3.38 | 7:17.2 | 5.2 | E | So would this plan make a difference, if you're on your own with a child and the pay is low? | ⇐ der Teller wird die Wohnung einer Mutter mit Kind, darunter liegt der goldene Boden, sie steht noch auf dem Türsims | N |
 | 3.39 | 7:22.4 | 2.6 | E | Say you make twenty-five thousand dollars a year. | Klemmbrett an ihrer Wand: $25,000 A YEAR | B |
@@ -247,7 +247,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 4.21 | 11:32.8 | 1.6 | S | I'd have started there, too. | Du hast dasselbe Schild unter dem Arm | B |
 | 4.22 | 11:34.5 | 7.6 | E | But all three have done the math on that, and a yearly tax on huge fortunes covers maybe a quarter of what's missing, at best. | ⇐ Ein Schacht im Schnitt, die drei KIs messen aus Höhlen mit Maßbändern nach: ABOUT 1/4 · AT BEST | N* |
 | 4.23 | 11:42.1 | 3.3 | E | And it's hard to collect, and a court might throw it out. | Ein Teil davon sickert durch Ritzen (HARD TO COLLECT), ein Gerichtssiegel klappt als Deckel darauf (A COURT MIGHT THROW IT OUT) | B |
-| 4.24 | 11:45.4 | 2.2 | E | So none of them put it in the plan. | Die drei halten je ihren Plan hoch, die Zeile WEALTH TAX ist bei allen leer | B |
+| 4.24 | 11:45.4 | 2.2 | E | So none of them put it in the plan. | Die drei halten je ihren Plan hoch, WEALTH TAX wird bei allen durchgestrichen | B |
 | 4.25 | 11:47.6 | 3.4 | E | A tax on trading stocks would bring in even less. | Ein Fingerhut mit Garnrolle, TAX ON TRADING STOCKS, ein Tropfen fällt hinein | B |
 | 4.26 | 11:51.0 | 2.0 | E | The people who still have a job? | ⇐ der Fingerhut wird ein Helm: einer, der noch Arbeit hat | N |
 | 4.27 | 11:53.0 | 3.1 | E | They'd have to carry themselves and everybody else. | Auf seinen Schultern steht eine Pyramide aus Leuten samt ihren Möbeln, seine Knie zittern | B* |

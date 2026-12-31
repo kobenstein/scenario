@@ -17,7 +17,15 @@ import zlib
 import numpy as np
 
 import synth
+import more_a
+import more_b
 from level import SR, Text, good_size, lufs, save, weighted, windows
+
+for extra in (more_a, more_b):       # instruments made for one half of this film
+    for name, thing in vars(extra).items():
+        if callable(thing) and thing.__module__ == extra.__name__:
+            assert not hasattr(synth, name), name
+            setattr(synth, name, thing)
 
 VOICE = -25.0        # weighted loudness of the voice while it speaks (vo_only.wav), LUFS
 

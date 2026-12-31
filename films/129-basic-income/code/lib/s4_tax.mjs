@@ -160,6 +160,14 @@ const planArt = (c, x, top) => {
   type(c, 'WEALTH TAX', x - 194, y + 48, { size: 56, font: 'sans', weight: 700, color: INK });
   for (let i = 0; i < 8; i++) form(c, rect(x - 194 + i * 50, y + 118, 32, 8), '#5a6fa8'); // the line for it stays empty
 };
+/** None of them put it in: the pen goes through WEALTH TAX */
+const crossedOut = (c, x, top, u) => {
+  if (u <= 0) return;
+  c.save();
+  c.strokeStyle = '#2f55c4'; c.lineWidth = 13; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x - 208, top + 118); c.lineTo(x - 208 + 416 * u, top + 118 - 14 * u); c.stroke();
+  c.restore();
+};
 const THIMBLE = { x: 2330, y: 540, w: 210, h: 250 };
 const thimbleSide = (() => { const { x, y, w, h } = THIMBLE; const r = w * 0.42; return [[x + w / 2, y - h], [x + r, y - r], ...Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return [x + r * Math.cos(a), y - r + r * Math.sin(a)]; }), [x - w / 2, y - h]]; })();
 const RIM = THIMBLE.y - THIMBLE.h;
@@ -198,7 +206,7 @@ export const billsShot = filmed(track((s) => [[s.a - 0.7, 830, 500, 1.12], [s.w(
     const x = 330 + i * 480;
     const no = settle(none + 0.12 * i - 0.1, none + 0.12 * i + 0.15, t) * (1 - settle(s.w('plan') + 0.3, s.w('plan') + 0.7, t));
     halo(ctx, x, 260, 260, '#4f9ab8', 0.35);
-    aiFigure(ctx, x, 1006 + 6 * Math.sin(t * 1.6 + i), 880, { who, t: t + i, arms: 'carry', loadW: 470, load: planArt, turn: no * 0.7 * Math.sin((t - none) * 9 + i) + 0.4 * settle(s.w('stocks') - 0.7, s.w('stocks'), t), talk: no, l: 0.7, r: 0.5, shade: 0.7 });
+    aiFigure(ctx, x, 1006 + 6 * Math.sin(t * 1.6 + i), 880, { who, t: t + i, arms: 'carry', loadW: 470, load: (c, px, top) => { planArt(c, px, top); crossedOut(c, px, top, lin(none + 0.12 * i, none + 0.12 * i + 0.28, t)); }, turn: no * 0.7 * Math.sin((t - none) * 9 + i) + 0.4 * settle(s.w('stocks') - 0.7, s.w('stocks'), t), talk: no, l: 0.7, r: 0.5, shade: 0.7 });
   });
   form(ctx, rect(-300, 742, 3400, 600), '#33435f', sh(0, 736, 0, 850, '#9db0c4', 0.75), sh(0, 1150, 0, 860, COLD.ink, 0.9));
   form(ctx, rect(-300, 736, 3400, 10), '#c5d2dc');

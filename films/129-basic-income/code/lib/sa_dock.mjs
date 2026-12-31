@@ -3,7 +3,7 @@ import { art, form, halo, kf, lin, mix, orb, rgba, scrawl, sh, type, xo } from '
 import { glow, ground } from './s7_parts.mjs';
 import { beam, crate, motes, placed, rect, settle } from './sa_parts.mjs';
 import { ballpoint, beadChain, clipboard, WHO, writingHand } from './signs.mjs';
-import { cord, receiver, smallPrint } from './s5b_parts.mjs';
+import { becomes, cord, receiver, smallPrint } from './s5b_parts.mjs';
 import { dashed } from './s5c_parts.mjs';
 import { filmed, track } from './s4_parts.mjs';
 
@@ -83,11 +83,11 @@ export const dockShot = filmed(track((s) => [
   halo(ctx, PHONE.x + 170, PHONE.y + 200, 420, '#ffd08c', 0.5 * ring);
   cord(ctx, at.from, [at.x - 10 * Math.cos(at.rot), at.y + mix(30, -150, at.falls)], mix(90, 60, at.falls), { turns: 24, size: 10, wide: 6 });
   yell(ctx, at.x + 46 * Math.cos(at.swing) + 110 * Math.sin(at.swing), at.y + 113 * Math.cos(at.swing), loud, t);
-  receiver(ctx, at.x + shake + 5 * loud * Math.sin(t * 52), at.y, 300, at.rot);
+  if (!dockShot.gone) receiver(ctx, at.x + shake + 5 * loud * Math.sin(t * 52), at.y, 300, at.rot);
   motes(ctx, t, { x: 700, y: 200, w: 1400, h: 800, count: 22, seed: 71, a: 0.45 });
 }, (t, s) => [980, 540, 1420, 0.52, '#0f0c20']);
 /** The receiver as it hangs there */
-export const hangingReceiver = (t, s) => { const { x, y } = hangs(t, s); return dockShot.on(rect(x - 60, y - 150, 120, 300))(t, s); };
+export const hangingReceiver = (t, s) => { const { x, y } = hangs(t, s); return dockShot.on(rect(x - 5, y - 150, 10, 300))(t, s); };
 
 // ── S.36: the last line ──
 const PLAN = { x: 1000, y: 330, w: 1560 }; // the clipboard, larger than the picture
@@ -114,22 +114,35 @@ export const lineShot = filmed(track((s) => [[s.a - 0.6, 1850, 584, 1.5], [s.r('
   const written = lin(s.w('Flint') + 0.25, s.w('plan') + 0.05, t);
   const tip = scrawl(ctx, 'someone who asks', ...onPlan(LINE.x, LINE.y), LINE.xh * K, { u: written, color: '#2b46a8', lw: 0.17 });
   const start = written > 0 ? tip : onPlan(LINE.x, LINE.y);
-  const swing = 0.26 * Math.exp(-1.2 * Math.max(0, t - s.a)) * Math.sin(Math.max(0, t - s.a - 0.3) * 5);
+  const swing = 0.26 * Math.exp(-1.2 * Math.max(0, t - s.a)) * Math.sin(Math.max(0, t - s.a - 0.62) * 5);
   const hanging = [penX + 10 + Math.sin(swing) * 330, penY + 330];
   const clip = onPlan(985, 470);
   const away = settle(s.w('plan') + 0.2, s.w('plan') + 0.75, t);
   const at = [mix(hanging[0], start[0], goes) + 260 * away, mix(hanging[1], start[1], goes) + 90 * away];
-  const penTop = goes > 0 || takes >= 1 ? [at[0] + 0.98 * 430 * Math.cos(-0.62), at[1] + 0.98 * 430 * Math.sin(-0.62)] : [penX + Math.sin(swing) * 60, penY + 10];
+  const grip = settle(0.65, 1, takes); // the pen tips over into the hand, the chain stays on its end
+  const [penLong, penRot] = [mix(340, 430, grip), mix(-Math.PI / 2 - swing, -0.62, grip)];
+  const penTop = [at[0] + 0.98 * penLong * Math.cos(penRot), at[1] + 0.98 * penLong * Math.sin(penRot)];
   beadChain(ctx, clip, penTop, 70, 9);
-  if (takes < 1) placed(ctx, hanging[0], hanging[1], 1, 0, (c) => ballpoint(c, 0, 0, 340, -Math.PI / 2 - swing + 0.3 * takes));
+  if (takes < 1) placed(ctx, hanging[0], hanging[1], 1, 0, (c) => ballpoint(c, 0, 0, penLong, penRot));
   if (takes > 0) { ctx.save(); ctx.translate(620 * (1 - takes), 420 * (1 - takes)); writingHand(ctx, ...at, 430, { t, look: WHO.you.look, moving: written > 0 && written < 1 ? 1 : 0, lift: Math.max(1 - lin(0.9, 1, goes), away), pen: takes >= 1, l: 0.7, r: 0.5 }); ctx.restore(); }
 }, () => [980, 560, 1400, 0.46, '#0f0c20']);
 /** The pen on its chain, still at rest */
-export const hangingPen = lineShot.on(rect(penX - 20, penY - 10, 60, 340));
+export const hangingPen = lineShot.on(rect(penX + 5, penY - 10, 10, 340));
 /** The written line */
 export const writtenLine = lineShot.on([onPlan(LINE.x - 10, LINE.y - 76), onPlan(890, LINE.y - 76), onPlan(890, LINE.y + 34), onPlan(LINE.x - 10, LINE.y + 34)]);
-/** The receiver on its cord grows thin and becomes the pen on its chain */
-export function receiverToPen(ctx, { x, y, h }, share) {
-  ctx.save(); ctx.globalAlpha *= 1 - lin(0.35, 0.65, share); receiver(ctx, x, y, h, -Math.PI / 2); ctx.restore();
-  ctx.save(); ctx.globalAlpha *= lin(0.35, 0.65, share); ballpoint(ctx, x, y + h / 2, h, -Math.PI / 2); ctx.restore();
-}
+/** The receiver turns on its cord until only its edge is left, and comes round as the pen on its chain. The one that turns is the only one */
+export const receiverToPen = (next, s) => {
+  let tilt = -Math.PI / 2;
+  const way = becomes({ from: hangingReceiver, to: hangingPen, fade: [0.48, 0.97], lead: 0.4, dur: 1.0, paint(ctx, { x, y, h }, share) {
+    const turn = Math.cos(Math.PI * share);
+    ctx.save(); ctx.translate(x, y); ctx.scale(Math.max(0.05, Math.abs(turn)), 1);
+    if (turn > 0) receiver(ctx, 0, 0, h, mix(tilt, -Math.PI / 2, share)); else ballpoint(ctx, 0, h / 2, h, -Math.PI / 2);
+    ctx.restore();
+  } })(next, s);
+  return { ...way, fn(ctx, u, before, after, t, ...rest) {
+    tilt = hangs(t, s).rot;
+    dockShot.gone = u > 0.14;
+    way.fn(ctx, u, before, after, t, ...rest);
+    dockShot.gone = false;
+  } };
+};

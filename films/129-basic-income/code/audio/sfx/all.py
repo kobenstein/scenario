@@ -12,7 +12,7 @@ import numpy as np
 from level import SR, load, save
 
 HERE = Path(__file__).resolve().parent
-PARTS = ['hook', 's1', 's2', 's3', 's4', 's5', 's6']
+PARTS = ['hook', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8']
 work = Path(sys.argv[1])
 wanted = sys.argv[2:] or [p for p in PARTS if (HERE / f'{p}.json').exists()]
 (work / 'effects').mkdir(exist_ok=True)

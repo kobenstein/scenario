@@ -2,7 +2,7 @@
 import { form, H, lin, rgba, W } from '../../../../bausatz/index.mjs';
 import { deskShot, hallShot } from '../lib/sb_hall.mjs';
 import { frontWindow, gateShot, openGate, ticket, ticketBox, ticketShot } from '../lib/sb_gate.mjs';
-import { badgeBox, cardTurns, carriedBox, doorShot, insideShot, lampBox, readerBox, readerShot } from '../lib/sb_door.mjs';
+import { badgeAtDoor, badgeAtReader, badgeBox, cardTurns, carriedBox, doorShot, insideShot, lampBox, onlyBadge, readerShot } from '../lib/sb_door.mjs';
 import { doorOpens, driveShot, headlights, keyShot, lightBox, lightToLock, lockBox, seatBox } from '../lib/sb_drive.mjs';
 import { goldWords, homeShot } from '../lib/sb_home.mjs';
 import { calcShot, holeOfO, wordsToKeys } from '../lib/sb_calc.mjs';
@@ -13,6 +13,7 @@ import { boardTurns, endNote, endShot, landShot, plankBox } from '../lib/sb_land
 import { boardBox, makingShot, noteOnItsWay } from '../lib/sb_end.mjs';
 import { boxOnItsWay, staysOn } from '../lib/sb_parts.mjs';
 import { outOf, through } from '../lib/s2_ways.mjs';
+import { becomes } from '../lib/s5b_parts.mjs';
 import { unfolds } from '../lib/s7_parts.mjs';
 import { along } from '../lib/s3b_parts.mjs';
 import { pan } from '../lib/signs.mjs';
@@ -68,7 +69,7 @@ export default () => [
   { id: 'S.43', draw: calm(deskShot, 0.88), out: seenThrough },
   { id: 'S.44', draw: calm(gateShot, 0.83), out: through(openGate, { lead: 0.35, dur: 0.95 }) },
   { id: 'S.45', draw: calm(ticketShot, 0.76), out: cardStays },
-  { id: 'S.46', draw: calm(doorShot, 0.95), out: through(readerBox, { lead: 0.5, dur: 1.35, ease: softly }) },
+  { id: 'S.46', draw: calm(doorShot, 0.95), out: becomes({ from: badgeAtDoor, to: badgeAtReader, paint: onlyBadge, fade: [0.6, 0.97], lead: 0.5, dur: 1.35 }) },
   { id: 'S.48', draw: readerShot, out: through(lampBox, { lead: 0.45, dur: 1.25, fade: [0.02, 0.5] }) },
   { id: 'S.50', draw: calm(insideShot, 0.6), out: unfolds({ from: carriedBox, to: seatBox, paint: boxOnItsWay, lead: 0.4, dur: 1.0 }) },
   { id: 'S.52', draw: calm(driveShot, 0.62, headlights), out: unfolds({ from: lightBox, to: lockBox, paint: lightToLock, lead: 0.42, dur: 0.78 }) },

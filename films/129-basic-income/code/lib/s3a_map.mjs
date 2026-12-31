@@ -1,7 +1,7 @@
 // The three machines you leave alone, and the country where people really were sent money (3.12 to 3.15).
 import { art, blob, form, halo, lin, mix, orb, P, personF, personS, personT, plate, rgba, sh, words, xi } from '../../../../bausatz/index.mjs';
 import { booth, chances, crowd, envelope, WHO } from './signs.mjs';
-import { inside, rect, settle, sleeveArm } from './s4_parts.mjs';
+import { inside, masked, rect, settle, sleeveArm } from './s4_parts.mjs';
 import { above, flatOn, lettered } from './s2_parts.mjs';
 import { bulb, extra } from './s3b_parts.mjs';
 import { shade } from './s3a_parts.mjs';
@@ -11,7 +11,7 @@ const COAST = [[-124.7, 48.4], [-123, 48.3], [-122.7, 49], [-116, 49], [-110, 49
 const RAD = Math.PI / 180;
 const toFloor = ([lon, lat]) => { const rho = 1.28 - (lat - 38.5) * RAD; const a = 0.616 * (lon + 96) * RAD; return [rho * Math.sin(a) * 33, (rho * Math.cos(a) - 1.28) * 33 + 0.2]; };
 /** Cities where people were given money every month: the pilots of the last years. Stockton comes first */
-const CITIES = [[-121.3, 38], [-118.2, 34], [-122.4, 47.2], [-105, 39.7], [-106, 35.7], [-112, 33.4], [-97.7, 30.3], [-90.1, 30], [-90.2, 32.5], [-93.8, 32.6], [-87.7, 41.8], [-93.1, 45], [-84.4, 33.7], [-81, 34], [-77.4, 37.5], [-78.9, 35.9], [-71.1, 42.4], [-74.2, 40.7], [-82.3, 29.6]].map(toFloor);
+const CITIES = [[-121.3, 38], [-118.2, 34], [-122.6, 45.5], [-105, 39.7], [-106, 35.7], [-112, 33.4], [-97.7, 30.3], [-90.1, 30], [-90.2, 32.5], [-93.8, 32.6], [-87.7, 41.8], [-93.1, 45], [-84.4, 33.7], [-81, 34], [-77.4, 37.5], [-78.9, 35.9], [-71.1, 42.4], [-74.2, 40.7], [-82.3, 29.6]].map(toFloor);
 export const STOCKTON = CITIES[0];
 const landArt = () => art('129c country', 4600, 3400, (c) => { // 100 px = 1 m, origin −23 / −15
   c.drawImage(plate(4600, 3400, (x, y) => 0.1 + 0.42 * Math.exp(-((Math.hypot((x - 2300) / 1.5, y - 1700) / 1050) ** 2)), [[0, '#10154a'], [0.5, '#2a3586'], [1, '#6a78c4']], { grain: 0.3, seed: 321 }), 0, 0);
@@ -39,7 +39,7 @@ const KEYS = (s) => [ // time, tilt, k, at x, at y, y on the screen
   [s.a - 0.9, 0.13, 380, -0.1, -9.6, 880], [s.w('machines') + 0.35, 0.16, 288, 0.1, -9.6, 850],
   [s.w('sent') + 0.25, 0.86, 59, 0.6, 2.2, 476], [s.w('conditions') + 0.5, 0.96, 62, 0.2, 2.7, 474],
   [s.w('less') + 0.35, 0.5, 104, -15.6, 0.5, 600], [s.w('while') + 0.1, 0.46, 112, -15.1, 0.4, 610],
-  [s.w('them') + 0.1, 0.42, 190, STOCKTON[0] + 0.35, STOCKTON[1] - 0.2, 650], [s.b + 0.8, 0.4, 235, STOCKTON[0] + 0.2, STOCKTON[1] - 0.2, 640],
+  [s.w('them') + 0.1, 0.42, 190, STOCKTON[0] + 0.35, STOCKTON[1] - 0.2, 700], [s.b + 0.8, 0.4, 225, STOCKTON[0] + 0.2, STOCKTON[1] - 0.2, 735],
 ];
 const mapCam = (t, s) => {
   const keys = KEYS(s);
@@ -164,13 +164,19 @@ export function mapShot(ctx, t, s) {
   const h = 1.8 * S.k * mix(0.8, 1, S.up);
   const turn = settle(s.w('machines') + 0.25, s.w('people') + 0.15, t);
   form(ctx, flatOn(S, [[you.at[0] - 0.15, you.at[1]], [you.at[0] + 0.2, you.at[1]], [you.at[0] + 1.3, you.at[1] + 1.5], [you.at[0] + 0.8, you.at[1] + 1.6]]), rgba('#080b30', 0.4));
-  if (turn <= 0) {
-    personF(ctx, px, py, h, { t, ...WHO.you, back: 1, arms: 'none', l: 1, r: 0.3, shade: 0.7 });
+  const facing = (c) => {
+    personF(c, px, py, h, { t, ...WHO.you, back: 1, arms: 'none', l: 1, r: 0.3, shade: 0.7 });
     const reach = 1 - settle(s.w('machines') - 0.15, s.w('machines') + 0.22, t);
     const to = [px - mix(0.118, 0.42, reach) * h, py - mix(0.46, 0.7, reach) * h];
-    sleeveArm(ctx, [[px + 0.103 * h, py - 0.745 * h], [px + 0.128 * h, py - 0.6 * h], [px + 0.118 * h, py - 0.46 * h]], h, WHO.you.look, { lit: 0.65 });
-    sleeveArm(ctx, [[px - mix(0.103, 0.118, reach) * h, py - 0.745 * h], [px - mix(0.128, 0.27, reach) * h, py - mix(0.6, 0.62, reach) * h], to], h, WHO.you.look);
-  } else if (turn < 0.5) personT(ctx, px, py, h, { t, ...WHO.you, back: 1, side: -1, u: 1 - 2 * turn, l: 1, r: 0.4 });
+    sleeveArm(c, [[px + 0.103 * h, py - 0.745 * h], [px + 0.128 * h, py - 0.6 * h], [px + 0.118 * h, py - 0.46 * h]], h, WHO.you.look, { lit: 0.65 });
+    sleeveArm(c, [[px - mix(0.103, 0.118, reach) * h, py - 0.745 * h], [px - mix(0.128, 0.27, reach) * h, py - mix(0.6, 0.62, reach) * h], to], h, WHO.you.look);
+  };
+  if (turn <= 0) facing(ctx);
+  else if (turn < 0.5) {
+    personT(ctx, px, py, h, { t, ...WHO.you, back: 1, side: -1, u: 1 - 2 * turn, l: 1, r: 0.4 });
+    const still = 1 - lin(s.w('machines') + 0.25, s.w('machines') + 0.47, t); // the light on the arms changes softly, not in one frame
+    if (still > 0) { ctx.save(); ctx.globalAlpha *= still; masked(ctx, rect(px - h, py - 1.2 * h, 2 * h, 1.4 * h), facing); ctx.restore(); }
+  }
   else if (turn < 1) personT(ctx, px, py, h, { t, ...WHO.you, side: -1, u: 2 * turn - 1, l: 1, r: 0.4 });
   else if (you.side) personS(ctx, px, py, h, { t, ...WHO.you, flip: true, ph: t * 1.25, amp: 0.95 * you.go, l: 0.4, r: 1 });
   else personF(ctx, px, py, h, { t, ...WHO.you, ph: t * 1.25, amp: you.go * 0.9, l: 0.8, r: 0.6 });

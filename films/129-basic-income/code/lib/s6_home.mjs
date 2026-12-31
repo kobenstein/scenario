@@ -274,7 +274,7 @@ const pubArt = () => art('129h friends', 2300, 1300, (c) => {
   c.drawImage(air('friends', 2300, 1300, [[1150, 560, 760, 1.4, 0.74]], { stops: LAGOON, low: 0.16, seed: 1498 }), 0, 0, 2300, 1300);
 }, 0.75);
 /** Four mugs, one from every corner: where it meets the others, where it comes from, how it leans */
-const MUGS = [{ at: [745, 610], from: [-520, 420], rot: 0.2, look: 'you', side: 1 }, { at: [905, 480], from: [-420, -260], rot: 0.12, look: 3, side: 1 }, { at: [1075, 480], from: [430, -240], rot: -0.12, look: 8, side: -1 }, { at: [1230, 610], from: [520, 420], rot: -0.2, look: 13, side: -1 }];
+const MUGS = [{ at: [745, 610], from: [-520, 420], rot: 0.2, look: 'you', side: 1 }, { at: [905, 480], from: [-420, 190], rot: 0.12, look: 3, side: 1 }, { at: [1075, 480], from: [430, 200], rot: -0.12, look: 8, side: -1 }, { at: [1230, 610], from: [520, 420], rot: -0.2, look: 13, side: -1 }];
 const clinkAt = (t, s) => { const hit = s.w('friends') + 0.06; const u = lin(hit - 0.7, hit, t); return { hit, near: u < 1 ? s2(u) : 1 - 0.13 * Math.sin(Math.PI * lin(hit, hit + 0.5, t)) }; };
 const mugAt = (i, t, s) => { const { near } = clinkAt(t, s); const { at, from } = MUGS[i]; const far = 1 - near; return [at[0] + from[0] * far * 0.6, at[1] + from[1] * far * 0.6 + 6 * Math.sin(t * 3 + i)]; };
 export const friendsShot = filmed(track((s) => [[s.a - 0.6, 900, 560, 1.12], [s.w('friends') + 0.06, 970, 540, 1.0, (u) => u], [s.b + 0.6, 980, 560, 1.08]]), (ctx, t, s) => {

@@ -265,7 +265,7 @@ export function flatShot(ctx, t, s) {
     c.rect(-1 + 14 * wiped, 4.4, 16, 3);
     c.clip();
     const style = { size: 142, color: '#fff8ea', from: -1 };
-    lettered(c, 0.95, 5.86, (q) => words(q, t, [{ w: '2 ×', t: s.w('every adult') }, { w: '$2,500', t: chalkOn[0] }, { w: '=', t: chalkOn[1] - 0.3 }, { w: '$5,000', t: chalkOn[1] }], 0, 0, style));
+    lettered(c, 0.95, 5.76, (q) => words(q, t, [{ w: '2 ×', t: s.w('every adult') }, { w: '$2,500', t: chalkOn[0] }, { w: '=', t: chalkOn[1] - 0.3 }, { w: '$5,000', t: chalkOn[1] }], 0, 0, style));
     c.restore();
   });
   if (t > share) S.floor(ctx, 0.004, (c) => {

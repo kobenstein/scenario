@@ -184,7 +184,7 @@ export const bookShot = filmed((t, s) => { const base = track((q) => [[q.a - 0.7
     halo(ctx, x + wideBand / 2, y + h / 2, mix(500, 900, flip) * (1 - 0.4 * less), P.amber, 0.45 * shown * (1 - 0.5 * less), { flat: 0.4 });
     inside(ctx, rect(x, y, wideBand * shown, h), (c) => {
       form(c, rect(x, y, wideBand, h), P.g3, sh(x, y - 20, x + 120, y + h, P.g0, 0.9), sh(0, y + h + 20, 0, y + h * 0.4, P.g4, 0.7));
-      if (flip < 0.15) { c.globalAlpha *= 1 - lin(0, 0.15, flip); words(c, t, [{ w: 'OWNERS', t: s.w('owners keep') }, { w: 'KEEP', t: s.w('keep more') }], x + 26, y + 84, { size: 82, color: '#43231d' }); words(c, t, [{ w: 'MORE', t: s.w('more than') }, { w: 'THAN', t: s.w('than they') }, { w: 'TODAY', t: s.w('today') }], x + 26, y + 168, { size: 82, color: '#43231d' }); }
+      if (flip < 0.15) { c.globalAlpha *= 1 - lin(0, 0.15, flip); words(c, t, [{ w: 'OWNERS', t: s.w('owners keep') }, { w: 'KEEP', t: s.w('keep more') }], x + 26, y + 74, { size: 78, color: '#43231d' }); words(c, t, [{ w: 'MORE', t: s.w('more than') }, { w: 'THAN', t: s.w('than they') }, { w: 'TODAY', t: s.w('today') }], x + 26, y + 150, { size: 78, color: '#43231d' }); }
     });
     if (t > s.w('you keep') - 0.1) words(ctx, t, [{ w: 'YOU', t: s.w('you keep') + 0.06 }, { w: 'KEEP', t: s.w('keep less') + 0.02 }, { w: 'LESS', t: s.w('less you') - 0.02 }], left + 60, 896, { size: 124, color: '#43231d' });
   }

@@ -3,6 +3,7 @@ import { art, bk, blob, circlePts, clamp, form, H, halo, kf, lin, LOOK, mix, mix
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
 import { chances, crowd, placed, stamp, TONE, WHO } from './signs.mjs';
 import { along, bulb, enamelSign, INK, line, onWall, rect, settle } from './s3b_parts.mjs';
+import { masked } from './s4_parts.mjs';
 
 // ── 3.60 · the bicycle workshop ──
 const WHEEL = { x: 500, y: 520, r: 372 };
@@ -399,8 +400,13 @@ export function aisleShot(ctx, t, s) {
   const who = crowd(14);
   const stoop = (1 - settle(go - 0.35, go, t));
   form(ctx, (q) => q.ellipse(fx, fy, 0.24 * h, 0.03 * h, 0, 0, 7), rgba('#0f1a50', 0.5));
-  if (turned <= 0) personS(ctx, fx, fy, h, { t, ...who, flip: true, bow: (0.22 + 0.05 * Math.sin(t * 3)) * stoop, arms: 'carry', hold: stoop, nod: -0.3 * stoop, l: 0.8, r: 0.6 });
-  else if (gone <= 0) personT(ctx, fx, fy, h, { t, ...who, side: -1, back: 1, u: turned, l: 0.6, r: 0.8 });
+  const upright = (c) => personS(c, fx, fy, h, { t, ...who, flip: true, bow: (0.22 + 0.05 * Math.sin(t * 3)) * stoop, arms: 'carry', hold: stoop, nod: -0.3 * stoop, l: 0.8, r: 0.6 });
+  if (turned <= 0) upright(ctx);
+  else if (gone <= 0) {
+    personT(ctx, fx, fy, h, { t, ...who, side: -1, back: 1, u: turned, l: 0.6, r: 0.8 });
+    const still = 1 - lin(go, go + 0.17, t); // coat and legs change softly from one pose to the other
+    if (still > 0) { ctx.save(); ctx.globalAlpha *= still; masked(ctx, rect(fx - h, fy - 1.2 * h, 2 * h, 1.4 * h), upright); ctx.restore(); }
+  }
   else personF(ctx, fx, fy, h, { t, ...who, back: 1, ph: (z - 1.4) / (0.6 * 1.76), amp: lin(0, 0.06, gone) * (1 - lin(0.95, 1, gone)), l: 0.6, r: 0.8 });
   for (const [dx, dz, w] of [[-1.28, 1.2, 0.5], [-1.28, 1.75, 0.46]]) { const [cx, cy] = S.pt(dx, 0, dz); const k = S.k(dz); form(ctx, rect(cx - 0.05 * k, cy - w * k, w * k, w * k), '#b07a44', sh(cx + 0.6 * k, cy - w * k, cx + 0.1 * k, cy, '#e9dcc8', 0.7)); }
   // the sign over the aisle

@@ -246,8 +246,8 @@ const pin = (c, x, y, tone = '#7a68c8') => { form(c, (q) => q.ellipse(x + 12, y 
 const noteArt = (c) => {
   const [, , w, h] = NOTE;
   form(c, rect(0, 0, w, h), '#efdfbd', sh(-10, -10, w * 0.6, h * 0.8, '#fffbec', 0.9), sh(w + 20, h + 20, w * 0.6, h * 0.5, '#a8928e', 0.6));
-  ['“… a major', 'difference', 'in my life.”'].forEach((line, i) => type(c, line, w / 2, 104 + i * 74, { size: 72, align: 'center', color: INK }));
-  type(c, 'NIKISHA', w / 2, 306, { size: 30, align: 'center', color: '#1f5c4c', font: 'sans', weight: 700, sp: 3 });
+  ['“… I don’t really feel', 'like it made', 'a major difference', 'in my life.”'].forEach((line, i) => type(c, line, w / 2, 92 + i * 59, { size: 56, align: 'center', color: INK })); // cut any shorter it says the opposite
+  type(c, 'NIKISHA', w / 2, 311, { size: 30, align: 'center', color: '#1f5c4c', font: 'sans', weight: 700, sp: 3 });
 };
 const PLATES = [[620, 1290, '#c9b8e0'], [1040, 1330, '#a9cbb4'], [1460, 1290, '#e6b98c']];
 const boardCam = track((s) => [[s.a - 0.9, 995, 330, 1.62], [s.w('stayed') + 0.15, 990, 350, 1.12], [s.r('3.37') - 0.35, 985, 400, 1.0, (u) => u], [s.w('thousand') + 0.55, 1040, 1230, 1.08], [s.b + 0.8, 1020, 1250, 1.22, (u) => u]]);
