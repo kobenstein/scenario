@@ -133,8 +133,7 @@ const takesHold = (t, s) => run(t, s.r('5.50') + 0.22, s.r('5.50') + 0.76);
 function whatItLetsIn(ctx, t, s) {
   const [can, who, inn] = [said(s, '5.50', 'what'), said(s, '5.51', 'who'), said(s, '5.51', 'in')];
   const ajar = run(t, who - 0.05, inn) * (1 - run(t, s.r('5.52') - 0.22, s.r('5.52') + 0.06)); // and it shuts again, or nobody could ring
-  const inside = run(t, who - 0.42, who - 0.06); // first there is light under it
-  underTheSign(ctx, t, { grip: takesHold(t, s), peel: run(t, s.a + 0.78, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.34 * ajar, light: 0.12 + 0.88 * inside });
+  underTheSign(ctx, t, { grip: takesHold(t, s), peel: run(t, s.a + 0.78, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.34 * ajar, light: 0.12 + 0.88 * lin(0.1, 0.75, ajar) });
 }
 /** 5.52, 5.53: the bell, your question, and the voice */
 function atYourDoor(ctx, t, s) {
@@ -142,7 +141,7 @@ function atYourDoor(ctx, t, s) {
   const [voice, known, will, its, me] = ['voice', 'known', 'will', "It's", 'me'].map((word) => said(s, '5.53', word));
   const off = s.r('5.53') - 0.3;
   itsMe(ctx, t, {
-    ring: t - bell + 0.05, words: [run(t, question - 0.3, question), run(t, question - 0.05, question + 0.25)].map((a) => a * (1 - run(t, off + 0.2, off + 0.5))),
+    ring: t - bell + 0.05, comes: 1 - (1 - lin(s.a + 0.3, s.a + 1.6, t)) ** 1.5, touch: run(t, s.a + 1.45, s.a + 1.95), words: [run(t, question - 0.3, question), run(t, question - 0.05, question + 0.25)].map((a) => a * (1 - run(t, off + 0.2, off + 0.5))),
     chain: mix(1, 0.35, run(t, off - 0.15, off + 0.15)) * (1 - run(t, off + 0.15, off + 0.4)), swing: Math.exp(-2 * Math.max(0, t - off - 0.4)) * Math.sin(8 * (t - off - 0.4)) * lin(off + 0.4, off + 0.5, t), handle: run(t, off + 0.2, off + 0.4) * (1 - run(t, off + 0.6, off + 0.8)),
     open: run(t, off + 0.42, voice + 0.95) ** 1.3, step: run(t, off + 0.3, voice + 0.75), him: run(t, voice + 0.1, known + 0.25), arms: run(t, known + 0.35, will + 0.05), near: run(t, voice + 0.6, will + 0.5) + 0.07 * lin(will + 0.3, s.r('5.54') + 0.8, t), coat: run(t, its - 0.25, me + 0.35), voice: [run(t, its - 0.08, its + 0.12), run(t, me - 0.06, me + 0.16)],
   });

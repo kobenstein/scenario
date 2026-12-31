@@ -105,6 +105,10 @@ function hollow(ctx, seen, off, near) {
     [[0, 1 - 0.95 * seen], [0.3, 1 - 0.72 * seen], [0.7, 1 - 0.36 * seen], [1, 1 - 0.14 * seen]].forEach(([at, a]) => g.addColorStop(at, rgba(INK, a)));
     c.fillStyle = g;
     c.fillRect(-60, -60, W + 120, H + 120);
+    if (seen >= 0.5) return;
+    c.globalCompositeOperation = 'destination-in'; // he comes out of the dark in one piece
+    c.fillStyle = rgba('#000000', 2 * seen);
+    c.fillRect(-60, -60, W + 120, H + 120);
   });
 }
 
@@ -231,6 +235,7 @@ export function bedside(ctx, t, { seen = 0, near = 0, off = [0, 0, 0, 0, 0], roo
     ctx.save();
     ctx.globalAlpha *= 1 - s2(lin(0.3, 1, room)); // the lamp in the dark goes over into the one of the room
     place.dark(ctx, 1 - room, t);
+    halo(ctx, lamp.x + lamp.w / 2, 430, 1250, '#3f3c9a', 0.17, { grain: 0.7 }); // the dark round the one light is not empty
     hollow(ctx, seen, off, near);
     henryLamp(ctx, lamp.x + lamp.w / 2, place.S.Y(0, 1.2), place.S.k(1.2) / 100, { table: false, base: room, hour: 0.32, t });
     ctx.restore();
@@ -1666,7 +1671,7 @@ export function letterIsFinger(ctx, u, before, after, t, fall, near) {
   ctx.translate(px, foot); ctx.scale(k, k); ctx.translate(-FINGER[0], -FINGER[1]);
   after(ctx);
   ctx.restore();
-  const swing = lin(0.12, 0.6, u);
+  const swing = lin(0.12, 0.74, u);
   if (swing < 1) {
     const [sheet, q] = page('s5a words', ctx.canvas.width, ctx.canvas.height);
     q.setTransform(sheet.width / W, 0, 0, sheet.height / H, 0, 0);
@@ -1675,10 +1680,15 @@ export function letterIsFinger(ctx, u, before, after, t, fall, near) {
     const angle = 1.5 * s2(swing);
     const ke = 1 / (1 + 0.9 * Math.sin(angle));
     const [xa, xe] = [0, W * Math.cos(angle) * ke].map((x) => x - 150 * s2(swing));
+    const shadow = ctx.createLinearGradient(xe, 0, xe + 230, 0); // it falls on the wall behind it
+    shadow.addColorStop(0, rgba('#1a1348', 0.8 * (1 - lin(0.5, 0.95, swing))));
+    shadow.addColorStop(1, rgba('#1a1348', 0));
+    ctx.fillStyle = shadow;
+    ctx.fillRect(xe, 0, 230, H);
     atAngle(ctx, sheet, [xa, 1], [xe, ke]);
     form(ctx, [[xa, 0], [xe, 540 - 540 * ke], [xe, 540 + 540 * ke], [xa, H]], rgba('#0a1040', 0.5 * swing));
   }
-  const stays = 1 - lin(0.46, 0.68, u);
+  const stays = 1 - lin(0.52, 0.74, u);
   if (stays > 0) {
     ctx.save();
     ctx.globalAlpha *= stays;
@@ -1847,6 +1857,18 @@ const samsRoom = (t, light, greets) => (c, { w, h }) => {
   const wave = { tilt: -0.2, left: { at: [178 + 26 * swings, -985, 46], fingers: [0.1 + 0.34 * swings, -1, 0], palm: [0, 0, 1], elbow: [1, 0.5, 0], hand: 'open' } };
   pilot(c, -18, -5, 142, { pose: { mix: ['steer', wave, greets] }, yaw: -6, glow: 0, wash: 0.25, wear: SAM, t });
 };
+/** 1 SECOND … 10 SECONDS on his chest: the word stands still, the number before it rolls on */
+function seconds(ctx, count, a) {
+  const [y, size, color, gap] = [326, 138, '#1f2766', 34];
+  const long = (text) => memo(`s5a seconds ${text}`, () => widthOf(canvas(8, 8)[1], text, { size }));
+  const x = 960 + (mix(long('9'), long('10'), s2(lin(8.9, 9.9, count))) - gap - long('SECONDS')) / 2;
+  const n = clamp(Math.round(count), 1, 10);
+  const roll = n > 1 ? lin(0, 0.45, count + 0.5 - n) : 1;
+  type(ctx, `${n}`, x, y + 22 * (1 - roll), { size, align: 'right', color, a: a * roll });
+  if (roll < 1) type(ctx, `${n - 1}`, x, y - 22 * roll, { size, align: 'right', color, a: a * (1 - roll) });
+  type(ctx, 'SECOND', x + gap, y, { size, color, a });
+  type(ctx, 'S', x + gap + long('SECOND'), y, { size, color, a: a * (n > 2 ? 1 : n > 1 ? roll : 0) });
+}
 /** The camera of 5.26 to 5.28: [size, x, y] of the middle of his chest */
 const atDoor = (near) => [mix(1, 1.5, near), mix(960, 440, near), mix(654, 660, near)];
 /**
@@ -1878,7 +1900,7 @@ export function goodAnswer(ctx, t, { count = 0, ten = 0, points = 0, away = 0, n
   ctx.restore();
   const texts = ['STEERING: SAM', 'WATCHING: NOBODY ELSE', 'IF IT BREAKS: THE COMPANY PAYS'];
   texts.forEach((text, i) => enamel(ctx, cx + 177 * zoom, cy - 190 + 156 * i, [420, 650, 912][i], text, signs[i], (0.25 + 0.75 * lin(0.45, 1, signs[i])) * (1 - off[i + 1])));
-  if (ten > 0) type(ctx, `${Math.max(1, Math.round(count))} SECONDS`.replace(/^1 SECONDS/, '1 SECOND'), 960, 326, { size: 138, align: 'center', color: '#1f2766', a: ten * (1 - lin(0, 0.5, points)) });
+  if (ten > 0) seconds(ctx, count, ten * (1 - lin(0, 0.5, points)));
   // his two hands
   const sway = 6 * Math.sin(1.6 * t);
   if (away < 1) {
@@ -1988,8 +2010,8 @@ export function doorBetween(ctx, u, after, t, { now, still, near }) {
   const back = s2(lin(0.42, 0.95, u));
   const wet = lin(0.14, 0.45, u);
   if (back <= 0) {
-    const left = 1 - s2(lin(0.28, 0.42, u));
-    goodAnswer(ctx, Math.min(t, still), { ...now, name: now.name * left, signs: now.signs.map((sign) => sign * left), off: [0, 1, 2, 3].map((i) => lin(0.03 + 0.08 * (3 - i), 0.1 + 0.08 * (3 - i), u)), light: now.light * (1 - lin(0.14, 0.285, u)), open: now.open * (1 - s2(lin(0.1, 0.32, u))), cold: s2(lin(0.1, 0.4, u)) });
+    const left = (i) => 1 - s2(lin(0.22 - 0.05 * i, 0.42 - 0.05 * i, u)); // each folds away as soon as it is dark
+    goodAnswer(ctx, Math.min(t, still), { ...now, name: now.name * (1 - s2(lin(0.3, 0.42, u))), signs: now.signs.map((sign, i) => sign * left(i)), off: [0, 1, 2, 3].map((i) => lin(0.03 + 0.08 * (3 - i), 0.1 + 0.08 * (3 - i), u)), light: now.light * (1 - lin(0.14, 0.285, u)), open: now.open * (1 - s2(lin(0.1, 0.32, u))), cold: s2(lin(0.1, 0.4, u)) });
     ctx.save(); inHall(ctx, near); inTheRain(ctx, t, () => {}, wet, 0); ctx.restore();
     return;
   }

@@ -1,10 +1,12 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, within } from '../lib/s4a_parts.mjs';
 
+/** 0 → 1 for a camera that starts softly and then comes nearer evenly */
+const creeps = (from, to, t) => { const u = lin(from, to, t); return (u < 0.2 ? 2.5 * u * u : u - 0.1) / 0.9; };
 /** When a word is said, counted from the start of a row on */
 const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
 
@@ -65,9 +67,8 @@ const counterAt = (t, s) => {
   const aside = q4(lin(tell + 0.1, tell + 1.5, t));
   const into = lin(speaks - 0.1, s.b - 0.1, t) ** 1.8;
   const home = s2(lin(last, speaks + 0.35, t));
-  const first = Math.max(0, 1 - (t - s.a) / 5);
-  const [close, near, eye] = [EYES_CLOSE * (1 + 0.05 * (1 - first)), 2, 11];
-  const zoom = (1 + 0.05 * lin(dark, tell + 1.5, t)) * (back < 1 ? close ** (1 - back) : aside < 1 ? near ** aside : near * (eye / near) ** into);
+  const [close, near, eye] = [EYES_CLOSE * (1 + 0.1 * creeps(s.a, dark - 0.35, t)), 2, 11];
+  const zoom = (1 + 0.09 * creeps(dark, last, t)) * (back < 1 ? close ** (1 - back) : aside < 1 ? near ** aside : near * (eye / near) ** into);
   const at = back < 1 ? [mix(960, RIGHT_EYES[0], back), mix(460, RIGHT_EYES[1], back)] : aside < 1 ? [mix(RIGHT_EYES[0], 1460, aside), mix(RIGHT_EYES[1], 470, aside)] : [mix(mix(1460, 960, home), 960 + 76 * zoom, s2(into)), mix(470, 530, s2(into))];
   const on = back < 0.02 ? lin(inside - 0.08, inside + 0.3, t) : t < bright ? 1 - lin(dark + 0.35, dark + 0.75, t) : lin(bright + 0.02, bright + 0.4, t);
   return {
@@ -148,19 +149,33 @@ function doorway(t, s) {
 }
 const henryCam = (t, s) => betweenViews(HENRY_VIEWS.whole, HENRY_VIEWS.nearer, s2(lin(said(s, '4.72', 'aside') - 0.4, s.r('4.73') + 0.3, t)));
 const ballInPicture = (cam, { X, Z, roll, turn }) => { const S = stage(cam); const [x, y] = S.pt(X, 0, Z); return { at: [x, y - BALL_R * S.k(Z), BALL_R * S.k(Z)], tip: S.fl(X + 2 * BALL_R * SUN_FALL[0], Z + 2 * BALL_R * SUN_FALL[1]), roll, turn }; };
-const carpetCam = (t, s) => ({ ...HENRY_VIEWS.carpet, d: mix(2.6, CARPET_D, lin(s.r('4.73'), s.r('4.76'), t)) });
+const carpetCam = (t, s) => betweenViews(HENRY_VIEWS.carpet, HENRY_VIEWS.bedside, creeps(s.r('4.73') + 0.6, s.r('4.76'), t));
 function carpet(ctx, t, s, { withBall = true } = {}) {
   const { own, things, ...rest } = playAt(t, s);
   henryDay(ctx, t, { cam: carpetCam(t, s), door: 0.96, ...rest, things: [...things, inRoom.ball(own.X, own.Z, { ...own, there: withBall })] });
 }
+/** 4.65: H.09 with the thread on his back. pane(ctx) = something on the window behind both */
+function bathroom(ctx, t, s, pane = null) {
+  const [start, end] = [s.r('4.65'), s.r('4.66')];
+  stillThere(ctx, t, { near: lin(start, end, t), behind(c) { pane?.(c); threadToHisBack(c, t, s2(lin(start - 0.1, start + 0.9, t)), said(s, '4.65', 'stood')); } });
+}
+/** 4.66 to 4.68: the giant and the small one, side by side */
+const twoAt = (t, s) => {
+  const [one, different, hello, name] = [['4.66', 'one'], ['4.66', 'different'], ['4.67', 'hello'], ['4.68', 'Chifuyu']].map(([row, word]) => said(s, row, word));
+  return {
+    same: q4(lin(one - 0.1, different + 0.45, t)), greet: s2(lin(hello - 0.75, hello - 0.15, t)), eyes: lin(hello - 0.5, hello - 0.1, t), word: lin(hello - 0.12, hello + 0.55, t),
+    tags: lin(name - 0.2, name + 0.2, t), dusk: s2(lin(name - 0.1, name + 0.7, t)), near: creeps(s.r('4.66') + 0.3, name, t),
+  };
+};
 /** 4.69 and 4.70: out of the dark into the light under the lamp */
 const guestLook = (t, s) => {
   const [stranger, named, guest] = [s.r('4.70'), said(s, '4.70', 'name'), said(s, '4.70', 'guest')];
-  return { step: lin(stranger + 0.05, named + 0.35, t), warm: s2(lin(named, guest, t)), near: lin(s.a, s.b, t), breath: Math.sin(2.6 * t) };
+  return { step: lin(stranger + 0.05, named + 0.35, t), warm: s2(lin(named, guest, t)), near: creeps(stranger - 1.6, s.b, t), breath: Math.sin(2.6 * t) };
 };
+/** 4.71: the little door opens once more, and it is somebody you know */
 const insideAt = (t, s) => {
-  const [sometimes, inside, isnt] = [s.w('sometimes'), s.w('inside'), s.w('isn')];
-  return { open: 0.1 + 0.56 * s2(lin(sometimes, inside + 0.3, t)) + 0.02 * Math.sin(1.7 * t), tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), known: s2(lin(isnt - 0.05, isnt + 0.75, t)), near: lin(s.a, s.b, t) };
+  const [one, inside, isnt] = ['one', 'inside', 'isn'].map((word) => said(s, '4.71', word));
+  return { open: (0.66 + 0.02 * Math.sin(1.7 * t)) * s2(lin(one - 0.05, inside + 0.5, t)), tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), known: s2(lin(isnt - 0.05, isnt + 0.75, t)), near: lin(s.r('4.71'), s.r('4.72'), t) };
 };
 /** 4.77: up along the mast to the screen, and who is on it */
 const mastLook = (t, s) => {
@@ -195,11 +210,11 @@ export default (T) => [
     id: '4.48',
     screen: [560, 250, 800],
     draw(ctx, t, s) {
-      const [out, job, name, tokyo, work] = [said(s, '4.48', 'out'), s.r('4.49'), said(s, '4.49', 'Aya'), said(s, '4.49', 'Tokyo'), said(s, '4.49', 'job')];
+      const [out, job, name, tokyo] = [said(s, '4.48', 'out'), s.r('4.49'), said(s, '4.49', 'Aya'), said(s, '4.49', 'Tokyo')];
       ticketAndCard(ctx, t, {
         list: spoken(T, 'a day out', undefined, s.r('4.48')).map((word, i) => ({ ...word, w: ['ONE', 'DAY', 'OUT'][i] })),
         tear: lin(out - 0.32, out + 0.62, t), turn: s2(lin(job - 0.12, job + 0.62, t)), hands: lin(job + 0.2, name + 0.62, t),
-        name: lin(name - 0.05, name + 0.3, t), job: lin(tokyo - 0.2, tokyo + 0.15, t), near: s2(lin(work - 0.2, s.b, t)),
+        name: lin(name - 0.05, name + 0.3, t), job: lin(tokyo - 0.2, tokyo + 0.15, t), near: creeps(s.a + 0.6, s.b, t),
       });
     },
     out: {
@@ -243,7 +258,7 @@ export default (T) => [
         const [{ ph, push }, there] = [lanternAt(t, s), shoulderAt(t, s)];
         const z = 1 + 0.05 * push;
         const start = [960 + (1236 - 960) * z, 620 + (958 - 12 * ph - 620) * z, (316 - 7 * ph) * z];
-        pastThePost(ctx, u, before, (c, drift) => onOneShoulder(c, t, { ...there, part: 'ground', drift }), (c) => onOneShoulder(c, t, { ...there, part: 'people' }), start, [SHOULDER_VIEW.x, SHOULDER_VIEW.y - 14 * there.push, SHOULDER_VIEW.h], z);
+        pastThePost(ctx, u, before, (c, drift) => onOneShoulder(c, t, { ...there, part: 'ground', drift }), (c) => onOneShoulder(c, t, { ...there, part: 'people' }), start, visitorAt(there.push), z);
       },
     },
   },
@@ -332,19 +347,15 @@ export default (T) => [
   {
     id: '4.65',
     draw(ctx, t, s) {
-      stillThere(ctx, t, { near: lin(s.a, s.b, t), behind: (c) => threadToHisBack(c, t, s2(lin(s.a - 0.1, s.a + 0.9, t)), s.w('stood')) });
+      bathroom(ctx, t, s);
     },
-    out: { k: 'fn', lead: 0.42, dur: 1.02, fn: throughThePane },
+    out: { k: 'fn', lead: 0.5, dur: 1.22, fn: (ctx, u, before, after, t, s) => throughThePane(ctx, u, (c, pane) => bathroom(c, t, s, pane), (c, below) => sideBySide(c, t, { ...twoAt(t, s), below })) },
   },
   // ── 4.66 to 4.68 · no difference to be seen, until one says hello ──
   {
     id: '4.66',
     draw(ctx, t, s) {
-      const [one, different, hello, name] = [s.w('one'), said(s, '4.66', 'different'), said(s, '4.67', 'hello'), said(s, '4.68', 'Chifuyu')];
-      sideBySide(ctx, t, {
-        same: q4(lin(one - 0.1, different + 0.45, t)), greet: s2(lin(hello - 0.75, hello - 0.15, t)), eyes: lin(hello - 0.5, hello - 0.1, t), word: lin(hello - 0.12, hello + 0.55, t),
-        tags: lin(name - 0.2, name + 0.2, t), dusk: s2(lin(name - 0.1, name + 0.7, t)), near: lin(s.a, s.b, t),
-      });
+      sideBySide(ctx, t, twoAt(t, s));
     },
     out: { k: 'fn', lead: 0.45, dur: 1.15, fn: (ctx, u, before, after, t) => lightToPool(ctx, u, before, after, (c, on) => besideTheLight(c, t, { on, breath: Math.sin(2.6 * t) })) },
   },
@@ -354,7 +365,7 @@ export default (T) => [
     draw(ctx, t, s) {
       besideTheLight(ctx, t, guestLook(t, s));
     },
-    out: { k: 'fn', lead: 0.55, dur: 1.35, fn: (ctx, u, before, after, t, s) => signTurnsOver(ctx, u, (c) => besideTheLight(c, t, { ...guestLook(t, s), sign: false }), after, lin(s.a, s.b, t)) },
+    out: { k: 'fn', lead: 0.33, dur: 1.38, fn: (ctx, u, before, after, t, s) => outOfHisChest(ctx, t, u, before, insideAt(t, s), guestLook(t, s).near) },
   },
   // ── 4.71 · the one inside ──
   {
@@ -452,9 +463,9 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) { // the board goes up, the mast comes, and the last letter falls onto the note
         const go = s2(lin(0, 0.85, u));
         const [name, board] = [nameAt(t, s), boardAt(t, s)];
-        letterBoard(ctx, t, { ...board, lost: 0.01 + 0.99 * s2(lin(0, 0.3, u)), up: 1000 * go });
+        letterBoard(ctx, t, { ...board, lost: s2(lin(LET_GO, 0.3, u)), up: 1000 * go });
         nameOnTheMast(ctx, t, { ...name, fallen: 0, room: s2(lin(0.5, 1, u)), rise: 1100 * (1 - s2(lin(0.12, 0.95, u))) });
-        fallingLetter(ctx, u, board, name);
+        fallingLetter(ctx, u, name);
       },
     },
   },

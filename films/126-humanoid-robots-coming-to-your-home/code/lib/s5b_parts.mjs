@@ -753,6 +753,10 @@ function beyond(ctx, t, { lie = 0, walk = 0, home: there = 1 }) {
       home.house(ctx, at, FAR_HOUSE.y, FAR_HOUSE.h, { from: 'front', light: 'night', window: 1, lamp: 1 });
       ctx.restore();
       halo(ctx, at, FAR_HOUSE.y - 78, 58 + 5 * Math.sin(2 * t), '#ffd36a', 0.55 * there, { grain: 0.3 });
+      for (let n = 0; n < 7; n++) { // she is at home: smoke from the chimney
+        const u = (0.16 * t + n / 7) % 1;
+        halo(ctx, at + 31 - 58 * u ** 1.4 + 7 * Math.sin(5 * u + 0.8 * t) * u, FAR_HOUSE.y - 150 - 128 * u, 8 + 26 * u, '#7a5aa8', 0.62 * there * Math.sin(Math.PI * u ** 0.6), { op: 'source-over', grain: 0.35 });
+      }
     }
     const crest = crestOf(i);
     const u = s2(clamp(1.24 * lie - 0.12 * i));
@@ -1214,7 +1218,9 @@ function theParty(ctx, t, { blow, hat, come, was }) {
     for (const [a, b] of [[-20, 10], [-46, 22]]) form(c, [[-34 + (a + 46) * 0.25 + 4, b - 24], [30 - (a + 46) * 0.3, b - 38], [27 - (a + 46) * 0.3, b - 50], [-30 + (a + 46) * 0.25 + 4, b - 36]], '#fff3da');
     form(c, (q) => q.arc(2, -96, 11, 0, 7), '#fff3da', orb(-1, -99, 11, '#ffffff', 0.9));
   }, -0.2 + 0.05 * Math.sin(2.3 * t) + 0.1 * hat);
-  asOne(ctx, come < 1 ? lin(0, 0.1, come) : 1, (c) => garland(c, t, { blow, come, falls: was.falls }));
+  const string = (c) => garland(c, t, { blow, come, falls: was.falls });
+  if (come < 0.1) asOne(ctx, lin(0, 0.1, come), string); // for a moment it is still the shelf behind his hand
+  else string(ctx);
   faded(ctx, lin(0.6, 1, come), (c) => paperBits(c, t));
   youBlow(ctx, t, blow, lin(0.3, 1, come));
 }
@@ -1275,12 +1281,13 @@ export function strangersRing(ctx, t, { press, since, lit = 1 }) {
   form(ctx, (q) => q.roundRect(nx - half + 7 * k, ny - 50 * k, 2 * half - 14 * k, 100 * k, 6 * k), mixHex('#d9cbd6', '#ffe9ae', lit), orb(nx, ny, half, '#fffdf0', lit));
   type(ctx, 'ALEX', nx, ny + 25 * k, { size: 72 * k, font: 'sans', weight: 700, align: 'center', color: '#3a1f5c', a: lit });
   PUSHED.forEach(([r, c], i) => {
-    const push = press(i);
-    if (push <= 0) return;
     const spot = bellSpot(r, c);
     const [x, y] = [spot.x - 122 * spot.k, spot.y];
     const gone = since(i);
-    if (gone > 0) { home.bell(ctx, x, y, 56 * spot.k, { press: 1, glow: Math.exp(-1.4 * gone), shadow: '#2a1a4c' }); if (gone < 0.9) home.lightRing(ctx, x, y, (60 + 330 * gone) * spot.k, { width: 60 * spot.k, alpha: 1 - gone / 0.9 }); }
+    if (gone > 0) home.bell(ctx, x, y, 56 * spot.k, { press: 1 - s2(lin(0.3, 0.6, gone)), glow: Math.exp(-1.4 * gone) * (1 - lin(1.6, 2.6, gone)), shadow: '#2a1a4c' }); // it springs back, its glow goes out slowly
+    if (gone > 0 && gone < 0.9) home.lightRing(ctx, x, y, (60 + 330 * gone) * spot.k, { width: 60 * spot.k, alpha: 1 - gone / 0.9 });
+    const push = press(i);
+    if (push <= 0) return;
     const size = 330 * spot.k;
     const side = c < 2 ? -1 : 1;
     const o = { look: STRANGER, side: side < 0 ? 'left' : 'right', pose: mixHand(HAND.point, HAND.press, 0.3), yaw: 180, roll: side < 0 ? 24 : -24, pitch: 18, elbow: [x + side * 420, H + 420], l: 0.5, r: 0.5, top: 0.6, shade: 0.8, t: t + i };
@@ -1292,7 +1299,14 @@ export function strangersRing(ctx, t, { press, since, lit = 1 }) {
 
 // ═════════════════════════ 5.50, 5.51 · what was under the sign ═════════════════════════
 const BARE = { x: 960, y: 540, h: 3050 };
-const bareHim = (t, open, light) => ({ t, l: 0.4, r: 1, shade: 0.6, light: '#ffe2b0', only: ['torso', 'head', 'left', 'right'], chest: { seam: 1, open, light } });
+/** What one sees through the crack: it gets bright in there with the light, not at once */
+const roomInHim = (light) => (c, { w, h }) => {
+  const tone = (colour) => mixHex('#0b1030', colour, light);
+  form(c, rect(-w / 2, -h, w / 2, 0), tone('#ffe9ae'), sh(0, 0, 0, -0.7 * h, '#fff8de', 0.9 * light));
+  form(c, [[-w / 2, -h], [w / 2, -h], [w / 2, -0.62 * h], [-w / 2, -0.84 * h]], tone('#ffd98a'));
+  form(c, rect(-w / 2, -0.06 * h, w / 2, 0), tone('#f2c062'));
+};
+const bareHim = (t, open = 0, light = 0) => ({ t, l: 0.4, r: 1, shade: 0.6, light: '#ffe2b0', only: ['torso', 'head', 'left', 'right'], chest: { seam: 1, open, light, inside: roomInHim(light) } });
 const ON_CHEST = () => memo('s5b sign on chest', () => { const at = giantAt(0, 0, BARE.h, { ...bareHim(0, 0, 0), only: undefined }).chest; return [BARE.x - at.x, BARE.y - at.y]; });
 const PRODUCT = [BARE.x, BARE.y, 480];
 /** His little door as it stands open a crack: [middle x, y, half its width] */
@@ -1359,10 +1373,11 @@ const AT_DOOR = { x: 868, y: 912, h: 290 };
 /** Your front door from inside, shut: [middle x, y, half its width] */
 const FRONT_DOOR = [912, 510, 206];
 /**
- * ring = seconds since it came in at the right edge · words 0..1 = three words glow on the wood · chain, swing, handle, open as for hall() · step 0..1 = you go back from the door · him 0..1 = he bends down into the frame
+ * ring = seconds since it came in at the right edge · comes 0..1 = you walk past us to the door, touch 0..1 = and lay your hand and forehead on it · words 0..1 = three words glow on the wood
+ * chain, swing, handle, open as for hall() · step 0..1 = you go back from the door · him 0..1 = he bends down into the frame
  * arms 0..1 = the little door goes open and somebody opens the arms · coat 0..1 = the light on you · near 0..1 = the camera · voice = [0..1, 0..1]
  */
-export function itsMe(ctx, t, { ring = -1, words = [0, 0], rim = 0.6, chain = 1, swing = 0, handle = 0, open = 0, step = 0, him = 0, arms = 0, coat = 0, near = 0, voice = [0, 0] }) {
+export function itsMe(ctx, t, { ring = -1, comes = 1, touch = 1, words = [0, 0], rim = 0.6, chain = 1, swing = 0, handle = 0, open = 0, step = 0, him = 0, arms = 0, coat = 0, near = 0, voice = [0, 0] }) {
   const zoom = 1 + 0.34 * near;
   placed(ctx, [mix(960, 830, near), mix(540, 560, near)], zoom, [mix(960, 905, near), mix(540, 562, near)], (c) => {
     const place = NIGHT_HALL({ chain, swing, handle, open, rim: rim * (1 - Math.min(1, 5 * open)), rung: null });
@@ -1390,12 +1405,12 @@ export function itsMe(ctx, t, { ring = -1, words = [0, 0], rim = 0.6, chain = 1,
       halo(c, 912, y - 26, 250, '#ffcf80', 0.34 * a * (0.9 + 0.1 * Math.sin(3 * t)), { flat: 0.42, grain: 0.5 });
       type(c, ['WHO’S', 'IN THERE?'][i], 912, y, { size: 92, align: 'center', color: '#ffe3a6', a });
     });
-    const y = AT_DOOR.y + 118 * step;
-    const x = AT_DOOR.x - 118 * step;
-    const h = AT_DOOR.h * (1 + 0.34 * step);
+    const k = comes < 1 ? 1 / mix(0.25, 1, comes) : 1 + 0.34 * step; // how near you are to us
+    const [x, y, h] = [AT_DOOR.x - 347 * (k - 1), AT_DOOR.y + 347 * (k - 1), AT_DOOR.h * k];
+    const hand = mix(mix(0.04, 0.56, touch), 0.1 + 0.3 * coat, s2(lin(0, 0.6, step))); // half up on the way, on the wood, and then it greets
     if (open > 0) form(c, [[x - 0.1 * h, y], [x + 0.1 * h, y], [x + 0.02 * h, y + 260], [x - 0.36 * h, y + 260]], rgba('#0d0c38', 0.55 * open), sh(0, y + 260, 0, y, rgba('#0d0c38', 0), 0.1));
     if (coat > 0) halo(c, x, y - 0.5 * h, 0.7 * h, '#ffdc80', 0.75 * coat, { grain: 0.3 });
-    personF(c, x, y, h, { t, ...WHO.you, back: 1, arms: step < 0.4 ? 'reach' : 'down', raise: mix(0.56, 0.1, lin(0, 0.4, step)), nod: mix(0.42, -0.12, step), l: mix(0.25, 0.9, coat), r: mix(0.35, 1, coat), shade: mix(0.8, 0.35, coat), away: 0.9 });
+    if (comes > 0) personF(c, x, y, h, { t, ...WHO.you, back: 1, ph: 2.5 * comes, amp: 0.9 * lin(1, 0.88, comes), arms: 'reach', raise: hand, nod: mix(-0.12, 0.42, touch * (1 - step)), l: mix(0.25, 0.9, coat), r: mix(0.35, 1, coat), shade: mix(0.8, 0.35, coat), away: 0.9 });
     if (ring >= 0) { // it runs along the wall, stops beside the door and trembles
       const u = 1 - (1 - lin(0, 0.62, ring)) ** 2.4;
       const still = Math.max(0, ring - 0.5);

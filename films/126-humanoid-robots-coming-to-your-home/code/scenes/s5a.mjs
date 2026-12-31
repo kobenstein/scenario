@@ -141,7 +141,7 @@ export default () => [
     draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.21', out: way(0.1, 1.15, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
+    id: '5.21', out: way(0.1, 1.25, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
     draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: glide(t, [[one - 0.22, 0], [one - 0.06, -0.05], [word + 0.1, 1.04], [word + 0.3, 1]]), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
   },
   {
