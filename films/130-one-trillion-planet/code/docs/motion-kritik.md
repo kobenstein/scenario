@@ -826,6 +826,7 @@ Decke und Knäuel · Rad mit Spinnennetz und der Zeiger zum Handrad · Fliesen a
 ## Clips eingesetzt · 31.12.
 - Sechs echte Clips im Film angesehen (Einflug, Bild, Name, Ausflug), auch 7.30 → 7.31 → 7.32. Burned-in-Logos, Namensschilder und die rote Uhr sind weggeschnitten.
 - Behoben: Vor dem ersten Wort stand das Clipbild bis zu 2,3 s still. Jetzt laufen 2,5 s der Quelle stumm davor (`lead` in `film.mjs`). Bei 7.30 → 7.31 fehlte das Bild im Übergang, weil der Bausatz erst 1,5 s vorher lud, jetzt 3 s.
+- Endrender 2 verworfen: `data/rows.json` hatte noch die Zeiten ohne Clips, die Bilder kamen ab 1:54 um 0,35 bis 2,8 s zu früh (aufgefallen durch `pruefen.py`). `audio/rerun.sh` ruft jetzt `shotliste.py` selbst auf.
 - Wortlaut aus dem fertigen Mix zurückgeschrieben: stimmt mit den Untertiteln überein.
 
 **Motion-Kritik ✓ – frei zum Render**
