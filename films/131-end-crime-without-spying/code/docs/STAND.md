@@ -3,16 +3,15 @@
 Stand 31.12.2026, **Konto A.** Alle Stationen, Musik, Geräusche und Mischung sind fertig, der Motion-Kritiker hat frei gegeben ([motion-kritik.md](motion-kritik.md)). **Fertig, privat hochgeladen und eingeplant: `_-JdH8M6fbU`, Sonntag, 3.1.2027, 17:00 Wien**, 18:28 Minuten, Thumbnail A und Playlist gesetzt.
 
 **Offen**
-- Studio am Mac: Werbung und Werbepausen (`verpackung/anzeigen.md`, `playlist.md`), Thumbnail-Test A/B/C, Abspann, Untertitel (`verpackung/untertitel-en.srt`, mit Zeitangaben).
-- Kopie des Masters in Drive und auf 6A: 3.228.189.276 Bytes, sha256 `f06f8f2142887e81bea5900ae1169d0b3e2f9d3b3954f6ae7e852a7b40fe7a32`.
-- Nach dem Erscheinen: Kurs-Kommentar posten und anpinnen, nach 24 Stunden die Klickrate prüfen.
+- Nach dem Erscheinen am So 3.1.: Kurs-Kommentar anpinnen, nachsehen, ob der Thumbnail-Test läuft und welche Farbe das Werbesymbol hat. Am Mo 4.1. Klickrate prüfen.
+- Kopie des Masters in Drive und auf 6A (Drive wartet auf mehr Speicher, bis dahin nichts hochladen): 3.228.189.276 Bytes, sha256 `f06f8f2142887e81bea5900ae1169d0b3e2f9d3b3954f6ae7e852a7b40fe7a32`.
 
 **Freigaben (Jakob, 30.12.)**
 - Skript: „wenn das feedback eingearbeitet ist kannst du ganzen kriminalfilm bauen bitte“. Eingearbeitet: Die Familiengeschichte in Kapitel 7 ist anonym und milder erzählt.
 - Thumbnails: „die kamera ohne die logos sonst passt alles“. A Kamera ohne Logos, B Handschellen mit Logos, C Auge mit Logos (Projektordner `thumbnails/film-131/`, Paartitel in `titel.md` dort).
 
 - Hochladen: „sobald filme fertig sind gleich in youtube schedulen“ (30.12.), ohne weiteres Okay zum fertigen Film.
-- Studio-Schritte am Mac: per Karte freigegeben (30.12.).
+- Studio-Schritte: am 31.12. am MacBook gesetzt und nach dem Neuladen abgelesen. Werbung an, fünf Werbepausen (3:01:22, 5:18:20, 7:12:12, 10:47:14, 13:12:02) ohne Warnsymbol, Fragebogen „Für Anzeigen geeignet“, Thumbnail-Test A/B/C gespeichert (startet mit der Veröffentlichung), Abspann ab 18:13,1, Untertitel Englisch veröffentlicht, keine Urheberrechtsansprüche, KI-Kennzeichnung Ja, nicht für Kinder, bezahlte Werbung Nein.
 
 **Gültig**
 - Sprechtext: [vo-v10.txt](../../skript/vo-v10.txt), mit Clip-Marken [vo-v10-clips.txt](../../skript/vo-v10-clips.txt)
