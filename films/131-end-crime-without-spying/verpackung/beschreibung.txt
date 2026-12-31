@@ -1,0 +1,62 @@
+Can AI end crime without mass surveillance? I gave Claude, ChatGPT and Gemini all of America, ten years and one rule: innocent people may not be watched, tracked, scored or listened to. This film is about what three AIs planned, where they gave up, and what already works today.
+
+✨ 🤝 Want to sponsor a film? Here is how: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 Want to learn how these films are made? I'll share everything I know soon: https://aistronauts.at/film-course
+
+In this film, artificial intelligence takes on car theft, bank scams and gun violence without a single camera. Then it reaches the crime behind closed doors, and I offer all three a microphone in every home. The answer to safety or privacy turns out to be older than AI, and superintelligence could take it to every town.
+
+Every animation in this film was built from scratch for it, in code: no stock footage, no AI-generated images or video. Clips marked ORIGINAL FOOTAGE or ORIGINAL AUDIO are real recordings, credited below. The narration uses a synthetic voice. Spotted an error? Mention it in the comments.
+
+If home isn't safe: in the US, the National Domestic Violence Hotline is 1-800-799-7233 (thehotline.org). For sexual assault, call RAINN at 1-800-656-4673 (rainn.org).
+
+CHAPTERS
+0:00 Can AI end crime without spying?
+0:53 AI surveillance: what the cameras promise
+3:03 Fix it or pay: Claude's plan against theft
+5:20 How to stop gun violence by talking
+7:14 What would be left after ten years
+8:47 A microphone in every home?
+10:34 The police already knew
+13:14 Eleven questions at the door
+15:40 Superintelligence answers the call
+16:43 Do we have to be watched to be safe?
+
+SOURCES
+
+Cameras
+• The camera CEO's ten-year goal: https://moneywise.com/news/top-stories/flock-surveillance-ceo-garrett-langley-crime-privacy
+• The wrong car in Sherwood: https://www.carscoops.com/2026/03/arkansas-alpr-camera-misread-stop/
+• What CCTV does: https://production.copweb.aws.college.police.uk/research/crime-reduction-toolkit/cctv
+• Officers accused of misusing plate cameras: https://ij.org/article/police-have-reportedly-used-license-plate-readers-to-stalk-romantic-interests-at-least-14-times-in-recent-years/
+
+Theft and shootings
+• Kia and Hyundai thefts: https://www.iihs.org/news/detail/anti-theft-software-tamps-down-viral-theft-trend-targeting-hyundai-kia-vehicles
+• New York's light towers: https://www.nber.org/papers/w25798
+• Does crime just move? https://discovery.fiu.edu/display/pub228995
+• Oakland: https://crimejusticelab.org/wp-content/uploads/2025/07/Ceasefire-Evaluation-Final-Report_Oakland_2019.pdf
+• West Baltimore: https://www.nber.org/papers/w35292
+• US murder rate 2026 (projection): https://jasher.substack.com/p/murder-in-the-us-fell-dramatically
+• Fear and perception: https://news.gallup.com/poll/697124/crime-seen-less-serious-second-straight-year.aspx
+
+Behind closed doors
+• Women killed by partners: https://bjs.ojp.gov/document/hvus25.pdf
+• Rapes reported, 2024: https://bjs.ojp.gov/document/cv24.pdf
+• What police knew, one city: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3253381
+• Detroit's rape kits: https://www.cbsnews.com/detroit/news/wayne-county-prosecutor-reflects-on-15-years-of-testing-rape-kits
+• Nashville: https://www.ncjrs.gov/App/Publications/abstract.aspx?ID=169177
+• Maryland's eleven questions: https://www.sciencedirect.com/science/article/abs/pii/S0167268123004018
+• Lessons at school: https://www.cochrane.org/evidence/CD004380_school-based-programmes-prevention-child-sexual-abuse
+
+ORIGINAL RECORDINGS
+• Garrett Langley, a16z, Dec 2025: https://youtu.be/tR6g3zrk7eM
+• Keith Ellison, Dec 2025: https://youtu.be/tX40RSluEQo
+• Michael Harrison, CharmTV, Dec 2022: https://youtu.be/r4y6wGvWPoo
+• Rebecca Campbell, National Institute of Justice, 2014: https://youtu.be/Iui_vnoPDU0
+• David Sargent, Center for Justice Innovation, 2011 (audio): https://youtu.be/mCfacWt4RSs
+
+GOOD TO KNOW
+• The AI answers are real, shortened quotes from December 2026. Astra is ChatGPT's model. How much crime would remain is their own guess.
+• The family story is true and told anonymously.
+
+Disclosure: Claude, one of the three AIs, is made by Anthropic. It also helped research and write this film.
