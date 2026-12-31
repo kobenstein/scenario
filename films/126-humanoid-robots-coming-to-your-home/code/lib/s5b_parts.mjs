@@ -183,19 +183,17 @@ function thousandHands(ctx, a, sec) {
     form(c, SHIN, null, sh(870, 0, 930, 0, '#d8fbff', 0.8), sh(1392, 100, 1330, 90, '#d8fbff', 0.5)); // the glass in front of them
   });
 }
-/** The name tape on the cuff, like at summer camp: sewn on stitch by stitch. sewn 0..1 */
-function nameTape(ctx, sewn, line) {
-  if (sewn <= 0) return;
+/** The name tape on the cuff, like at summer camp: it flutters in from the right and is sewn on stitch by stitch. laid, sewn, line 0..1 */
+function nameTape(ctx, laid, sewn, line) {
+  if (laid <= 0) return;
   ctx.save();
   ctx.translate(CUFF.x, CUFF.y);
   ctx.rotate(CUFF.turn);
   const [w, h] = [CUFF.w, CUFF.h];
-  const laid = s2(lin(0, 0.22, sewn));
-  const flap = 1 - laid;
-  ctx.translate(0, -60 * flap);
-  ctx.rotate(-0.12 * flap);
-  ctx.globalAlpha *= lin(0, 0.06, sewn);
-  form(ctx, rect(-w / 2 + 5, -h / 2 + 7, w / 2 + 5, h / 2 + 7 + 26 * flap), rgba('#2a2a6a', 0.5));
+  const flap = (1 - laid) ** 2;
+  ctx.translate(720 * flap, -330 * flap + 46 * Math.sin(laid * 7) * (1 - laid));
+  ctx.rotate(0.9 * flap + 0.3 * Math.sin(laid * 9) * (1 - laid));
+  form(ctx, rect(-w / 2 + 5, -h / 2 + 7 + 60 * flap, w / 2 + 5, h / 2 + 7 + 90 * flap), rgba('#2a2a6a', 0.5 * lin(0.6, 1, laid)));
   form(ctx, (c) => c.roundRect(-w / 2, -h / 2, w, h, 4), '#fff3da', sh(-w / 2, -h, 0, h / 2, '#ffffff', 0.7), sh(w / 2 + 10, h / 2, w / 4, -h / 2, '#b9a8cf', 0.6));
   type(ctx, 'PROPERTY OF', -w / 2 + 20, 10, { size: 29, font: 'sans', weight: 700, sp: 1, color: '#2e55c0' });
   form(ctx, rect(76, 12, 76 + 78 * line, 15), '#2e55c0');
@@ -205,7 +203,7 @@ function nameTape(ctx, sewn, line) {
   const lengths = way.slice(1).map(([x, y], i) => Math.hypot(x - way[i][0], y - way[i][1]));
   const total = lengths.reduce((sum, one) => sum + one, 0);
   const spot = (far) => { let i = 0; while (i < 3 && far > lengths[i]) far -= lengths[i++]; const u = clamp(far / lengths[i]); return [mix(way[i][0], way[i + 1][0], u), mix(way[i][1], way[i + 1][1], u)]; };
-  const done = total * lin(0.2, 0.95, sewn);
+  const done = total * lin(0, 0.95, sewn);
   ctx.lineCap = 'round';
   ctx.lineWidth = 3;
   ctx.strokeStyle = '#d98a2b';
@@ -242,15 +240,15 @@ function youKnock(ctx, t, knocks) {
     within(ctx, (q) => blob(q, [[1060, 960, 1], [1060, 610], [1200, 610], [1380, 672], [1530, 775], [1610, 870], [1628, 960, 1]]), (c) => { c.strokeStyle = rgba('#fff6dc', 0.85 * (1 - u) ** 1.3); c.lineWidth = 9 * (1 - u) + 1.5; c.beginPath(); c.arc(fist[0] - 40 * k, fist[1], r, Math.PI * 0.6, Math.PI * 1.45); c.stroke(); });
   }
 }
-/** knocks = seconds · asked = [list of spoken words, t] · rise 0..1 = the camera goes up from the toe to his shin, down 0..1 = and back to the cuff · lit 0..1, sec = the hands in his shin · sewn, line 0..1 = the tape */
-export function atHisSock(ctx, t, { knocks, rise = 0, down = 0, lit = 0, sec = 0, sewn = 0, line = 0, ask = null }) {
+/** knocks = seconds · asked = [list of spoken words, t] · rise 0..1 = the camera goes up from the toe to his shin, down 0..1 = and back to the cuff · lit 0..1, sec = the hands in his shin · laid, sewn, line 0..1 = the tape */
+export function atHisSock(ctx, t, { knocks, rise = 0, down = 0, lit = 0, sec = 0, laid = 0, sewn = 0, line = 0, ask = null }) {
   const zoom = 1.95 ** rise;
   const go = (zoom - 1) / 0.95;
   ctx.drawImage(nightSky(), 0, 0);
   placed(ctx, [960, mix(540, 470, go)], zoom, [mix(960, mix(1124, 1100, down), go), mix(540, mix(150, 236, down), go)], (c) => {
     nobodyThere(c, t, { level: 1, grown: 1, dive: 1 });
     faded(c, lin(0, 0.3, lit), (q) => thousandHands(q, lit, sec));
-    nameTape(c, sewn, line);
+    nameTape(c, laid, sewn, line);
     youKnock(c, t, knocks);
     ask?.(c);
   });
@@ -450,13 +448,15 @@ const goldenLight = () => still('golden light', (c) => c.drawImage(plate(440, 76
 /**
  * One thing stays, everything else goes under in the dusk, and round the thing comes the next picture, all of it at once.
  * from, to = [middle x, y, half its width] of the thing in the two pictures · outline(share) = its shape on the way from the one to the other, half its width = 1 · dusk = colour
- * ride, sink, rise = [from, to] of u in which the camera goes, the old one sinks, the new one comes · becomes = [from, to] of u in which the thing itself turns into the new one, if they do not look alike, glow = it does that in golden light
+ * by = half its width on the way, if the camera goes closer in between and back again · ride, sink, rise = [from, to] of u in which the camera goes, the old one sinks, the new one comes · becomes = [from, to] of u in which the thing itself turns into the new one, if they do not look alike, glow = it does that in golden light
  */
-function onlyThis(ctx, u, before, after, { from, to, outline, dusk, ride = [0, 0.52], sink = [0.06, 0.47], rise = [0.38, 0.95], becomes = null, glow = false }) {
+function onlyThis(ctx, u, before, after, { from, to, by = null, outline, dusk, ride = [0, 0.52], sink = [0.06, 0.47], rise = [0.38, 0.95], becomes = null, glow = false }) {
   if (u <= 0 || u >= 1) return (u <= 0 ? before : after)(ctx);
-  const ease = s2(lin(...ride, u));
-  const size = from[2] * (to[2] / from[2]) ** ease;
-  const go = to[2] === from[2] ? ease : (size - from[2]) / (to[2] - from[2]);
+  const way = lin(...ride, u);
+  const ease = s2(way);
+  const between = (a, b, share) => a * (b / a) ** s2(share);
+  const size = by ? (way < 0.5 ? between(from[2], by, 2 * way) : between(by, to[2], 2 * way - 1)) : between(from[2], to[2], way);
+  const go = by || to[2] === from[2] ? ease : (size - from[2]) / (to[2] - from[2]);
   const [x, y] = [mix(from[0], to[0], go), mix(from[1], to[1], go)];
   const old = (c) => placed(c, [x, y], size / from[2], from, before);
   const next = (c) => placed(c, [x, y], size / to[2], to, after);
@@ -592,7 +592,7 @@ export const bucketAt = (x, z) => {
   return [left.grip[0], left.grip[1] + 0.085 * h, 0.075 * h];
 };
 /** 5.39 → 5.40: the noon goes out like the lamp, only his bucket stays, and round it comes the dawn. from = [x, y, half the width] of the bucket at noon */
-export const onlyHisBucket = (ctx, u, before, after, from) => onlyThis(ctx, u, before, after, { from, to: LAP, outline: () => [[-1.04, -1], [1.04, -1], [0.77, 1], [-0.77, 1]], dusk: '#17206a' });
+export const onlyHisBucket = (ctx, u, before, after, from) => onlyThis(ctx, u, before, after, { from, to: LAP, by: 190, outline: () => [[-1.04, -1], [1.04, -1], [0.77, 1], [-0.77, 1]], dusk: '#1d2a80', ride: [0, 1], sink: [0.1, 0.48], rise: [0.36, 0.78] });
 /** The sign on his chest, 236 × 128 units round its middle */
 function hisSign(c, a = 1) {
   form(c, (q) => q.roundRect(-114, -58, 236, 128, 12), rgba('#24245e', 0.5));
@@ -752,14 +752,15 @@ function beyond(ctx, t, { lie = 0, walk = 0, home: there = 1 }) {
       ctx.globalAlpha *= there;
       home.house(ctx, at, FAR_HOUSE.y, FAR_HOUSE.h, { from: 'front', light: 'night', window: 1, lamp: 1 });
       ctx.restore();
-      halo(ctx, at, FAR_HOUSE.y - 84, 100 + 6 * Math.sin(2 * t), '#ffd36a', 0.9 * there, { grain: 0.3 });
+      halo(ctx, at, FAR_HOUSE.y - 78, 58 + 5 * Math.sin(2 * t), '#ffd36a', 0.55 * there, { grain: 0.3 });
     }
     const crest = crestOf(i);
     const u = s2(clamp(1.24 * lie - 0.12 * i));
     if (u < 1) passersBy(ctx, i, walk, s2(clamp(1.5 * lie - 0.06 * i)));
     const line = Array.from({ length: 251 }, (_, n) => [n * 8 - 40, mix(flat, crest(n * 8 - 40 + drift * past), u)]);
     const top = Math.min(...line.map((p) => p[1]));
-    form(ctx, [[-40, 1120], ...line, [1960, 1120]], tone[0], sh(0, top - 10, 0, top + 230, tone[1], 0.8 * u), sh(0, 1090, 0, base - 120, tone[2], 0.9));
+    const foot = i < 2 ? 1120 : 1900; // on the phone one sees more of the land before us
+    form(ctx, [[-40, foot], ...line, [1960, foot]], tone[0], sh(0, top - 10, 0, top + 230, tone[1], 0.8 * u), sh(0, 1090, 0, base - 120, tone[2], 0.9));
     if (i < 2) mist(ctx, t, base - 40, 0.75 * u, i);
   });
 }
@@ -1565,11 +1566,11 @@ export function howItIsMade(ctx, t, { near = 1, turned = 0, pinned = 0, lit = 1,
       form(c, rect(-w / 2 - 22, -h / 2 - 22, w / 2 + 22, h / 2 + 22), '#fff6e2', sh(-w / 2, -h / 2, 0, h / 2, '#ffffff', 0.7), sh(w / 2 + 40, h / 2 + 30, w / 4, 0, '#c9a9b0', 0.5));
       c.drawImage(onYourSheet(), -w / 2, -h / 2, w, h);
     }, -0.12 * (1 - u) - 0.025 + 0.007 * u * Math.sin(1.6 * t));
-    const size = 0.31 * w;
-    if (turned > 0.25) for (const side of [-1, 1]) { // you hold it out to us
-      const o = { look: WHO.you.look, side: side < 0 ? 'left' : 'right', pose: HAND.pinch, yaw: 150, roll: side * -62, elbow: [x + side * (w * 0.5 + 420), y + 760], l: 0.8, r: 0.5, shade: 0.6, t: t + side };
-      const [hx, hy] = aim([x + side * (w / 2 + 6), y + side * -0.025 * w * 0.5 + 0.16 * h], 'index', size, o);
-      asOne(ctx, lin(0.25, 0.5, turned), (c) => hand(c, hx, hy, size, o));
+    const away = 1 - s2(lin(0.12, 0.72, turned));
+    if (away < 1) for (const side of [-1, 1]) { // your hands come from below and hold it out to us
+      const o = { look: WHO.you.look, side: side < 0 ? 'left' : 'right', pose: HAND.pinch, yaw: 150, roll: side * -62, elbow: [x + side * (900 + 160 * away), y + 760 + 620 * away], l: 0.8, r: 0.5, shade: 0.6, t: t + side };
+      const [hx, hy] = aim([x + side * (w / 2 + 6 + 90 * away), y + side * -0.0125 * w + 0.16 * h + 620 * away], 'index', 298, o);
+      hand(ctx, hx, hy, 298, o);
     }
   }
   if (pinned > 0) {

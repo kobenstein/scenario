@@ -122,7 +122,7 @@ export function little(ctx, x, y, h, options = {}) {
       const up = share(1.5 * (nx * (1 - 2 * fromLeft) - 0.6 * ny) + 0.5); // how much its side s = 1 looks at the light, which comes from the left or the right, and from above
       const paddle = [[-0.1, 0], [0, -34], [0.32, -52], [0.64, -60], [0.92, -44], [1.08, 0], [0.92, 44], [0.64, 60], [0.32, 52], [0, 34]].map(([u, out]) => [mix(from[0], to[0], u) + nx * out, mix(from[1], to[1], u) + ny * out]);
       const sides = [[1, up], [-1, 1 - up]].filter(([, a]) => a > 0.01);
-      form(c, (q) => blob(q, paddle), mixHex(colour.base, colour.dark, flat ? 0 : depth < -0.15 ? 0.45 : 0.08), ...lit(
+      form(c, (q) => blob(q, paddle), mixHex(colour.base, colour.dark, flat ? 0 : mix(0.08, 0.45, s2(lin(-0.02, -0.32, depth)))), ...lit(
         ...sides.map(([s, a]) => sh(bend[0] - s * nx * 60, bend[1] - s * ny * 60, bend[0] + s * nx * 36, bend[1] + s * ny * 36, colour.dark, a * (0.4 + 0.5 * shade))),
         ...sides.map(([s, a]) => sh(bend[0] + s * nx * 74, bend[1] + s * ny * 74, bend[0], bend[1], colour.lit, a * Math.max(l, r)))));
     };

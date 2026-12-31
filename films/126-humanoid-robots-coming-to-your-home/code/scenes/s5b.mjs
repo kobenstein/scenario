@@ -22,7 +22,7 @@ function whoRunsIt(ctx, t, s) {
   }
   const knocks = [-0.02, 0.24, 0.5].map((late) => said(s, '5.31', 'anyway') + late);
   atHisSock(ctx, t, {
-    knocks, rise: run(t, taught - 0.1, taught + 0.5), down: run(t, owns - 0.3, owns + 0.3), lit: lin(taught - 0.1, taught + 0.75, t), sec: Math.max(0, t - taught), sewn: lin(owns - 0.3, owns + 0.35, t), line: run(t, owns + 0.2, owns + 0.5),
+    knocks, rise: run(t, taught - 0.1, taught + 0.5), down: run(t, owns - 0.3, owns + 0.3), lit: lin(taught - 0.1, taught + 0.75, t), sec: Math.max(0, t - taught), laid: lin(owns - 0.72, owns - 0.2, t), sewn: lin(owns - 0.22, owns + 0.38, t), line: run(t, owns + 0.2, owns + 0.5),
     ask: (c) => ["WHO’S", 'IN THERE?'].forEach((line, i) => type(c, line, 1405, 250 + 112 * i + 14 * (1 - run(t, knocks[i] - 0.05, knocks[i] + 0.25)), { size: 104, color: '#fff3da', a: run(t, knocks[i] - 0.08, knocks[i] + 0.1) * (1 - run(t, taught - 0.05, taught + 0.15)) })),
   });
 }
@@ -100,7 +100,7 @@ function shutDoor(ctx, t, s) {
 }
 
 /** 5.45, 5.46: she folds with you, she is first, and the two pats are those of 2.15 */
-const patTime = (t, s) => t - (said(s, '5.46', 'pat') - 0.32);
+const patTime = (t, s) => t - (said(s, '5.46', 'pat') - 0.46); // the hand comes down on “little” and on “pat”
 function secondPair(ctx, t, s) {
   const [stand, done] = [said(s, '5.45', 'could'), said(s, '5.46', 'done')];
   besideYou(ctx, t, { hers: Math.min(2.5, 0.75 * Math.max(0, t - stand + 0.1)), yours: Math.min(1.12, 0.36 * Math.max(0, t - stand - 0.1)), near: run(t, done - 0.25, done + 1.0), close: patTime(t, s) });
@@ -176,7 +176,7 @@ function theEnd(ctx, t, s) {
   const [share, wait] = [said(s, '5.60', 'share'), said(s, '5.61', 'waitlist')];
   const near = atDesk(t, s);
   doorIsHome(ctx, lin(s.r('5.61') + HOME_FROM, s.r('5.61') + HOME_FROM + 1.2, t), (c) => howItIsMade(c, t, {
-    near, turned: lin(share - 0.45, share + 0.25, t) * (1 - run(t, wait - 0.32, wait + 0.08)), pinned: lin(wait - 0.05, wait + 0.4, t),
+    near, turned: lin(share - 0.45, share + 0.3, t) * (1 - lin(wait - 0.5, wait + 0.1, t)), pinned: lin(wait - 0.05, wait + 0.4, t),
   }), (c) => homeAtLast(c, t), near);
 }
 
@@ -188,7 +188,7 @@ export default () => [
   { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, doorOverThere) },
   { id: '5.41', draw: openForWhom, out: way(0.35, 0.4, (ctx, u, before, after) => (u > 0 ? after : before)(ctx)) },
   { id: '5.44', draw: shutDoor, out: way(0.4, 0.85, (ctx, u, before, after, t, s) => { if (u < 1) before(ctx); asOne(ctx, lin(0.45, 1, u), after); }) },
-  { id: '5.45', draw: secondPair, out: way(0, 1.2, (ctx, u, before, after) => throughField(ctx, lin(0.12, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
+  { id: '5.45', draw: secondPair, out: way(0, 1.3, (ctx, u, before, after) => throughField(ctx, lin(0.24, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => (u > 0 && u < 1 ? party(ctx, t, s, { come: u, was: aboutTheShelf(t, s) }) : (u > 0 ? after : before)(ctx))) },
   { id: '5.48', draw: party, out: way(0.45, 1.05, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (c, near) => party(c, t, s, { near }))) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, wearsIt) },

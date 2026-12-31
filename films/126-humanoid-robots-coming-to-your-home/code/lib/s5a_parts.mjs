@@ -432,7 +432,7 @@ export function family(ctx, t, { sun = 0, up = 0, near = 0, take = 0, off = 0, p
     const [x, y] = E.p([px, py, 0]);
     const out = 1 - palm;
     const hit = knock.reduce((sum, s) => sum + (s > -0.16 && s < 0.3 ? (s < 0 ? -Math.sin(Math.PI * lin(-0.16, 0, s)) : 0.35 * Math.sin(Math.PI * lin(0, 0.3, s))) : 0), 0);
-    const spot = [x + mix(24, 262, fist) + 700 * out + 40 * hit, y + mix(176, 168, fist) + 760 * out + 70 * Math.max(0, -hit) * 0.6];
+    const spot = [x + mix(24, 262, fist) + 700 * out + 40 * hit, y + mix(176, 168, fist) + 960 * out + 70 * Math.max(0, -hit) * 0.6];
     const size = mix(760, 620, fist) * (1 - 0.05 * hit);
     const options = { side: 'right', look: WHO.you.look, pose: mixHand(HAND.flat, HAND.knock, fist), yaw: mix(180, 150, fist), roll: mix(-14, -34, fist), elbow: [spot[0] + 620, spot[1] + 900], l: 0.75, r: 0.35, shade: 0.7, t };
     form(ctx, handPath(spot[0] + 26 + 30 * -Math.min(0, hit), spot[1] + 34, size, options), rgba('#0b0e3c', 0.5 * palm));
@@ -738,10 +738,10 @@ export function sunStrip(ctx, u, before, after) {
  */
 export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0, drain = 0, near = 0 } = {}) {
   ctx.save();
-  const k = 1.02 + 0.13 * near;
-  ctx.translate(960, 560);
+  const k = 1 + 0.2 * near;
+  ctx.translate(960, 800);
   ctx.scale(k, k);
-  ctx.translate(-960, -560);
+  ctx.translate(-960, -800);
   const wanders = mix(44, -64, near); // the sun goes on
   ctx.drawImage(sunOnHands(), -0.15 * W, wanders - 0.15 * H, 1.3 * W, 1.3 * H);
   ctx.save();
@@ -851,7 +851,7 @@ export function foldsAreHills(ctx, u, before, after) {
   before(ctx);
   const line = crest({ ...HOME(0) }).map(([x, y]) => [x, mix(y, 945, 0.42)]);
   const e = s2(lin(0.02, 0.44, u));
-  const glove = (i) => { const v = i / (line.length - 1); return [mix(500, 1330, v), 770 - Math.sin(Math.PI * v) ** 0.5 * (150 + 40 * Math.sin(13 * v) + 26 * Math.sin(29 * v + 1))]; };
+  const glove = (i) => { const v = i / (line.length - 1); return [mix(480, 1346, v), 734 - Math.sin(Math.PI * v) ** 0.5 * (156 + 40 * Math.sin(13 * v) + 26 * Math.sin(29 * v + 1))]; };
   const wide = s2(lin(0, 0.34, u)); // first the folds run out to both sides, then the hills go down in front of them
   const now = line.map((p, i) => { const g = glove(i); return [mix(g[0], p[0], wide), mix(g[1], p[1], e)]; });
   const deep = mix(24, 700, s2(lin(0.12, 0.5, u)));
@@ -941,7 +941,7 @@ function standsThere(ctx, here, lamp, wiggle) {
 /** 5.14 and 5.15, exactly from above: ring = seconds since the bell · lamp 0..1 = the light over the door · here 0..1 = he comes and stands there · wiggle −1..1 his toes · near = camera */
 export function onTheMat(ctx, t, { ring = -1, lamp = 0, here = 0, wiggle = 0, near = 0 }) {
   const D = doorAbove({ ...PORCH, pool: lamp > 0 ? mix(0.6, 1, s2(lamp)) : 0 });
-  const k = 1 + 0.085 * near;
+  const k = 1 + 0.12 * near;
   ctx.save();
   ctx.translate(960 * (1 - k), 300 * (1 - k));
   ctx.scale(k, k);
@@ -1037,7 +1037,7 @@ const cutHouse = () => still('cut house', (c) => {
  * 5.16, the house cut open exactly along the way through the door. reach 0..1 = your hand goes to the handle · near = camera · moth(ctx) goes round the lamp
  */
 export function bothSides(ctx, t, { reach = 0, near = 0 }) {
-  const k = 1 + 0.085 * near;
+  const k = 1 + 0.13 * near;
   ctx.save();
   ctx.translate(960 * (1 - k), 700 * (1 - k));
   ctx.scale(k, k);
@@ -1604,7 +1604,7 @@ export const FINGER = (() => { const size = 0.17 * DOORSTEP.h; return [RAISED[0]
 /** 5.23: up 0..1 = your finger, wag = it wags · curl 0..1 = it goes back into the fist · tilt 0..1 = the neighbour and the dog · near = camera */
 export function atTheFence(ctx, t, { up = 1, wag = 1, curl = 0, tilt = 0, near = 0 }) {
   ctx.save();
-  const k = 1 + 0.13 * near;
+  const k = 1 + 0.18 * near;
   ctx.translate(880 * (1 - k), 620 * (1 - k)); ctx.scale(k, k);
   const { x, y, h } = DOORSTEP;
   atRest(ctx, 'porch at dusk', true, (c) => {
@@ -1625,7 +1625,7 @@ export function atTheFence(ctx, t, { up = 1, wag = 1, curl = 0, tilt = 0, near =
 /** The garden fence, and who looks over it: the neighbour and the dog, from behind */
 function fence(ctx, t, tilt, near) {
   ctx.save();
-  const k = 1 + 0.21 * near;
+  const k = 1 + 0.28 * near;
   ctx.translate(960 * (1 - k), 1000 * (1 - k)); ctx.scale(k, k);
   atRest(ctx, 'pickets', true, (c) => {
     form(c, rect(-60, 942, W + 60, 964), '#141a52', sh(0, 942, 0, 964, '#5a63b8', 0.5));

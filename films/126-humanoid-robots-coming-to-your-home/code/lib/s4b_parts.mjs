@@ -428,13 +428,15 @@ const cornerArt = () => art('s4b ticket corner', TICKET.w + 40, TICKET.h + 40, (
   form(c, poly([...NICKS, [TICKET.w / 2, -TICKET.h / 2]]), CREAM[0], sh(200, -300, 500, -100, CREAM[1], 0.8), ticketPrint);
 });
 const EVENING = [[220, 230, 120, 0], [560, 150, 92, 1], [880, 100, 74, 0], [1230, 96, 78, 1], [1560, 150, 98, 0], [1920, 250, 128, 0], [90, 700, 170, 2], [2060, 760, 180, 2], [420, 1010, 120, 3], [1700, 1040, 130, 3]];
+/** A whole picture out of focus. It is painted beyond the edges of the picture, because a blur fades out at its own */
+const unsharp = (key, draw, blur) => (c) => c.drawImage(soft(`s4b ${key}`, W + 160, H + 160, (q) => { q.translate(80, 80); draw(q); }, blur), -80, -80, W + 160, H + 160);
+const eveningSky = unsharp('evening', (q) => {
+  const all = box(-80, -80, W + 160, H + 160);
+  form(q, all, '#3a1d56', sh(880, 1380, 880, 180, '#a8566a', 0.8), sh(-200, 80, 780, 380, '#7a3f86', 0.6));
+}, 30);
 /** Lamps of the town far out of focus, each of them drifts and breathes */
 function eveningLamps(c, t) {
-  c.drawImage(soft('s4b evening', W, H, (q) => {
-    q.fillStyle = '#3a1d56';
-    q.fillRect(0, 0, W, H);
-    form(q, box(0, 0, W, H), null, sh(880, 1380, 880, 180, '#a8566a', 0.8), sh(-200, 80, 780, 380, '#7a3f86', 0.6));
-  }, 30), 0, 0, W, H);
+  eveningSky(c);
   const lamp = (i) => soft(`s4b evening lamp ${i}`, 480, 480, (q) => { q.fillStyle = ['#ffc873', '#f0a04e', '#e08a3c', '#c8648a'][i]; q.beginPath(); q.arc(240, 240, 150, 0, 7); q.fill(); }, 40);
   EVENING.forEach(([x, y, r, tone], i) => {
     const size = (r / 150) * 480 * (1 + 0.05 * Math.sin(1.1 * t + 2 * i));
@@ -1871,54 +1873,69 @@ export function underTheHem(ctx, share, before, after) {
     if (share > 0) faded(c, share, (q) => q.drawImage(art('s4b under the hem, after', W, H, after), 0, 0));
   });
 }
-const FROM_BELOW = { eye: 40, far: 1100 };
-const TOWER = { X: 0.3, Z: -1.42, tall: 1.24 };
-/** The camera of 4.77 and where the pole stands in its picture */
-function mastAt(up) {
-  const cam = { x: 0.1, h: 0.3, d: 2.4, yh: mix(610, 1240, up), f: 1000 };
-  const k = cam.f / (cam.d + TOWER.Z);
-  return { cam, x: 960 + (TOWER.X - cam.x) * k, y: cam.yh + cam.h * k, h: TOWER.tall * k };
+/** How it stands in its two pictures: over her while she sits on the carpet (4.77), and beside her, to play (4.78). X, Z, tall in metres, the rest for pole() and himDrawn() */
+const overHer = ({ bend = 0, face = 0, tilt = 0 }) => ({ X: 0.3, Z: -1.42, tall: 1.24, eye: 40, far: 1100, yaw: -24, look: 14, nod: mix(0.35, -0.95, bend), lift: 0.36, out: 0.18, droop: 0.4, grip: 0, shine: 0.35 + 0.65 * face, face, tilt });
+const besideHer = (t, { reach, nudge, glow }) => ({ X: -1.92, Z: 0.1, tall: 1.42, eye: 560, far: 3600, yaw: 72, look: -34, nod: -0.5 * (1 - 0.4 * glow), lift: mix(0.42, 0.06, reach), out: mix(0.2, 0.5, reach) + 0.14 * nudge, droop: 0, grip: 0.9, shine: 0.9, face: 1, tilt: Math.sin(1.7 * t) });
+/** It as a thing for henryDay(), with its height and the middle of its screen in px. rolled = metres its wheels have turned */
+function itStands(cam, t, { X, Z, tall, face, tilt, rolled = 0, ...pose }) {
+  const S = stage(cam);
+  const [x, y] = S.pt(X, 0, Z);
+  const h = tall * S.k(Z);
+  const options = { t, ...pose, roll: rolled * S.k(Z), light: 1, lamp: P.amber, tag: null, tone: { l: 0.35, r: 1, shade: 0.6, light: '#ffe0a0' }, ground: 0.6, screen: himDrawn(face, tilt) };
+  const { screen } = poleAt(x, y, h, options);
+  return { X, Z, h, screen, draw: (c, at, light = 0) => { throwShade(c, at, X, Z, tall, poleShade()); pole(c, x, y, h, options); if (light > 0) halo(c, screen[0], screen[1] + 30, 340, '#ffc060', 0.24 * light, { grain: 0.4 }); } };
 }
+const mastCam = (up) => ({ x: 0.1, h: 0.3, d: 2.4, yh: mix(610, 1240, up), f: 1000 });
+/** Where its screen has come to when we are `near` 0..1 to it, and how large everything is then */
+const closeTo = ([x, y], near) => ({ at: [mix(x, 960, near), mix(y, 520, near)], zoom: 1 + 1.25 * near });
 /** 4.77: from the carpet up along the mast. up 0..1 = the look goes up, bend 0..1 = the screen bows down to her, face 0..1 = he comes on, near 0..1 = we go close to the screen, hem = px the towel still hangs into the picture */
-export function upTheMast(ctx, t, { up = 0, bend = 0, face = 0, near = 0, hem = 0, tilt = 0 } = {}) {
-  const { cam, ...S } = mastAt(up);
-  const options = { ...FROM_BELOW, t, yaw: -24, look: 14, nod: mix(0.35, -0.95, bend), lift: 0.36, out: 0.18, droop: 0.4, light: 1, lamp: P.amber, shine: 0.35 + 0.65 * face, tag: null, tone: { l: 0.35, r: 1, shade: 0.6, light: '#ffe0a0' }, ground: 0.6, screen: himDrawn(face, tilt) };
-  const [sx, sy] = poleAt(S.x, S.y, S.h, options).screen;
-  const zoom = 1 + 1.25 * near;
-  placed(ctx, [mix(sx, 960, near), mix(sy, 520, near)], zoom, [sx, sy], (c) => henryDay(c, t, {
-    cam, things: [{ X: TOWER.X, Z: TOWER.Z, draw: (q, at) => { throwShade(q, at, TOWER.X, TOWER.Z, TOWER.tall, poleShade()); pole(q, S.x, S.y, S.h, options); if (face > 0) halo(q, sx, sy + 30, 340, '#ffc060', 0.24 * face, { grain: 0.4 }); } }],
-  }));
+export function upTheMast(ctx, t, { up = 0, near = 0, hem = 0, face = 0, ...look } = {}) {
+  const cam = mastCam(up);
+  const it = itStands(cam, t, overHer({ ...look, face }));
+  const { at, zoom } = closeTo(it.screen, near);
+  placed(ctx, at, zoom, it.screen, (c) => henryDay(c, t, { cam, things: [{ ...it, draw: (q, where) => it.draw(q, where, face) }] }));
   if (hem > 0) underTheTowel(ctx, t, { x: -900, up: H + 60 - hem, she: false });
 }
-/** 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right */
 const BEHIND_LETTERS = { x: 0.3, h: 0.95, d: 2.3, yh: 520, f: 1500 };
-const PLAYMATE = { X: -1.92, Z: 0.1, tall: 1.42 };
-const PLAY_CAM = { ...HENRY_VIEWS.carpet, x: -0.62 };
-const playCam = (near, away) => betweenViews({ ...PLAY_CAM, d: 2.6 - 0.12 * near }, BEHIND_LETTERS, away);
-/** way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end · away 0..1 = the camera on its way to the letters */
-export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 0, joy = 0, near = 0, away = 0 } = {}) {
-  const cam = playCam(near, away);
-  const S = stage(cam);
-  const [px, py] = S.pt(PLAYMATE.X, 0, PLAYMATE.Z);
-  const h = PLAYMATE.tall * S.k(PLAYMATE.Z);
-  const options = { t, yaw: 72, look: -34, nod: -0.5 * (1 - 0.4 * glow), lift: mix(0.42, 0.06, reach), out: mix(0.2, 0.5, reach) + 0.14 * nudge, grip: 0.9, light: 1, lamp: P.amber, shine: 0.9, tag: null, tone: { l: 0.35, r: 1, shade: 0.6, light: '#ffe0a0' }, ground: 0.6, screen: himDrawn(1, Math.sin(1.7 * t)) };
-  henryDay(ctx, t, {
-    cam, door: 0, nod: 0.15 * Math.sin(1.1 * t) - 0.3,
+const playCam = (near, away) => betweenViews({ ...HENRY_VIEWS.carpet, x: -0.62, d: 2.6 - 0.12 * near }, BEHIND_LETTERS, away);
+/** The way from the last picture of upTheMast(), with its options `mast`, to the pose and the camera of playedBack(): it rolls backwards, turns to the ball, and we go with its screen */
+function rollsBack(t, mast, last, pose, back) {
+  const [first, start] = [mastCam(1), overHer(mast)];
+  const ahead = { X: 1 - (1 - back) ** 1.7, Z: 1 - (1 - back) ** 1.7, out: back ** 3 }; // it is past her before the camera is down with her, its arm not yet out
+  const now = Object.fromEntries(Object.keys(pose).map((key) => [key, mix(start[key], pose[key], ahead[key] ?? back)]));
+  const cam = betweenViews(first, last, back);
+  const it = itStands(cam, t, { ...now, rolled: now.X - pose.X });
+  const [from, to] = [itStands(first, t, start), itStands(last, t, pose)];
+  const close = closeTo(from.screen, mast.near);
+  const zoom = close.zoom ** (1 - back);
+  const share = (it.h * zoom - to.h) / (from.h * close.zoom - to.h);
+  return { cam, it, zoom, at: [0, 1].map((i) => mix(to.screen[i], close.at[i], share)) };
+}
+/**
+ * 4.78 and 4.79: on the carpet again. The pole stands on the left, she sits in the middle, his bed is on the right
+ * way = { X, Z, turn, roll } of the ball · reach 0..1 = the gripper comes down to it, nudge 0..1 = it gives it a push · glow 0..1 = the thread from the screen to him, him 0..1 = the light at his end
+ * back 0..1 = how far it and the camera have come from the picture before, mast = the options of that one · away 0..1 = the camera on its way to the letters
+ */
+export function playedBack(ctx, t, { way, reach = 0, nudge = 0, glow = 0, him = 0, joy = 0, near = 0, away = 0, back = 1, mast = null } = {}) {
+  const [last, pose] = [playCam(near, away), besideHer(t, { reach, nudge, glow })];
+  const { cam, it, zoom = 1, at = it.screen } = back < 1 ? rollsBack(t, mast, last, pose, back) : { cam: last, it: itStands(last, t, pose) };
+  placed(ctx, at, zoom, it.screen, (page) => henryDay(page, t, {
+    cam, nod: (0.15 * Math.sin(1.1 * t) - 0.3) * back,
     things: [
-      { X: PLAYMATE.X, Z: PLAYMATE.Z, draw: (c, at) => { throwShade(c, at, PLAYMATE.X, PLAYMATE.Z, PLAYMATE.tall, poleShade()); pole(c, px, py, h, options); } },
+      { ...it, draw: (c, where) => it.draw(c, where, 1 - back) },
       inRoom.girl(-0.62, -0.35, { t, pose: 'push', reach: 0.7 * joy, yaw: -62, turn: 0.1 * joy, nod: 0.35 * (1 - joy) + 0.3 * glow }),
       inRoom.toy('elephant', 0.02, -0.75, { t, nod: 0.3 * joy * Math.sin(7 * t) }),
       inRoom.ball(way.X, way.Z, { turn: way.turn, roll: way.roll }),
     ],
-    over: (c, { at }) => {
+    over: (c, { at: his }) => {
       if (glow <= 0) return;
       tint(c, 'multiply', 0.55 * glow, [0, 0, 0, H], [[0, '#8a4a8a'], [1, '#6a3a80']]);
-      const [sx, sy] = poleAt(px, py, h, options).screen;
-      const to = [at.head.x - 34, at.head.y + 96];
+      const [sx, sy] = it.screen;
+      const to = [his.head.x - 34, his.head.y + 96];
       for (const [x, y, a] of [[sx, sy, 1], [...to, him]]) if (a > 0) { halo(c, x, y, x === sx ? 190 : 250, '#ffb54a', (x === sx ? 0.5 : 0.95) * a * Math.min(1, 2 * glow), { grain: 0.4 }); form(c, (q) => q.arc(x, y, 15 * a, 0, 7), rgba('#fff1c0', x === sx ? 0 : 0.95)); }
       thread(c, [sx + 40, sy], to, { slack: 0.1, sway: 7, t, width: 5, grown: s2(glow), pulse: glow < 1 ? glow * 0.96 : [(0.7 * t) % 1] });
     },
-  });
+  }));
 }
 /** Where the light at his end is while the camera goes over to him */
 export const hisLight = (near, away) => { const { at } = henryRoom({ view: playCam(near, away), hour: 1 }); return [at.head.x - 34, at.head.y + 96]; };
@@ -1930,6 +1947,8 @@ const cell = (letter) => { const i = ALPHABET.indexOf(letter); const [col, row] 
 /** Where the ball lies in the end */
 export const STAYS = { X: -0.86, Z: -0.62, turn: 0, roll: 0 };
 const LETTER = { size: 104, align: 'center' };
+const roomBehindBoard = unsharp('room behind the board', (c) => playedBack(c, 0, { way: STAYS, away: 1, joy: 1 }), 13);
+const roomBehindMast = unsharp('room behind the mast', (c) => henryDay(c, 0, { cam: BEHIND_LETTERS, nod: 0.1 }), 13);
 /** Where the last letter lets go: x, y = its foot, size */
 const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
 /**
@@ -1937,7 +1956,7 @@ const LAST_LETTER = { letter: 'T', at: cell('T'), size: 104 };
  * from = where the light comes from in px, voice = seconds since the small speaker began, null = silent, warm 0..1 = its rings, board 0..1 = it is there, up = px it has gone up (less than 0: it still comes from below), the speaker goes down meanwhile, lost > 0: the last letter has let go, its light goes out, room 0..1 = the room behind it is out of focus
  */
 export function letterBoard(ctx, t, { word = 'THEREST', step = 0, from = [1500, 330], voice = null, warm = 0, board = 1, up = 0, lost = 0, room = 1 } = {}) {
-  faded(ctx, room, (c) => c.drawImage(soft('s4b room behind the board', W, H, (q) => playedBack(q, 0, { way: STAYS, away: 1, joy: 1 }), 13), 0, 0, W, H));
+  faded(ctx, room, roomBehindBoard);
   tint(ctx, 'multiply', 0.85 * room, [1500, 200, 100, 1000], [[0, '#dca0a4'], [1, '#6c4a98']]);
   // the speaker and its rings
   ctx.save();
@@ -2018,7 +2037,7 @@ export function nameOnTheMast(ctx, t, { letters = 7, fallen = 1, bow = 1, hands 
   placed(ctx, [960, 560], 1 + 0.03 * near, [960, 560], (c) => {
     c.save();
     c.globalAlpha *= room;
-    c.drawImage(soft('s4b room behind the mast', W, H, (q) => henryDay(q, 0, { cam: BEHIND_LETTERS, nod: 0.1 }), 13), 0, 0, W, H);
+    roomBehindMast(c);
     halo(c, 1250, 330, 900, '#ffe2a0', 0.45, { grain: 0.35 });
     c.restore();
     c.translate(0, rise);
@@ -2244,27 +2263,6 @@ export function behindTheBall(ctx, u, before, after, from, to) {
   const half = lin(first ? 0 : 0.5, first ? 0.5 : 1, u);
   ball(ctx, x, y, r, { roll: first ? mix(from.roll, most, half * (2 - half)) : most - gone * half ** 2, turn: mix(from.turn, to.turn, s2(u)), l: 0.3, right: 1, shade: 0.6 });
 }
-/** 4.77 → 4.78: the picture shrinks onto the little screen it is on. from = its screen in the first picture, to = in the second: [x, y, w, h] */
-export function ontoTheScreen(ctx, u, before, after, from, to) {
-  const e = s2(u);
-  const zoom = (from[2] / to[2]) ** (1 - e);
-  const share = (zoom - 1) / (from[2] / to[2] - 1);
-  const at = [mix(to[0], from[0], share), mix(to[1], from[1], share)];
-  placed(ctx, at, zoom, to, after);
-  const shrink = s2(lin(0, 0.5, u));
-  const [w, h] = [(to[2] * zoom) * mix(4.6, 1, shrink), (to[3] * zoom) * mix(4.6, 1, shrink)];
-  onItsPage(ctx, 1 - s2(lin(0.5, 0.86, u)), (c) => within(c, (q) => q.roundRect(at[0] - w / 2, at[1] - h / 2, w, h, 0.1 * h), (q) => placed(q, at, (to[2] * zoom) / from[2], from, before)));
-}
-/** The little screen with his face, in the last picture of 4.77 and in the first of 4.78: [x, y, w, h] */
-export const [FACE_NEAR, FACE_FAR] = (() => {
-  const far = mastAt(1);
-  const near = [960, 520, 168 * 2.25 * (far.h / 1000), 116 * 2.25 * (far.h / 1000)];
-  const S = stage(PLAY_CAM);
-  const [px, py] = S.pt(PLAYMATE.X, 0, PLAYMATE.Z);
-  const h = PLAYMATE.tall * S.k(PLAYMATE.Z);
-  const [x, y] = poleAt(px, py, h, { yaw: 72, look: -34, nod: -0.5 }).screen;
-  return [near, [x, y, 0.168 * h, 0.116 * h]];
-})();
 /** 4.80 → 4.81: the T of the board turns over once and lands as the second letter on the note, which still swings */
 export function fallingLetter(ctx, u, { swing, near }) {
   const { letter, at, size } = LAST_LETTER;

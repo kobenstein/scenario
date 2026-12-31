@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, coneOfEyes, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, coneOfEyes, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, within } from '../lib/s4a_parts.mjs';
@@ -162,13 +162,21 @@ const insideAt = (t, s) => {
   const [sometimes, inside, isnt] = [s.w('sometimes'), s.w('inside'), s.w('isn')];
   return { open: 0.1 + 0.56 * s2(lin(sometimes, inside + 0.3, t)) + 0.02 * Math.sin(1.7 * t), tilt: bk(lin(isnt - 0.25, isnt + 0.45, t), 1.2) + 0.05 * Math.sin(1.9 * t), known: s2(lin(isnt - 0.05, isnt + 0.75, t)), near: lin(s.a, s.b, t) };
 };
+/** 4.77: up along the mast to the screen, and who is on it */
+const mastLook = (t, s) => {
+  const [plain, tablet, face, knew] = [s.w('plain'), s.w('tablet'), s.w('face'), s.w('knew')];
+  return {
+    up: s2(lin(plain + 0.1, tablet + 0.1, t)), bend: bk(lin(tablet - 0.05, tablet + 0.75, t), 1.1), face: s2(lin(face - 0.45, face - 0.05, t)), near: s2(lin(face - 0.7, knew + 0.2, t)),
+    tilt: Math.sin(1.5 * (t - face)), hem: 150 * (1 - s2(lin(tablet - 0.3, tablet + 0.4, t))),
+  };
+};
 /** 4.78 and 4.79: the ball comes back, and who was in there */
 const pushedBack = (t, s) => {
   const [start, end, play, was, him] = [s.r('4.78'), s.r('4.80'), said(s, '4.78', 'play'), s.r('4.79'), said(s, '4.79', 'him')];
   return {
-    way: ballOnWay(t, [[[-1.28, -0.02], [STAYS.X, STAYS.Z], play - 0.05, play + 0.75, slows]]),
-    reach: s2(lin(start - 0.3, play - 0.15, t)) * (1 - 0.6 * s2(lin(play + 0.3, play + 1.1, t))), nudge: s2(lin(play - 0.18, play, t)) * (1 - s2(lin(play + 0.1, play + 0.5, t))),
-    joy: s2(lin(play + 0.45, play + 0.9, t)), glow: lin(was - 0.15, him + 0.12, t), him: s2(lin(him - 0.05, him + 0.25, t)), near: lin(start, end, t),
+    way: ballOnWay(t, [[[-1.28, -0.02], [STAYS.X, STAYS.Z], play + 0.2, play + 0.95, slows]]),
+    reach: s2(lin(start - 0.1, play + 0.1, t)) * (1 - 0.6 * s2(lin(play + 0.5, play + 1.2, t))), nudge: s2(lin(play + 0.07, play + 0.25, t)) * (1 - s2(lin(play + 0.35, play + 0.75, t))),
+    joy: s2(lin(play + 0.65, play + 1.1, t)), glow: lin(was - 0.15, him + 0.12, t), him: s2(lin(him - 0.05, him + 0.25, t)), near: lin(start, end, t),
   };
 };
 const boardStep = (t, s) => 7 * lin(s.r('4.80') + 0.2, s.r('4.81') - 0.45, t);
@@ -413,13 +421,9 @@ export default (T) => [
   {
     id: '4.77',
     draw(ctx, t, s) {
-      const [plain, tablet, face, knew] = [s.w('plain'), s.w('tablet'), s.w('face'), s.w('knew')];
-      upTheMast(ctx, t, {
-        up: s2(lin(plain + 0.1, tablet + 0.1, t)), bend: bk(lin(tablet - 0.05, tablet + 0.75, t), 1.1), face: s2(lin(face - 0.45, face - 0.05, t)), near: s2(lin(face - 0.7, knew + 0.2, t)),
-        tilt: Math.sin(1.5 * (t - face)), hem: 150 * (1 - s2(lin(tablet - 0.3, tablet + 0.4, t))),
-      });
+      upTheMast(ctx, t, mastLook(t, s));
     },
-    out: { k: 'fn', lead: 0.45, dur: 1.0, fn: (ctx, u, before, after) => ontoTheScreen(ctx, u, before, after, FACE_NEAR, FACE_FAR) },
+    out: { k: 'fn', lead: 0.5, dur: 1.25, fn: (ctx, u, before, after, t, s) => playedBack(ctx, t, { ...pushedBack(t, s), back: s2(u), mast: mastLook(t, s) }) },
   },
   // ── 4.78 and 4.79 · it wanted to play, it was him ──
   {
