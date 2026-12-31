@@ -6,11 +6,10 @@ const CLIPS = {
   C5: { row: 'H.23' },
   C4: { row: '1.58' },
   C7: { row: '2.10' },
-  C10: { row: '3.35', crop: [0, 108, 1728, 972] },
   C3: { row: '4.17' },
   C2: { row: '4.47' },
   C8: { row: '4.63' },
-  C1: { row: '4.81' },
+  C1: { row: '4.82' },
 };
 
 export const build = () => createFilm({

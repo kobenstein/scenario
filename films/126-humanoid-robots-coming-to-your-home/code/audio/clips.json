@@ -46,21 +46,6 @@
    "burned": true
   },
   {
-   "id": "C10",
-   "speaker": "Rodney Brooks, roboticist, co-founder of iRobot",
-   "channel": "UC Berkeley",
-   "source": "UC Berkeley, 2026",
-   "url": "https://www.youtube.com/watch?v=LJ09rOZNLCA",
-   "in": 0,
-   "out": 8.3,
-   "film_start": 586.884,
-   "transcript": "\"They never fell downstairs. How do we know that? We got sued for all sorts of stuff. We never got sued for a robot falling downstairs.\"",
-   "einordnung": "The Roomba's co-founder on why it was safe.",
-   "ampel": "gelb",
-   "note": "wide stage shot: crop to speaker and slide",
-   "burned": false
-  },
-  {
    "id": "C3",
    "speaker": "Brian Marquis",
    "channel": "AP",

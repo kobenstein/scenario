@@ -21,6 +21,7 @@ export const WHO = {
   brenda: { look: dress('plum', 'light', { hair: '#b08a52' }), hair: 'bob' },
   brian: { look: dress('slate', 'light', { hair: '#5f5766', jaw: 1.05 }), hair: 'short' },
   georgena: { look: dress(['#16616d', '#ffdf9c', '#0a2f3c'], 'light', { hair: '#8b859c' }), hair: 'short' },
+  wife: { look: dress(['#1f5a45', '#ffdf9c', '#0d2c26'], 'light', { hair: '#7d6a5c' }), hair: 'bob' }, // Georgena's wife
   sisterOne: { look: dress('indigo', 'light', { hair: '#8f8aa3' }), hair: 'bob' },
   sisterTwo: { look: dress(['#4d3a86', '#ffd67a', '#231a4c'], 'light', { hair: '#a08a68' }), hair: 'short' },
   aya: { look: dress(['#2347b5', '#ffd67a', '#0f1f63'], 'light', { hair: '#17132e' }), hair: 'bob' },

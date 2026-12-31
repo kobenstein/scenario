@@ -28,7 +28,7 @@ EXTRA = {'checkmark': 'CH EH K M AA R K', 'checkmarks': 'CH EH K M AA R K S', 'k
          # film 115
          'kauderer': 'K AW D ER ER', 'abrams': 'EY B R AH M Z', 'yoon': 'Y UW N', 'zooniverse': 'Z UW N IH V ER S', 'gladstone': 'G L AE D S T OW N', 'conjectures': 'K AH N JH EH K CH ER Z', 'conjecture': 'K AH N JH EH K CH ER', 'mythos': 'M IH TH OW S', 'rabtsevich': 'R AE B T S EH V IH CH', 'numberphile': 'N AH M B ER F AY L', 'serendipity': 'S EH R AH N D IH P IH T IY', 'tao': 'T AW', 'terence': 'T EH R AH N S',
          # film 126
-         'chifuyu': 'CH IY F UW Y UW',
+         'chifuyu': 'CH IY F UW Y UW', 'humanoids': 'HH Y UW M AH N OY D Z',
          'tidied': 'T AY D IY D', 'scrubs': 'S K R AH B Z', 'scrolled': 'S K R OW L D', 'lg': 'EH L JH IY', "strangers'": 'S T R EY N JH ER Z', 'roomba': 'R UW M B AH',
          'mahjong': 'M AA ZH AO NG', 'georgena': 'JH AO R JH IY N AH', 'aya': 'AY AH', 'selfishly': 'S EH L F IH SH L IY'}
 SUBST = {'ai': 'a_i', 'mit': 'm_i_t', "ai's": 'a_is'}   # spelled 'A.I.' (cmudict reads 'ai' as a word)
