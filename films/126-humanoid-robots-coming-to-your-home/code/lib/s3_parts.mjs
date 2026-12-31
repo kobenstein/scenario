@@ -720,7 +720,7 @@ export function subscribe(ctx, t, { x, y, w }, { grow, near, since }) {
     const [bx, by] = plateButton(x, y, size);
     const how = { look: WHO.you.look, side: 'right', pose: HAND.press ?? HAND.point, yaw: 100, roll: -52, l: 1, r: 0.2, top: 0.4, shade: 0.6, t };
     const away = 1 - s2(near);
-    const [hx, hy] = aim([bx + 14 + 420 * away - 8 * press, by + 10 + 360 * away - 4 * press], 'index', 430, how);
+    const [hx, hy] = aim([bx + 14 + 880 * away - 8 * press, by + 10 + 760 * away - 4 * press], 'index', 430, how);
     hand(ctx, hx, hy, 430, { ...how, elbow: [hx + 700, hy + 700] });
   }
 }
@@ -945,7 +945,8 @@ export function steering(ctx, t, { rounds = 0, push = [0, 0], twitch = 0, others
       const k = S.k(pz);
       const x = S.X(px, pz);
       if (x < -60 || x > W + 60) continue;
-      sizes[k > 200 ? 0 : k > 90 ? 1 : k > 36 ? 2 : 3].push([x, S.Y(0, pz), k, px, pz]);
+      const born = xo(lin(0, 0.22, (reach - Z / (0.8 + 0.4 * own)) / (Z + 2))); // it comes on, it does not pop up
+      sizes[k > 200 ? 0 : k > 90 ? 1 : k > 36 ? 2 : 3].push([x, S.Y(0, pz), k * born, px, pz]);
     }
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
@@ -970,7 +971,7 @@ export function steering(ctx, t, { rounds = 0, push = [0, 0], twitch = 0, others
       ctx.beginPath();
       for (const [x, y, k, px, pz] of list) {
         const up = i < 2 ? 0.085 * k : 0;
-        const [bx, by] = [S.X(px + 0.2 * c0, pz + 0.2 * s0), S.Y(0, pz + 0.2 * s0) - up];
+        const [bx, by] = [x + (S.X(px + 0.2 * c0, pz + 0.2 * s0) - x) * (k / S.k(pz)), y + (S.Y(0, pz + 0.2 * s0) - y) * (k / S.k(pz)) - up];
         const u = i < 2 ? 0.45 : i === 2 ? -0.1 : 0;
         ctx.moveTo(mix(x, bx, u), mix(y - up, by, u));
         ctx.lineTo(bx + 0.4, by);
@@ -1545,6 +1546,8 @@ function yourLeg(ctx, x, y, turn, knee, hip, dim) {
 function yourFeet(ctx, t, step, slip) {
   const ground = DROP.hits + 34;
   const go = Math.max(0, slip);
+  ctx.save();
+  ctx.translate(0, -900 * (1 - s2(lin(0, 0.5, step)))); // coat and shoes come from above
   const away = 1500 * go ** 1.7;
   const [x1, y1] = [mix(420, 700, s2(step)) + away, mix(300, ground, step ** 1.7) - 620 * Math.max(0, go - 0.12) ** 1.5];
   const second = Math.max(0, go - 0.17);
@@ -1560,6 +1563,7 @@ function yourFeet(ctx, t, step, slip) {
   // the hem of the coat
   const hem = [180 * go, 120 * go];
   form(ctx, (q) => blob(q, [[-60 + hem[0], -80, 1], [640 + 2 * hem[0], -80, 1], [650 + 2.4 * hem[0], 60 + hem[1]], [560 + 2 * hem[0], 190 + hem[1] + 10 * Math.sin(5 * t)], [300 + hem[0], 230 + hem[1]], [20 + hem[0], 200 + hem[1] + 12 * Math.sin(5 * t + 1)]]), '#f5a91c', sh(700 + 2 * hem[0], 60, 300, 60, '#ffe08a', 0.8), sh(-60, 200, 200, 60, '#a85a1e', 0.75));
+  ctx.restore();
 }
 
 // ═════════════════════════ 3.34, 3.35 · half a second in the air: you, then he ═════════════════════════
@@ -1769,7 +1773,7 @@ function toyBed(c, x) {
 }
 /** The thumb that pushes: its tip on the button. way 0..1 = in the picture, pressed 0..1 */
 function thumbOn(c, x, way, pressed) {
-  const tip = [x - 206 + 34 * pressed - 620 * (1 - s2(way)), SHELF - 62 + 330 * (1 - s2(way))];
+  const tip = [x - 206 + 34 * pressed - 620 * (1 - s2(way)), SHELF - 62 + 640 * (1 - s2(way))];
   const look = { pose: HAND.thumb, look: WHO.engineer?.look ?? WHO.brian.look, side: 'right', yaw: 0, roll: 78, elbow: [tip[0] - 760, tip[1] + 460], l: 0.2, r: 1, top: 0.6, shade: 0.75 };
   hand(c, ...aim(tip, 'thumb', 470, look), 470, look);
 }
@@ -1878,7 +1882,7 @@ function standWithLegs(ctx, { x, y, k }, sag) {
 const NIGHT_YARD = { x: 700, y: 912, h: 850, horizon: 742 }; // where he stands, how high he is, where the sky ends
 /** Violet night: moon at the upper left, roofs and trees of the street */
 const nightSky = () => still('night over the street', (c) => {
-  c.drawImage(plate(W, H, (x, y) => 0.1 + 0.62 * Math.exp(-(((x - 700) / 900) ** 2)) * Math.min(1, y / NIGHT_YARD.horizon) ** 1.3 + 0.34 * Math.exp(-(((x - 250) / 300) ** 2) - ((y - 210) / 250) ** 2), [[0, '#0d0a33'], [0.3, '#211a6b'], [0.58, '#4a36a6'], [0.82, '#8266cf'], [1, '#b79be6']], { grain: 0.3, seed: 344 }), 0, 0, W, H);
+  c.drawImage(plate(W, H, (x, y) => 0.1 + 0.62 * Math.exp(-(((x - 700) / 900) ** 2)) * Math.min(1, y / NIGHT_YARD.horizon) ** 1.3 + 0.34 * Math.exp(-(((x - 250) / 300) ** 2) - ((y - 210) / 250) ** 2), [[0, '#17114e'], [0.26, '#33289a'], [0.52, '#5f49c8'], [0.78, '#9a7fe4'], [1, '#d0b6f4']], { grain: 0.3, seed: 344 }), 0, 0, W, H);
   const chance = prng(3440);
   for (let i = 0; i < 90; i++) { const [x, y] = [W * chance(), 560 * chance() ** 1.3]; if (Math.hypot(x - 250, y - 210) > 170) form(c, circlePts(x, y, 1.4 + 2.2 * chance() ** 3, 8), rgba('#e6dcff', 0.35 + 0.6 * chance())); }
   halo(c, 250, 210, 330, '#c9b6ff', 0.4);
@@ -1893,7 +1897,7 @@ const nightSky = () => still('night over the street', (c) => {
 });
 /** The dark grass in front of your house, moonlight on it; wider than the picture, foot = the line of his feet */
 const nightGrass = () => still('grass by night', (c) => {
-  c.drawImage(plate(3400, 900, (x, y) => 0.55 * Math.exp(-(((x - 1700) / 760) ** 2)) * Math.exp(-(y / 420)) + 0.16 + 0.5 * Math.exp(-(((x - 2490) / 260) ** 2) - ((y - 200) / 110) ** 2), [[0, '#0c0a34'], [0.35, '#1d2264'], [0.7, '#3f4a9c'], [1, '#c08a78']], { grain: 0.4, seed: 345 }), 0, 0, 3400, 900);
+  c.drawImage(plate(3400, 900, (x, y) => 0.55 * Math.exp(-(((x - 1700) / 760) ** 2)) * Math.exp(-(y / 420)) + 0.16 + 0.5 * Math.exp(-(((x - 2490) / 260) ** 2) - ((y - 200) / 110) ** 2), [[0, '#141145'], [0.35, '#2a3180'], [0.7, '#5560ba'], [1, '#d09a80']], { grain: 0.4, seed: 345 }), 0, 0, 3400, 900);
 }, 3400, 900);
 /** The arm he lifts towards us */
 const LIFTED = { at: [330, -600, 380], fingers: [0.12, -1, 0.25], palm: [0, 0.1, 1], elbow: [1, 0.9, 0], hand: 'open' };
@@ -1948,7 +1952,7 @@ function handFull(ctx, side, on, t) {
 }
 /** Only the outer edge of his hand, 9 px wide: the hand minus the same hand made narrower */
 const glassRim = (side) => still(`glass rim ${side}`, (c) => {
-  const whole = still(`hand shape ${side}`, (q) => { q.translate(520, 620); form(q, handPath(0, 0, BIG_HAND, bigHand(side)), '#ddd4ff'); }, 1040, 1500);
+  const whole = still(`hand shape ${side}`, (q) => { q.translate(520, 620); form(q, handPath(0, 0, BIG_HAND, bigHand(side)), '#ddd4ff'); form(q, (g) => g.ellipse(0, -150, 90, 90, 0, 0, 7), '#ddd4ff'); }, 1040, 1500); // the palm has a gap between its plates
   c.drawImage(whole, 0, 0, 1040, 1500);
   const core = still(`hand core ${side}`, (q) => {
     q.drawImage(whole, 0, 0, 1040, 1500);
@@ -1960,7 +1964,7 @@ const glassRim = (side) => still(`glass rim ${side}`, (c) => {
 }, 1040, 1500);
 /** Behind his visor: somebody without a light, only an outline; leans 0..1 = how far he bends towards us */
 const darkOne = (leans, t) => (c, { w, h }) => {
-  c.drawImage(memo('s3 behind the visor', () => plate(900, 560, (x, y) => 0.95 * Math.exp(-(((x - 470) / 330) ** 2) - ((y - 210) / 230) ** 2), [[0, '#080a2a'], [0.45, '#232a72'], [0.8, '#5450a8'], [1, '#7d74c8']], { grain: 0.35, seed: 346 })), -w * 0.62, -h * 0.7, w * 1.24, h * 1.4);
+  c.drawImage(memo('s3 behind the visor', () => plate(900, 560, (x, y) => 0.95 * Math.exp(-(((x - 470) / 330) ** 2) - ((y - 210) / 230) ** 2), [[0, '#0c0f3c'], [0.45, '#343c96'], [0.8, '#7670cc'], [1, '#a99fe8']], { grain: 0.35, seed: 346 })), -w * 0.62, -h * 0.7, w * 1.24, h * 1.4);
   const k = h * mix(1.55, 2.35, leans);
   pilot(c, -0.02 * w, h * mix(1.22, 2.02, leans), k, { pose: 'steer', yaw: 8, nod: mix(0.05, 0.42, leans), bow: 0.1 + 0.4 * leans, tint: '#04051a', glow: 0, t });
 };
@@ -1970,7 +1974,7 @@ const darkOne = (leans, t) => (c, { w, h }) => {
  */
 export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full = 0, leans = 0, back = 0, tip = 0, legs = {} }) {
   const lens = { eye: mix(430, 170, back), far: mix(3400, 1250, back) };
-  const him = { yaw: 0, l: 0.75, r: 0.12, shade: 1, light: '#c9b8ff', ...lens, t };
+  const him = { yaw: 0, l: 1, r: 0.2, shade: 0.8, light: '#dccfff', ...lens, t };
   const unit1 = giantAt(0, 0, 1000, him);
   const spots = [
     { h: NIGHT_YARD.h, x: NIGHT_YARD.x, y: NIGHT_YARD.y },
@@ -2008,11 +2012,11 @@ export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full =
   giant(ctx, at.x, at.y, at.h, { ...body, only: z > 3 ? ['torso'] : closeHead ? ['torso', 'legs', 'left', 'right'] : null });
   if (closeHead) {
     const head = giantAt(at.x, at.y, at.h, him).head;
-    giantHead(ctx, head.x, head.y, 0.208 * at.h, { ...him, reflect: (c, size) => faded(c, 1 - lin(0.5, 0.95, back), () => darkOne(leans, t)(c, size)) });
+    giantHead(ctx, head.x, head.y, 0.208 * at.h, { ...him, reflect: (c, size) => faded(c, lin(1.02, 1.5, near) * (1 - lin(0.5, 0.95, back)), () => darkOne(leans, t)(c, size)) });
   }
   if (tip > 0 || back > 0.4) for (const which of ['left', 'right']) { const p = giantAt(at.x, at.y, at.h, body).hands[which]; if (p) halo(ctx, ...p.palm, 0.15 * at.h, P.amber, 0.7 * lin(0.4, 0.9, back)); }
-  if (hands > 0 && near < 2 && back === 0) { // held up to us, much nearer than he is
-    const away = lin(1.1, 1.75, near);
+  if (hands > 0 && back < 0.6) { // held up to us, much nearer than he is; they stay at both sides of the visor until the camera falls back
+    const away = lin(1.1, 1.9, near) + 1.6 * lin(0, 0.6, back);
     for (const side of ['right', 'left']) {
       const s = side === 'right' ? -1 : 1;
       const k = 1 + 0.9 * away;
@@ -2087,7 +2091,7 @@ export function into(ctx, u, before, after, { from, to, shape = SHAPES.box(), op
   if (glow) halo(ctx, ...p, 2.6 * size, glow, 0.9 * Math.sin(Math.PI * lin(0, 0.6, u)), { grain: 0.3 });
   if (o <= 0) return;
   const most = Math.log(2900 / to[2]);
-  const grown = size * (o < 0.18 ? xo(o / 0.18) : Math.exp(most * s2((o - 0.18) / 0.82)));
+  const grown = size * (o < 0.26 ? s2(o / 0.26) : Math.exp(most * s2((o - 0.26) / 0.74)));
   const path = mask ? (q) => mask(q, o) : (q) => { q.save(); q.translate(...p); q.rotate(turn); q.scale(grown, grown); shape(q); q.restore(); };
   ctx.save(); // it lies over the old picture, so it throws a small shadow on it
   ctx.beginPath();
@@ -2115,7 +2119,8 @@ export function gaze(ctx, u, before, after, way = 1, roll = 0) {
   within(ctx, rect(0, 0, W, H), after);
   const seam = way > 0 ? H : 0;
   const g = ctx.createLinearGradient(0, seam - 300, 0, seam + 300); // the corner between the two lies in the dark
-  [[0, 0], [0.5, 0.85], [1, 0]].forEach(([at, a]) => g.addColorStop(at, rgba('#0a0d30', a)));
+  const dark = 0.85 * lin(0, 0.22, u) * (1 - lin(0.78, 1, u));
+  [[0, 0], [0.5, dark], [1, 0]].forEach(([at, a]) => g.addColorStop(at, rgba('#0a0d30', a)));
   ctx.fillStyle = g;
   ctx.fillRect(-200, seam - 300, W + 400, 600);
   ctx.restore();

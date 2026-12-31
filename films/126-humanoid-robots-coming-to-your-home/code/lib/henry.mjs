@@ -271,7 +271,7 @@ export function henryPillow(ctx, t, { hour = 0, lamp = 1, foot = null, shadow = 
   });
   // the sheet at his chin
   form(ctx, (c) => blob(c, [[-60, 1140, 1], [-60, 1052 + breath], [300, 1038 + breath], [700, 1050 + breath], [1100, 1034 + breath], [1500, 1048 + breath], [1990, 1030 + breath], [1990, 1140, 1]]), L.linen[0], sh(1900, 960, 1200, 1040, mixHex(L.linen[1], LAMPLIGHT, 0.25 * lamp), 0.9), sh(0, 1090, 0, 1010, L.linen[2], 0.6));
-  if (dim > 0) { ctx.fillStyle = rgba('#070a22', 0.5 * dim); ctx.fillRect(-20, -20, W + 40, H + 40); }
+  if (dim > 0) { ctx.fillStyle = rgba('#070a22', 0.24 * dim); ctx.fillRect(-20, -20, W + 40, H + 40); }
   // the lamp never goes out
   halo(ctx, 1716, 640, 560, LAMPLIGHT, 0.42 * lamp, { grain: 0.32 });
   henryLamp(ctx, 1716, 1110, 5.4, { burns: lamp, hour, t });
@@ -329,6 +329,6 @@ export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = 
     const show = (i, drop, turn) => { if (!OVERHEAD[i]) return; c.save(); c.translate(560, 300 + drop); c.rotate(turn); OVERHEAD[i](c, 0); c.restore(); };
     form(c, (q) => q.ellipse(560, 196, 30, 12, 0, 0, 7), L.linen[2]);
     if (u === 0) show(n, 0, swing);
-    else { show(n, 1000 * lin(0, 0.5, u) ** 2, swing + 0.5 * lin(0, 0.5, u)); show(n + 1, -620 * (1 - s2(lin(0.3, 1, u))), swing + 0.22 * (1 - lin(0.3, 1, u))); }
+    else { show(n, 1400 * lin(0, 0.55, u) ** 2, swing + 0.5 * lin(0, 0.5, u)); show(n + 1, -620 * (1 - s2(lin(0.3, 1, u))), swing + 0.22 * (1 - lin(0.3, 1, u))); }
   });
 }

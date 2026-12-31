@@ -84,7 +84,7 @@ function theWall(ctx, t, s) {
     const sub = s.r('3.18');
     youInside(ctx, t, wall.at(0, 0), 1 - lin(sub + 0.2, sub + 0.5, t));
     const plate = wall.at(0, 0, 0.6, 0.56);
-    subscribe(ctx, t, { x: plate.x, y: plate.y, w: 0.54 * plate.h }, { grow: lin(you - 0.05, you + 0.4, t), near: lin(sub - 0.35, sub + 0.2, t), since: t - sub - 0.24 });
+    subscribe(ctx, t, { x: plate.x, y: plate.y, w: 0.54 * plate.h }, { grow: lin(you - 0.05, you + 0.4, t), near: lin(sub - 0.45, sub + 0.2, t), since: t - sub - 0.24 });
   }
 }
 
@@ -206,7 +206,7 @@ export default () => [
     draw(ctx, t, s) { const half = said(s, '3.35', 'half'); heHangs(ctx, t, { grow: s2(lin(half - 0.6, s.b, t)), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.36', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [920, 260, 290], to: [1200, 300, 185], shape: SHAPES.box(0.8, 20) })),
+    id: '3.36', out: way(0.45, 1.2, (ctx, u, a, b) => into(ctx, u, a, b, { from: [840, 260, 290], to: [1200, 300, 185], shape: SHAPES.box(0.8, 20) })),
     draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
   },
   {

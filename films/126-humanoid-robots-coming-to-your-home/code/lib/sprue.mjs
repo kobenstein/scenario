@@ -1,5 +1,5 @@
 // The model kit: a butler in parts on a sprue, the frame that toy parts hang in until they are snipped off. Comes in 2.34, 2.39, 2.52 and with a fifth part in 5.36.
-import { art, blob, clamp, form, halo, mix, orb, P, prng, scaled, sh, spring, type, withUnit } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, form, halo, mix, P, prng, scaled, sh, spring, type, withUnit } from '../../../../bausatz/index.mjs';
 import { giant } from './robot.mjs';
 import { hand, POSE } from './hands.mjs';
 

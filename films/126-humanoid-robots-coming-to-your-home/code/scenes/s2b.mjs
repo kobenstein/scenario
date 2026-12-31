@@ -1,9 +1,12 @@
 // Part 2b, 2.29 to 2.69: a butler in parts, two suitcases at your door, and what everybody wants to see: your home.
-import { bk, clamp, rgba, even, form, scaled, type, glide, halo, kf, lin, morph, osc, mix, mixHex, P, ring, s2, sh, spring, xo, H, W } from '../../../../bausatz/index.mjs';
+import { bk, clamp, rgba, even, form, scaled, type, halo, lin, osc, mix, mixHex, ring, s2, sh, xo, H, W } from '../../../../bausatz/index.mjs';
 import { brush, brushHead, sock } from '../lib/things.mjs';
 import {
-  atYourTub, BAR_AT, CAT_SEAT, EMPTY_RAIL, faceQuad, FACE, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, SHUT_DOOR, SPONGE, twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING, winterStreet, overTheCarpet, POSTER, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed,
-  BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
+  atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, SHUT_DOOR, SPONGE,
+  twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
+  winterStreet, overTheCarpet, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed,
+  BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper,
+  onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
 } from '../lib/s2b_parts.mjs';
 import { through, tipOver } from '../lib/s1a_parts.mjs';
 import { LYING } from '../lib/hands_together.mjs';
@@ -79,19 +82,17 @@ function arm(ctx, t, s, more = {}) {
 function sponge(ctx, t, s, more = {}) {
   const [cal, cleaning, met] = [s.r('2.41'), said(s, '2.41', 'cleaning'), s.r('2.42')];
   const press = Math.max(...[cleaning - 0.75, cleaning + 0.35, met + 1.0].map((at) => (t < at ? 0 : s2(lin(at, at + 0.35, t)) * (1 - 0.8 * s2(lin(at + 0.5, at + 0.95, t))))));
-  californiaSponge(ctx, t, { squeeze: press, grown: lin(cleaning - 0.6, cleaning + 0.5, t), pile: lin(cleaning + 0.1, met + 0.4, t), crew: lin(met - 0.1, met + 0.75, t), arrives: lin(cal + 0.1, cal + 0.6, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
+  californiaSponge(ctx, t, { squeeze: press, grown: lin(cleaning - 0.6, cleaning + 0.5, t), pile: lin(cleaning + 0.1, met + 0.4, t), crew: lin(met - 0.1, met + 0.75, t), arrives: lin(Math.max(cal + 0.1, s.r('2.41') + 0.9), Math.max(cal + 0.1, s.r('2.41') + 0.9) + 0.55, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
 }
 
 /** 2.43, 2.44: by invitation only. Two of them, fifty dollars an hour, and the people inside */
 function invited(ctx, t, s, more = {}) {
-  const start = s.r('2.43');
   const [two, will, fifty, people] = [said(s, '2.43', 'two'), said(s, '2.43', 'will'), said(s, '2.43', 'fifty'), s.r('2.44')];
   const sprung = (at) => (t < at ? 0 : 1 - Math.exp(-7 * (t - at)) * Math.cos(15 * (t - at)));
   byInvitation(ctx, t, {
     near: 1 - s2(lin(will - 0.2, will + 1.15, t)), steps: [lin(two - 0.5, two + 0.45, t), lin(two - 0.3, two + 0.65, t)], meters: [sprung(fifty - 0.12), sprung(fifty + 0.1)],
     dollars: 50 * xo(lin(fifty, fifty + 0.55, t)), lean: lin(people - 0.35, people + 0.35, t), sign: lin(people + 0.12, people + 0.5, t), swing: 0.12 * Math.exp(-3 * Math.max(0, t - people - 0.45)) * Math.sin(12 * (t - people - 0.45)) * lin(people + 0.4, people + 0.5, t), ...more,
   });
-  void start;
 }
 
 /** 2.45: two people without robots. They are done, he is still looking */
@@ -283,7 +284,7 @@ export default (T) => [
         // the stage lies behind the field from the first moment on, its light goes up
         const field = [[centre[0] - w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] + h * zoom / 2], [centre[0] - w * zoom / 2, centre[1] + h * zoom / 2]];
         const inner = mix(0.42, 1, go);
-        framed(ctx, field, (c) => faded(c, lin(0.04, 0.24, u), (q) => placed(q, pointBetween(centre, [960, 540], go), inner, [mix(760, 960, go), mix(560, 540, go)], (z) => vegas(z, t, s, { legs: null, spot: 760 }))));
+        framed(ctx, field, (c) => faded(c, lin(0.04, 0.24, u), (q) => placed(q, pointBetween(centre, [960, 540], go), inner, [mix(760, 960, go), mix(560, 540, go)], (z) => vegas(z, t, s, { legs: null, spot: 760, shadow: { x: 760, a: s2(lin(0.6, 1, u)) } }))));
         // the legs themselves: from the frame onto the stage
         const legs = legsNow(t, s);
         const size = mix(1015 * at.k, 1330 * 1.02, go);
@@ -299,13 +300,14 @@ export default (T) => [
       k: 'fn', lead: 0.5, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0.05, 0.92, u));
-        const edge = mix(1230, 2900, go);
+        const edge = mix(-420, 2900, go); // the curtain catches up with them and takes them along
+        const x = Math.max(1230, edge + 90);
         const legs = { ...legsNow(t, s) };
         after(ctx);
-        framed(ctx, (c) => c.rect(edge - 60, -10, 2400, H + 20), (c) => vegas(c, t, s, { legs: null }));
+        framed(ctx, (c) => c.rect(edge - 60, -10, 2400, H + 20), (c) => vegas(c, t, s, { legs: null, spot: legs.x, shadow: { x: 1230, a: 1 - s2(lin(0.3, 0.45, u)) } }));
         curtain(ctx, t, edge - 40);
-        const turn = rise(u, 0, 0.16);
-        legsAlone(ctx, t, { ...legs, x: 960 + (mix(1230, 2560, go) - 960) * 1.05 - 27, y: 842 + 14, h: 1330 * 1.05, yaw: mix(legs.yaw, 78, turn), ph: legs.ph + (edge - 1230) / (0.32 * 1330), amp: turn });
+        const turn = rise(u, 0.24, 0.24);
+        legsAlone(ctx, t, { ...legs, x: 960 + (x - 960) * 1.05 - 27, y: 842 + 14, h: 1330 * 1.05, yaw: mix(legs.yaw, 78, turn), ph: legs.ph + (x - 1230) / (0.32 * 1330), amp: turn });
       },
     },
   },
@@ -424,7 +426,7 @@ export default (T) => [
         const old = (c) => {
           if (u <= 0) return before(c);
           framed(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => twoSuitcases(q, t, s));
-          framed(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { twoSuitcases(q, t, s, { him: false, line: null }); dashedGuest(q, ROOMMATE.x, ROOMMATE.y, ROOMMATE.h, { colour: '#fff3d0', wide: 9, march: t }); });
+          framed(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { twoSuitcases(q, t, s, { him: false }); dashedGuest(q, ROOMMATE.x, ROOMMATE.y, ROOMMATE.h, { colour: '#fff3d0', wide: 9, march: t }); });
         };
         tipOver(ctx, lin(0.24, 1, u), old, after);
       },
@@ -471,7 +473,7 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) {
         const dark = s2(lin(0.2, 0.46, u));
         const sinks = s2(lin(0.24, 0.8, u));
-        if (u < 0.52) jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, letters: 1 });
+        if (u < 0.52) jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, cast: 1 - lin(0, 0.22, u), letters: 1 });
         if (u > 0.34) faded(ctx, s2(lin(0.34, 0.52, u)), (c) => onItsPage(c, (q) => company(q, t, s, { lit: mix(0.28, 1, s2(lin(0.5, 1, u))) })));
         veil(ctx, '#0a1244', 0.5 * dark * (1 - s2(lin(0.46, 0.78, u))));
         if (u >= 0.24 && u < 0.86) {
@@ -515,8 +517,8 @@ export default (T) => [
         const cam = (px, py) => [960 + (px - 960) * 1.03, 530 + (py - 540) * 1.03];
         const dark = Math.sin(Math.PI * clamp(lin(0.2, 0.72, u)));
         const lies = lin(0.05, 0.3, u);
-        if (u < 0.44) softHand(ctx, t, s, { yours: Math.max(0.001, 1 - leaves * 1.05), her: u < 0.3, lamp: 1 - s2(lin(0.15, 0.44, u)), extra: u < 0.3 ? (c) => { if (lies > 0) tray(c, x + 0.2 * size, y - 0.16 * size, 560 * bk(lies, 0.6), { open: 0.13, tip: 0.02 }); } : null });
-        else butler(ctx, t, s, { cone: s2(lin(0.5, 0.9, u)), withHand: false, withTray: false });
+        if (u < 0.52) softHand(ctx, t, s, { yours: Math.max(0.001, 1 - leaves * 1.05), her: u < 0.3, lamp: 1 - s2(lin(0.15, 0.44, u)), extra: u < 0.3 ? (c) => { if (lies > 0) tray(c, x + 0.2 * size, y - 0.16 * size, 560 * bk(lies, 0.6), { open: 0.13, tip: 0.02 }); } : null });
+        if (u > 0.36) faded(ctx, lin(0.36, 0.52, u), (c) => onItsPage(c, (q) => butler(q, t, s, { cone: s2(lin(0.5, 0.9, u)), withHand: false, withTray: false })));
         if (u >= 0.3) {
           const [[hx, hy], [px, py]] = [cam(x, y), cam(x + 0.2 * size, y - 0.16 * size)];
           const small = 268 * 0.5;
@@ -598,7 +600,7 @@ export default (T) => [
         const own = s2(lin(0.02, 0.42, u)) * (y + 40) - 40; // so far down the paper already shows your house
         if (own < y - 4) flatStrip(ctx, x0 + 30, x1 - 28, y, 'stripes');
         if (own > 0) framed(ctx, [[x0 + 30, -20], [x1 - 28, -20], [x1 - 28, own], [x0 + 30, own]], (c) => ride(c, t, s));
-        paperRoll(ctx, x0, x1, y, r, 'stripes', 0);
+        paperRoll(ctx, x0, x1, y, r, 'stripes');
       },
     },
   },
@@ -664,7 +666,7 @@ export default (T) => [
         page(ctx, 549, H, line, H, (c) => { swing(c, t, s); });
         if (v > 0.5) faded(ctx, lin(0.5, 0.85, v), (c) => page(c, LAST_DOOR[3] + 2, H, line, H, (q) => leaves(q, t, s)));
         page(ctx, 0, LAST_DOOR[3] + 2, top, line, (c) => leaves(c, t, s));
-        if (v < 1) form(ctx, (c) => c.rect(0, top - 5, W, 8), rgba('#8da0f2', 0.8 * (1 - v)));
+        if (v < 1) form(ctx, (c) => c.rect(0, top - 5, W, 8), rgba('#8da0f2', 0.8 * (1 - v) * lin(0, 0.12, v)));
       },
     },
   },

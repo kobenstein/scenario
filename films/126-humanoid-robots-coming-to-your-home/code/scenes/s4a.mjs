@@ -203,15 +203,16 @@ export default () => [
     out: { // into the window: its cross becomes the cross of the window inside
       k: 'fn', lead: 0.62, dur: 1.25,
       fn(ctx, u, before, after, t) {
-        const e = s2(u);
-        const zoom = 26 ** e;
+        const seam = 0.52;
+        const zoom = 26 ** s2(lin(0, seam, u));
         const go = (zoom - 1) / 25;
-        const seam = 0.6;
         const cross = [BIG.x, BIG.y - 150];
         if (u < seam) placed(ctx, pointBetween([HOUSE.x, HOUSE.y], middle, go), zoom, [HOUSE.x, HOUSE.y], before);
         else {
           const out = s2(lin(seam, 1, u));
-          placed(ctx, pointBetween(middle, cross, out), 3.4 ** (1 - out), cross, (c) => atTheWindow(c, t, { names: [0, 0], hand: 0, glow: 1 - lin(0.05, 0.85, out), frame: 1 - s2(out) }));
+          placed(ctx, pointBetween(middle, cross, out), 4.8 ** (1 - out), cross, (c) => atTheWindow(c, t, { names: [0, 0], glow: 1 - lin(0.05, 0.85, out), frame: 1 - s2(out), part: 'window' }));
+          const gap = [870, cross[1]]; // they stand nearer to us than the window, so the camera backs away between them
+          placed(ctx, pointBetween(middle, gap, out), 19 ** (1 - out), gap, (c) => atTheWindow(c, t, { hand: 0, part: 'people' }));
         }
       },
     },
@@ -310,7 +311,7 @@ export default () => [
       fn(ctx, u, before, after, t, s) {
         const e = s2(u);
         const E = ENTRANCE;
-        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false }), (c) => faded(c, lin(0, 0.24, u), () => posterWall(c, t, { u: 0, robot: false })));
+        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false, shade: 1 - lin(0, 0.24, u) }), (c) => faded(c, lin(0, 0.24, u), () => posterWall(c, t, { u: 0, robot: false })));
         const [from, to] = [entranceAt(1), { x: mix(330, POSTER_POLE.x, s2(lin(s.b - 0.2, s.b + 2.05, t))), y: POSTER_POLE.y, h: POSTER_POLE.h }];
         const k = s2(lin(0.02, 0.96, u));
         const h = from.h * (to.h / from.h) ** k;
@@ -540,11 +541,12 @@ export default () => [
         if (u < seam) {
           before(ctx);
           const e = s2(lin(0, seam, u));
-          const size = 110 * 80 ** e;
-          asOne(ctx, mix(0.55, 1, lin(0, 0.7, e)), (c) => { c.translate(mix(990, 960, e), mix(330, 560, e)); c.transform(size / 1000, 0, mix(-0.5, 0, s2(lin(0, 0.6, e))) * (size / 1000), mix(0.6, 1, s2(lin(0, 0.6, e))) * (size / 1000), 0, 0); c.translate(20, 520); chairSide(c, 0, 0, 1000, { flat: '#1f2866', arms: 'none', rests: false }); });
+          const size = 110 * 150 ** e;
+          asOne(ctx, mix(0.55, 1, lin(0, 0.7, e)), (c) => { c.translate(mix(990, 960, e), mix(330, 560, e)); c.transform(size / 1000, 0, mix(-0.5, 0, s2(lin(0, 0.6, e))) * (size / 1000), mix(0.6, 1, s2(lin(0, 0.6, e))) * (size / 1000), 0, 0); c.translate(42, 520); chairSide(c, 0, 0, 1000, { flat: '#1f2866', arms: 'none', rests: false }); });
         } else {
           const e = s2(lin(seam, 1, u));
-          placed(ctx, pointBetween([960, 560], chest, e), 6 ** (1 - e), chest, after);
+          placed(ctx, pointBetween([960, 560], chest, e), 9 ** (1 - e), chest, after);
+          veil(ctx, '#1f2866', 1 - lin(seam, seam + 0.16, u));
         }
       },
     },
@@ -582,14 +584,15 @@ export default () => [
         const rock = rockAt(t, s);
         const up = s2(lin(0.28, 0.95, u));
         const lift = 900 * (1 - up);
-        paintedPeople(ctx, t, { ...rock, last: false, dark: mix(0.9, 1, u) });
+        paintedPeople(ctx, t, { ...rock, last: 1 - lin(0.04, 0.16, u), dark: mix(0.9, 1, u) });
         if (up > 0) within(ctx, (c) => { c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 40) c.lineTo(x, 470 + 250 * (Math.abs(x - 1180) / 1180) ** 1.7 + lift - 1300 * s2(lin(0.45, 1, u))); c.lineTo(W + 20, H + 20); c.closePath(); }, (c) => { c.translate(0, lift * 0.35); hillOfMissed(c, t, { walk: 0, you: false }); });
         const go = s2(u);
         const from = [LAST_WALKER.x + rock.go, LAST_WALKER.y, LAST_WALKER.h];
         const [x, y, h] = [mix(from[0], HILL_YOU.x + 46 * (t - s.b), go), mix(from[1], HILL_YOU.y + 4, go), mix(from[2], HILL_YOU.h, go)];
         const sack = mix(from[2] * 1.02, 560, go);
-        ctx.save(); ctx.translate(x - mix(from[2] * 0.34, 44, go), y + 4); shadowSack(ctx, sack, [mix(from[2] * 0.27, 38, go), -mix(from[2] * 0.72, 72, go)], t, { colours: ['#3b3f86', '#8f9ae2', '#181c52'].map((k, i) => mixHex(k, ['#1d2462', '#7f8ee6', '#0d1240'][i], Math.round(go * 16) / 16)) }); ctx.restore();
-        personS(ctx, x, y, h, { t, look: WHO.you.look, hair: 'short', ph: x / (h * 0.6), amp: 0.8, lean: 0.16, arms: 'pull', l: 0.2, r: 1, shade: 0.4 });
+        const real = lin(0, 0.12, u); // the painted one becomes you
+        ctx.save(); ctx.globalAlpha *= real; ctx.translate(x - mix(from[2] * 0.34, 44, go), y + 4); shadowSack(ctx, sack, [mix(from[2] * 0.27, 38, go), -mix(from[2] * 0.72, 72, go)], t, { colours: ['#3b3f86', '#8f9ae2', '#181c52'].map((k, i) => mixHex(k, ['#1d2462', '#7f8ee6', '#0d1240'][i], Math.round(go * 16) / 16)) }); ctx.restore();
+        faded(ctx, real, () => personS(ctx, x, y, h, { t, look: WHO.you.look, hair: 'short', ph: x / (h * 0.6), amp: 0.8, lean: 0.16, arms: 'pull', l: 0.2, r: 1, shade: 0.4 }));
       },
     },
   },
@@ -608,7 +611,7 @@ export default () => [
         betweenHands(ctx, t, { ...next, you: 0, without: 0 });
         const out = s2(lin(0.24, 1, u));
         const gap = 1500 * s2(lin(0.24, 0.96, u));
-        for (const [x0, x1, way] of [[-20, 1180, -1], [1180, W + 20, 1]]) within(ctx, box(x0 + way * gap, -20, x1 - x0, H + 40), (c) => { c.translate(way * gap, 0); hillOfMissed(c, t, { ...hill, you: false, word: 1 - lin(0, 0.22, u) }); });
+        for (const [x0, x1, way] of [[-20, 1180, -1], [1180, W + 20, 1]]) within(ctx, box(x0 + way * gap, -20, x1 - x0, H + 40), (c) => { c.translate(way * gap, 0); hillOfMissed(c, t, { ...hill, you: false, shade: 1 - lin(0, 0.2, u), word: 1 - lin(0, 0.22, u) }); });
         for (const side of [-1, 1]) bigHand(ctx, t, side, { hands: out, up: s2(lin(0, 0.34, u)) });
         const [gx, gy, gk] = wayAcross(next.walk);
         const from = [HILL_YOU.x + hill.walk, HILL_YOU.y + 4, HILL_YOU.h];
@@ -695,7 +698,7 @@ export default () => [
         const near = (x, y) => [1180 + (x - 1180) * 1.12, 640 + (y - 640) * 1.12];
         const gate = [[1420, 876], [1420, 560], [1432, 508], [1466, 466], [1540, 440], [1614, 466], [1648, 508], [1660, 560], [1660, 876]].map(([x, y]) => near(x, y));
         const hole = [...near(1424, 500), 232 * 1.12, 372 * 1.12];
-        const coast = (part) => (c) => placed(c, [1180, 640], 1.12, [1180, 640], (q) => theCoast(q, t, { ...coastAt(t, s), part }));
+        const coast = (part) => (c) => placed(c, [1180, 640], 1.12, [1180, 640], (q) => theCoast(q, t, { ...coastAt(t, s), part, apart: 190 * s2(lin(0, 0.7, u)) })); // the two step aside
         through(ctx, e, hole, coast('back'), (c) => faded(c, lin(0.02, 0.2, u), () => after(c)), gate);
         const centre = [hole[0] + hole[2] / 2, hole[1] + hole[3] / 2];
         const full = Math.max(W / hole[2], H / hole[3]) * 1.02;

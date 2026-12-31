@@ -1,6 +1,6 @@
 // Everything that part 4a (4.01 to 4.47) shows and that does not come from a library: Brenda and Brian in the snow, Georgena at the museum.
 import {
-  art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, mix, mixHex, orb, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, withUnit,
+  art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, mix, mixHex, orb, personF, personS, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, withUnit,
 } from '../../../../bausatz/index.mjs';
 import { aim, hand, handAt, handPath, mixPose, POSE } from './hands.mjs';
 import { towel } from './hands_cloth.mjs';
@@ -406,7 +406,11 @@ function fieldOutside(ctx, t) {
 /**
  * 4.02 (also the end of the way in through the window). names = [brenda, brian] 0..1 their names on the glass · hand 0..1 = his hand lies on her chair · glow = the light in the window it comes from
  */
-export function atTheWindow(ctx, t, { names = [1, 1], hand: laid = 1, glow = 0, turn = [0, 0], frame = null } = {}) {
+export function atTheWindow(ctx, t, { names = [1, 1], hand: laid = 1, glow = 0, turn = [0, 0], frame = null, part = null } = {}) {
+  if (part !== 'people') theWindow(ctx, t, { names, glow, frame });
+  if (part !== 'window') theTwo(ctx, t, { laid, turn });
+}
+function theWindow(ctx, t, { names, glow, frame }) {
   const [left, right, top, low] = [BIG.x - BIG.w / 2, BIG.x + BIG.w / 2, BIG.y - BIG.h / 2, BIG.y + BIG.h / 2];
   const dim = mixHex('#8d9fe0', '#ffffff', frame ?? 0);
   // the room: wall in shade, everything the window reaches is light
@@ -433,7 +437,9 @@ export function atTheWindow(ctx, t, { names = [1, 1], hand: laid = 1, glow = 0, 
   // their names stand on the glass
   type(ctx, 'BRENDA MARQUIS', 640, 142, { size: 74, font: 'serif', color: SNOW.ink, align: 'center', a: names[0] });
   type(ctx, 'BRIAN', 1284, 142, { size: 74, font: 'serif', color: SNOW.ink, align: 'center', a: names[1] });
-  // the two of them, and their shadows towards us
+}
+/** Brenda and Brian from behind, and their shadows towards us */
+function theTwo(ctx, t, { laid, turn }) {
   const [bx, by, bh] = [700, 962, 900];
   const [mx, my, mh] = [1080, 950, 860];
   cast(ctx, bx, by, { long: 0.5, skew: -0.12, a: 0.62 }, (c) => chairBack(c, 0, 0, bh, { flat: '#5668bb', wear: cap(undefined, '#5668bb') }));
@@ -631,7 +637,7 @@ export const ENTRANCE = { x: 1206, y: 196, w: 306, h: 548 };
  * Their hall, camera close to the floor. outside(ctx) = what is seen through the open door · u 0..1 = how far it has come in · open 0..1 = the door leaf · pole false = nobody
  */
 export const entranceAt = (u) => ({ x: mix(1376, 800, u), y: mix(752, 900, u), h: mix(420, 850, u) });
-export function entrance(ctx, t, { outside = null, u = 0, open = 1, spin = 0, lean = 0, robot = true, roll = 0 } = {}) {
+export function entrance(ctx, t, { outside = null, u = 0, open = 1, spin = 0, lean = 0, robot = true, shade = robot ? 1 : 0, roll = 0 } = {}) {
   const E = ENTRANCE;
   form(ctx, all(), '#9dabe6', sh(1360, 420, 700, 300, '#c9d3fa', 0.8), sh(-80, 200, 640, 420, '#5d6fc0', 0.9), sh(1990, 100, 1640, 340, '#6475c4', 0.7));
   for (let i = 0; i < 12; i++) form(ctx, box(-20 + i * 172, -20, 5, 700), rgba('#8393da', 0.6)); // panels
@@ -664,10 +670,9 @@ export function entrance(ctx, t, { outside = null, u = 0, open = 1, spin = 0, le
   const lift = 46 * open;
   form(ctx, [[E.x + E.w, E.y], [E.x + E.w + (open > 0.5 ? 1 : -1) * swing, E.y - lift], [E.x + E.w + (open > 0.5 ? 1 : -1) * swing, 744 + lift * 1.1], [E.x + E.w, 744]], '#4c62ba', sh(E.x + E.w - 30, 0, E.x + E.w + 130, 0, '#b9c8fb', 0.9), sh(E.x + E.w + 130, 800, E.x + E.w + 20, 500, '#2a3a86', 0.7));
   form(ctx, (c) => c.ellipse(E.x + E.w + 100, 486, 9, 14, 0, 0, 7), '#ffe3a0');
-  if (!robot) return;
   const at = entranceAt(u);
-  asOne(ctx, 0.66, (c) => { c.translate(at.x, at.y); c.transform(1, 0, 1.75, -0.42, 0, 0); pole(c, 0, 0, at.h * 1.25, { yaw: 60, lift: 0.36, out: 0.24, tint: '#3c4da4', tag: 'ON TRIAL', spin }); });
-  pole(ctx, at.x, at.y, at.h, { yaw: 60, lift: 0.36, out: 0.24, tag: 'ON TRIAL', spin, lean, roll, light: 0.8, shine: 0.7, tone: { l: 0.25, r: 1, shade: 0.45, light: '#fff3d2' }, ground: 0 });
+  if (shade > 0) asOne(ctx, 0.66 * shade, (c) => { c.translate(at.x, at.y); c.transform(1, 0, 1.75, -0.42, 0, 0); pole(c, 0, 0, at.h * 1.25, { yaw: 60, lift: 0.36, out: 0.24, tint: '#3c4da4', tag: 'ON TRIAL', spin }); });
+  if (robot) pole(ctx, at.x, at.y, at.h, { yaw: 60, lift: 0.36, out: 0.24, tag: 'ON TRIAL', spin, lean, roll, light: 0.8, shine: 0.7, tone: { l: 0.25, r: 1, shade: 0.45, light: '#fff3d2' }, ground: 0 });
 }
 
 // ── 4.08 and 4.09: the hero on the poster and the coat hanger below him ────────────────────────────
@@ -1452,7 +1457,7 @@ export function chairAbove(c, x, y, h, { look = GUEST, turn = 0, flat = null } =
 export const LINE_Y = 640;
 /** Bubbles of the bath, one for every helmet: from here they come */
 const FOAM_AT = (() => { const r = prng(12); return Array.from({ length: 15 }, (_, i) => [120 + (i % 8) * 240 + 90 * r(), 760 + (i > 7 ? 170 : 0) + 90 * r()]); })();
-/** part 0..1 = the queue makes way · go 0..1 = the wheelchair's way from inside to the light · arms 0..1 · step = how far they press on
+/** part 0..1 = the queue makes way · go 0..1 = the wheelchair's way from inside to the light · arms 0..1 · step = how far they press on · shadows 0..1
  * foam 1..0 = the helmets are still bubbles of the bath · queue true = draws only them */
 export function doorFromAbove(ctx, t, { part = 0, go = 0, arms = 1, step = 0, helmets = 1, shadows = helmets, foam = 0, queue: only = false } = {}) {
   if (!only) {
@@ -1581,12 +1586,12 @@ function wetHand(ctx, wet) {
 }
 /** 4.26 and 4.27. spot = [x, y, r] of the torch · wet 0..1 = how fresh one print is · go = px they have walked · off 0..1 = the painted ones come off the rock · coat 0..1 = the last one gets a yellow coat · last false = without the one in the coat */
 export const LAST_WALKER = { x: 620, y: 800, h: 250 };
-export function paintedPeople(ctx, t, { go = 0, off = 1, coat = 0, wet = 1, spot = [960, 620, 900], dark = 0.9, last = true } = {}) {
+export function paintedPeople(ctx, t, { go = 0, off = 1, coat = 0, wet = 1, spot = [960, 620, 900], dark = 0.9, last = 1 } = {}) {
   ctx.drawImage(rockWall(), 0, 0);
   wetHand(ctx, wet);
   const ledge = 806;
   form(ctx, (c) => { c.moveTo(-60, ledge - 16); c.bezierCurveTo(400, ledge + 14, 900, ledge - 20, 1300, ledge + 6); c.bezierCurveTo(1600, ledge + 16, 1800, ledge - 10, 1990, ledge); c.lineTo(1990, 1140); c.lineTo(-60, 1140); }, '#8a7ba0', sh(400, ledge - 40, 700, ledge + 130, '#e3cabb', 0.9), sh(1000, 1140, 1000, 900, '#4a4380', 0.9));
-  for (let i = last ? 0 : 1; i < 5; i++) {
+  for (let i = last > 0 ? 0 : 1; i < 5; i++) faded(ctx, i ? 1 : last, () => {
     const h = [250, 214, 240, 196, 226][i];
     const x = LAST_WALKER.x + i * 350 - (i > 3 ? 1750 : 0) + go;
     const y = ledge - 6;
@@ -1601,7 +1606,7 @@ export function paintedPeople(ctx, t, { go = 0, off = 1, coat = 0, wet = 1, spot
     ctx.scale(h / 100, h / 100);
     stickWalker(ctx, x / (h * 0.8), paint, { lean: 0.2 * off, yellow: i === 0 ? coat : 0 });
     ctx.restore();
-  }
+  });
   flicker(ctx, t, spot, dark);
 }
 
@@ -1609,7 +1614,7 @@ export function paintedPeople(ctx, t, { go = 0, off = 1, coat = 0, wet = 1, spot
 const crest = (x) => 470 + 250 * (Math.abs(x - 1180) / 1180) ** 1.7;
 export const HILL_YOU = { x: 690, y: 838, h: 118 };
 /** walk = px along the road · cans 0..1 = the wedding car's tins hop over the crest and away · wave 0..1 = a white cloth waves there and sinks */
-export function hillOfMissed(ctx, t, { walk = 0, cans = null, cloth = null, you = true, word = 1 } = {}) {
+export function hillOfMissed(ctx, t, { walk = 0, cans = null, cloth = null, you = true, shade = you ? 1 : 0, word = 1 } = {}) {
   form(ctx, all(), '#6f8be0', sh(960, -80, 960, 360, '#3650b4', 0.9), sh(960, 620, 960, 240, '#ffdcb4', 1));
   halo(ctx, 1180, 480, 900, '#ffe9c2', 0.85);
   const r = prng(6);
@@ -1650,12 +1655,12 @@ export function hillOfMissed(ctx, t, { walk = 0, cans = null, cloth = null, you 
   const Y = HILL_YOU;
   const x = Y.x + walk;
   form(ctx, box(1500, 748, 120, 96), '#28336f', sh(1490, 740, 1560, 800, '#8c97e0', 0.6)); form(ctx, [[1484, 752], [1560, 694], [1636, 752]], '#1c2560', sh(1470, 700, 1550, 740, '#a7b0ee', 0.7)); form(ctx, box(1548, 780, 24, 28), '#ffd98f');
+  if (shade > 0) asOne(ctx, 0.5 * shade, (c) => form(c, limb([[x, Y.y + 4], [x - 90, Y.y + 26]], [16, 10]), '#0d1240'));
   if (!you) return;
   ctx.save();
   ctx.translate(x - 44, Y.y + 6);
   shadowSack(ctx, 560, [38, -72], t, { colours: ['#1d2462', '#7f8ee6', '#0d1240'] });
   ctx.restore();
-  asOne(ctx, 0.5, (c) => form(c, limb([[x, Y.y + 4], [x - 90, Y.y + 26]], [16, 10]), '#0d1240'));
   personS(ctx, x, Y.y + 4, Y.h, { t, look: WHO.you.look, hair: 'short', ph: x / (Y.h * 0.6), amp: 0.8, lean: 0.16, arms: 'pull', l: 0.2, r: 1, shade: 0.4 });
 }
 
@@ -1833,10 +1838,10 @@ export const LONG_THREAD = { from: [430, 372], to: [1366, 650], more: { slack: 0
  * run 0..1 = the amber figure on the thread, null = not there · inside 0..1 = it stands in the open door · both 0..1 = a second one climbs in beside it · wave 0..1 · wife 0..1 = she sits beside Georgena
  * grown 0..1 = the thread · names = [portland, san francisco]
  · part = 'back' without the sisters and the pole, 'front' only them */
-export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, wave = 0, wife = 0, grown = 0, names = [1, 1], sisters = 1, part = null } = {}) {
+export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, wave = 0, wife = 0, grown = 0, names = [1, 1], sisters = 1, apart = 0, part = null } = {}) {
   const P0 = MUSEUM_POLE;
   const shade = '#6c6fb4';
-  const crowd = [[1206, 896, 500, WHO.sisterOne, 1], [1640, 896, 480, WHO.sisterTwo, -1]];
+  const crowd = [[1206 - apart, 896, 500, WHO.sisterOne, 1], [1640 + apart, 896, 480, WHO.sisterTwo, -1]];
   const wild = wave * Math.sin(17 * t);
   if (part !== 'front') {
     theLand(ctx, t, { wife, names });
@@ -2005,7 +2010,7 @@ export const MIRROR = [720, 250, 480]; // the clip opens from here
 /** machine, porto, her 0..1 = what the image in the middle is: cool machine, rain and a window in Portland, Georgena · clear 0..1 = the bubbles have gone · rise 0..1 = the three come up in front of us · wall 0..1 = the water behind the glass */
 export function inTheGlass(ctx, t, { machine = 0, porto = 0, her = 0, clear = 1, rise = 1, wall = 1 } = {}) {
   faded(ctx, wall, (c) => blueWall(c, t, { fish: 0.5 }));
-  if (clear < 1) bubbles(ctx, t, 960, 1000, { n: Math.round(170 * (1 - clear)), spread: 1500, high: 1100, size: 22, seed: 31, a: 1 - clear });
+  if (clear < 1) bubbles(ctx, t, 960, 1000, { n: Math.round(170 * (1 - clear)), spread: 1500, high: 1100, size: 22, seed: 31, a: (1 - clear) * lin(0, 0.35, rise) });
   // mirror images: paler than the people, higher than their heads, because the camera stands above them
   const image = (draw, alpha) => { if (alpha > 0.002) { ctx.save(); ctx.globalAlpha *= alpha; ctx.drawImage(draw, 0, 0); ctx.restore(); } };
   const low = 860;
@@ -2048,8 +2053,7 @@ export function inTheGlass(ctx, t, { machine = 0, porto = 0, her = 0, clear = 1,
     }), her);
   }
   // the hall, dark, with the three from behind
-  form(ctx, box(-40, 948, W + 80, 200), '#141d56', sh(960, 930, 960, 1040, '#5fa3e4', 0.95));
-  form(ctx, box(-40, 936, W + 80, 16), '#0d1444');
+  faded(ctx, wall, () => { form(ctx, box(-40, 948, W + 80, 200), '#141d56', sh(960, 930, 960, 1040, '#5fa3e4', 0.95)); form(ctx, box(-40, 936, W + 80, 16), '#0d1444'); });
   const [fy, scale] = [1330 + 760 * (1 - rise), 820];
   for (const [x, who, way] of [[470, WHO.sisterOne, 0.35], [1452, WHO.sisterTwo, -0.35]]) personF(ctx, x, fy, scale, { t, back: 1, away: 1, turn: way * (0.6 + 0.4 * her), look: who.look, hair: who.hair, arms: 'down', l: x < 900 ? 0.3 : 1, r: x < 900 ? 1 : 0.3, shade: 0.8 });
   pole(ctx, 960, fy - 20, 690, { t, yaw: 176, lift: 0.7, out: 0.3, light: 0.6, lamp: SHELL_LIGHT, tone: { l: 0.7, r: 0.7, shade: 0.75, light: '#c9f6ff' }, ground: 0, tag: null });
