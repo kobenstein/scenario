@@ -1,11 +1,11 @@
 // What only part 3 needs (3.01 to 3.48): the boards in the rain, your home in his chest, the towel of small print, the puppets, the hands full of strangers.
 // The endless wall of doors is doorwall.mjs, the room of the man in the bed is henry.mjs.
 import {
-  art, bk, blob, canvas, circlePts, clamp, form, freeze, H, halo, lin, limb, memo, mix, mixHex, orb, orbIn, P, personF, personS, plate, prng, q4, rgba, rrPts, s2, scaled, sh, soft, spline, stage, STRIDE, trace, type, vignette, W, widthOf, withUnit, xo,
+  art, bk, blob, canvas, circlePts, clamp, form, H, halo, lin, limb, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, rrPts, s2, scaled, sh, stage, STRIDE, trace, type, unit, vignette, W, withUnit, xo,
 } from '../../../../bausatz/index.mjs';
-import { ARM, chestDoor, giant, giantAt, giantHead, GIANT_STRIDE, pilot, pole, POSE } from './robot.mjs';
+import { ARM, giant, giantAt, giantHead, GIANT_STRIDE, pilot, pole, POSE } from './robot.mjs';
 import { bath, bell, dog, doorStyle, hall, house, lounge, smallDoor, tree, YOURS } from './home.mjs';
-import { bellOf, bellPlate, endlessWall, plateButton } from './doorwall.mjs';
+import { bellOf, bellPlate, plateButton } from './doorwall.mjs';
 import { page } from './home_stage.mjs';
 import { henryCeiling, henryPillow, henryRoom } from './henry.mjs';
 import { aim, hand, handPath, POSE as HAND } from './hands.mjs';
@@ -18,10 +18,10 @@ const TAU = 2 * Math.PI;
 
 // ═════════════════════════ tools ═════════════════════════
 /** A drawing that is painted once: still(name, draw(c), width, height, density) */
-export const still = (name, draw, w = W, h = H, density = 1) => art(`s3 ${name} ${w}x${h}@${density}`, w, h, (c) => withUnit(density, () => draw(c)), density);
-export const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const still = (name, draw, w = W, h = H, density = 1) => art(`s3 ${name} ${w}x${h}@${density}`, w, h, (c) => withUnit(density, () => draw(c)), density);
+const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
 /** Draws only inside a path: points or fn(ctx) */
-export const within = (ctx, path, draw) => {
+const within = (ctx, path, draw) => {
   ctx.save();
   ctx.beginPath();
   if (typeof path === 'function') path(ctx);
@@ -47,16 +47,8 @@ export const placed = (ctx, at, zoom, from, draw, turn = 0) => {
   draw(ctx);
   ctx.restore();
 };
-export const veil = (ctx, colour, alpha) => { if (alpha > 0) { ctx.fillStyle = rgba(colour, Math.min(1, alpha)); ctx.fillRect(-W, -H, 3 * W, 3 * H); } };
-/** A picture as one flat colour: how(c) draws it into w × h, origin at its upper left corner */
-const flatOf = (name, w, h, colour, how) => still(`${name} flat ${colour}`, (c) => {
-  how(c);
-  c.globalCompositeOperation = 'source-in';
-  c.fillStyle = colour;
-  c.fillRect(0, 0, w, h);
-}, w, h);
 /** Dust in the light: it drifts and glitters, nothing flies */
-export function dust(ctx, t, [x0, y0, x1, y1], { n = 34, colour = '#fff0c0', seed = 3, size = 1, a = 1 } = {}) {
+function dust(ctx, t, [x0, y0, x1, y1], { n = 34, colour = '#fff0c0', seed = 3, size = 1, a = 1 } = {}) {
   const chance = prng(seed);
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
@@ -303,7 +295,7 @@ function passer(ctx, x, y, h, way, { hat = false, light }) {
 /** Where he stands with his boards: near 1 = the front board fills the field of the cut, 0 = the whole of him */
 const boardMan = (near) => ({ x: 960, y: mix(1024, 1112, near), h: mix(988, 1426, near) });
 /** Middle of the board that faces us, for the way into 3.04 */
-export const boardAt = (near = 0) => { const { x, y, h } = boardMan(near); return { x, y: y + (h / 1000) * (BOARD.top + BOARD.h / 2), w: (BOARD.w * h) / 1000 * 1.06, h: (BOARD.h * h) / 1000 * 1.06 }; };
+const boardAt = (near = 0) => { const { x, y, h } = boardMan(near); return { x, y: y + (h / 1000) * (BOARD.top + BOARD.h / 2), w: (BOARD.w * h) / 1000 * 1.06, h: (BOARD.h * h) / 1000 * 1.06 }; };
 /**
  * 3.01 to 3.03: near 0..1 (1 = the cut out of the ad break) · wet 0..1 = summer turns into November · turn in half turns (1 = his back) · hatter, umbrella = seconds since they set out
  */
@@ -361,7 +353,7 @@ const wayHome = () => still('way home', (c) => {
 
 const ROOMS = { stairs: [-177, -104], dog: [-104, -50], pills: [-50, 0] }; // units of the opening in his chest: 100 wide, 177 high, 0 = threshold
 /** Your home as a thing with three floors, drawn into the opening of his chest. wag = seconds, lit [stairs, dog, pills] 0..1 */
-export function smallHome(c, t, { lit = [1, 1, 1] } = {}) {
+function smallHome(c, t, { lit = [1, 1, 1] } = {}) {
   const [x0, x1] = [-54, 54];
   const wall = (y0, y1, tones, lamp, on) => {
     const [w, h, d] = [x1 - x0, y1 - y0, 14]; // painted once in the size of the close view, so its grain stays fine there
@@ -401,7 +393,8 @@ export function smallHome(c, t, { lit = [1, 1, 1] } = {}) {
   form(c, (q) => q.ellipse(31, d1 - 5.6, 5.6, 1.4, 0, 0, 7), '#c98f4a');
   form(c, [[25, d0 + 15], [37, d0 + 15], [41, d0 + 28], [21, d0 + 28]], '#ffedbe', sh(21, 0, 31, 0, '#ffffff', 0.7), sh(42, 0, 33, 0, '#f0a65a', 0.7));
   form(c, (q) => q.ellipse(-1, d1 - 3.8, 14, 1.3, 0, 0, 7), rgba('#151248', 0.6));
-  dog(c, -2, d1 - 4, 25, { pose: 'stand', wag: 1, t, r: '#ffe3a8' });
+  if (unit() > 5) dog(c, -2, d1 - 4, 25, { pose: 'stand', wag: 1, t, r: '#ffe3a8' });
+  else c.drawImage(still('dog from afar', (q) => dog(q, 200, 380, 250, { pose: 'stand', r: '#ffe3a8' }), 400, 400), -22, d1 - 42, 40, 40); // as small as this its light would run out of its outline
   // ── the shelf at the bottom: the pills are the brightest thing in the box ──
   const [p0, p1] = ROOMS.pills;
   wall(p0, p1, ['#1d2a78', '#4f6cc8', '#e8a860', '#0e1448'], [6, p1 - 22], lit[2]);
@@ -457,7 +450,7 @@ export function homeInChest(ctx, t, { look, open = 0.8, way = 0, back = null, mo
 // ═════════════════════════ 3.08, 3.09 · send him away, the pictures are out already ═════════════════════════
 const DOWN = { x: -0.7, h: 4.7, d: 13.9, yh: 122, f: 1950, cx: 760 };
 /** An instant photo: w wide, origin in its middle. dark 0..1 = not developed yet */
-export function instant(ctx, x, y, w, turn, { dark = 0, glow = 0, seed = 1 } = {}) {
+function instant(ctx, x, y, w, turn, { dark = 0, glow = 0, seed = 1 } = {}) {
   scaled(ctx, x, y, w / 100, (c) => {
     if (glow > 0) halo(c, 0, 0, 110, '#ffe0a0', 0.6 * glow, { grain: 0.3 });
     form(c, rect(-50, -58, 50, 58), '#fdf3dc', sh(-50, -58, 20, 20, '#ffffff', 0.9), sh(50, 58, 0, 0, '#c9a88e', 0.6));
@@ -469,7 +462,7 @@ export function instant(ctx, x, y, w, turn, { dark = 0, glow = 0, seed = 1 } = {
   }, turn);
 }
 /** The hall seen down from the stairs. at of hall() */
-export const fromTheStairs = (open = 1, light = 'night') => hall({ view: DOWN, light, open, glow: 'moon', chain: 0, jacket: true });
+const fromTheStairs = (open = 1, light = 'night') => hall({ view: DOWN, light, open, glow: 'moon', chain: 0, jacket: true });
 /** The photos that lie outside: a trail down the whole street, in metres [x, Z, turn] */
 const trail = () => memo('s3 photo trail', () => {
   const chance = prng(41);
@@ -538,7 +531,7 @@ export function sendAway(ctx, t, { open = 1, point = 1, turn = 0, out = 0, lit =
 
 // ═════════════════════════ 3.10, 3.11 · the small print on a roll ═════════════════════════
 /** The phone on the wall and the cloth that comes out of its slot, px. hands: how the cloth widens until it is as wide as the picture */
-export const DISPENSER = { x: 960, slot: 388, w: 470, top: -330, bottom: 412 };
+const DISPENSER = { x: 960, slot: 388, w: 470, top: -330, bottom: 412 };
 const CLOTH = { w: 1100, line: 24, long: 5200 }; // the printed cloth
 const PARAGRAPHS = ['1. WHO WE ARE', '2. HOW TO BOOK', '3. YOUR APPOINTMENT', '4. CHANGES AND CANCELLATIONS', '5. PAYMENT', '6. TIPS', '7. WHAT WE BRING', '8. WHAT YOU PROVIDE', '9. PETS', '10. STAIRS', '11. BREAKAGE', '12. WHAT WE DO WITH YOUR HOME', '13. HOW LONG WE KEEP IT', '14. WHO ELSE SEES IT', '15. LAW', '16. THE END'];
 /** Where the paragraphs lie on the cloth: [title, y, lines, is it the one you should read] */
@@ -741,7 +734,7 @@ function beam(c, [ax, ay], [bx, by], thick, [dark, base, lit] = PINE) {
   form(c, [[ax + nx + 9, ay + ny + 12], [bx + nx + 9, by + ny + 12], [bx - nx + 9, by - ny + 12], [ax - nx + 9, ay - ny + 12]], rgba('#0c0f36', 0.45));
   form(c, [[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]], base, sh(ax - nx, ay - ny, ax + nx * 0.4, ay + ny * 0.4, lit, 0.75), sh(ax + nx, ay + ny, ax, ay, dark, 0.8));
 }
-export const NOTE = { x: 1128, y: 344, w: 330, h: 236 };
+const NOTE = { x: 1128, y: 344, w: 330, h: 236 };
 const SETBACK = { right: 1500, floor: 806 };
 const behindWall = () => still('behind the wall', (c) => {
   const { right, floor } = SETBACK;
@@ -863,7 +856,7 @@ export function backstage(ctx, t, { lamp = 0, swing = 0, come = 0, note = 0, pin
 
 // ═════════════════════════ 3.22 to 3.24 · nobody in it, then seven thousand ═════════════════════════
 /** Moonlight on the carpet before your sofa, px of the picture */
-export const MOON = [[1010, 612], [1210, 612], [900, 1080], [430, 1080]];
+const MOON = [[1285, 612], [1506, 612], [1110, 1080], [486, 1080]];
 /** 3.22: out 0..1 = the vacuum comes from under your sofa into the moonlight · moon 0..1 */
 export function quietVacuum(ctx, t, { out = 1, moon = 1 }) {
   const room = lounge({ view: 'under', light: 'night' });
@@ -1179,7 +1172,7 @@ const [ALONG, INWARD] = [[Math.cos(WALLWAY), Math.sin(WALLWAY)], [Math.sin(WALLW
 const NEAR_JAMB = [-0.12, 0];
 const TALL = 2.1;
 /** Where the knuckles meet the wood, px */
-export const KNOCK = [1086, 470];
+const KNOCK = [1086, 470];
 /** The knob of that door when it is shut, px and radius */
 export const KNOB = [899, 834, 46];
 /**
@@ -1392,7 +1385,7 @@ const desert = () => still('desert road', (c) => {
   type(c, 'STATE LINE', px, py - 1.11 * k, { size: 47, font: 'sans', weight: 700, align: 'center', color: '#fff3dc' });
 });
 /** The padlock on its lid. (x, y) = middle of its foot, w = width · open 0..1 the shackle jumps up */
-export function padlock(ctx, x, y, w, open) {
+function padlock(ctx, x, y, w, open) {
   scaled(ctx, x, y, w / 200, (c) => {
     const up = 74 * bk(open, 2.2);
     const turn = 0.5 * s2(lin(0.35, 1, open));
@@ -1426,7 +1419,6 @@ export function stateLine(ctx, t, { roll = 1, open = 0, near = 0, sun = 1 }) {
 /** The drop hangs here at first, stays in the middle while we fall with it and hits the tile here, px and radius */
 export const DROP = { x: 960, y: 500, r: 128, hits: 792 };
 const FALL = { sill: 2330, wall: 2760 }; // px below the first picture: sill of the window, foot of the wall
-const PANE = { x0: 470, x1: 1450, step: 490, row: 640 };
 /** One drop, its middle at (x, y): long ≥ 1 pulls it upwards, wide < 1 makes it thin */
 function bigDrop(ctx, x, y, r, long, tilt = 0) {
   const body = (size, shift) => (c) => {
@@ -1611,9 +1603,9 @@ function youInTheAir(ctx, x, y, h) {
 const FROZEN = [[1180, 742, 30, 0.9], [1262, 640, 17, 1.2], [1100, 842, 20, 0.7], [1370, 760, 24, 1.3], [1010, 780, 14, 0.4], [1310, 520, 13, 1.5], [420, 640, 13, -0.5], [560, 790, 18, -0.2], [1450, 610, 16, 1.4], [1220, 860, 12, 0.8], [340, 470, 10, -0.8], [1560, 720, 13, 1.5]];
 const flyingRoom = () => bath({ view: FLYING_ROOM, curtain: null });
 /** Where you hang (the hip) and how tall you are, px of 3.34 */
-export const HANG = { x: 860, y: 640, h: 850 };
-/** 3.34. since = seconds since everything stopped · words 0..1 */
-export function youHang(ctx, t, { since = 1, words = 1, near = 0 }) {
+const HANG = { x: 860, y: 640, h: 850 };
+/** 3.34. words 0..1 */
+export function youHang(ctx, t, { words = 1, near = 0 }) {
   placed(ctx, [960, 540], 1 + 0.03 * near, [960, 560], (c) => {
     const room = flyingRoom();
     room.back(c);
@@ -1622,7 +1614,7 @@ export function youHang(ctx, t, { since = 1, words = 1, near = 0 }) {
     halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
     // your shadow: small and sharp, straight below
     form(c, (q) => blob(q, [[470, 1000], [600, 984], [800, 978], [980, 982], [1180, 996], [1210, 1008], [1000, 1016], [820, 1024], [620, 1018]]), rgba('#04071f', 0.9));
-    c.drawImage(still('you in the air', (q) => youInTheAir(q, HANG.x, HANG.y, HANG.h)), 0, 0, W, H);
+    c.drawImage(youFixed(), 0, 0, W, H);
     for (const [x, y, r, turn] of FROZEN) { const live = 0.5 + 0.5 * Math.sin(1.7 * t + x); bigDrop(c, x, y, r, 1.5, -turn); if (live > 0.7) halo(c, x - 0.3 * r, y - 0.3 * r, 1.6 * r, '#ffffff', (live - 0.7) * 1.6); }
     dust(c, t, [500, 40, 1800, 900], { n: 60, size: 1.2 });
   });
@@ -1632,6 +1624,12 @@ const hisPose = () => {
   const up = (x, y, z, f) => ({ at: [x, y, z], fingers: f, palm: [0, 1, 0.2], hand: 'open' });
   return { yaw: 82, tip: -1.5, sit: 0.24, eyes: 0, l: 0.35, r: 1, shade: 1, light: '#ffe39a', nod: -0.2, ground: false, left: up(230, -880, 330, [0.4, -0.7, 1]), right: up(250, -690, 400, [0.4, 0.2, 1]) };
 };
+const youFixed = () => still('you in the air', (q) => youInTheAir(q, HANG.x, HANG.y, HANG.h));
+const heFixed = () => still('he in the air', (q) => {
+  brush(q, 660, 150, 640, { roll: -24, l: 0.6, r: 1, shade: 0.9, light: '#ffe39a' });
+  giant(q, BIG.x, BIG.y, BIG.h, hisPose());
+});
+const outline = (name, picture) => still(`${name}, only the outline`, (q) => { q.drawImage(picture(), 0, 0, W, H); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#0b0f3c'; q.fillRect(0, 0, W, H); });
 /** 3.35: grow 0..1 = his shadow takes the bath · light 0..1 is left of the morning */
 export function heHangs(ctx, t, { grow = 0, near = 0 }) {
   placed(ctx, [960, 540], 1 + 0.035 * near, [960, 560], (c) => {
@@ -1645,10 +1643,7 @@ export function heHangs(ctx, t, { grow = 0, near = 0 }) {
     form(c, (q) => blob(q, flat(1.06, 0)), rgba('#04071f', 0.45));
     form(c, (q) => blob(q, flat(1, 0)), rgba('#04071f', 0.9));
     if (grow > 0) { c.save(); c.globalAlpha *= 0.62 * s2(grow); c.drawImage(plate(W, H, (x, y) => lin(330, 900, y) * (0.75 + 0.25 * lin(1900, 900, x)), [[0, '#8fa0d8'], [0.5, '#3a4590'], [1, '#0a0f38']], { grain: 0.34, seed: 121 }), 0, 0); c.restore(); }
-    c.drawImage(still('he in the air', (q) => {
-      brush(q, 660, 150, 640, { roll: -24, l: 0.6, r: 1, shade: 0.9, light: '#ffe39a' });
-      giant(q, BIG.x, BIG.y, BIG.h, hisPose());
-    }), 0, 0, W, H);
+    c.drawImage(heFixed(), 0, 0, W, H);
     for (const [x, y, r, turn] of FROZEN) { const live = 0.5 + 0.5 * Math.sin(1.7 * t + x); bigDrop(c, x + 60, y + 110, r * 1.1, 1.5, -turn); if (live > 0.7) halo(c, x + 60 - 0.3 * r, y + 110 - 0.3 * r, 1.6 * r, '#ffffff', (live - 0.7) * 1.6); }
     dust(c, t, [500, 40, 1800, 900], { n: 60, size: 1.2 });
   });
@@ -1689,8 +1684,8 @@ export function sameCeiling(ctx, t, { which, words = 0, near = 0 }) {
 
 // ═════════════════════════ 3.37, 3.38 · two push puppets ═════════════════════════
 const SHELF = 868;
-export const WHEELED = { x: 560 };
-export const LEGGED = { x: 1190 };
+const WHEELED = { x: 560 };
+const LEGGED = { x: 1190 };
 const TOY = { shell: ['#7c8ad0', '#e8edff', '#2f3a86'], wood: ['#a8684e', '#ffce94', '#54304c'], dark: '#141a52' };
 /** The turned wooden base with its button on the left. in 0..1 = the button is pushed */
 function toyBase(c, x, pressed) {
@@ -1971,7 +1966,7 @@ const darkOne = (leans, t) => (c, { w, h }) => {
 };
 /**
  * 3.44 to 3.47: near 0 = he and your house, 1 = his chest and his hands, 2 = his visor · steer 0..1 = the light in his chest · hands 0..1 = he lifts them to us · full 0..1 = the strangers in them light up
- * leans 0..1 = the dark one behind the visor bends forward · back 0..1 = the camera falls back to your garden · tip = how far he falls, radians · walk = he still sets his foot down, 1 → 0 · legsOnly = no body yet
+ * leans 0..1 = the dark one behind the visor bends forward · back 0..1 = the camera falls back to your garden · tip = how far he falls, radians · legs = { amp, ph } of giant(), the last steps out of the umbrella stand
  */
 export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full = 0, leans = 0, back = 0, tip = 0, legs = {} }) {
   const lens = { eye: mix(430, 170, back), far: mix(3400, 1250, back) };
@@ -2010,7 +2005,7 @@ export function fullOfStrangers(ctx, t, { near = 0, steer = 0, hands = 0, full =
   const chest = { seam: 1, open: 0.92 * s2(steer), light: steer, inside: (c, { w, h }) => atTheControls(c, w, h, steer, t) };
   const body = { ...him, tip, left: arm, right: arm, chest, ...legs };
   const closeHead = near > 1 && tip === 0;
-  giant(ctx, at.x, at.y, at.h, { ...body, only: legs.only ?? (z > 3 ? ['torso'] : closeHead ? ['torso', 'legs', 'left', 'right'] : null) });
+  giant(ctx, at.x, at.y, at.h, { ...body, only: z > 3 ? ['torso'] : closeHead ? ['torso', 'legs', 'left', 'right'] : null });
   if (closeHead) {
     const head = giantAt(at.x, at.y, at.h, him).head;
     giantHead(ctx, head.x, head.y, 0.208 * at.h, { ...him, reflect: (c, size) => faded(c, 1 - lin(0.5, 0.95, back), () => darkOne(leans, t)(c, size)) });
@@ -2038,7 +2033,7 @@ function atTheControls(c, w, h, on, t) {
 }
 
 // ═════════════════════════ 3.48 · why would you open ═════════════════════════
-export const SPY = { x: 1180, y: 430, r: 26 };
+const SPY = { x: 1180, y: 430, r: 26 };
 /**
  * 3.48: your hall from inside, the chain is on. out 0..1 = his shadow puts the ray in the peephole out · up 0..1 = your hand comes, hangs before the handle · dark 0..1 = everything else goes too · breath = seconds
  */
@@ -2047,7 +2042,7 @@ export function whyOpen(ctx, t, { out = 0, up = 0, dark = 0 }) {
   const place = hall({ view: 'door', light: 'night', chain: 1, ray: light, rayTo: [420, 1010], rim: 0.5 * light });
   place.back(ctx, t);
   const { x, y } = place.at.handle;
-  const spot = [x + 330 + 5 * Math.sin(1.3 * t), y + 96 + 6 * Math.sin(0.9 * t) + 700 * (1 - up)];
+  const spot = [x + 375 + 5 * Math.sin(1.3 * t), y + 96 + 6 * Math.sin(0.9 * t) + 700 * (1 - up)];
   hand(ctx, ...spot, 520, { side: 'right', look: WHO.you.look, pose: HAND.reach, yaw: 150, roll: -62, elbow: [spot[0] + 900, spot[1] + 620], l: 0.75 * light + 0.1, r: 0.1, shade: 1, t });
   const deep = 0.28 * out + 0.62 * dark;
   faded(ctx, deep, (c) => { c.fillStyle = '#04051a'; c.fillRect(0, 0, W, H); });
@@ -2060,6 +2055,7 @@ export function whyOpen(ctx, t, { out = 0, up = 0, dark = 0 }) {
 export const SHAPES = {
   box: (w = 1, h = 1) => (q) => q.rect(-w, -h, 2 * w, 2 * h),
   oval: (h = 0.3) => (q) => q.ellipse(0, 0, 1, h, 0, 0, 7),
+  blanket: (q) => { q.moveTo(-1, 0.3); q.lineTo(-1, 0); q.bezierCurveTo(-0.6, -0.3, -0.35, -0.34, 0, -0.3); q.bezierCurveTo(0.5, -0.36, 0.8, -0.2, 1, 0.02); q.lineTo(1, 0.3); q.closePath(); },
   star: (q) => trace(q, Array.from({ length: 10 }, (_, i) => { const [a, r] = [(i * TAU) / 10 - Math.PI / 2, i % 2 ? 0.46 : 1]; return [r * Math.cos(a), r * Math.sin(a)]; })),
   drop: (q) => { q.moveTo(0, -1.75); q.bezierCurveTo(0.25, -1.05, 1, -0.65, 1, 0.05); q.arc(0, 0.05, 1, 0, Math.PI); q.bezierCurveTo(-1, -0.65, -0.25, -1.05, 0, -1.75); q.closePath(); },
 };
@@ -2069,26 +2065,30 @@ const putDown = (ctx, draw, [x, y], p, k, keep) => {
   ctx.save();
   ctx.translate(keep ? Math.min(0, Math.max(W * (1 - k), tx)) : tx, keep ? Math.min(0, Math.max(H * (1 - k), ty)) : ty);
   ctx.scale(k, k);
+  ctx.beginPath(); // some rooms are painted beyond their frame
+  ctx.rect(0, 0, W, H);
+  ctx.clip();
   draw(ctx);
   ctx.restore();
 };
 /**
  * A thing in one picture is a thing in the next: the camera rides to it, and out of it opens what comes.
  * from, to = [x, y, half its size] in the two pictures · shape = one of SHAPES, turn in radians · open = [from, to] of u in which the new picture opens · glow = colour the thing takes on the way
+ * mask(q, o) = instead of the shape: the path in the frame through which the new picture is seen, o = 0..1
  */
-export function into(ctx, u, before, after, { from, to, shape = SHAPES.box(), open = [0.16, 0.92], turn = 0, glow = null }) {
+export function into(ctx, u, before, after, { from, to, shape = SHAPES.box(), open = [0.32, 0.97], turn = 0, glow = null, mask = null }) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const e = s2(u);
+  const e = s2(lin(0, 0.86, u)); // the ride ends before the new picture is quite open, so nobody sees past its edge
   const size = Math.exp(mix(Math.log(from[2]), Math.log(to[2]), e));
   const p = [mix(from[0], to[0], e), mix(from[1], to[1], e)];
   putDown(ctx, before, from, p, Math.max(1, size / from[2]), true);
   const o = lin(...open, u);
   if (glow) halo(ctx, ...p, 2.6 * size, glow, 0.9 * Math.sin(Math.PI * lin(0, 0.6, u)), { grain: 0.3 });
   if (o <= 0) return;
-  const most = 2 * Math.log(2900 / to[2]) / 2;
+  const most = Math.log(2900 / to[2]);
   const grown = size * (o < 0.18 ? xo(o / 0.18) : Math.exp(most * s2((o - 0.18) / 0.82)));
-  const path = (q) => { q.save(); q.translate(...p); q.rotate(turn); q.scale(grown, grown); shape(q); q.restore(); };
+  const path = mask ? (q) => mask(q, o) : (q) => { q.save(); q.translate(...p); q.rotate(turn); q.scale(grown, grown); shape(q); q.restore(); };
   ctx.save(); // it lies over the old picture, so it throws a small shadow on it
   ctx.beginPath();
   path(ctx);
@@ -2110,9 +2110,9 @@ export function gaze(ctx, u, before, after, way = 1, roll = 0) {
   ctx.rotate(roll * Math.sin(Math.PI * e));
   ctx.scale(1 + 0.1 * Math.sin(Math.PI * e), 1 + 0.1 * Math.sin(Math.PI * e));
   ctx.translate(-960, -540 + way * H * e);
-  before(ctx);
+  within(ctx, rect(0, 0, W, H), before);
   ctx.translate(0, -way * H);
-  after(ctx);
+  within(ctx, rect(0, 0, W, H), after);
   const seam = way > 0 ? H : 0;
   const g = ctx.createLinearGradient(0, seam - 300, 0, seam + 300); // the corner between the two lies in the dark
   [[0, 0], [0.5, 0.85], [1, 0]].forEach(([at, a]) => g.addColorStop(at, rgba('#0a0d30', a)));
@@ -2224,26 +2224,44 @@ export function starsBurst(ctx, u, before, after, { from, star }) {
   const gold = 1 - lin(0.8, 0.97, u);
   faded(ctx, gold, (c) => { for (const [x, y, r] of ring) { halo(c, x, y, 2.4 * r, '#ffd97a', 0.5); scaled(c, x, y, r, (q) => form(q, (g) => SHAPES.star(g), '#ffd36a', sh(1, 1, -0.6, -0.6, '#c98a34', 0.7)), 1.2 * (1 - fly)); } });
 }
-/** 3.34 → 3.35: only you turn into a dark outline, the outline grows into his, then the light finds him. The bath stays where it is. you, he = [x, y, half length] */
-export function outlineGrows(ctx, u, before, after) {
+/** 3.34 → 3.35: only you turn into a dark outline, the outline grows into his, then the light finds him. The bath stays where it is */
+export function outlineGrows(ctx, u, before, after, t) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const grow = s2(lin(0.22, 0.72, u));
-  const swap = lin(0.66, 1, u);
-  (u < 0.5 ? before : after)(ctx);
+  const [yours, his] = [outline('you', youFixed), outline('he', heFixed)];
+  const grow = s2(lin(0.2, 0.74, u));
+  const zoom = 0.03 * (1 - grow);
+  if (u < 0.2) before(ctx);
+  else if (u > 0.74) after(ctx);
+  else placed(ctx, [960, 540], 1 + zoom, [960, 560], (c) => { // the same bath, for as long as nobody is lit in it
+    const room = flyingRoom();
+    room.back(c);
+    room.front(c, t);
+    halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
+    form(c, (q) => q.ellipse(mix(840, 900, grow), mix(1000, 966, grow), mix(370, 520, grow), mix(20, 48, grow), 0, 0, 7), rgba('#04071f', 0.9));
+    for (const [x, y, r, turn] of FROZEN) bigDrop(c, x + 60 * grow, y + 110 * grow, r * (1 + 0.1 * grow), 1.5, -turn);
+  });
+  placed(ctx, [960, 540], 1 + zoom, [960, 560], (c) => faded(c, u < 0.5 ? lin(0, 0.18, u) : 1 - s2(lin(0.76, 1, u)), (q) => {
+    if (grow < 0.98) scaled(q, mix(860, 940, grow), mix(600, 640, grow), (1 + 0.35 * grow) * (1 - lin(0.75, 0.98, grow)), (g) => g.drawImage(yours, -860, -600, W, H));
+    if (grow > 0.02) scaled(q, mix(860, 960, grow), mix(600, 560, grow), mix(0.42, 1, grow), (g) => g.drawImage(his, -960, -560, W, H));
+  }));
 }
 /** 3.35 → 3.36: his shadow comes over the floor to us and climbs, its crest is already the hill of a blanket */
 export function shadowClimbs(ctx, u, before, after) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   before(ctx);
-  const up = s2(lin(0, 0.62, u));
+  const up = s2(lin(0, 0.72, u));
   const crest = Array.from({ length: 33 }, (_, i) => { const x = (i * (W + 200)) / 32 - 100; const hill = Math.exp(-(((x - 700) / 210) ** 2)) + Math.exp(-(((x - 1210) / 210) ** 2)); return [x, mix(1180, -420, up) - 330 * hill * Math.sin(Math.PI * Math.min(1, up * 1.1)) ** 0.7 + 60 * Math.abs((x - 960) / 960) ** 2]; });
   const path = [...crest, [W + 100, H + 60], [-100, H + 60]];
   form(ctx, path.map(([x, y]) => [x, y - 26]), rgba('#04071f', 0.45));
   within(ctx, path, (c) => {
     after(c);
-    faded(c, 1 - s2(lin(0.4, 1, u)), (q) => { q.fillStyle = '#060825'; q.fillRect(0, 0, W, H); });
+    const deep = 1 - s2(lin(0.34, 1, u)); // the small lamp is the first thing that burns through the shadow
+    const g = c.createRadialGradient(1690, 480, 60, 1690, 480, 1500);
+    [[0, 0.1], [0.2, 0.6], [0.5, 0.95], [1, 1]].forEach(([at, a]) => g.addColorStop(at, rgba('#060825', a * deep)));
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
   });
 }
 /** 3.47 → 3.48: the dark behind his visor comes over the lens, and in the dark there is first only the ray of your peephole. visor = [x, y] */

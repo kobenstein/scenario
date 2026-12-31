@@ -2,7 +2,7 @@
 //
 //   endlessWall({ cam: { x: 0, y: 0, size: 300, yaw: 0 }, hour: 'dusk', open: 0, bell: (col, row) => 0 }).draw(ctx, t)
 //   bellPlate(ctx, 1290, 500, 480, { text: 'SUBSCRIBE', lit: 1 })
-import { art, clamp, form, H, halo, lin, mix, mixHex, orb, P, plate, rgba, sh, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, clamp, form, H, halo, lin, mixHex, orb, P, plate, rgba, sh, type, W, withUnit } from '../../../../bausatz/index.mjs';
 import { bell as brassBell, doorStyle, smallDoor, YOURS } from './home.mjs';
 
 const GAP = { x: 1.12, y: 1.72 }; // distance of two doors, in heights of a door
@@ -92,7 +92,7 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
         const [, Y] = onWall(0, j);
         const ys = [see(edgeX(0), Y)[1], see(Math.min(300, edgeX(W)), Y)[1]];
         const tall = 1.6 * see(edgeX(0) === Infinity ? 0 : edgeX(0), Y)[2];
-        if (Math.min(...ys) - tall > H || Math.max(...ys) < -20) continue;
+        if (Math.min(...ys) - tall > H || Math.max(...ys) < -20 - 0.3 * size) continue;
         hours.forEach(([name, alpha]) => row(ctx, j, HOURS[name], alpha));
         for (let i = to; i >= from; i--) {
           const spot = at(i, j);
@@ -128,13 +128,13 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
           for (const late of [0, 0.22, 0.44]) {
             const u = (since - late) / 1.05;
             if (u <= 0 || u >= 1) continue;
-            const r = 0.1 + 0.62 * (1 - (1 - u) ** 2);
+            const r = 0.03 + 0.69 * (1 - (1 - u) ** 2);
             const thick = (0.07 * (1 - u) + 0.012);
-            form(c, (q) => { q.arc(0, 0, r, 0, 7); q.arc(0, 0, Math.max(0, r - thick), 7, 0, true); }, rgba('#ffd67a', 0.85 * (1 - u) ** 0.8));
-            if (k > 60) form(c, (q) => { q.arc(0, 0, r, 0, 7); q.arc(0, 0, r - 0.012, 7, 0, true); }, rgba('#fff6d8', 0.9 * (1 - u)));
+            form(c, (q) => { q.arc(0, 0, r, 0, 7); q.arc(0, 0, Math.max(0, r - thick), 7, 0, true); }, rgba('#ffd67a', 0.85 * Math.min(1, u * 9) * (1 - u) ** 0.8));
+            if (k > 60) form(c, (q) => { q.arc(0, 0, r, 0, 7); q.arc(0, 0, r - 0.012, 7, 0, true); }, rgba('#fff6d8', 0.9 * Math.min(1, u * 9) * (1 - u)));
           }
-          if (k > 170) form(c, (q) => q.arc(0, 0, 0.9, 0, 7), null, orb(0, 0, 0.9, '#ffb45c', 0.5 * Math.max(0, 1 - since), 1.4));
-          if (k > 14) form(c, (q) => q.arc(0, 0, 0.16, 0, 7), null, orb(0, 0, 0.16, '#fff0c0', Math.max(0, 1 - since)));
+          if (k > 170) form(c, (q) => q.arc(0, 0, 0.9, 0, 7), null, orb(0, 0, 0.9, '#ffb45c', 0.5 * Math.min(1, since * 8) * Math.max(0, 1 - since), 1.4));
+          if (k > 14) form(c, (q) => q.arc(0, 0, 0.16, 0, 7), null, orb(0, 0, 0.16, '#fff0c0', Math.min(1, since * 8) * Math.max(0, 1 - since)));
         });
       }
       if (who) for (const [i, j, spot] of visible) who(ctx, i, j, spot);

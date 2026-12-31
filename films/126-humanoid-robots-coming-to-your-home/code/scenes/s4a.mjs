@@ -4,7 +4,7 @@ import { aim, hand, mixPose, POSE } from '../lib/hands.mjs';
 import { WHO } from '../lib/look.mjs';
 import { pole } from '../lib/robot.mjs';
 import {
-  aquarium, asOne, atTheDoor, atTheWindow, BACK_STRIP, BASIN, bathroom, bathTime, BELL_HELPER, bellWall, betweenHands, BIG, bigHand, bodyThatKeeps, box, CHIMNEY, doorFromAbove, ENTRANCE, entrance, entranceAt, faded, feltHat, FIRST_STOP, foldedNote, FRAMED, FROSTED, georgenasWindow, greatWheel, gripperRide,
+  aquarium, asOne, atTheDoor, atTheWindow, BACK_STRIP, BASIN, bathroom, bathTime, BELL_DOOR, BELL_HELPER, bellWall, betweenHands, BIG, bigHand, bodyThatKeeps, box, CHIMNEY, doorFromAbove, doorLeaf, ENTRANCE, entrance, entranceAt, faded, feltHat, FIRST_STOP, foldedNote, FRAMED, FROSTED, georgenasWindow, greatWheel, gripperRide,
   helperAt, HER_PANE, HILL_YOU, hillOfMissed, HOUSE, houseInSnow, houseWithoutDoor, inTheGlass, KEPT, LAST_WALKER, mahjongStreet, mastDoor, MIRROR, outSheGoes, paintedPeople, paperHours, placed, PLATE, planRoom, pointBetween, POSTER_POLE, posterWall,
   reachingHelper, RIDE, rr, sandwich, screenOnPole, shadowSack, sheetRect, theCoast, theHouse, veil, washBasin, wayAcross, WHEEL, wheelAtDoor, within, chairSide,
 } from '../lib/s4a_parts.mjs';
@@ -178,6 +178,21 @@ const mirrorAt = (t, s) => {
   const [machine, porto, did] = [said(s, '4.44', 'machine'), s.r('4.45'), said(s, '4.46', 'did')];
   return { clear: s2(lin(s.a - 0.3, s.a + 1.1, t)), machine: s2(lin(machine - 0.15, machine + 0.25, t)), porto: s2(lin(porto + 0.1, porto + 0.7, t)), her: s2(lin(did - 0.35, did + 0.15, t)) };
 };
+/** The camera breathes: a slow drift over every picture and every way between two, at rest at both seams and round the clips */
+let breathing = false;
+function breathe(ctx, t, s, draw) {
+  const calm = t < s.r('4.17') ? s2(lin(s.r('4.01') + 0.5, s.r('4.02'), t)) * (1 - s2(lin(s.r('4.16'), s.r('4.17') - 0.6, t))) : s2(lin(s.r('4.18') + 0.5, s.r('4.19') + 0.6, t)) * (1 - s2(lin(s.r('4.46') - 0.4, s.r('4.47') - 0.7, t)));
+  if (breathing || calm <= 0) return draw();
+  breathing = true; // before() and after() inside a way are drawn with it already
+  const at = [W / 2 + calm * 26 * Math.sin((t * Math.PI) / 7), H / 2 + calm * 9 * Math.sin((t * Math.PI) / 5 + 1)];
+  placed(ctx, at, 1 + calm * (0.04 + 0.012 * Math.sin((t * Math.PI) / 8.5)), middle, draw);
+  breathing = false;
+}
+const alive = (shot) => ({
+  ...shot,
+  draw: (ctx, t, s) => breathe(ctx, t, s, () => shot.draw(ctx, t, s)),
+  out: shot.out.k === 'fn' ? { ...shot.out, fn: (ctx, u, before, after, t, s) => breathe(ctx, t, s, () => shot.out.fn(ctx, u, before, after, t, s)) } : shot.out,
+});
 export default () => [
   // ── 4.01 · all white, one warm window ──
   {
@@ -207,7 +222,7 @@ export default () => [
     draw(ctx, t, s) {
       const [chair, husband] = [s.w('wheelchair'), s.w('Brian')];
       const near = s2(lin(s.a, s.b, t));
-      placed(ctx, [960, 560], 1 + 0.045 * near, [960, 560], (c) => atTheWindow(c, t, { names: [s2(lin(chair - 0.3, chair + 0.05, t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
+      placed(ctx, [960, 560], 1 + 0.045 * near, [960, 560], (c) => atTheWindow(c, t, { names: [s2(lin(Math.max(chair - 0.3, s.a + 0.62), Math.max(chair + 0.1, s.a + 1.02), t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
     },
     out: { // the sheet with their hours falls through the picture and stands up on the window sill
       k: 'fn', lead: 0.6, dur: 1.2,
@@ -215,14 +230,14 @@ export default () => [
         const S = overPaper(t, following(s, '4.06'));
         const goal = sheetRect(S);
         const down = s2(lin(0, 0.46, u));
-        const back = s2(lin(0.5, 1, u));
+        const back = s2(lin(0.5, 0.92, u));
         if (u < 0.48) placed(ctx, pointBetween([960, 760], [960, 500], down), 1 + 1.5 * down, [960, 760], before);
         else after(ctx);
         const sheet = u < 0.48 ? [mix(300, -160, down), mix(-1500, -120, down), mix(1100, 2240, down), 1400] : [-160, -120, 2240, 1400].map((v, i) => mix(v, goal[i], back));
         const [x, y, w, h] = sheet;
         const tilt = 0.09 * Math.sin(Math.PI * 2 * down) * (1 - back);
-        if (u > 0.94) return;
         ctx.save();
+        ctx.globalAlpha *= 1 - lin(0.86, 1, u);
         ctx.translate(x + w / 2, y + h / 2);
         ctx.rotate(tilt);
         form(ctx, box(-w / 2 + 14, -h / 2 + 22, w, h), rgba('#4a5fb4', 0.35 * (1 - back)));
@@ -248,7 +263,7 @@ export default () => [
         const go = s2(u);
         const [bx, by, bs] = BELL_HELPER;
         const at = [mix(hx, bx, go), mix(hy, by, go) - 90 * Math.sin(Math.PI * go)];
-        const x = W * (1 - s2(lin(0.12, 0.92, u))) - 60;
+        const x = mix(W + 60, -60, s2(lin(0.06, 0.92, u)));
         paperHours(ctx, t, S, { ...paperOf(t, s), risen: (i) => (i === LAST_HELPER ? 0 : 1) });
         within(ctx, box(x, -10, W + 200, H + 20), (c) => { c.translate(Math.max(0, x + 60) * 0.55, 0); bellWall(c, t, { helper: false }); });
         if (x > -60) form(ctx, box(x - 34, -20, 68, H + 40), '#fbfcff', sh(x - 50, 0, x + 10, 0, '#ffffff', 1), sh(x + 44, 0, x - 10, 0, '#8fa3e4', 0.9));
@@ -269,19 +284,16 @@ export default () => [
     out: { // the draught of a door that opens beside her
       k: 'fn', lead: 0.44, dur: 1.2,
       fn(ctx, u, before, after) {
-        const hole = [110, 150, 420, 680];
+        const hole = BELL_DOOR;
         const leaf = s2(lin(0, 0.42, u));
         const go = s2(lin(0.2, 1, u));
-        through(ctx, go, hole, (c) => {
-          before(c);
-          form(c, box(hole[0] - 20, hole[1] - 20, hole[2] + 40, hole[3] + 20), '#ffffff', sh(hole[0] + 480, 0, hole[0] + 300, 0, '#a9baf0', 0.8));
-        }, after);
+        through(ctx, go, hole, before, after);
         if (go < 0.5) { // the leaf swings away from us
           const z = (Math.max(W / hole[2], H / hole[3]) * 1.02) ** go;
           const k = (z - 1) / (Math.max(W / hole[2], H / hole[3]) * 1.02 - 1);
           placed(ctx, pointBetween([hole[0] + hole[2] / 2, hole[1] + hole[3] / 2], middle, k), z, [hole[0] + hole[2] / 2, hole[1] + hole[3] / 2], (c) => {
             const wide = hole[2] * Math.cos(leaf * 1.5);
-            form(c, [[hole[0], hole[1]], [hole[0] + wide, hole[1] + 60 * Math.sin(leaf * 1.5)], [hole[0] + wide, hole[1] + hole[3] - 60 * Math.sin(leaf * 1.5)], [hole[0], hole[1] + hole[3]]], '#5f78c9', sh(hole[0] - 20, 0, hole[0] + wide * 0.7, 0, '#b8c9fb', 0.7), sh(hole[0] + wide + 10, 900, hole[0] + wide * 0.5, 500, '#37468f', 0.8));
+            doorLeaf(c, hole, wide, 60 * Math.sin(leaf * 1.5));
           });
         }
       },
@@ -298,7 +310,7 @@ export default () => [
       fn(ctx, u, before, after, t, s) {
         const e = s2(u);
         const E = ENTRANCE;
-        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false }), (c) => posterWall(c, t, { u: 0, robot: false }));
+        through(ctx, e, [E.x, E.y, E.w, E.h], (c) => entrance(c, t, { ...enterAt(t, s), robot: false }), (c) => faded(c, lin(0, 0.24, u), () => posterWall(c, t, { u: 0, robot: false })));
         const [from, to] = [entranceAt(1), { x: mix(330, POSTER_POLE.x, s2(lin(s.b - 0.2, s.b + 2.05, t))), y: POSTER_POLE.y, h: POSTER_POLE.h }];
         const k = s2(lin(0.02, 0.96, u));
         const h = from.h * (to.h / from.h) ** k;
@@ -315,14 +327,14 @@ export default () => [
     },
     out: { // the hat comes close, slips up, and under its brim is a tiny door
       k: 'fn', lead: 0.45, dur: 1.05,
-      fn(ctx, u, before, after, t) {
+      fn(ctx, u, before, after) {
         const up = s2(lin(0.5, 1, u));
         const hatAt = [960 + (POSTER_POLE.x - 16 - HOOK[0]) * 2.35, 600 + (POSTER_POLE.y - 172 - HOOK[1]) * 2.35];
         if (u < 0.5) { const z = 9 ** s2(lin(0, 0.5, u)); placed(ctx, pointBetween(hatAt, middle, lin(1, 9, z)), z, hatAt, before); }
-        else mastDoor(ctx, t, { brim: -2, hand: 0 });
+        else after(ctx);
         if (u > 0.16) {
           const grow = s2(lin(0.16, 0.48, u));
-          const size = u < 0.5 ? mix(2, 15, grow) : mix(15, 7.4, up);
+          const size = u < 0.5 ? mix(2, 23, grow) : mix(23, 7.4, up);
           const place = u < 0.5 ? pointBetween(pointBetween(hatAt, middle, grow), [960, 1540], grow) : pointBetween([960, 1540], [900, 40], up);
           faded(ctx, lin(0.16, 0.24, u), () => { ctx.save(); ctx.translate(...place); ctx.rotate(-0.05 * up); ctx.scale(size, size); withUnit(size, () => feltHat(ctx)); ctx.restore(); });
         }
@@ -335,7 +347,7 @@ export default () => [
     draw(ctx, t, s) {
       const [behind, one] = [s.w('behind'), s.w('one')];
       const knocks = [behind - 0.12, behind + 0.12].reduce((sum, at) => sum + Math.sin(Math.PI * lin(at - 0.09, at + 0.09, t)), 0);
-      mastDoor(ctx, t, { hand: s2(lin(s.a + 0.02, behind - 0.2, t)) * (1 - s2(lin(one - 0.12, one + 0.3, t))), knock: knocks, open: 0.94 * s2(lin(one - 0.2, one + 0.18, t)), note: s2(lin(one + 0.15, s.b - 0.32, t)), brim: 0 });
+      mastDoor(ctx, t, { hand: s2(lin(s.a + 0.35, Math.max(behind - 0.12, s.a + 0.75), t)) * (1 - s2(lin(one - 0.12, one + 0.3, t))), knock: knocks, open: 0.94 * s2(lin(one - 0.2, one + 0.18, t)), note: s2(lin(one + 0.15, s.b - 0.32, t)), brim: 0 });
     },
     out: { // the note folds open to both sides, runs across the whole picture, and is the strip on their wall
       k: 'fn', lead: 0.3, dur: 1.15,
@@ -393,7 +405,7 @@ export default () => [
         const e = s2(lin(0.05, 0.95, u));
         const E = { x: mix(PLATE[0], BASIN.x, e), y: mix(PLATE[1], BASIN.y, e), rx: PLATE[2] * (BASIN.rx / PLATE[2]) ** e, ry: 85 * (BASIN.ry / 85) ** e };
         if (u < 0.45) gripperRide(ctx, t, { ...ride, own: 1 - s2(lin(0, 0.45, u)), only: true, food: false });
-        washBasin(ctx, t, { E, tap: s2(lin(0.6, 1, u)) });
+        washBasin(ctx, t, { E, tap: s2(lin(0.6, 1, u)), plate: 1 - e });
         if (u < 0.6) placed(ctx, [PLATE[0] - W * s2(u) * 1.02, PLATE[1] - 90 * s2(lin(0, 0.3, u))], 1.15, [0, 0], sandwich); // lunch stays with Brian
       },
     },
@@ -430,6 +442,7 @@ export default () => [
         const side = Math.max(0.21, Math.sin((s2(lin(0.2, 1, u)) * Math.PI) / 2));
         const tread = 0.2 * r * (1 - s2(lin(0.2, 1, u)));
         ctx.save();
+        ctx.globalAlpha *= lin(0.02, 0.2, u);
         ctx.translate(x, y);
         ctx.scale(side, 1);
         if (tread > 2) form(ctx, (c) => c.arc(-tread / side, 0, r, 0, 7), '#10143a');
@@ -446,12 +459,13 @@ export default () => [
     },
     out: { // the white street comes in through the door and takes the whole picture. The wheel stays where it is
       k: 'fn', lead: 0.42, dur: 0.6,
-      fn(ctx, u, before, after) {
-        const x = mix(1410, -40, s2(u) ** 1.2);
+      fn(ctx, u, before, after, t, s) {
+        const x = mix(W + 70, -40, s2(u));
+        const a = 1 + rolling(t, following(s, '4.21'));
         before(ctx);
         within(ctx, box(x, -10, W + 60, H + 20), after);
         if (u < 0.98) form(ctx, box(x - 60, -10, 62, H + 20), '#4a60b8', sh(x + 6, 0, x - 60, 0, '#eaf0ff', 0.9));
-        greatWheel(ctx, WHEEL.x, WHEEL.y, WHEEL.r, 0.35, { lit: 1, light: [0.86, -0.5] });
+        greatWheel(ctx, WHEEL.x, WHEEL.y, WHEEL.r, mix(doorAt(t, s).turn, 0.35, s2(u)), { lit: mix(0.35, 1, s2(u)), light: [mix(0.86, -Math.sin(a), s2(u)), mix(-0.5, -Math.cos(a), s2(u))] });
       },
     },
   },
@@ -502,9 +516,10 @@ export default () => [
         const q = queueAt(t, following(s, '4.25'));
         placed(ctx, [960, 900], 1 + 0.5 * e, [960, 900], before);
         const holes = Array.from({ length: 15 }, (_, i) => [90 + (i % 5) * 430 + 120 * Math.sin(i * 7.3), 150 + Math.floor(i / 5) * 380 + 90 * Math.sin(i * 4.1), 520 * s2(lin(0.08 + 0.02 * ((i * 7) % 15), 0.5 + 0.02 * ((i * 7) % 15), u))]).filter(([, , size]) => size > 0);
-        if (u > 0.82) doorFromAbove(ctx, t, { ...q, helmets: 0 });
+        const ground = { ...q, helmets: 0, shadows: s2(lin(0.55, 1, u)) };
+        if (u > 0.82) doorFromAbove(ctx, t, ground);
         else if (holes.length) { // every bubble that grows shows the ground from above
-          within(ctx, (c) => holes.forEach(([x, y, size]) => { c.moveTo(x + size, y); c.arc(x, y, size, 0, 7); }), (c) => doorFromAbove(c, t, { ...q, helmets: 0 }));
+          within(ctx, (c) => holes.forEach(([x, y, size]) => { c.moveTo(x + size, y); c.arc(x, y, size, 0, 7); }), (c) => doorFromAbove(c, t, ground));
           for (const [x, y, size] of holes) { ctx.strokeStyle = rgba('#ffffff', 0.95 * (1 - size / 520)); ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(x, y, size, 0, 7); ctx.stroke(); }
         }
         doorFromAbove(ctx, t, { ...q, foam: 1 - s2(lin(0.1, 0.9, u)), helmets: s2(lin(0, 0.2, u)), queue: true });
@@ -616,7 +631,7 @@ export default () => [
         const field = s2(lin(0.08, 0.46, u));
         const land = landAt(t, s);
         if (field < 1) betweenHands(ctx, t, { ...land, without: -1 });
-        const above = u < 0.16 ? null : 760 * (1 - s2(lin(0.16, 0.66, u)));
+        const above = u < 0.16 ? null : 1250 * (1 - s2(lin(0.16, 0.66, u)));
         if (field > 0) within(ctx, box(-20, H * (1 - field), W + 40, H + 40), (c) => { c.translate(0, 420 * (1 - field)); houseWithoutDoor(c, t, { ...fieldAt(t, following(s, '4.36')), above, body: false }); });
         if (above !== null) placed(ctx, [0, 420 * (1 - field) - above], 1, [0, 0], (c) => theHouse(c, t, 1));
         const gone = s2(lin(0, 0.3, u));
@@ -641,7 +656,7 @@ export default () => [
     out: { // the only window comes closer until we are inside
       k: 'fn', lead: 0.55, dur: 1.3,
       fn(ctx, u, before, after) {
-        through(ctx, s2(u), [806, 568, 158, 108], before, (c) => { after(c); veil(c, '#ffdc92', 1 - s2(lin(0.1, 0.6, u))); }, [[806, 540], [964, 568], [964, 706], [806, 676]]);
+        through(ctx, s2(u), [806, 568, 158, 108], before, (c) => faded(c, lin(0, 0.18, u), () => { after(c); veil(c, '#ffdc92', 1 - s2(lin(0.1, 0.6, u))); }), [[806, 540], [964, 568], [964, 706], [806, 676]]);
       },
     },
   },
@@ -662,7 +677,7 @@ export default () => [
         const go = (z - 1) / (full - 1);
         const at = pointBetween([x + w / 2, y + h / 2], middle, go);
         placed(ctx, at, z, [x + w / 2, y + h / 2], after);
-        faded(ctx, 1 - lin(0.6, 0.86, u), () => within(ctx, box(at[0] - (w * z) / 2, at[1] - (h * z) / 2, w * z, h * z), (c) => placed(c, at, mix(w / W, 1, go) * 1.02, middle, before)));
+        faded(ctx, 1 - lin(0.6, 0.86, u), () => within(ctx, box(at[0] - (w * z) / 2, at[1] - (h * z) / 2, w * z, h * z), (c) => placed(c, at, mix((w / W) * 1.02, 1, go), middle, before)));
       },
     },
   },
@@ -681,7 +696,7 @@ export default () => [
         const gate = [[1420, 876], [1420, 560], [1432, 508], [1466, 466], [1540, 440], [1614, 466], [1648, 508], [1660, 560], [1660, 876]].map(([x, y]) => near(x, y));
         const hole = [...near(1424, 500), 232 * 1.12, 372 * 1.12];
         const coast = (part) => (c) => placed(c, [1180, 640], 1.12, [1180, 640], (q) => theCoast(q, t, { ...coastAt(t, s), part }));
-        through(ctx, e, hole, coast('back'), after, gate);
+        through(ctx, e, hole, coast('back'), (c) => faded(c, lin(0.02, 0.2, u), () => after(c)), gate);
         const centre = [hole[0] + hole[2] / 2, hole[1] + hole[3] / 2];
         const full = Math.max(W / hole[2], H / hole[3]) * 1.02;
         const zoom = full ** e;
@@ -713,7 +728,7 @@ export default () => [
     },
     out: openInto(MIRROR),
   },
-];
+].map(alive);
 
 /** The strip runs out to both sides, the pole follows it like a tram its wire; start = when the picture starts */
 function planAt(t, start) {

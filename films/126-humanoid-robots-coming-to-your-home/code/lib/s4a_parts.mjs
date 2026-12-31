@@ -1,12 +1,12 @@
 // Everything that part 4a (4.01 to 4.47) shows and that does not come from a library: Brenda and Brian in the snow, Georgena at the museum.
 import {
-  art, bk, blob, canvas, castShadow, clamp, dress, flatLook, form, H, halo, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, stage, trace, type, W, widthOf, withUnit, xo,
+  art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, limb, lin, mix, mixHex, orb, personF, personS, plate, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, withUnit,
 } from '../../../../bausatz/index.mjs';
 import { aim, hand, handAt, handPath, mixPose, POSE } from './hands.mjs';
 import { towel } from './hands_cloth.mjs';
 import { darkness } from './hook2_parts.mjs';
 import { SOFTWARE, WHO } from './look.mjs';
-import { chestDoor, pilot, pole, poleAt, thread, threadAt } from './robot.mjs';
+import { chestDoor, pilot, pole, thread, threadAt } from './robot.mjs';
 
 const TAU = 2 * Math.PI;
 export const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
@@ -211,7 +211,6 @@ export const scarf = (t, blow = 0, flat = null, colours = ['#f3e2bc', '#fffaf0',
 // ── snow, light and shadow: what every picture here is made of ─────────────────────────────────────
 export const SNOW = { base: '#e3e9fb', lit: '#fffdf2', shade: '#9fb2ea', deep: '#6f86cf', ink: '#2c3a86' };
 const PLUM = WHO.brenda.look;
-const plumFlat = '#4a5aa8';
 const [sheet, sheetCtx] = canvas(W / 2, H / 2);
 /** Draws flat things as one: where they overlap they do not get darker. For shadows that move. */
 export const asOne = (ctx, alpha, draw) => {
@@ -572,6 +571,19 @@ export function reachingHelper(c, reach, flat = null) {
   if (!flat) { type(c, '1', 0, -46, { size: 25, font: 'serif', color: SNOW.ink, align: 'center' }); type(c, 'HOUR', 0, -37, { size: 8.2, font: 'sans', weight: 800, color: SNOW.ink, align: 'center' }); }
 }
 /** The wall outside, seen from the mat upwards. fall 0..1 = the draught lays her flat, helper false = without her */
+export const BELL_DOOR = [110, 150, 420, 700];
+/** The leaf of the front door in its hole [x, y, w, h]; wide = as wide as we see it, tip = how far its free edge is away, in px */
+export function doorLeaf(c, [x, y, , h], wide, tip) {
+  const at = (u, v) => [x + wide * u, y + tip * u + (h - 2 * tip * u) * v];
+  const flat = (u0, v0, u1, v1) => [at(u0, v0), at(u1, v0), at(u1, v1), at(u0, v1)];
+  form(c, flat(0, 0, 1, 1), '#5f78c9', sh(x - 20, 0, x + wide * 0.7, 0, '#b8c9fb', 0.7), sh(x + wide + 10, 900, x + wide * 0.5, 500, '#37468f', 0.8));
+  for (const [v0, v1] of [[0.07, 0.43], [0.52, 0.93]]) {
+    form(c, flat(0.13, v0, 0.87, v1), '#3f4f9f');
+    form(c, flat(0.16, v0 + 0.02, 0.87, v1), '#6f88d6', sh(x + wide * 0.1, y + h * v0, x + wide * 0.6, y + h * v1, '#c3d2ff', 0.6));
+  }
+  const knob = at(0.93, 0.5);
+  form(c, (q) => q.ellipse(knob[0], knob[1], 15 * Math.max(0.2, wide / 420), 15, 0, 0, 7), '#e8c05a', sh(knob[0] - 16, knob[1] - 16, knob[0] + 4, knob[1] + 4, '#fff6d8', 0.9));
+}
 export const BELL_HELPER = [1030, 968, 2.1];
 export function bellWall(ctx, t, { reach = 0, hop = 0, fall = 0, helper = true } = {}) {
   form(ctx, all(), '#e9eefd', sh(-100, 100, 1300, 500, '#fffcf0', 1), sh(2000, 900, 1100, 500, '#a9baf0', 0.95));
@@ -586,6 +598,10 @@ export function bellWall(ctx, t, { reach = 0, hop = 0, fall = 0, helper = true }
     curve(0)(ctx);
     ctx.stroke();
   }
+  const [dx, dy, dw, dh] = BELL_DOOR; // the front door beside it
+  asOne(ctx, 0.42, (c) => form(c, box(dx + 20, dy + 14, dw + 60, dh + 6), '#6176c6'));
+  form(ctx, box(dx - 34, dy - 34, dw + 68, dh + 34), '#fbfcff', sh(dx - 40, dy - 40, dx + 60, dy + 60, '#ffffff', 1), sh(dx + dw + 60, dy + 700, dx + dw - 60, dy + 400, '#9fb0ec', 0.8));
+  doorLeaf(ctx, BELL_DOOR, dw, 0);
   const [mx, my] = [1180, 262];
   asOne(ctx, 0.52, (c) => { form(c, (q) => q.ellipse(mx + 170, my + 120, 430, 424, 0, 0, 7), '#6176c6'); form(c, limb([[mx - 130, my - 260], [mx + 60, my - 190], [mx + 480, my + 320]], [150, 300, 420]), '#6176c6'); });
   form(ctx, (c) => c.arc(mx, my, 430, 0, 7), '#3f52a8', sh(mx - 420, my - 260, mx - 160, my - 90, '#b9c9ff', 0.95), sh(mx + 420, my + 330, mx + 110, my + 110, '#1f2b72', 0.9));
@@ -597,7 +613,7 @@ export function bellWall(ctx, t, { reach = 0, hop = 0, fall = 0, helper = true }
   form(ctx, [[700, 905], [1530, 905], [1650, 1052], [560, 1052]], '#6c7fcb', sh(580, 880, 1040, 980, '#d9e3ff', 0.85), sh(1660, 1060, 1220, 960, '#3c4d9c', 0.7));
   for (let i = 0; i < 26; i++) form(ctx, box(586 + i * 41, 1048, 9, 26), '#5b6ebd');
   const [hx, hy] = [1030, 968 - 18 * hop];
-  if (!helper) return;
+  if (!helper) { snowfall(ctx, t, { n: 46, size: 12, wind: 70, fall: 120, seed: 12 }); return; }
   const angle = fall * Math.PI / 2;
   const squash = Math.cos(angle) + 0.2 * Math.sin(angle);
   asOne(ctx, 0.6 * (1 - 0.7 * fall), (c) => { c.translate(1030, 968); c.transform(2.1, 0, -1.9, -0.62 * Math.max(0.05, 1 - fall), 18 * hop, 0); reachingHelper(c, reach, '#3b4c9e'); });
@@ -718,7 +734,7 @@ export function posterWall(ctx, t, { u = 1, brian = 0, hung = 0, swing = 0, robo
     });
   }
   if (brian > 0 && brian < 1.001) {
-    const bx = mix(-60, P0.x - 104, brian);
+    const bx = mix(-260, P0.x - 104, brian);
     const walk = { ph: bx / (236 * 0.6), amp: clamp((1 - brian) * 8) };
     asOne(ctx, 0.62, (c) => { // his shadow goes the same way as that of the pole
       for (const s of [-8, 10]) form(c, [[bx + s - 8, P0.y + 4], [bx + s + 8, P0.y + 4], [bx + s + 118, 838], [bx + s + 100, 838]], '#24327c');
@@ -747,7 +763,7 @@ export function mastDoor(ctx, t, { open = 0, knock = 0, hand: shown = 1, note = 
   form(ctx, box(left, -40, right - left, 1180), '#a9b2dc', sh(left - 60, 0, left + 190, 0, '#fffdf4', 1), sh(right + 40, 0, right - 250, 0, '#45539c', 0.95), sh(right - 400, 0, right - 300, 0, '#a9b2dc', 0));
   for (const y of [330, 900]) form(ctx, box(left - 18, y - 24, right - left + 36, 48), '#7f8bc4', sh(left - 60, 0, left + 160, 0, '#ffffff', 0.95), sh(right + 60, 0, right - 180, 0, '#2f3b80', 0.95));
   const D = MAST_DOOR;
-  chestDoor(ctx, D.x, D.y, D.w, { open, handle: open > 0 ? 1 : 0, hinge: 'left', inside: (c, { w, h }) => {
+  chestDoor(ctx, D.x, D.y, D.w, { open, handle: s2(lin(0, 0.12, open)), hinge: 'left', inside: (c, { w, h }) => {
     form(c, box(-w, -h * 1.2, 2 * w, h * 1.4), '#27336f', sh(-w * 0.9, -h, w * 0.2, -h * 0.3, '#8ea1e6', 0.6));
     form(c, box(-w, -h * 0.13, 2 * w, h * 0.2), '#5b6cbb', sh(-w, -h * 0.13, w * 0.3, 0, '#dfe6ff', 0.7));
     if (note !== null && note < 0.02) foldedNote(c, 4, -h * 0.12, w * 0.6);
@@ -1041,14 +1057,14 @@ export function bathroom(ctx, t, { come = 1, roll = 1, ask = 0, dry = 0, face = 
     form(c, [[D.x, 744], [D.x + D.w, 744], [D.x + D.w + 330, 1100], [D.x - 330, 1100]], '#fff8e6', sh(960, 1120, 960, 800, '#c5d0f7', 0.7));
     for (const [x, y, w, h] of [[D.x - 40, D.y - 40, 40, D.h + 40], [D.x + D.w, D.y - 40, 40, D.h + 40], [D.x - 40, D.y - 40, D.w + 80, 40]]) form(c, box(x, y, w, h), '#eef2ff', sh(x + (x < 900 ? w + 10 : -10), 0, x + (x < 900 ? 0 : w), 0, '#fffdf4', 0.9), sh(0, y + 700, 0, y, '#aebdf2', 0.4));
     // a towel ring on the right
-    if (dry < 0.35) { form(c, ring(1590, 372, 58, 9), '#eef2ff', sh(1530, 320, 1600, 380, '#ffffff', 1), sh(1650, 430, 1590, 380, '#6b7fd0', 0.8)); form(c, (q) => { q.moveTo(1536, 392); q.lineTo(1644, 392); q.lineTo(1652, 610); q.lineTo(1530, 606); }, '#efe5d0', sh(1520, 400, 1600, 480, '#fffdf0', 0.9), sh(1660, 620, 1600, 500, '#8f7fb2', 0.6)); for (const y of [548, 566]) form(c, box(1531, y, 121, 8), '#4f69c6'); }
+    { form(c, ring(1590, 372, 58, 9), '#eef2ff', sh(1530, 320, 1600, 380, '#ffffff', 1), sh(1650, 430, 1590, 380, '#6b7fd0', 0.8)); if (dry < 0.2) form(c, (q) => { q.moveTo(1536, 392); q.lineTo(1644, 392); q.lineTo(1652, 610); q.lineTo(1530, 606); }, '#efe5d0', sh(1520, 400, 1600, 480, '#fffdf0', 0.9), sh(1660, 620, 1600, 500, '#8f7fb2', 0.6)); if (dry < 0.2) for (const y of [548, 566]) form(c, box(1531, y, 121, 8), '#4f69c6'); }
     // the pole in the door, his hat on its hook
     const px = P0.x + 330 * (1 - roll);
     within(c, roll < 1 ? [[D.x, D.y], [D.x + D.w, D.y], [D.x + D.w, 1100], [D.x, 1100]] : all(), (q) => {
       cast(q, px, P0.y, { long: 0.42, skew: 0.35, a: 0.42 }, (s) => pole(s, 0, 0, P0.h, { yaw: 92, tint: '#5a6cc0' }));
       const turned = mix(-58, -92, face);
       pole(q, px, P0.y, P0.h, { t, yaw: 92, lift: 0.5, out: 0.3, look: turned, hat: (s) => { s.rotate(0.03 * Math.sin(1.6 * t)); s.translate(0, 40); feltHat(s); }, roll: px, light: Math.max(ask, 0.25), shine: Math.max(0.3, ask), tone: { l: 0.8, r: 0.7, shade: 0.5, light: '#fff3d2' }, ground: 0, tag: null, screen: (s, { w, h }) => {
-        if (ask > 0 && dry < 0.5) type(s, 'WASH?', 0, 14, { size: 44, font: 'sans', weight: 800, color: '#eaffff', align: 'center', a: ask });
+        type(s, 'WASH?', 0, 14, { size: 44, font: 'sans', weight: 800, color: '#eaffff', align: 'center', a: ask * (1 - lin(0.4, 0.75, dry)) });
         if (blank > 0) form(s, box(-w / 2, -h / 2, w, h), rgba('#10173f', blank));
       } });
       if (ask > 0) halo(q, px - 4, P0.y - 0.86 * P0.h, 150, SOFTWARE.lit, 0.55 * ask);
@@ -1058,16 +1074,25 @@ export function bathroom(ctx, t, { come = 1, roll = 1, ask = 0, dry = 0, face = 
     const bh = mix(520, 690, come);
     const bx = mix(970, 860, come) - 60 * dry;
     cast(c, bx, by, { long: 0.4, skew: -0.3, a: 0.42 }, (q) => personF(q, 0, 0, bh, { look: flatLook('#5a6cc0'), hair: 'short', ph: come * 2.4, amp: come < 1 ? 1 : 0 }));
-    personF(c, bx, by, bh, { t, ph: come * 2.4, amp: clamp((1 - come) * 6), look: WHO.brian.look, hair: 'short', turn: mix(0.35 * ask, 0.3, dry) * (1 - dry), nod: 0.25 * dry, arms: dry > 0.35 ? 'carry' : 'down', l: 0.9, r: 0.8, shade: 0.5 });
-    if (dry > 0.35) { const u = clamp((dry - 0.35) * 3); const rub = Math.sin(9 * t) * 6; form(c, (q) => blob(q, [[bx - 52 + rub, by - 0.545 * bh], [bx + 50 - rub, by - 0.55 * bh], [bx + 58, by - 0.5 * bh], [bx + 44 + rub, by - 0.37 * bh], [bx - 40 + rub, by - 0.355 * bh], [bx - 56, by - 0.49 * bh]], { k: 0.6 }), '#efe5d0', sh(bx - 90, by - 0.62 * bh, bx, by - 0.5 * bh, '#fffdf0', 0.9), sh(bx + 90, by - 0.36 * bh, bx, by - 0.5 * bh, '#8f7fb2', 0.6), u < 1 && null); }
+    const him = (arms) => (q) => personF(q, bx, by, bh, { t, ph: come * 2.4, amp: clamp((1 - come) * 6), look: WHO.brian.look, hair: 'short', turn: mix(0.35 * ask, 0.3, dry) * (1 - dry), nod: 0.25 * dry, arms, l: 0.9, r: 0.8, shade: 0.5 });
+    const takes = lin(0.34, 0.5, dry);
+    if (takes < 1) him('down')(c);
+    if (takes > 0) faded(c, takes, () => him('carry')(c));
+    if (dry >= 0.2) { // the towel comes off its ring into his hands, he rubs them dry
+      const away = 1 - s2(lin(0.2, 0.5, dry));
+      const rub = Math.sin(9 * t) * 6 * (1 - away);
+      const [tx, ty] = [bx + (1590 - bx) * away, by - 0.45 * bh + (500 - by + 0.45 * bh) * away - 90 * Math.sin(Math.PI * away)];
+      const half = 0.1 * bh * (1 + 0.5 * away);
+      form(c, (q) => blob(q, [[tx - 52 + rub, ty - half], [tx + 50 - rub, ty - half], [tx + 58, ty - half * 0.5], [tx + 44 + rub, ty + half * 0.8], [tx - 40 + rub, ty + half * 0.95], [tx - 56, ty - half * 0.4]], { k: 0.6 }), '#efe5d0', sh(tx - 90, ty - 0.17 * bh, tx, ty - 0.05 * bh, '#fffdf0', 0.9), sh(tx + 90, ty + 0.09 * bh, tx, ty - 0.05 * bh, '#8f7fb2', 0.6));
+    }
     if (basin && zoom < 0.7) washBasin(c, t, { water });
   });
 }
-/** The near rim of the basin, big and white, with its tap */
-export function washBasin(c, t, { water = 0, E = BASIN, tap = 1 } = {}) {
-  form(c, (q) => q.ellipse(E.x, E.y + 40, E.rx, E.ry + 30, 0, 0, 7), '#7e92db');
+/** The near rim of the basin, big and white, with its tap. E = its ellipse · tap 0..1 = it comes up from below · plate 1 = still the plate it comes from */
+export function washBasin(c, t, { water = 0, E = BASIN, tap = 1, plate = 0 } = {}) {
+  form(c, (q) => q.ellipse(E.x, E.y + 40 - 28 * plate, E.rx, E.ry + 30 * (1 - plate), 0, 0, 7), '#7e92db');
   form(c, (q) => q.ellipse(E.x, E.y, E.rx, E.ry, 0, 0, 7), '#fbfbff', sh(E.x - E.rx, E.y - E.ry, E.x, E.y, '#ffffff', 1), sh(E.x + E.rx, E.y + 60, E.x + E.rx * 0.2, E.y - 40, '#a3b4ee', 0.9));
-  form(c, (q) => q.ellipse(E.x, E.y + 22, E.rx * 0.9, E.ry * 0.84, 0, 0, 7), '#cfdaf9', sh(E.x, E.y - E.ry, E.x, E.y + 30, '#7f95de', 0.85), sh(E.x - 700, E.y + 200, E.x - 100, E.y, '#ffffff', 0.7));
+  form(c, (q) => q.ellipse(E.x, E.y + mix(22, 2, plate), E.rx * mix(0.9, 0.7, plate), E.ry * mix(0.84, 0.66, plate), 0, 0, 7), mixHex('#cfdaf9', '#e9ebf8', Math.round(plate * 16) / 16), sh(E.x, E.y - E.ry, E.x, E.y + 30, '#7f95de', 0.85 * (1 - plate)), sh(E.x - 700, E.y + 200, E.x - 100, E.y, '#ffffff', 0.7));
   if (tap <= 0) return;
   within(c, all(), () => { // it comes up from below
     c.translate(0, 560 * (1 - tap));
@@ -1302,7 +1327,8 @@ export function mahjongStreet(ctx, t, { set = () => 1, last = 1, cam = 0 } = {})
       const s = set(i, side);
       if (s <= 0 || (side > 0 && i === LAST_TILE)) continue;
       const x = side * 1.35;
-      form(c, [S.fl(x + side * 0.62, Z - 0.38), S.fl(x, Z - 0.38), S.fl(x + 2.3, Z - 0.62), S.fl(x + 2.3, Z + 0.1), S.fl(x, Z + 0.38), S.fl(x + side * 0.62, Z + 0.38)], '#1b5561');
+      const far = x + 2.3 * s;
+      form(c, [S.fl(x + side * 0.62, Z - 0.38), S.fl(x, Z - 0.38), S.fl(far, Z - 0.38 - 0.24 * s), S.fl(far, Z + 0.38 - 0.28 * s), S.fl(x, Z + 0.38), S.fl(x + side * 0.62, Z + 0.38)], '#1b5561');
     }
   });
   // three pairs of hands: one lies on the cloth, two rest on their walls
@@ -1428,7 +1454,7 @@ export const LINE_Y = 640;
 const FOAM_AT = (() => { const r = prng(12); return Array.from({ length: 15 }, (_, i) => [120 + (i % 8) * 240 + 90 * r(), 760 + (i > 7 ? 170 : 0) + 90 * r()]); })();
 /** part 0..1 = the queue makes way · go 0..1 = the wheelchair's way from inside to the light · arms 0..1 · step = how far they press on
  * foam 1..0 = the helmets are still bubbles of the bath · queue true = draws only them */
-export function doorFromAbove(ctx, t, { part = 0, go = 0, arms = 1, step = 0, helmets = 1, foam = 0, queue: only = false } = {}) {
+export function doorFromAbove(ctx, t, { part = 0, go = 0, arms = 1, step = 0, helmets = 1, shadows = helmets, foam = 0, queue: only = false } = {}) {
   if (!only) {
   form(ctx, box(-40, -40, W + 80, LINE_Y + 40), '#f3f5ff', sh(500, -200, 900, 560, '#fffbe8', 1), sh(1990, 640, 1300, 300, '#bccaf6', 0.8));
   // paving under the snow
@@ -1449,7 +1475,7 @@ export function doorFromAbove(ctx, t, { part = 0, go = 0, arms = 1, step = 0, he
   const r = prng(3);
   for (let row = 0; row < 5; row++) for (let col = 0; col < 3; col++) list.push([960 + (col - 1) * 226 + (row % 2 ? 34 : -34) + 26 * (r() - 0.5), LINE_Y - 126 - row * 168 + 20 * r() + 26 * step * (1 - 0.15 * row), col, row, r()]);
   const shift = ([x, y, col, row, seed]) => { const side = x < 960 ? -1 : 1; const go2 = s2(clamp(part * 1.6 - row * 0.14)); return [x + side * go2 * (col === 1 ? 330 : 190), y - 20 * go2 + 5 * Math.sin(2 * t + 9 * seed), Math.PI / 2 + side * go2 * 0.9 + 0.06 * Math.sin(1.4 * t + 7 * seed)]; };
-  if (!only) asOne(ctx, 0.5 * helmets, (c) => { for (const h of list) { const [x, y] = shift(h); form(c, limb([[x, y], [x + 62, y + 190]], [96, 84]), '#5a66b6'); } const [yx, yy] = [960 - 250 * s2(go * 1.6), 846]; form(c, limb([[yx, yy + 8], [yx + 44, yy + 130]], [30, 26]), '#4c3f86'); form(c, limb([[yx - 60 * arms, yy], [yx + 30, yy + 80], [yx + 60 * arms + 30, yy + 10]], [10, 12, 10]), '#4c3f86'); if (go > 0 && go < 1) { const cy = mix(1230, -120, go); form(c, limb([[960, cy], [1000, cy + 120]], [56, 44]), '#5a66b6'); } });
+  if (!only) asOne(ctx, 0.5 * shadows, (c) => { for (const h of list) { const [x, y] = shift(h); form(c, limb([[x, y], [x + 62, y + 190]], [96, 84]), '#5a66b6'); } const [yx, yy] = [960 - 250 * s2(go * 1.6), 846]; form(c, limb([[yx, yy + 8], [yx + 44, yy + 130]], [30, 26]), '#4c3f86'); form(c, limb([[yx - 60 * arms, yy], [yx + 30, yy + 80], [yx + 60 * arms + 30, yy + 10]], [10, 12, 10]), '#4c3f86'); if (go > 0 && go < 1) { const cy = mix(1230, -120, go); form(c, limb([[960, cy], [1000, cy + 120]], [56, 44]), '#5a66b6'); } });
   for (const h of [...list].reverse()) { const [x, y, face] = shift(h); if (helmets > 0) helmetAbove(ctx, ...pointBetween([x, y], FOAM_AT[h[2] + 3 * h[3]], foam), 84 * helmets * mix(1, 0.62, foam), face, foam > 0 ? { tone: ['#a4a9d2', '#fdf4dc', '#5a5fa6'].map((k, i) => mixHex(k, ['#eaeffe', '#ffffff', '#b3c2f3'][i], Math.round(foam * 12) / 12)), visor: 1 - foam } : {}); }
   if (only) return;
   youAbove(ctx, 960 - 250 * s2(go * 1.6), 830 + 4 * Math.sin(2 * t), 250, { spread: arms, turn: 0.5 * s2(go * 1.6) });
@@ -1457,7 +1483,7 @@ export function doorFromAbove(ctx, t, { part = 0, go = 0, arms = 1, step = 0, he
 }
 
 // ── 4.25: the body that keeps you in ───────────────────────────────────────────────────────────────
-/** seat 0..1 = its own shadow gets up and is somebody who sits (transition) · walk 0..1 = the small figure's way through the body · press 0..1 = both hands against the skin from inside · light 0..1 */
+/** walk 0..1 = the small figure's way through the body · press 0..1 = both hands against the skin from inside · light 0..1 */
 export const SEATED = { x: 900, y: 1990, h: 2120 };
 export function bodyThatKeeps(ctx, t, { walk = 1, press = 1, feel = 0, glow = 1 } = {}) {
   // a window on the right gives the only light
@@ -1606,7 +1632,7 @@ export function hillOfMissed(ctx, t, { walk = 0, cans = null, cloth = null, you 
   }
   if (cloth !== null) {
     type(ctx, 'GOODBYE', 1180, 268, { size: 150, font: 'serif', color: '#fffaf0', align: 'center', sp: 8, a: word * (lin(0.02, 0.18, cloth)) });
-    const down = 190 * s2(lin(0.62, 1, cloth));
+    const down = 190 * s2(lin(0.62, 1, cloth)) + 200 * (1 - s2(lin(0, 0.17, cloth)));
     const [hx, hy] = [1180, crest(1180) - 128 + down];
     const tilt = 0.55 * Math.sin(8.5 * cloth * 1.1) * (1 - 0.4 * lin(0.6, 1, cloth));
     form(ctx, limb([[1176, hy + 200], [1180, hy + 60], [hx + 60 * tilt, hy]], [15, 13, 10]), '#26306f');
@@ -1696,17 +1722,19 @@ export function betweenHands(ctx, t, { walk = 0.2, voice = null, face = null, ph
     for (const [size, a] of [[64, 1], [96, 0.6], [130, 0.3]]) { const beat = size * (1 + 0.08 * Math.sin(14 * t - size)); form(ctx, (c) => { c.ellipse(x, y, beat, beat * 0.92, 0, 0, TAU); c.moveTo(x + beat - 9, y); c.ellipse(x, y, beat - 9, beat * 0.92 - 9, 0, 0, TAU, true); }, rgba('#e98f3a', a)); }
     type(ctx, 'VOICE', x, y - 156, { size: 92, font: 'serif', color: SNOW.ink, align: 'center', sp: 4 });
   }
-  if (face !== null && face > 0) {
+  if (face !== null && face > 0 && face < 1) {
     const [x, y] = fly(face, 250);
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(-0.12 + 0.24 * face);
+    const small = 1 - s2(lin(0.86, 1, face)); // it lands in the other hand
+    ctx.scale(small, small);
     halo(ctx, 0, 0, 260, '#ffffff', 0.9);
     form(ctx, rr(-74, -52, 148, 104, 15), '#2f3a86', sh(-90, -60, 0, 0, '#b9c8ff', 0.8));
     form(ctx, rr(-64, -42, 128, 84, 8), '#fdfbf2');
     within(ctx, rr(-64, -42, 128, 84, 8), (c) => { form(c, dot(0, -8, 22), WHO.you.look.coat[0]); form(c, (q) => q.ellipse(0, 46, 42, 32, 0, 0, 7), WHO.you.look.coat[0]); });
     ctx.restore();
-    type(ctx, 'FACE', x, y - 92, { size: 92, font: 'serif', color: SNOW.ink, align: 'center', sp: 4, a: lin(0.02, 0.1, face) });
+    type(ctx, 'FACE', x, y - 92, { size: 92, font: 'serif', color: SNOW.ink, align: 'center', sp: 4, a: lin(0.02, 0.1, face) * (1 - lin(0.84, 0.94, face)) });
   }
 }
 
@@ -1819,9 +1847,9 @@ export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, w
     if (run !== null) {
       const at = threadAt(L.from, L.to, clamp(run), { ...L.more, t });
       const [x, y] = Array.isArray(at) ? at : [at.x, at.y];
-      const h = 124;
-      halo(ctx, x, y - h * 0.5, 130, '#ffb866', 0.8);
-      pilot(ctx, x, y + 4, h, { t, yaw: 90, pose: 'walk', ph: (run * 980) / (h * 0.427), amp: 1, glasses: 0 });
+      const h = 124 * s2(lin(0, 0.07, run));
+      halo(ctx, x, y - h * 0.5, 130, '#ffb866', 0.8 * lin(0, 0.07, run));
+      if (h > 4) pilot(ctx, x, y + 4, h, { t, yaw: 90, pose: 'walk', ph: (run * 980) / (h * 0.427), amp: 1, glasses: 0 });
     }
   }
   if (part === 'back') return;

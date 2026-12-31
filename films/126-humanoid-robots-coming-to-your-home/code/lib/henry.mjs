@@ -281,10 +281,10 @@ function shadowOnBlanket(c, share) {
   const flat = giantShadow();
   const [far, near] = [560, mix(610, 1052, share)]; // where it touches the wall, where the crown of the head has come to
   const [from, rows] = [0.42, 240];
-  for (let i = 0; i < rows; i++) { // row by row, wider towards us
+  for (let i = 0; i < rows; i++) { // row by row, wider and longer towards us
     const v = i / rows;
     const wide = mix(1250, 2150, v * (0.3 + 0.7 * share));
-    c.drawImage(flat, 0, (from + (1 - from) * v) * flat.height, flat.width, ((1 - from) * flat.height) / rows, 950 - wide / 2, mix(far, near, v), wide, (near - far) / rows + 0.8);
+    c.drawImage(flat, 0, (from + (1 - from) * v) * flat.height, flat.width, ((1 - from) * flat.height) / rows, 950 - wide / 2, mix(far, near, v ** 1.8), wide, ((near - far) * 1.8 * v ** 0.8) / rows + 2.2);
   }
 }
 const giantShadow = () => art('s3 henry shadow', 900, 1024, (c) => {

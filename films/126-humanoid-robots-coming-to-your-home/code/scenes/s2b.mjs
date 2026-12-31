@@ -2,8 +2,8 @@
 import { bk, clamp, rgba, even, form, scaled, type, glide, halo, kf, lin, morph, osc, mix, mixHex, P, ring, s2, sh, spring, xo, H, W } from '../../../../bausatz/index.mjs';
 import { brush, brushHead, sock } from '../lib/things.mjs';
 import {
-  atYourTub, BAR_AT, CAT_SEAT, EMPTY_RAIL, faceQuad, FACE, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, SHUT_DOOR, SPONGE, twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING, winterStreet, overTheCarpet, POSTER, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, within,
-  BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
+  atYourTub, BAR_AT, CAT_SEAT, EMPTY_RAIL, faceQuad, FACE, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, paintDoor, roommate, SHUT_DOOR, SPONGE, twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING, winterStreet, overTheCarpet, POSTER, ROLLED, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed,
+  BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW,
 } from '../lib/s2b_parts.mjs';
 import { through, tipOver } from '../lib/s1a_parts.mjs';
 import { LYING } from '../lib/hands_together.mjs';
@@ -146,7 +146,7 @@ function softHand(ctx, t, s, more = {}) {
 /** 2.58: he bows, and that was that */
 function butler(ctx, t, s, more = {}) {
   const [twenty, not] = [said(s, '2.58', 'twenty'), said(s, '2.58', "isn't")];
-  lastBow(ctx, t, { bow: lin(twenty + 0.15, not - 0.15, t), apart: t - not - 0.05, ...more });
+  lastBow(ctx, t, { bow: lin(twenty + 0.62, not - 0.02, t), apart: t - not - 0.05, ...more });
 }
 
 /** 2.59, 2.60: the tray hits the frame of your door, the bell rings, and you answer it */
@@ -155,7 +155,7 @@ function bell(ctx, t, s, more = {}) {
   const [hit, answer] = [said(s, '2.59', 'doorbell') + 0.02, s.r('2.60')];
   doorbell(ctx, t, {
     rollX: rolling(t, s), hit: t - hit, year: lin(said(s, '2.59', 'year') - 0.05, said(s, '2.59', 'year') + 0.4, t), pull: rise(t, answer - 0.28, 0.22), open: lin(answer - 0.12, answer + 0.72, t),
-    stepUp: rise(t, answer + 0.1, 0.6), greet: rise(t, answer + 0.35, 0.55), cam: [0, 0, 1 + 0.02 * lin(hit, s.r('2.61'), t)], ...more,
+    stepUp: rise(t, answer + 0.1, 0.6), greet: rise(t, answer + 0.35, 0.55), rim: 1 - lin(answer - 0.55, answer - 0.14, t), cam: [0, 0, 1 + 0.02 * lin(hit, s.r('2.61'), t)], ...more,
   });
 }
 
@@ -238,9 +238,13 @@ export default (T) => [
       k: 'fn', lead: 0.42, dur: 1.05,
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0.06, 0.8, u));
+        const turn = (CROWBAR.roll + 180) * Math.PI / 180;
+        const goal = [CROWBAR.x - 0.5 * CROWBAR.long * Math.cos(turn), CROWBAR.y - 0.5 * CROWBAR.long * Math.sin(turn)];
+        const carried = () => [mix(TAKEN.x, goal[0], go) - 90 * Math.sin(Math.PI * go), mix(TAKEN.y, goal[1], go)];
+        const turned = () => mix(TAKEN.roll, CROWBAR.roll + 180, go);
         ctx.save();
         ctx.translate(0, H * go);
-        tub(ctx, t, s, { brushOn: false, lift: 0.0001 });
+        tub(ctx, t, s, { brushOn: false, lift: 0.0001, held: (c) => { c.save(); c.translate(0, -H * go); brush(c, ...carried(), TAKEN.size, { roll: turned(), l: 1, r: 0.3, shade: 0.5 }); c.restore(); } });
         ctx.restore();
         if (go > 0) {
           ctx.save();
@@ -252,12 +256,10 @@ export default (T) => [
           const y = H * go;
           form(ctx, (c) => c.rect(-20, y - 70, W + 40, 110), '#141b5c', sh(0, y - 70, 0, y - 20, '#4a4a9e', 0.9), sh(0, y + 40, 0, y - 20, '#070a22', 0.9));
         }
-        const turn = (CROWBAR.roll + 180) * Math.PI / 180;
-        const middle = [CROWBAR.x - 0.5 * CROWBAR.long * Math.cos(turn), CROWBAR.y - 0.5 * CROWBAR.long * Math.sin(turn)];
-        const [x, y] = [mix(TAKEN.x, middle[0], go) - 90 * Math.sin(Math.PI * go), mix(TAKEN.y, middle[1], go)];
-        const [roll, long] = [mix(TAKEN.roll, CROWBAR.roll + 180, go), mix(TAKEN.size * 0.86, CROWBAR.long, go)];
+        const [x, y] = carried();
+        const [roll, long] = [turned(), mix(TAKEN.size * 0.86, CROWBAR.long, go)];
         const angle = roll * Math.PI / 180;
-        if (u < 0.42) brush(ctx, x, y, TAKEN.size, { roll, l: 1, r: 0.3, shade: 0.5 });
+        if (u < 0.1) { /* still under his fingers */ } else if (u < 0.42) brush(ctx, x, y, TAKEN.size, { roll, l: 1, r: 0.3, shade: 0.5 });
         else {
           const loose = lin(0.42, 0.8, u); // the head never holds: it drops off, and the handle is a crowbar
           if (loose < 1) brushHead(ctx, x + 175 * Math.cos(angle) - 120 * loose, y + 175 * Math.sin(angle) + 1500 * loose * loose, 74, { roll: roll - 260 * loose, l: 1, r: 0.35, shade: 0.6 });
@@ -281,7 +283,7 @@ export default (T) => [
         // the stage lies behind the field from the first moment on, its light goes up
         const field = [[centre[0] - w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] - h * zoom / 2], [centre[0] + w * zoom / 2, centre[1] + h * zoom / 2], [centre[0] - w * zoom / 2, centre[1] + h * zoom / 2]];
         const inner = mix(0.42, 1, go);
-        within(ctx, field, (c) => faded(c, lin(0.04, 0.24, u), (q) => placed(q, pointBetween(centre, [960, 540], go), inner, [mix(760, 960, go), mix(560, 540, go)], (z) => vegas(z, t, s, { legs: null, spot: 760 }))));
+        framed(ctx, field, (c) => faded(c, lin(0.04, 0.24, u), (q) => placed(q, pointBetween(centre, [960, 540], go), inner, [mix(760, 960, go), mix(560, 540, go)], (z) => vegas(z, t, s, { legs: null, spot: 760 }))));
         // the legs themselves: from the frame onto the stage
         const legs = legsNow(t, s);
         const size = mix(1015 * at.k, 1330 * 1.02, go);
@@ -297,10 +299,10 @@ export default (T) => [
       k: 'fn', lead: 0.5, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0.05, 0.92, u));
-        const edge = mix(1230, 2420, go);
+        const edge = mix(1230, 2900, go);
         const legs = { ...legsNow(t, s) };
         after(ctx);
-        within(ctx, (c) => c.rect(edge - 60, -10, 2400, H + 20), (c) => vegas(c, t, s, { legs: null }));
+        framed(ctx, (c) => c.rect(edge - 60, -10, 2400, H + 20), (c) => vegas(c, t, s, { legs: null }));
         curtain(ctx, t, edge - 40);
         const turn = rise(u, 0, 0.16);
         legsAlone(ctx, t, { ...legs, x: 960 + (mix(1230, 2560, go) - 960) * 1.05 - 27, y: 842 + 14, h: 1330 * 1.05, yaw: mix(legs.yaw, 78, turn), ph: legs.ph + (edge - 1230) / (0.32 * 1330), amp: turn });
@@ -339,7 +341,7 @@ export default (T) => [
         if (u < 0.92) placed(ctx, pointBetween(EMPTY_RAIL, goal, go), zoom, EMPTY_RAIL, (c) => noDate(c, t, s));
         if (open > 0) { // from the bar the room rolls down
           const edge = BAR_AT.y + (H + 60) * open;
-          within(ctx, (c) => c.rect(-20, -20, W + 40, edge + 20), (c) => arm(c, t, s, { drop: 0 }));
+          framed(ctx, (c) => c.rect(-20, -20, W + 40, edge + 20), (c) => arm(c, t, s, { drop: 0 }));
           if (open < 1) form(ctx, (c) => c.rect(-20, edge - 16, W + 40, 26), '#ffe9bd', sh(0, edge + 10, 0, edge - 12, '#a9713f', 0.8));
         }
       },
@@ -352,7 +354,7 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) {
         const [swell, back] = [s2(lin(0.12, 0.5, u)), s2(lin(0.5, 1, u))];
         const start = [848, 610];
-        if (u < 0.5) arm(ctx, t, s, u > 0 ? { sockOn: u < 0.02 } : {});
+        if (u < 0.5) arm(ctx, t, s, u > 0 ? { sockOn: false, freed: lin(0, 0.2, u) } : {});
         else sponge(ctx, t, s, { bare: true });
         const crush = s2(lin(0, 0.16, u));
         if (u > 0 && u < 0.16) scaled(ctx, start[0], start[1] + 20 * crush, 1, (c) => { c.scale(1 + 0.25 * crush, 1 - 0.62 * crush); sock(c, 0, 0, 300, { foot: 28, l: 0.3, r: 1, shade: 0.7, fat: 0.55 + 0.4 * crush }); });
@@ -380,8 +382,8 @@ export default (T) => [
       k: 'fn', lead: 0.3, dur: 1.05,
       fn(ctx, u, before, after, t, s) {
         const [turn, open] = [s2(lin(0, 0.45, u)), s2(lin(0.36, 1, u))];
-        for (const side of [-1, 1]) within(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
-        if (open > 0) within(ctx, (c) => c.rect(960 - 980 * open, -10, 1960 * open, H + 20), (c) => after(c));
+        for (const side of [-1, 1]) framed(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
+        if (open > 0) framed(ctx, (c) => c.rect(960 - 980 * open, -10, 1960 * open, H + 20), (c) => after(c));
         if (u > 0 && u < 0.98) scaled(ctx, 960, mix(635, 621, turn), 1, (c) => {
           const [w, h] = [mix(900, 830, turn), mix(150, 60, turn)];
           form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 22 * (1 - turn)), mixHex('#fff3d2', '#6f7fd8', turn), sh(0, h / 2, 0, h / 2 - 26, mixHex('#d1a9bc', '#c9d4ff', turn), 0.8), sh(-w / 2, 0, -w / 2 + 40, 0, mixHex('#d1a9bc', '#26348c', turn), 0.7));
@@ -421,8 +423,8 @@ export default (T) => [
         const line = mix(ROOMMATE.y + 20, ROOMMATE.y - ROOMMATE.h - 60, s2(lin(0, 0.3, u)));
         const old = (c) => {
           if (u <= 0) return before(c);
-          within(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => twoSuitcases(q, t, s));
-          within(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { twoSuitcases(q, t, s, { him: false, line: null }); dashedGuest(q, ROOMMATE.x, ROOMMATE.y, ROOMMATE.h, { colour: '#fff3d0', wide: 9, march: t }); });
+          framed(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => twoSuitcases(q, t, s));
+          framed(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { twoSuitcases(q, t, s, { him: false, line: null }); dashedGuest(q, ROOMMATE.x, ROOMMATE.y, ROOMMATE.h, { colour: '#fff3d0', wide: 9, march: t }); });
         };
         tipOver(ctx, lin(0.24, 1, u), old, after);
       },
@@ -443,7 +445,8 @@ export default (T) => [
         if (u <= 0) return;
         const pulls = s2(lin(0.42, 0.78, u));
         const inside = (c) => jewel(c, t, s, { grown: lin(0.62, 1, u), letters: lin(0.86, 1, u), bar: u >= 0.84 });
-        if (opens < 1) within(ctx, big, inside); else inside(ctx);
+        const comes = (c) => faded(c, lin(0, 0.16, u), inside);
+        if (opens < 1) framed(ctx, big, comes); else inside(ctx);
         const [[x0, y], [x1]] = HAND_BAR;
         const bar = big.map((_, i) => { const v = i / 120; const w = v < 0.25 ? 0.5 + 2 * v : v < 0.75 ? 1 - 2 * (v - 0.25) : 2 * (v - 0.75); return [mix(x0, x1, w), y]; });
         if (u < 0.84) { // the line itself
@@ -468,8 +471,9 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) {
         const dark = s2(lin(0.2, 0.46, u));
         const sinks = s2(lin(0.24, 0.8, u));
-        if (u < 0.46) { jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, letters: 1 }); veil(ctx, '#0a1244', 0.62 * dark); }
-        else company(ctx, t, s, { lit: mix(0.28, 1, s2(lin(0.5, 1, u))) });
+        if (u < 0.52) jewel(ctx, t, s, { fold: lin(0, 0.4, u), handToo: u < 0.24, letters: 1 });
+        if (u > 0.34) faded(ctx, s2(lin(0.34, 0.52, u)), (c) => onItsPage(c, (q) => company(q, t, s, { lit: mix(0.28, 1, s2(lin(0.5, 1, u))) })));
+        veil(ctx, '#0a1244', 0.5 * dark * (1 - s2(lin(0.46, 0.78, u))));
         if (u >= 0.24 && u < 0.86) {
           const { her } = SITTING;
           const k = (1.03 - 1) * lin(s.r('2.52'), s.r('2.53'), t) + 1;
@@ -488,7 +492,7 @@ export default (T) => [
         const go = s2(lin(0, 0.62, u));
         const { her } = SITTING;
         const spot = [960 + 60 + (her.x - 0.078 * her.h - 960) * 1.06, 540 + 6 + (her.y - 0.392 * her.h - 540) * 1.06];
-        const zoom = Math.exp(go * Math.log(15));
+        const zoom = Math.exp(go * Math.log(32));
         if (u < 0.62) placed(ctx, pointBetween(spot, [960, 540], go), zoom, spot, (c) => company(c, t, s));
         const [w, h] = [124, 186].map((v) => v * 0.56 * 1.06 * zoom);
         const mid = pointBetween(spot, [960, 540], go);
@@ -497,7 +501,7 @@ export default (T) => [
         const hole = [corner(-w / 2, -h / 2), corner(w / 2, -h / 2), corner(w / 2, h / 2), corner(-w / 2, h / 2)];
         const night = (c) => { softHand(c, t, s, { burst: lin(0.22, 1, u), queue: Math.max(0.16, lin(s.r('2.55') - 0.4, said(s, '2.55', 'orders'), t) ** 0.8) }); veil(c, '#0f7f9f', 0.75 * (1 - s2(lin(0.25, 0.9, u)))); };
         const shown = lin(0.06, 0.2, u);
-        if (shown > 0) { if (u < 0.62) within(ctx, hole, (c) => faded(c, shown, night)); else night(ctx); }
+        if (shown > 0) { if (u < 0.62) framed(ctx, hole, (c) => faded(c, shown, night)); else night(ctx); }
       },
     },
   },
@@ -513,7 +517,6 @@ export default (T) => [
         const lies = lin(0.05, 0.3, u);
         if (u < 0.44) softHand(ctx, t, s, { yours: Math.max(0.001, 1 - leaves * 1.05), her: u < 0.3, lamp: 1 - s2(lin(0.15, 0.44, u)), extra: u < 0.3 ? (c) => { if (lies > 0) tray(c, x + 0.2 * size, y - 0.16 * size, 560 * bk(lies, 0.6), { open: 0.13, tip: 0.02 }); } : null });
         else butler(ctx, t, s, { cone: s2(lin(0.5, 0.9, u)), withHand: false, withTray: false });
-        veil(ctx, '#0a1244', 0.62 * dark);
         if (u >= 0.3) {
           const [[hx, hy], [px, py]] = [cam(x, y), cam(x + 0.2 * size, y - 0.16 * size)];
           const small = 268 * 0.5;
@@ -523,6 +526,7 @@ export default (T) => [
           else part(ctx, 'hand', 1356, 470, 0.5, 0);
           tray(ctx, mix(px, STACK_TRAY.x, back), mix(py, STACK_TRAY.y, back), mix(560 * 1.03, STACK_TRAY.w, back), { open: mix(0.13, 0.1, back), tip: mix(0.02, 0.02 * Math.sin(t * 3), back) });
         }
+        veil(ctx, '#0a1244', 0.62 * dark);
       },
     },
   },
@@ -533,7 +537,7 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) {
         const pan = s2(lin(0, 0.86, u));
         placed(ctx, [960 - W * pan, 540], 1, [960, 540], (c) => butler(c, t, s, { withTray: false }));
-        placed(ctx, [960 + W * (1 - pan), 540], 1, [960, 540], (c) => within(c, [[0, 0], [W, 0], [W, H], [0, H]], (q) => bell(q, t, s, { rollX: null })));
+        placed(ctx, [960 + W * (1 - pan), 540], 1, [960, 540], (c) => framed(c, [[0, 0], [W, 0], [W, H], [0, H]], (q) => bell(q, t, s, { rollX: null })));
         const old = trayNow(t - said(s, '2.58', "isn't") - 0.05);
         const x = rolling(t, s);
         const v = s2(lin(0, 0.7, u));
@@ -573,7 +577,7 @@ export default (T) => [
         const door = [709, 1211].map((x) => 960 + (x - 960) * (1 + 0.5 * v));
         const [x0, x1] = [mix(mix(door[0], FRESH.x0, v), -30, wide), mix(mix(door[1], FRESH.x1, v), W + 30, wide)];
         const top = mix(-40, -60, v);
-        within(ctx, [[x0, top], [x1, top], [x1, H + 20], [x0, H + 20]], (c) => {
+        framed(ctx, [[x0, top], [x1, top], [x1, H + 20], [x0, H + 20]], (c) => {
           if (u < 0.2) veil(c, '#ffdf98', s2(lin(0, 0.18, u)));
           else { wallpaper(c, t, s); veil(c, '#ffdf98', 1 - s2(lin(0.2, 0.62, u))); }
         });
@@ -587,13 +591,13 @@ export default (T) => [
       k: 'fn', lead: 0.25, dur: 1.05,
       fn(ctx, u, before, after, t, s) {
         const wide = s2(lin(0, 0.4, u));
-        const from = mix(-60, 330, s2(lin(said(s, '2.63', 'every') - 0.1, s.r('2.64') - 0.25, t)));
+        const from = mix(-150, 330, s2(lin(said(s, '2.63', 'every') - 0.1, s.r('2.64') - 0.25, t)));
         const y = mix(from, H + 150, lin(0.05, 0.95, u) ** 1.5);
         const [x0, x1, r] = [mix(FRESH.x0 - 24, -120, wide), mix(FRESH.x1 + 46, W + 120, wide), mix(64, 96, wide)];
         wallpaper(ctx, t, s, { next: 0 });
         const own = s2(lin(0.02, 0.42, u)) * (y + 40) - 40; // so far down the paper already shows your house
         if (own < y - 4) flatStrip(ctx, x0 + 30, x1 - 28, y, 'stripes');
-        if (own > 0) within(ctx, [[x0 + 30, -20], [x1 - 28, -20], [x1 - 28, own], [x0 + 30, own]], (c) => ride(c, t, s));
+        if (own > 0) framed(ctx, [[x0 + 30, -20], [x1 - 28, -20], [x1 - 28, own], [x0 + 30, own]], (c) => ride(c, t, s));
         paperRoll(ctx, x0, x1, y, r, 'stripes', 0);
       },
     },
@@ -616,18 +620,18 @@ export default (T) => [
     out: { // the last bath gets small and is the lit window in the valley
       k: 'fn', lead: 0.2, dur: 1.25,
       fn(ctx, u, before, after, t, s) {
-        const v = s2(lin(0, 0.86, u));
+        const v = s2(lin(0.1, 0.86, u));
         const [wx, wy] = YOUR_WINDOW;
         const zoom = Math.exp((1 - s2(lin(0.1, 1, u))) * Math.log(5));
         const eye = outOf(YOUR_WINDOW, zoom, 5);
         scopes(ctx, t, s, { cam: [...eye, zoom] });
         const [sx, sy] = [960 + (wx - eye[0]) * zoom, 540 + (wy - eye[1]) * zoom];
         const k = Math.exp(mix(0, Math.log(0.012), v));
-        const [cx, cy] = [mix(960, sx, s2(lin(0, 0.6, u))), mix(520, sy, s2(lin(0, 0.6, u)))];
-        const grown = 1 + 2.2 * (1 - lin(0, 0.3, u));
+        const [cx, cy] = [mix(960, sx, s2(lin(0, 0.6, u))), mix(512, sy, s2(lin(0, 0.6, u)))];
+        const grown = 1 + 1.6 * (1 - s2(lin(0, 0.34, u)));
         if (u < 0.86) {
           const alpha = 1 - lin(0.76, 0.86, u);
-          faded(ctx, alpha, (c) => within(c, (q) => q.roundRect(cx - 720 * k * grown, cy - 430 * k * grown, 1440 * k * grown, 860 * k * grown, 330 * k * grown), (q) => placed(q, [cx, cy], k, [960, 520], (z) => baths(z, t, s, { arm: u < 0.2 }))));
+          faded(ctx, alpha, (c) => framed(c, (q) => q.roundRect(cx - 715 * k * grown, cy - 385 * k * grown, 1430 * k * grown, 770 * k * grown, 330 * k * grown), (q) => { placed(q, [cx, cy], k, [960, 512], (z) => baths(z, t, s, { arm: u < 0.36 })); veil(q, '#ffdc90', 0.92 * s2(lin(0.2, 0.52, u))); }));
           if (u > 0.3) halo(ctx, cx, cy, 200 + 900 * k, '#ffd27a', 0.5 * lin(0.3, 0.5, u) * alpha, { grain: 0.4 });
         }
       },
@@ -637,14 +641,14 @@ export default (T) => [
     id: '2.66', draw: scopes,
     out: { // up to the nearest one and into its eyepiece
       k: 'fn', lead: 0.3, dur: 1.15,
-      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => scopes(c, t, s), (c) => slot(c, t, s), { from: EYEPIECE, to: LOOK_IN, edge: '#141f68', fill: 0.3 }); },
+      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => onItsPage(c, (q) => scopes(q, t, s)), (c) => onItsPage(c, (q) => slot(q, t, s)), { from: EYEPIECE, to: LOOK_IN, edge: '#141f68', fill: 0.3 }); },
     },
   },
   { // 2.67: a look inside is worth money
     id: '2.67', draw: slot,
     out: { // the round rim lies down and is the circle that your door draws on the floor
       k: 'fn', lead: 0.2, dur: 1.1,
-      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => slot(c, t, s), (c) => swing(c, t, s), { from: LOOK_IN, to: DOOR_CIRCLE, flat: 0.4, edge: '#ffe3a0' }); },
+      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => onItsPage(c, (q) => slot(q, t, s)), (c) => onItsPage(c, (q) => swing(q, t, s)), { from: LOOK_IN, to: DOOR_CIRCLE, flat: 0.4, edge: '#ffe3a0' }); },
     },
   },
   { // 2.68: the door swings both ways
@@ -655,7 +659,7 @@ export default (T) => [
         const v = s2(lin(0, 0.92, u));
         const line = mix(549, LAST_DOOR[3] + 2, v);
         const top = line * (1 - v);
-        const page = (c, y0, y1, a, b, draw) => { if (b - a < 1) return; within(c, [[0, a], [W, a], [W, b], [0, b]], (q) => { q.translate(0, a); q.scale(1, (b - a) / (y1 - y0)); q.translate(0, -y0); draw(q); }); };
+        const page = (c, y0, y1, a, b, draw) => { if (b - a < 1) return; framed(c, [[0, a], [W, a], [W, b], [0, b]], (q) => { q.translate(0, a); q.scale(1, (b - a) / (y1 - y0)); q.translate(0, -y0); draw(q); }); };
         page(ctx, 0, 549, 0, line, (c) => swing(c, t, s));
         page(ctx, 549, H, line, H, (c) => { swing(c, t, s); });
         if (v > 0.5) faded(ctx, lin(0.5, 0.85, v), (c) => page(c, LAST_DOOR[3] + 2, H, line, H, (q) => leaves(q, t, s)));
