@@ -8,6 +8,7 @@
 //   …                      who stands in front of the bed, the cave to the left of it: room.at.cave
 //   room.dark(ctx, 0..1);  the whole room goes to ink, only the lamp stays (5.01 → 5.03)
 import { art, blob, circlePts, clamp, form, H, halo, lin, limb, mix, mixHex, orb, plate, prng, rgba, s2, scaled, sh, stage, trace, W } from '../../../../bausatz/index.mjs';
+import { page } from './home_stage.mjs';
 import { giant } from './robot.mjs';
 
 /** The room in metres: X from left to right, Z away from us. The room is as high as a giant needs it, the furniture is yours. */
@@ -187,7 +188,13 @@ export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = t
         ctx.beginPath();
         trace(ctx, wall(dx0, 0, dx1, frame.y));
         ctx.clip();
-        inDoor?.(ctx, { x: fx, y: fy, k });
+        if (inDoor) { // on a page of its own: inside a clip the library now and then loses the clip of a small shape, and its light floods the doorway
+          const [sheet, c] = page('s3 henry doorway', ctx.canvas.width, ctx.canvas.height);
+          c.setTransform(ctx.getTransform());
+          inDoor(c, { x: fx, y: fy, k });
+          ctx.resetTransform();
+          ctx.drawImage(sheet, 0, 0);
+        }
         ctx.restore();
       }
       const swing = 1.45 * door;

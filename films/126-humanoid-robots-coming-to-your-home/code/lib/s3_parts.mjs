@@ -30,6 +30,21 @@ const within = (ctx, path, draw) => {
   draw(ctx);
   ctx.restore();
 };
+let depth = 0;
+/** Paints on a page as large as the canvas and lays it down in one go. The library now and then loses the inner one of two nested clips, and then the light of a small shape floods the whole opening for one frame. So figures and whole pictures are never painted straight into a clip */
+const onItsPage = (ctx, draw) => {
+  const [sheet, c] = page(`s3 page ${depth}`, ctx.canvas.width, ctx.canvas.height);
+  depth += 1;
+  c.setTransform(ctx.getTransform());
+  draw(c);
+  depth -= 1;
+  ctx.save();
+  ctx.resetTransform();
+  ctx.drawImage(sheet, 0, 0);
+  ctx.restore();
+};
+/** Shows figures or a whole picture only inside a path */
+const framed = (ctx, path, draw) => within(ctx, path, (c) => onItsPage(c, draw));
 export const faded = (ctx, alpha, draw) => {
   if (alpha <= 0.002) return;
   ctx.save();
@@ -440,7 +455,7 @@ export function homeInChest(ctx, t, { look, open = 0.8, way = 0, back = null, mo
     c.transform(s, 0, 0.42 * s, -0.5 * s, x, y - 16 * s);
     c.drawImage(cast, -400, -1060, 800, 1080);
   });
-  const inside = (c) => smallHome(c, t, home);
+  const inside = (c) => onItsPage(c, (q) => smallHome(q, t, home));
   const only = k < 2.6 ? undefined : k < 7.8 ? ['torso', 'left', 'right'] : ['torso']; // the rest of him is outside the picture by then
   giant(ctx, x, y, h, { ...options, only, chest: { seam: 1, light: 1, open, hinge: 'left', inside } });
   if (k < 8) halo(ctx, at[0] - what[0] * k, at[1] - (what[1] + 90) * k, 150 * k, '#ffc46a', 0.4 * open, { grain: 0.3 });
@@ -499,7 +514,7 @@ const SENDER = { yaw: -14, l: 1, r: 0.12, shade: 0.85, light: '#b9ccff' };
 export function sendAway(ctx, t, { open = 1, point = 1, turn = 0, out = 0, lit = 1, chest = 0, jam = 0 }) {
   const place = fromTheStairs(open);
   const { S } = place;
-  place.back(ctx, t, (c) => nightStreet(c, S, t, lit));
+  place.back(ctx, t, (c) => onItsPage(c, (q) => nightStreet(q, S, t, lit)));
   const his = { x: S.X(mix(2.95, 2.55, turn), -1.5), y: S.Y(0, -1.5), h: 5.25 * S.k(-1.5), k: S.k(-1.5) };
   const yours = { x: S.X(-1.75, -2.6), y: S.Y(0, -2.6), h: 1.75 * S.k(-2.6), k: S.k(-2.6) };
   const options = { ...SENDER, yaw: mix(-8, -34, turn), turn: -0.12 * turn, nod: mix(0.3, 0.05, turn), t, ground: 1 };
@@ -510,7 +525,7 @@ export function sendAway(ctx, t, { open = 1, point = 1, turn = 0, out = 0, lit =
     within(c, rect(place.at.door.x1 + 30, 0, W, H), (q) => { q.transform(1.42, 0, -0.16 - 0.24 * turn, 1.3, his.x + mix(120, 420, turn), his.y + 250); q.drawImage(cast, -420, -1060, 840, 1080); });
   });
   place.shadow(ctx, his, (c) => him(c, { ground: 0 }));
-  const chestIs = chest > 0 ? { seam: 1, light: 1, open: chest, hinge: 'left', inside: (c) => smallHome(c, t) } : null;
+  const chestIs = chest > 0 ? { seam: 1, light: 1, open: chest, hinge: 'left', inside: (c) => onItsPage(c, (q) => smallHome(q, t)) } : null;
   const spot = giantAt(his.x, his.y, his.h, options);
   personF(ctx, yours.x, yours.y, yours.h, { t, ...WHO.you, back: 1, arms: 'hold', raise: 0.9 * point, turn: 0.6, l: 0.1, r: 0.9, shade: 0.8, lean: 6 * point });
   him(ctx, chestIs ? { chest: chestIs } : {});
@@ -1091,7 +1106,7 @@ const ELSEWHERE = [[0, 0], [1, 0], [2, 0], [4, 0], [5, 0], [0, 1], [1, 1], [5, 1
 function onTheRug(c, x, y, k, t) {
   const h = 1.78 * k;
   form(c, (q) => q.ellipse(x + 0.05 * k, y + 0.02 * k, 0.72 * k, 0.17 * k, 0, 0, 7), rgba('#070a22', 0.6));
-  within(c, rect(x - k, y - 2 * k, x + k, y - 0.03 * k), (q) => personF(q, x, y + 0.77 * k, h, { t, ...WHO.brian, arms: 'phone', nod: 0.25, l: 0.8, r: 0.8, shade: 0.55, thing: () => {} }));
+  framed(c, rect(x - k, y - 2 * k, x + k, y - 0.03 * k), (q) => personF(q, x, y + 0.77 * k, h, { t, ...WHO.brian, arms: 'phone', nod: 0.25, l: 0.8, r: 0.8, shade: 0.55, thing: () => {} }));
   const legs = ['#28357e', '#9adcf4', '#10173f'];
   for (const s of [-1, 1]) form(c, limb([[x + s * 0.1 * k, y - 0.13 * k], [x + s * 0.44 * k, y - 0.16 * k]], [0.1 * k, 0.085 * k], 30), legs[2], sh(0, y - 0.26 * k, 0, y - 0.14 * k, legs[1], 0.5));
   for (const s of [-1, 1]) form(c, limb([[x + s * 0.47 * k, y - 0.13 * k], [x + s * 0.1 * k, y - 0.03 * k], [x - s * 0.2 * k, y + 0.005 * k]], [0.082, 0.062, 0.05].map((r) => r * k), 50), legs[0], sh(0, y - 0.28 * k, 0, y - 0.1 * k, legs[1], 0.6), sh(0, y + 0.08 * k, 0, y - 0.06 * k, legs[2], 0.8));
@@ -1904,8 +1919,8 @@ function standWithLegs(ctx, { x, y, k }, sag) {
   const ring = (wide, colour, ...steps) => form(ctx, (q) => q.ellipse(x, rim, wide * k, 0.07 * k, 0, 0, 7), colour, ...steps);
   ring(0.44, '#1a1238');
   umbrella(-0.27, -0.2, ['#2f7a86', '#c4f4ea', '#123f4c'], -1);
-  within(ctx, (q) => { q.moveTo(-50, -900); q.lineTo(W + 50, -900); q.lineTo(W + 50, rim); q.lineTo(x + 0.44 * k, rim); q.ellipse(x, rim, 0.44 * k, 0.07 * k, 0, 0, Math.PI); q.lineTo(-50, rim); q.closePath(); }, () => {
-    giant(ctx, x + 0.01 * k, rim + 0.13 * k, 2.6 * k, { yaw: 16, only: ['legs'], eye: 200, far: 2600, amp: 0.34 * sag, ph: 0.08, crouch: 0.1 * sag, l: 0.2, r: 1, shade: 0.75, light: '#ffcf86', ground: false });
+  framed(ctx, (q) => { q.moveTo(-50, -900); q.lineTo(W + 50, -900); q.lineTo(W + 50, rim); q.lineTo(x + 0.44 * k, rim); q.ellipse(x, rim, 0.44 * k, 0.07 * k, 0, 0, Math.PI); q.lineTo(-50, rim); q.closePath(); }, (c) => {
+    giant(c, x + 0.01 * k, rim + 0.13 * k, 2.6 * k, { yaw: 16, only: ['legs'], eye: 200, far: 2600, amp: 0.34 * sag, ph: 0.08, crouch: 0.1 * sag, l: 0.2, r: 1, shade: 0.75, light: '#ffcf86', ground: false });
   });
   umbrella(0.27, 0.17, ['#8a5a9e', '#ffd0c0', '#3a2358'], 1);
   form(ctx, (q) => { q.moveTo(x - 0.44 * k, rim); q.ellipse(x, rim, 0.44 * k, 0.07 * k, 0, Math.PI, 0, true); q.lineTo(x + 0.35 * k, y - 0.02 * k); q.quadraticCurveTo(x, y + 0.08 * k, x - 0.35 * k, y - 0.02 * k); q.closePath(); }, '#8a5a5c', sh(x + 0.5 * k, 0, x - 0.05 * k, 0, '#ffce94', 0.85), sh(x - 0.46 * k, 0, x - 0.1 * k, 0, '#2a1c4c', 0.8));
@@ -2139,14 +2154,16 @@ export const SHAPES = {
 /** Puts a finished picture down so that its spot [x, y] lies at p, k times as big, and never lets the frame look past its edge */
 const putDown = (ctx, draw, [x, y], p, k, keep) => {
   const [tx, ty] = [p[0] - x * k, p[1] - y * k];
-  ctx.save();
-  ctx.translate(keep ? Math.min(0, Math.max(W * (1 - k), tx)) : tx, keep ? Math.min(0, Math.max(H * (1 - k), ty)) : ty);
-  ctx.scale(k, k);
-  ctx.beginPath(); // some rooms are painted beyond their frame
-  ctx.rect(0, 0, W, H);
-  ctx.clip();
-  draw(ctx);
-  ctx.restore();
+  const lay = (c, left, top) => { c.save(); c.translate(left, top); c.scale(k, k); draw(c); c.restore(); };
+  if (keep) return lay(ctx, Math.min(0, Math.max(W * (1 - k), tx)), Math.min(0, Math.max(H * (1 - k), ty)));
+  onItsPage(ctx, (c) => {
+    lay(c, tx, ty);
+    c.globalCompositeOperation = 'destination-out'; // some rooms are painted beyond their frame
+    c.beginPath();
+    c.rect(-9 * W, -9 * H, 19 * W, 19 * H);
+    c.rect(tx, ty, W * k, H * k);
+    c.fill('evenodd');
+  });
 };
 /**
  * A thing in one picture is a thing in the next: the camera rides to it, and out of it opens what comes.
@@ -2188,9 +2205,9 @@ export function gaze(ctx, u, before, after, way = 1, roll = 0) {
   ctx.rotate(roll * Math.sin(Math.PI * e));
   ctx.scale(1 + 0.1 * Math.sin(Math.PI * e), 1 + 0.1 * Math.sin(Math.PI * e));
   ctx.translate(-960, -540 + way * H * e);
-  within(ctx, rect(0, 0, W, H), before);
+  framed(ctx, rect(0, 0, W, H), before);
   ctx.translate(0, -way * H);
-  within(ctx, rect(0, 0, W, H), after);
+  framed(ctx, rect(0, 0, W, H), after);
   const seam = way > 0 ? H : 0;
   const g = ctx.createLinearGradient(0, seam - 300, 0, seam + 300); // the corner between the two lies in the dark
   const dark = 0.85 * lin(0, 0.22, u) * (1 - lin(0.78, 1, u));
@@ -2224,7 +2241,7 @@ export function throughTheWood(ctx, u, before, after, { from, to }) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   if (u < 0.5) putDown(ctx, before, from, [mix(from[0], 960, s2(2 * u)), mix(from[1], 540, s2(2 * u))], 9 ** ((2 * u) ** 2), true);
-  if (u > 0.42) faded(ctx, lin(0.42, 0.5, u), (c) => putDown(c, after, to, [mix(960, to[0], s2(2 * u - 1)), mix(540, to[1], s2(2 * u - 1))], 9 ** ((2 - 2 * u) ** 2), true));
+  if (u > 0.42) faded(ctx, lin(0.42, 0.5, u), (f) => onItsPage(f, (c) => putDown(c, after, to, [mix(960, to[0], s2(2 * u - 1)), mix(540, to[1], s2(2 * u - 1))], 9 ** ((2 - 2 * u) ** 2), true)));
 }
 /** 3.18 → 3.19: we walk round the edge of the wall of doors. It is as thin as a board, and behind it is the workshop */
 export function roundTheEdge(ctx, u, before, after) {
@@ -2261,9 +2278,9 @@ export function lampToMoon(ctx, u, before, after) {
   const patch = cone.map(([x, y], i) => [mix(x, MOON[i][0], go), mix(y, MOON[i][1], go)]);
   const change = lin(0.42, 0.6, u);
   if (u < 0.5) { before(ctx); faded(ctx, 0.96 * s2(lin(0, 0.32, u)) + 0.04 * lin(0.36, 0.48, u), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); } else { after(ctx); faded(ctx, 0.96 * (1 - s2(lin(0.6, 1, u))) + 0.04 * (1 - lin(0.52, 0.64, u)), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); }
-  within(ctx, patch, (c) => {
+  framed(ctx, patch, (c) => {
     if (change < 1) before(c);
-    faded(c, change, (q) => { after(q); });
+    faded(c, change, (q) => onItsPage(q, after));
     faded(c, 0.8 * Math.sin(Math.PI * lin(0.1, 0.9, u)), (q) => form(q, rect(-10, -10, W + 10, H + 10), mixHex('#ffe2a8', '#a9bcf4', lin(0.3, 0.6, u)), sh(0, H, 0, 300, '#6a7ad0', 0.4)));
   });
 }
@@ -2286,7 +2303,7 @@ export function lightsOpen(ctx, u, before, after, { from, to }) {
     const sky = 470 * s2(lin(0.45, 0.95, u)); // and the dark over them
     q.rect(0, 440 - sky, W, sky + 110 * s2(lin(0.6, 0.85, u)));
   };
-  within(ctx, path, (c) => putDown(c, after, to, to, 1.25 - 0.25 * e, true));
+  framed(ctx, path, (c) => putDown(c, after, to, to, 1.25 - 0.25 * e, true));
 }
 /** 3.29 → 3.30: the light round the shut door bursts into twelve stars, and the ring they fly to opens the vault. star(i) = [x, y, r] where they belong */
 export function starsBurst(ctx, u, before, after, { from, star }) {
@@ -2298,7 +2315,7 @@ export function starsBurst(ctx, u, before, after, { from, star }) {
   const at = (i) => { const [x, y, r] = star(i); const turn = 1.4 * (1 - fly); const [dx, dy] = [x - VAULT.x, y - VAULT.y]; const s = fly * (1 + 0.16 * Math.sin(Math.PI * fly)); const c = [mix(from[0], VAULT.x, fly), mix(from[1], VAULT.y, fly)]; return [c[0] + s * (dx * Math.cos(turn) - dy * Math.sin(turn)), c[1] + s * (dy * Math.cos(turn) + dx * Math.sin(turn)), r * mix(0.35, 1, fly)]; };
   const ring = Array.from({ length: 12 }, (_, i) => at(i));
   const middle = [mix(from[0], VAULT.x, fly), mix(from[1], VAULT.y, fly)];
-  if (open > 0) within(ctx, ring.map(([x, y]) => { const s = 0.4 + 4.2 * open ** 1.4; return [middle[0] + (x - middle[0]) * s * lin(0, 0.12, open), middle[1] + (y - middle[1]) * s * lin(0, 0.12, open)]; }), after);
+  if (open > 0) framed(ctx, ring.map(([x, y]) => { const s = 0.4 + 4.2 * open ** 1.4; return [middle[0] + (x - middle[0]) * s * lin(0, 0.12, open), middle[1] + (y - middle[1]) * s * lin(0, 0.12, open)]; }), after);
   halo(ctx, ...from, 620 * xo(lin(0, 0.3, u)), '#ffe08a', 0.95 * (1 - lin(0.2, 0.6, u)));
   const gold = lin(0, 0.1, u) * (1 - lin(0.8, 0.97, u));
   faded(ctx, gold, (c) => { for (const [x, y, r] of ring) { halo(c, x, y, 2.4 * r, '#ffd97a', 0.5); scaled(c, x, y, r, (q) => form(q, (g) => SHAPES.star(g), '#ffd36a', sh(1, 1, -0.6, -0.6, '#c98a34', 0.7)), 1.2 * (1 - fly)); } });
@@ -2336,7 +2353,7 @@ export function shadowClimbs(ctx, u, before, after) {
   const crest = Array.from({ length: 121 }, (_, i) => { const x = (i * (W + 200)) / 120 - 100; const hill = Math.exp(-(((x - 700) / 210) ** 2)) + Math.exp(-(((x - 1210) / 210) ** 2)); return [x, mix(1180, -420, up) - 330 * hill * Math.sin(Math.PI * Math.min(1, up * 1.1)) ** 0.7 + 60 * Math.abs((x - 960) / 960) ** 2]; });
   const path = [...crest, [W + 100, H + 60], [-100, H + 60]];
   form(ctx, path.map(([x, y]) => [x, y - 26]), rgba('#04071f', 0.45));
-  within(ctx, path, (c) => {
+  framed(ctx, path, (c) => {
     after(c);
     const deep = 1 - s2(lin(0.34, 1, u)); // the small lamp is the first thing that burns through the shadow
     const g = c.createRadialGradient(1690, 480, 60, 1690, 480, 1500);
