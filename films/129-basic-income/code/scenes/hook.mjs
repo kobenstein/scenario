@@ -20,7 +20,7 @@ export default (T) => {
     { id: 'H.07', draw: lecternShot(T), out: comeOut({ shape: domeOutline(), rect: [210, 150, 560], lead: 0.35, dur: 1.2 }) },
     { id: 'H.09', draw: bandShot, out: dive({ shape: (t, s) => mathField(t, s), rect: (t, s) => { const [[x, y], [x1, y1], [, y2]] = mathField(t, s); const w = (x1 - x) * 1.02; return [(x + x1) / 2 - w / 2, (y + y2) / 2 - w * 0.25, w]; }, lead: 0.6, dur: 1.15 }) },
     { id: 'H.12', draw: peepholeShot, out: { k: 'fn', lead: 0.5, dur: 1.25, fn: boardsOpen } },
-    { id: 'H.13', draw: gymShot, out: dive({ shape: (t, s) => sheetOutline(t, s), rect: (t, s) => { const [[x, y], [x1], [, y2]] = sheetOutline(t, s); const w = x1 - x; return [x, (y + y2) / 2 - w * 0.28, w]; }, lead: 0.65, dur: 1.4 }) },
+    { id: 'H.13', draw: gymShot, out: dive({ shape: (t, s) => sheetOutline(t, s), rect: (t, s) => { const [[x, y], [x1], [, y2]] = sheetOutline(t, s); const w = ((y2 - y) * 16.4) / 9; return [(x + x1) / 2 - w / 2, (y + y2) / 2 - w * 0.28125, w]; }, lead: 0.65, dur: 1.4 }) },
     { id: 'H.16', draw: streetShot, out: comeOut({ shape: essayOutline, rect: essayRect, lead: 0.4, dur: 0.95 }) },
     { id: 'H.18', draw: push(benchShot, 0.155, [1000, 400]), out: comeOut({ shape: droppedOutline, rect: droppedRect, lead: 0.6, dur: 1.15 }) },
     { id: 'H.21', draw: excusesShot, out: { k: 'fn', lead: 0.55, dur: 1.25, fn: ribbonsClose } },

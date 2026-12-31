@@ -1,6 +1,6 @@
-// The paycheck in the night sky: H.02 to H.04, everything hangs on it, and H.24, H.25, there is nothing underneath.
+// The paycheck in the night sky: H.02 to H.04, everything hangs on it, and H.24, H.25, the three look for a ground underneath and find nothing.
 import { art, clamp, form, glide, H, halo, lin, memo, mix, osc, P, personF, plate, prng, rgba, ring, s2, scaled, sh, soft, spring, W, xo } from '../../../../bausatz/index.mjs';
-import { CHECK, crowd, hangingLand, machine, paycheck, placed } from './signs.mjs';
+import { aiFigure, CHECK, crowd, hangingLand, paycheck, placed } from './signs.mjs';
 
 export const checkSky = () => memo('129 check sky', () => art('129 check sky', W, H, (c) => {
   c.drawImage(plate(W, H, (x, y) => 0.1 + 0.62 * Math.exp(-((Math.hypot((x - 960) * 0.62, y - 230) / 520) ** 1.7)), [[0, '#060920'], [0.25, '#0b1140'], [0.55, '#1c2470'], [0.8, '#453a86'], [1, '#8a5a7c']], { grain: 0.28, seed: 11 }), 0, 0);
@@ -110,13 +110,18 @@ const HIGH = [...FAR.map((item) => ({ ...item, far: true })), ...NEAR.map(({ nam
 /** Small people who live on the clods */
 const lives = (seed, spots) => (q) => spots.forEach(([x, size], n) => personF(q, x, 2, size, { ...crowd(seed + n * 5), back: (seed + n) % 2, l: 1, r: 1, nod: -0.3 }));
 const PEOPLE = { houses: [[-60, 88]], home: [[176, 92]], block: [[150, 88], [-176, 82]], car: [[-150, 96]], shop: [[-168, 92], [160, 86]], doctor: [[-186, 92]], town: [[120, 84]] };
-/** The three machines under the country: where they hang, and which way their light looks at first */
-const SEEKERS = [{ who: 'claude', x: 392, y: 566, phase: 0 }, { who: 'astra', x: 968, y: 634, phase: 2.2 }, { who: 'gemini', x: 1538, y: 566, phase: 4.1 }];
-const HOLDS = { y: 16, k0: 0.8, k1: 0.55 };
+/** The three who look for a ground: they stand on a clod of their own, far below all others, each with a torch. x in units of the clod (400 wide), look = where their light goes first, in radians from straight down */
+const SEEKERS = [
+  { who: 'claude', x: -128, flip: true, look: 0.85, phase: 0, on: 'smartest' },
+  { who: 'chatgpt', x: 0, flip: false, look: -0.12, phase: 2.2, on: 'machines' },
+  { who: 'gemini', x: 128, flip: false, look: -0.85, phase: 4.1, on: 'ever' },
+];
+const LOOKOUT = { kind: 'you', x: 960, y: 1600, w: 880, us: [0.262, 0.738], seed: 23, phase: 5, deep: 0.55 };
+const HOLDS = { k0: 0.8, k1: 0.47 };
 const skyCam = (t, s) => {
-  const sink = s2(lin(s.a - 0.4, s.w('sit') + 0.3, t));
+  const sink = s2(lin(s.a - 0.4, s.w('machines') + 0.35, t));
   const back = s2(lin(s.w('What') - 0.35, s.w('paycheck') + 0.1, t));
-  const closer = 1 + 0.11 * lin(s.a + 0.8, s.w('What') - 0.2, t); // the search takes its time
+  const closer = 1 + 0.15 * lin(s.a + 0.6, s.w('What') - 0.2, t); // the search takes its time
   const k = mix(mix(HOLDS.k0, HOLDS.k1, sink) * closer, 0.93, back);
   return { k, x: 960 - 960 * k, y: 34 - 22 * k };
 };
@@ -133,31 +138,10 @@ export function abyssShot(ctx, t, s) {
   const { k, x, y } = skyCam(t, s);
   ctx.drawImage(abyss(), 0, 0);
   const snap = s.w('What') + 0.16;
-  // lights that look for a ground
-  const on = [s.w('smartest'), s.w('machines'), s.w('ever')];
-  const away = s2(lin(snap - 0.5, snap + 0.5, t));
-  const search = s.w('sit');
-  const fail = s2(lin(s.w('find'), s.w('way') + 0.5, t));
-  SEEKERS.forEach((it, i) => {
-    const awake = s2(lin(on[i] - 0.12, on[i] + 0.3, t));
-    const beam = s2(lin(search - 0.15 + 0.12 * i, search + 0.5 + 0.12 * i, t)) * (1 - 0.5 * fail);
-    const angle = 0.5 * Math.sin((t - search) * 1.25 + it.phase) * lin(search - 0.3, search + 0.6, t);
-    const [px, py] = [it.x, it.y + 260 * away];
-    if (beam > 0) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'screen';
-      ctx.globalAlpha *= beam * (1 - 0.6 * away);
-      ctx.translate(px, py);
-      ctx.rotate(angle);
-      ctx.drawImage(beamArt(), -400, -20, 800, 860);
-      ctx.restore();
-    }
-    machine(ctx, px, py + osc(t, 4, i), 54, { who: it.who, on: awake * (1 - 0.35 * fail), glow: 0.8, t, den: 0.5 });
-  });
   // a crumb of earth falls through the light and never lands
   const fall = t - s.w('and they');
   if (fall > 0 && fall < 1.6) {
-    const [cx, cy] = [900 + 26 * fall, 470 + 300 * fall * fall];
+    const [cx, cy] = [1236 + 40 * fall, 792 + 300 * fall * fall];
     placed(ctx, cx, cy, 1 - 0.35 * fall, 3.1 * fall, (c) => form(c, [[-15, -8], [-2, -14], [14, -6], [11, 9], [-6, 13]], '#8a6a7c', sh(-16, -14, 6, 6, '#c6f6fb', 0.9)));
   }
   ctx.save();
@@ -175,8 +159,47 @@ export function abyssShot(ctx, t, s) {
   });
   const shiver = (item) => 9 * ring(t - snap - 0.2 * ((item.phase ?? 0) % 5), 1.6, 2.2);
   hangingLand(ctx, C, items.filter(({ far }) => far), { t, sway: 0.8, thick: 2, den: 1, drop: shiver });
+  const torches = [];
+  hangingLand(ctx, C, [{ ...LOOKOUT, cuts: { 0: snap + 0.05, 1: snap + 0.3 }, on: (q) => SEEKERS.forEach((it, i) => seeker(q, it, i, t, s, torches)) }], { t, sway: 0.7, thick: 5, den: 1.5, drop: () => 420 * s2(lin(snap - 0.5, snap + 0.6, t)) }); // when the threads snap, they are gone
   C.draw(ctx);
   hangingLand(ctx, C, items.filter(({ far }) => !far).map((item) => (item.kind === 'you' ? { ...item, on: (q) => personF(q, 0, 2, 350, { t, back: 1, nod: -0.8, l: 1, r: 1, away: 0.8, turn: 0.3 }) } : item)), { t, sway: 1.2, thick: 4, den: 1.5, drop: shiver });
+  ctx.restore();
+  torches.forEach((torch) => torchlight(ctx, torch));
+}
+/** One of the three on the clod: gets the torch out, leans over the edge, lets the light wander, and finds nothing. Reports to `torches` where the hand is on the screen and where the light goes. */
+function seeker(c, it, i, t, s, torches) {
+  const wakes = s.w(it.on);
+  const on = lin(wakes - 0.06, wakes + 0.06, t);
+  const search = s.w('sit');
+  const [bends, fails] = [s2(lin(search - 0.2, search + 0.35, t)), s2(lin(s.w("can't") - 0.05, s.w("can't") + 0.4, t))];
+  const wander = Math.sin((t - search) * 1.9 + it.phase) * lin(search - 0.4, search + 0.4, t) * (1 - 0.6 * fails);
+  const shake = Math.sin((t - s.w("can't")) * 11 + i) * fails * (1 - s2(lin(s.w('way') + 0.1, s.w('way') + 0.7, t)));
+  const side = it.flip ? -1 : 1;
+  aiFigure(c, it.x, 2, 282, {
+    who: it.who, t: t + i, flip: it.flip, arms: 'hold', raise: 0.28 * (1 - bends) + 0.08 * Math.abs(wander), sit: 0.42 * bends * (1 - 0.5 * fails), lean: 34 * bends * (1 - fails) + 8 * wander,
+    turn: mix(0.35 + 0.35 * wander, 0.7 * shake - 0.5 * (1 - Math.abs(shake)) * (i === 1 ? 0 : 1), fails), nod: mix(-0.75 * bends, -0.35, fails), tilt: 0.1 * bends * (1 - fails) + (i - 1) * 0.1 * fails, talk: 0.6 * lin(wakes - 0.05, wakes + 0.1, t) * (1 - lin(wakes + 0.35, wakes + 0.6, t)), glow: 0.6, l: 0.5, r: 1,
+    thing: (q) => torches.push({ place: q.getTransform(), on: on * (1 - 0.35 * fails), angle: mix(it.look * 0.5, it.look, bends) + side * -0.34 * wander }),
+  });
+}
+/** A torch in a hand, and the cone of its light. place = the hand, as the transform of its drawing */
+function torchlight(ctx, { place, on, angle }) {
+  const here = ctx.getTransform().inverse().multiply(place);
+  const size = Math.hypot(here.a, here.b); // px per unit of the figure
+  ctx.save();
+  ctx.translate(here.e, here.f);
+  ctx.rotate(angle);
+  if (on > 0) {
+    const reach = 62 * size;
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha *= on;
+    ctx.drawImage(beamArt(), -400, reach - 34, 800, 860);
+    ctx.restore();
+    halo(ctx, 0, reach, 190 * size, P.c0, 0.9 * on);
+  }
+  ctx.scale(size, size);
+  form(ctx, [[-17, -56], [17, -56], [17, 28], [30, 58], [-30, 58], [-17, 28]], '#39427a', sh(-22, 0, 4, 0, '#e6ecff', 0.8), sh(30, 0, 8, 0, '#0d1238', 0.8));
+  form(ctx, [[-30, 58], [30, 58], [27, 68], [-27, 68]], on > 0.5 ? P.c0 : '#1d4f78');
   ctx.restore();
 }
 const abyss = () => memo('129 abyss', () => art('129 abyss', W, H, (c) => {

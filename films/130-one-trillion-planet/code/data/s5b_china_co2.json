@@ -1,0 +1,66 @@
+{
+ "was": "China, CO2 aus fossilen Quellen und Zement, Mrd. t im Jahr. Form der Linie in Zeile 5.26, im Bild steht keine Zahl",
+ "quelle": "Global Carbon Project über Our World in Data (github.com/owid/co2-data), abgerufen 30.12.2026, bis 2025. Danach flach fortgesetzt nach dem Satz im Skript, Beleg im Faktencheck",
+ "reihe": [
+  [
+   2000,
+   3.66
+  ],
+  [
+   2002,
+   4.12
+  ],
+  [
+   2004,
+   5.24
+  ],
+  [
+   2006,
+   6.52
+  ],
+  [
+   2008,
+   7.53
+  ],
+  [
+   2010,
+   8.69
+  ],
+  [
+   2012,
+   9.85
+  ],
+  [
+   2014,
+   10.05
+  ],
+  [
+   2016,
+   9.84
+  ],
+  [
+   2018,
+   10.44
+  ],
+  [
+   2020,
+   10.87
+  ],
+  [
+   2022,
+   11.7
+  ],
+  [
+   2024,
+   12.4
+  ],
+  [
+   2025,
+   12.42
+  ],
+  [
+   2026.5,
+   12.42
+  ]
+ ]
+}

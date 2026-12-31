@@ -1620,7 +1620,7 @@ function tischdecke(ctx, t, { cx, cy, rx, k }, fall) {
 }
 
 /** Der Zusammenstoß der drei Scheiben: Funken aus zwei Berührungsstellen, das Licht läuft über ihre Ränder und über das Tuch. u = s seit dem Stoß, scheiben = [{ x, y, r }], tuchY = Höhe des Tuchs */
-export function stossfunken(ctx, t, u, scheiben, tuchY, flach) {
+export function stossfunken(ctx, t, u, scheiben, tuchY, flach, rand = true) { // rand: false = ohne das Licht, das um runde Scheiben läuft
   if (u < -0.02 || u > 1.5) return;
   const blitz = lin(-0.02, 0.07, u) * Math.exp(-3.1 * Math.max(0, u));
   for (const [i, j] of [[0, 1], [1, 2]]) {
@@ -1630,7 +1630,7 @@ export function stossfunken(ctx, t, u, scheiben, tuchY, flach) {
     halo(ctx, kx, tuchY, 300 + 620 * lin(0, 0.7, u), P.c1, 0.85 * blitz, { flat: flach * 1.3 });
     halo(ctx, kx, ky, 330, P.c1, 0.9 * blitz);
     // Randlicht: läuft von der Berührungsstelle in beide Richtungen um beide Scheiben
-    for (const m of [a, b]) {
+    for (const m of rand ? [a, b] : []) {
       const w0 = Math.atan2(ky - m.y, kx - m.x);
       const vorn = 3.1 * (1 - (1 - lin(0, 0.62, u)) ** 2);
       const spur = Math.max(0, vorn - 1.5);
@@ -1683,7 +1683,7 @@ const halle = () => memo('halle', () => plate(W + 200, H + 200, (x, y) => {
 export const NISCHEN = [{ wer: 'claude', x: 1345, y: 318, r: 86 }, { wer: 'gemini', x: 1545, y: 318, r: 86 }, { wer: 'astra', x: 1745, y: 318, r: 86 }];
 
 /** Der große Bogen Papier unter dem Topf, vorn rechts mit freier Ecke. rollt 0..1 = diese Ecke rollt sich hoch: dünne Kante, helle Rückseite, darunter der dunkle Boden */
-export function papierboden(c, t, { licht = 1, rollt = 0 } = {}) {
+export function papierboden(c, t, { licht = 1, rollt = 0, teil = 'alles' } = {}) { // teil: 'bogen' oder 'rolle' zeichnet nur diesen, damit etwas dazwischen stehen kann
   const hinten = 652 + 3 * Math.sin(t * 0.6);
   const ecke = [1932, 1000]; // vorn rechts, sie rollt sich
   const oben = [1868, hinten + 4];
@@ -1693,6 +1693,7 @@ export function papierboden(c, t, { licht = 1, rollt = 0 } = {}) {
   const vorn = [mix(ecke[0], 1330, p), mix(ecke[1], 1006, p)];
   const rechts = [mix(ecke[0], 1880, p), mix(ecke[1], 742, p)];
   const bogen = p > 0.004 ? [hl, oben, rechts, vorn, vl] : [hl, oben, ecke, vl];
+  if (teil !== 'rolle') {
   form(c, bogen.map(([x, y]) => [x + 16, y + 24]), rgba('#04051a', 0.6));
   if (p > 0.004) form(c, [vorn, rechts, [ecke[0] + 16, ecke[1] + 14]], '#191642', sh(vorn[0] - 40, vorn[1] - 60, ecke[0] + 60, ecke[1], '#04051a', 0.85)); // was unter dem Bogen lag
   form(c, bogen, '#c9b995', sh(760, 700, 2000, 760, '#7d7296', 0.9), sh(500, 1040, 520, 760, '#6d5f7c', 0.75), sh(560, 640, 640, 820, '#fff0c8', 0.75 * licht));
@@ -1713,7 +1714,8 @@ export function papierboden(c, t, { licht = 1, rollt = 0 } = {}) {
   c.lineTo(...vl);
   c.stroke();
   c.restore();
-  if (p <= 0.004) return;
+  }
+  if (p <= 0.004 || teil === 'bogen') return;
   // Der hochgerollte Teil: gespiegelt über die Faltlinie und angehoben
   const [dx, dy] = [rechts[0] - vorn[0], rechts[1] - vorn[1]];
   const u = ((ecke[0] - vorn[0]) * dx + (ecke[1] - vorn[1]) * dy) / (dx * dx + dy * dy);

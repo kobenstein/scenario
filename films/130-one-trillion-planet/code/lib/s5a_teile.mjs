@@ -1,10 +1,10 @@
 // Film #130, Station E, Teil 2: Bauteile für scenes/s5a.mjs (Akt 5, Weirton bis zu Astras Satz über die Stadt)
 import {
-  art, blob, circlePts, clamp, flatLook, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, osc, P, personF, personS, plate, prng, q4, resample, rgba, s2, scaled, sh, type, W, widthOf, canvas,
+  art, blob, circlePts, handShape, limb, clamp, flatLook, form, H, halo, layer, lin, LOOK, memo, mix, mixHex, osc, P, personF, personS, plate, prng, q4, resample, rgba, s2, scaled, sh, type, W, widthOf, canvas,
 } from '../../../../bausatz/index.mjs';
-import { handInHand } from '../../../../bausatz/hands.mjs';
-import { flaeche, haus3d, kasten, kreis, oval, rund, stufe, strich, tal, wuerfel } from './s4b_teile.mjs';
-import { maschine } from './zeichen.mjs';
+import { joint } from '../../../../bausatz/person-parts.mjs';
+import { flaeche, haus3d, kasten, kiSchatten, kiSchild, kreis, oval, rund, stufe, strich, tal, wuerfel } from './s4b_teile.mjs';
+import { ki } from './zeichen.mjs';
 
 // ════ 5.01, 5.06 · Weirton: dasselbe Tal wie die Kleinstadt in 4.50, jetzt füllt ein Stahlwerk den Talboden ════
 const BREIT = 62;
@@ -164,6 +164,14 @@ export function ofenhalle(ctx, t, cam, { da, dot = 0, name = 0 }) {
   });
 }
 
+/** Ein Doppel-T-Träger direkt vor der Linse, x = Mitte. Links trifft ihn die Glut des Ofens, rechts das Licht der Straße */
+export const stahlpfeiler = (c, x, b) => {
+  const f = 0.24 * b;
+  form(c, kasten(x - b / 2 + f, -20, b - 2 * f, H + 40), '#2a1746', sh(x - b / 2 + f, 0, x, 0, '#7a4058', 0.5));
+  for (const [x0, hell, s] of [[x - b / 2, '#ff9a4c', 1], [x + b / 2 - f, '#c98058', -1]]) form(c, kasten(x0, -20, f, H + 40), '#4a2a58', sh(s > 0 ? x0 : x0 + f, 0, x0 + f / 2, 0, hell, 0.75));
+  for (let i = 0; i < 9; i++) for (const dx of [-0.38, 0.38]) form(c, kreis(x + dx * b, 60 + i * 124, 13), '#2c173c', sh(x + dx * b - 13, 50 + i * 124, x + dx * b + 4, 64 + i * 124, '#e8a070', 0.8));
+};
+
 // ════ 5.04 · der Schein des Werks liegt auf allem ════
 export const TRIKOT = [396, 480, 330, 380];
 export const STRASSENGLUT = [975, 520, 150, 150];
@@ -187,13 +195,14 @@ export function scheinbild(ctx, t, cam, { an }) {
     form(c, [[930, 640], [1020, 640], [1330, 1100], [520, 1100]], '#7a4f78', sh(975, 640, 960, 940, '#ffd094', 0.9));
     for (let i = 0; i < 6; i++) { const v = (i / 6) ** 1.7; form(c, kasten(972 - 5 - 9 * v, 650 + 400 * v, 10 + 14 * v, 20 + 60 * v), '#fff0cc'); }
     const a = an(1);
-    const p = (u, v) => [mix(mix(1090, 1420, u), mix(1230, 1800, u), v), mix(652, 850, v)];
+    // Das Feld liegt in derselben Flucht wie die Straße (Fluchtpunkt 975, 582). u quer, v 0 hinten … 1 vorn, in gleichen Schritten auf dem Boden
+    const p = (u, v) => { const tief = 1 / mix(3.7, 1, v); return [975 + mix(232, 1010, u) * tief, 582 + 262 * tief]; };
     form(c, [p(0, 0), p(1, 0), p(1, 1), p(0, 1)], stufe('#3f4a74', '#8a9a5c', a), sh(...p(0, 0), ...p(0.9, 1), '#ffd890', 0.25 + 0.7 * a));
     strich(c, [p(0.05, 0.08), p(0.95, 0.08), p(0.95, 0.92), p(0.05, 0.92)], '#fff4dc', 5, { zu: true });
-    for (let i = 1; i < 7; i++) strich(c, [p(0.05 + (0.9 * i) / 7, 0.08), p(0.05 + (0.9 * i) / 7, 0.92)], 'rgba(255,244,220,.75)', 3);
-    const [gx, gy] = p(0.98, 0.5);
-    strich(c, [[gx, gy], [gx, gy - 62]], '#fff4dc', 7);
-    strich(c, [[gx - 34, gy - 140], [gx - 34, gy - 62], [gx + 34, gy - 62], [gx + 34, gy - 140]], '#fff4dc', 7);
+    for (let i = 1; i < 9; i++) strich(c, [p(0.05, 0.08 + (0.84 * i) / 9), p(0.95, 0.08 + (0.84 * i) / 9)], 'rgba(255,244,220,.75)', 2 + 0.3 * i);
+    const [gx, gy] = p(0.62, 0.04);
+    strich(c, [[gx, gy], [gx, gy - 34]], '#fff4dc', 6);
+    strich(c, [[gx - 30, gy - 92], [gx - 30, gy - 34], [gx + 30, gy - 34], [gx + 30, gy - 92]], '#fff4dc', 6);
   });
   layer(ctx, cam, 1, (c) => {
     // links der Laden mit dem Trikot im Schaufenster
@@ -230,26 +239,30 @@ export function scheinbild(ctx, t, cam, { an }) {
   });
 }
 
-// ════ 5.05 · der Händedruck ════
+// ════ 5.05 · man stellt sich mit seiner Halle vor ════
 export const GLUTSCHEIBE = [960, 470, 760, 760];
-export const ABZEICHEN = [430, 560, 330, 190];
-const aufnaeher = (c, x, y, w, h, winkel, zeilen, f, hell) => {
+/** Klebeschild von einer Feier: oben der gedruckte Gruß, darunter statt des Namens die Halle. u 0..1 = es wird angedrückt */
+const namensschild = (c, x, y, w, h, winkel, zeilen, u) => {
   c.save();
-  c.translate(x, y);
-  c.rotate(winkel);
-  form(c, rund(-w / 2 + 6, -h / 2 + 9, w, h, 22), 'rgba(16,12,44,.45)');
-  form(c, rund(-w / 2, -h / 2, w, h, 22), f, sh(-w / 2, -h / 2, w * 0.3, h * 0.3, hell, 0.7));
+  c.translate(x, y - 46 * (1 - u));
+  c.rotate(winkel + 0.16 * (1 - u));
+  c.scale(1 + 0.12 * (1 - u), 1 + 0.12 * (1 - u));
+  c.globalAlpha *= clamp(u * 2.4);
+  form(c, rund(-w / 2 + 7 + 14 * (1 - u), -h / 2 + 10 + 26 * (1 - u), w, h, 26), 'rgba(12,10,40,.45)');
+  form(c, rund(-w / 2, -h / 2, w, h, 26), '#f7efdd', sh(w / 2, h / 2, -w * 0.1, -h * 0.1, '#c9a9a4', 0.6));
   c.save();
-  Object.assign(c, { strokeStyle: '#fff1cc', lineWidth: 5 });
-  c.setLineDash([16, 11]);
   c.beginPath();
-  c.roundRect(-w / 2 + 13, -h / 2 + 13, w - 26, h - 26, 13);
-  c.stroke();
+  c.roundRect(-w / 2, -h / 2, w, h, 26);
+  c.clip();
+  form(c, kasten(-w / 2, -h / 2, w, 92), '#2f5a9c', sh(-w / 2, -h / 2, w * 0.3, -h / 2 + 90, '#7fa4e0', 0.6));
+  form(c, kasten(-w / 2, h / 2 - 20, w, 20), '#2f5a9c');
   c.restore();
-  zeilen.forEach((z, i) => type(c, z, 0, zeilen.length > 1 ? -8 + i * 64 : 24, { size: 66, align: 'center', color: '#fff6e0' }));
+  type(c, 'HELLO, I AM', 0, -h / 2 + 62, { size: 42, font: 'sans', weight: 800, sp: 5, align: 'center', color: '#fff6e0' });
+  zeilen.forEach((z, i) => type(c, z, 0, -h / 2 + 176 + i * 84, { size: 94, align: 'center', color: '#2a1f52' }));
   c.restore();
 };
-export function haendedruck(ctx, t, cam, { zu = 1, schuettel = 0, auf = () => 1 }) {
+/** Zwei aus dem Werk stellen sich vor, die Glut im Rücken. auf(i) 0..1 = das Schild klebt */
+export function vorstellung(ctx, t, cam, { auf = () => 1 }) {
   layer(ctx, cam, 0.4, (c) => {
     c.drawImage(hallenwand(), -300, -160);
     flaeche(c, '#2a1c54', 0.62);
@@ -258,14 +271,17 @@ export function haendedruck(ctx, t, cam, { zu = 1, schuettel = 0, auf = () => 1 
     form(c, kreis(x, y, w / 2), '#ffbe62', sh(x, y + w / 2, x, y - w * 0.4, '#fff3bc', 0.95));
   });
   layer(ctx, cam, 1, (c) => {
-    const dy = 22 * Math.sin(schuettel * 2 * Math.PI) * (1 - lin(1.4, 2.2, schuettel));
-    handInHand(c, 960, 520 + dy, 640, { yaw: 50, roll: 90, u: zu, holder: { look: LOOK.indigo }, held: { look: LOOK.slate, side: 'right' }, way: [-0.12, 0.99, 0], at: [-10, -330, 150], l: 0.9, r: 0.9, top: 0.4, t });
-    for (const [i, x, w, z, f, h] of [[0, 300, 400, ['BLAST', 'FURNACE'], '#a8503c', '#f0a070'], [1, 1640, 330, ['TIN', 'MILL'], '#2f6a8c', '#8fc8dc']]) {
+    for (const [i, x, h, look, hair] of [[1, 1452, 1500, LOOK.slate, 'bun'], [0, 492, 1590, LOOK.indigo, 'short']]) {
+      const y = 1660;
+      const wippt = 5 * Math.sin(t * 1.5 + i * 2);
+      personF(c, x, y + wippt, h, { t: t + i * 1.7, look, hair, turn: i ? -0.22 : 0.22, lean: (i ? -1 : 1) * (6 + 4 * Math.sin(t * 1.1 + i)), l: i ? 1 : 0.15, r: i ? 0.15 : 1 });
+      const [sx, sy, sw, sh2] = i ? [1452, 742, 380, 300] : SCHILD;
       const u = auf(i);
-      if (u > 0) { c.save(); c.globalAlpha *= clamp(u * 1.3); aufnaeher(c, x, 525 + dy * 0.5 - 30 * (1 - u), w, 190, (i ? 0.03 : -0.03), z, f, h); c.restore(); }
+      if (u > 0) namensschild(c, sx, sy + wippt, sw, sh2, i ? 0.035 : -0.03, i ? ['TIN', 'MILL'] : ['BLAST', 'FURNACE'], u);
     }
   });
 }
+export const SCHILD = [492, 742, 430, 300]; // das linke Schild: durch es geht es zum Werkstor
 
 // ════ 5.07 · auf derselben Grundplatte ════
 export const PLATTE = { b: 46, t: 24, h: 8 };
@@ -459,9 +475,38 @@ export function montagehalle(ctx, t, S, { schraube = 0, da = 1, sitzt = 0, helm 
   kiste3(ctx, S, -0.48, 0, 0.1, 0.74, 0.6, 0.44, warm);
   form(ctx, [[px - 0.2 * kk, py], [px + 0.25 * kk, py], [px + 0.9 * kk, py + 0.12 * kk], [px + 0.4 * kk, py + 0.14 * kk]], 'rgba(70,50,100,.45)');
   const h = 1.78 * kk;
-  const arm = 1 - s2(lin(0, 0.35, sitzt));
+  // Zwischen Schrauben und Sitzen führen wir beide Arme selbst: vom Schlüssel in den Schoß, hinauf zum Helm und mit ihm zurück in den Schoß
+  const frei = sitzt > 0 && helm < 0.92;
+  const setz = s2(sitzt);
+  const helmort = (v) => { const e = h / 1000; const [zx, zy] = helmschoss(S); const kopf = [px + mix(4, -26, setz) * e, py - mix(958, 744, setz) * e]; return [mix(kopf[0], zx, v) + 0.1 * h * Math.sin(Math.PI * v), mix(kopf[1], zy, v) - 0.03 * h * Math.sin(Math.PI * v)]; };
+  const helmweg = s2(lin(0.3, 1, helm)); // erst greifen die Hände zu, dann hebt sich der Helm
+  const amHelm = s2(lin(0, 0.3, helm));
+  const armBild = (fern) => {
+    const [coat, hell, dunkel] = LOOK.orange.coat;
+    const hx0 = -30 * setz;
+    const dy = 214 * setz;
+    const schulter = [hx0 + (fern ? 14 : -10), -763 + dy];
+    const ruhe = fern ? [hx0 + 176, -566 + dy] : [hx0 + 150, -552 + dy];
+    const start = fern ? [hx0 + 24, -482 + dy] : [hx0 + 170, -676 + dy];
+    const q = s2(lin(0, 0.8, sitzt));
+    const e = h / 1000;
+    const [ox, oy] = helmort(helmweg);
+    const rand = [(ox - px) / e + (fern ? 46 : 6), (oy - py) / e + 26];
+    let ziel = [mix(mix(start[0], ruhe[0], q), rand[0], amHelm), mix(mix(start[1], ruhe[1], q), rand[1], amHelm)];
+    const d = Math.hypot(ziel[0] - schulter[0], ziel[1] - schulter[1]);
+    if (d > 292) ziel = [schulter[0] + ((ziel[0] - schulter[0]) * 292) / d, schulter[1] + ((ziel[1] - schulter[1]) * 292) / d];
+    const ell = joint(schulter, ziel, 156, 144, -1);
+    const dreh = Math.atan2(ziel[1] - ell[1], ziel[0] - ell[0]);
+    scaled(ctx, px, py, e, (c) => {
+      const hand = [ziel[0] + 22 * Math.cos(dreh), ziel[1] + 22 * Math.sin(dreh)];
+      if (fern) handShape(c, LOOK.orange, ...hand, dreh, 1);
+      form(c, limb([schulter, ell, ziel], fern ? [42, 38, 30] : [50, 46, 31]), fern ? dunkel : coat, ...(fern ? [] : [sh(schulter[0] + 60, ell[1], schulter[0] - 40, ell[1] - 20, dunkel, 0.5), sh(Math.min(schulter[0], ell[0]) - 50, 0, Math.min(schulter[0], ell[0]) - 10, 0, hell, 0.7)]));
+      if (!fern) handShape(c, LOOK.orange, ...hand, dreh, 1);
+    });
+  };
+  if (frei) armBild(true);
   personS(ctx, px, py, h, {
-    t, look: LOOK.orange, away: 0.75, sit: s2(sitzt), arms: arm > 0.5 ? 'pull' : 'carry', hold: s2(lin(0.35, 1, sitzt)), nod: -0.1 - 0.25 * helm, l: 0.5 + 0.5 * warm, r: 0.8, loadH: 120,
+    t, look: LOOK.orange, away: 0.75, sit: s2(sitzt), arms: frei ? 'none' : sitzt <= 0 ? 'pull' : 'carry', nod: -0.1 - 0.25 * helm, l: 0.5 + 0.5 * warm, r: 0.8, loadH: 120,
     load: helm >= 0.92 ? (c, x, y, ww) => { c.save(); c.translate(x + 30, y + 72); c.rotate(0.12); helmform(c, 0, 0, 1.25); c.restore(); } : null,
   });
   { // Schraubenschlüssel von der Hand zur Schraube, danach hängt er an ihr herunter
@@ -472,17 +517,15 @@ export function montagehalle(ctx, t, S, { schraube = 0, da = 1, sitzt = 0, helm 
     strich(ctx, [[hx - 2, hy - 4], [sx - 2, sy - 4]], '#c9d2f4', 0.03 * kk);
     ctx.save(); ctx.strokeStyle = '#6a76b4'; ctx.lineWidth = 0.06 * kk; ctx.beginPath(); ctx.arc(sx, sy, 0.15 * kk, 0, 7); ctx.stroke(); ctx.restore();
   }
-  if (helm < 0.92) { // Helm auf dem Kopf, auf dem Weg in den Schoß
-    const v = s2(helm);
-    const kopf = [px + mix(4, -26, s2(sitzt)) * (h / 1000), py - mix(958, 958 - 214, s2(sitzt)) * (h / 1000)];
-    const [zx, zy] = helmschoss(S);
+  if (helm < 0.92) { // Helm auf dem Kopf, dann in seinen Händen auf dem Weg in den Schoß
     ctx.save();
-    ctx.translate(mix(kopf[0], zx, v) + 0.16 * h * Math.sin(Math.PI * v), mix(kopf[1], zy, v) - 0.05 * h * Math.sin(Math.PI * v));
-    ctx.rotate(0.3 * Math.sin(Math.PI * v));
+    ctx.translate(...helmort(helmweg));
+    ctx.rotate(0.2 * Math.sin(Math.PI * helmweg));
     ctx.scale(h / 1000, h / 1000);
-    if (helm < 0.92) helmform(ctx, 0, 0, 1);
+    helmform(ctx, 0, 0, 1);
     ctx.restore();
   }
+  if (frei) armBild(false);
 }
 const helmform = (c, x, y, g) => {
   form(c, (q) => { q.moveTo(x - 66 * g, y + 12 * g); q.bezierCurveTo(x - 68 * g, y - 78 * g, x + 58 * g, y - 82 * g, x + 66 * g, y + 12 * g); q.closePath(); }, '#5f86cf', sh(x - 60 * g, y - 60 * g, x + 20 * g, y, '#cfe0ff', 0.8), sh(x + 70 * g, y + 10 * g, x, y - 20 * g, '#2f3f8c', 0.7));
@@ -525,20 +568,21 @@ export const TORZ = 118;
 const fachbreite = (z) => 9 + 47 * (1 - clamp(z / TORZ)) ** 1.25;
 export const NEUHALLE = { x: -58, z: 34, w: 34, d: 20, h: 8 };
 /** da 0..1 = wie viele Lampen noch gehen (1 = alle 12 000, 500 / 12 000 = der Rest), sammeln 0..1 = der Rest steht vor der neuen Halle, halle 0..1, schein 0..1 = das Grüppchen leuchtet, werk 1..0 */
-export function schichtwechsel(ctx, t, S, { da = 1, sammeln = 0, halle = 0, schein = 0, werk = 1 }) {
+export function schichtwechsel(ctx, t, S, { da = 1, sammeln = 0, halle = 0, schein = 0, werk = 1, streifen = 1 }) {
   const p = (x, y, z) => S.pt(x, y, Math.max(z, 2 - S.d));
   form(ctx, kasten(-50, -50, W + 100, H + 100), '#1f2058', sh(960, 0, 960, 900, '#4a3f8c', 0.6), sh(0, H, 700, 300, '#15164a', 0.6));
   // Platz und Straße vor dem Tor
   const rand = (s) => Array.from({ length: 14 }, (_, i) => { const z = TORZ - (i * (TORZ + 26)) / 13; return p(s * (fachbreite(z) + 3), 0, z); });
   form(ctx, [...rand(-1), ...rand(1).reverse()], stufe('#33306e', '#5f4a78', werk), sh(...p(0, 0, TORZ), ...p(0, 0, 10), stufe('#4a4488', '#c98458', werk * Math.min(1, da * 1.4)), 0.85));
-  for (let i = 0; i < 9; i++) { const z = 104 - i * 14; const [a, b] = [p(-0.5, 0, z), p(0.5, 0, z - 6)]; form(ctx, [a, p(0.5, 0, z), b, p(-0.5, 0, z - 6)], 'rgba(230,214,240,.5)'); }
+  for (let i = 0; i < 9; i++) { const z = 104 - i * 14; const [a, b] = [p(-0.5, 0, z), p(0.5, 0, z - 6)]; form(ctx, [a, p(0.5, 0, z), b, p(-0.5, 0, z - 6)], rgba('#e6d6f0', 0.5 * streifen)); }
   // Häuser an der Straße, dunkel, vom Lampenlicht gestreift
   const reihe = memo('schicht haeuser', () => { const r = prng(353); const l = []; for (let z = 100; z > -14; z -= 13) for (const s of [-1, 1]) for (let k = 0; k < 3; k++) l.push({ s, k, z: z + 2 * r(), w: 10 + 2 * r(), h: 5 + 4 * r(), n: r() }); return l; });
   const lichtK = { hell: stufe('#6a68b0', '#ffc27a', Math.min(1, da * 1.3)), dunkel: '#1c1a4c', kraft: 0.55 };
   for (const g of reihe) {
     const x = g.s * (fachbreite(g.z) + 5 + g.k * 14) - (g.s < 0 ? g.w : 0);
-    if (halle > 0 && g.s < 0 && g.z > NEUHALLE.z - 14 && g.z < NEUHALLE.z + NEUHALLE.d + 6 && x < NEUHALLE.x + NEUHALLE.w + 3 && x + g.w > NEUHALLE.x - 3) { if (halle >= 0.5) continue; }
-    haus3d(ctx, S, { x, z: g.z, w: g.w, d: 9, h: g.h * (halle > 0 && g.s < 0 && g.z > NEUHALLE.z - 14 && g.z < NEUHALLE.z + NEUHALLE.d + 6 ? 1 - 0 * halle : 1), r: g.k ? 2.4 : 0, f: ['#4a4488', '#5a4a80', '#3f4684'][Math.floor(g.n * 3)], dach: ['#38356f', '#443a70', '#30376c'][Math.floor(g.n * 3)], an: g.n > 0.35 && g.n * 1.02 < 0.35 + 0.66 * da ? 1 : 0, glas: '#23245c', fenster: 3, reihen: g.k ? 1 : 2 }, { ...lichtK, licht: g.s < 0 ? 1 : -1 });
+    let weicht = 1;
+    if (halle > 0 && g.s < 0 && g.z > NEUHALLE.z - 14 && g.z < NEUHALLE.z + NEUHALLE.d + 6 && x < NEUHALLE.x + NEUHALLE.w + 3 && x + g.w > NEUHALLE.x - 3) { if (halle >= 0.6) continue; weicht = 1 - s2(lin(0, 0.6, halle)); } // hier entsteht die neue Halle: das alte Haus sinkt weg
+    haus3d(ctx, S, { x, z: g.z, w: g.w, d: 9, h: g.h * weicht, r: g.k ? 2.4 * weicht : 0, f: ['#4a4488', '#5a4a80', '#3f4684'][Math.floor(g.n * 3)], dach: ['#38356f', '#443a70', '#30376c'][Math.floor(g.n * 3)], an: g.n > 0.35 ? clamp((0.35 + 0.66 * da - g.n * 1.02) * 7 + 0.5) : 0, glas: '#23245c', fenster: 3, reihen: g.k ? 1 : 2 }, { ...lichtK, licht: g.s < 0 ? 1 : -1 });
   }
   // das Werk am Ende mit dem Tor
   const glut = werk;
@@ -645,19 +689,19 @@ export const beinfenster = (kipp) => { const [bx, by, , bh] = BEIN; const [x, y]
 export const PAPIERFENSTER = [560, 700, 34, 40];
 export const LETZTESFENSTER = [2560, 470, 640, 360];
 const papierhimmel = () => memo('papierhimmel', () => plate(W + 500, 1000, (x, y) => clamp(0.06 + 0.7 * (y / 700) + 0.3 * Math.exp(-(((x - 700) / 600) ** 2 + ((y - 520) / 300) ** 2))), [[0, '#2f3a86'], [0.4, '#6a6ab4'], [0.72, '#dba0a8'], [1, '#ffe0b4']], { grain: 0.22, seed: 371 }));
-/** Ein Kamm: Zacken aus Papier, links hell, rechts dunkel, mit Falzkante */
+/** Ein Kamm der Appalachen: lange, flache Rücken aus gefaltetem Papier, dicht hintereinander. Keine Gipfel, das sind keine Alpen */
 const kamm = (n, y0, hoch, f, hell, dunkel) => art(`kamm ${n}`, 3700, 640, (c) => {
   const r = prng(373 + n);
   const pts = [];
-  for (let x = -60; x < 3800; x += 150 + 130 * r()) pts.push([x, 620 - hoch * (0.45 + 0.55 * r())]);
+  for (let x = -200 - 470 * n; x < 4000; x += 150 + 70 * r()) pts.push([x, 620 - hoch * ([0.6, 0.68, 0.77, 0.82, 0.84, 0.81, 0.74, 0.65][pts.length % 8] + 0.05 * (r() - 0.5))]);
   for (let i = 0; i < pts.length - 1; i++) {
     const [a, b] = [pts[i], pts[i + 1]];
-    const tal2 = [(a[0] + b[0]) / 2 + 20 * (r() - 0.5), Math.max(a[1], b[1]) + 60 + 50 * r()];
-    const fuss = (x) => [x, 700];
-    form(c, [a, tal2, fuss(tal2[0]), fuss(a[0] + 40)], dunkel, sh(tal2[0], a[1], a[0], 640, f, 0.8));
-    form(c, [b, tal2, fuss(tal2[0]), fuss(b[0] + 40)], f, sh(tal2[0], tal2[1], b[0], b[1], hell, 0.85));
-    strich(c, [a, tal2, b], rgba('#fff8ec', 0.75), 5);
-    strich(c, [b, [b[0] + 40, 700]], rgba('#fff8ec', 0.4), 3);
+    const steigt = b[1] < a[1]; // die linke Flanke liegt im Licht
+    const fuss = [mix(a[0], b[0], 0.35), 660];
+    form(c, [a, b, [b[0] + 50, 700], [a[0], 700]], steigt ? f : mixHex(f, dunkel, 0.45), sh(a[0], a[1], b[0], 640, steigt ? hell : f, steigt ? 0.75 : 0.45));
+    form(c, [b, [b[0] + 4, 700], [fuss[0], 700], fuss], mixHex(f, dunkel, 0.75), sh(b[0], b[1], fuss[0], 660, f, 0.8)); // ein Ausläufer, nach vorn gefaltet
+    strich(c, [a, b], rgba('#fff8ec', 0.55), 4);
+    strich(c, [b, fuss], rgba('#fff8ec', 0.22), 3);
   }
 }, 0.75);
 const papierhaus = (c, x, y, b, h, an, f = '#8f7fc0') => {
@@ -740,7 +784,7 @@ export function appalachen(ctx, t, cam, { an, faltet = 1, wagen = 0, name = 0 })
 export const TAFEL = [690, 116, 480]; // leere Reklametafel auf dem Dach, 16:9: hier schließt sich der Clip
 export const ZIEGELWAND = [1655, 520, 330, 440];
 const mainhimmel = () => memo('mainhimmel', () => plate(W + 500, 1100, (x, y) => clamp(0.1 + 0.85 * (y / 760)), [[0, '#2f4fa0'], [0.45, '#7a8ccc'], [0.8, '#f4c4a8'], [1, '#ffe9bc']], { grain: 0.2, seed: 381 }));
-/** stab 0..1 = der Zollstock ist so weit ausgeklappt, astra 0..1 */
+/** stab 0..1 = der Zollstock ist so weit ausgeklappt, astra 0..1 = sie redet und zeigt die Straße entlang, name 0..1 */
 export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
   layer(ctx, cam, 0.3, (c) => { c.drawImage(mainhimmel(), -250, -60); });
   layer(ctx, cam, 0.5, (c) => { // die Erde, klein und unbeachtet am Rand
@@ -778,9 +822,9 @@ export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
     form(c, kasten(-600, 738, 3400, 34), '#e8d4cc', sh(0, 738, 0, 772, '#fff8ec', 0.7));
     form(c, kasten(-600, 770, 3400, 700), '#6f6298', sh(400, 770, 700, 1080, '#d9a8a8', 0.7), sh(0, 1200, 0, 960, '#3a3474', 0.7));
     // der Zollstock: Glied um Glied klappt er die Straße entlang
-    const n = 9;
+    const n = 7;
     const lang = 196;
-    let [x, y] = [150, 842];
+    let [x, y] = [540, 850];
     for (let i = 0; i < n; i++) {
       const u = clamp(stab * n - i);
       if (u <= 0) break;
@@ -799,10 +843,12 @@ export function mainstreet(ctx, t, cam, { stab = 0, astra = 1, name = 1 }) {
     // Leute auf dem Gehweg
     for (const [i, x0, v, look, hair] of [[0, 380, 62, LOOK.indigo, 'short'], [1, 1330, -54, LOOK.slate, 'bun'], [2, 1960, -70, LOOK.plum, 'curl']]) { const px = x0 + v * (t % 40) - v * 20; personS(c, px, 768, 176, { t, look, hair, ph: (Math.abs(v) * (t % 40)) / (0.6 * 176), amp: 1, flip: v < 0, l: 0.9, r: 0.5 }); }
   });
-  if (astra > 0) layer(ctx, cam, 0.25, (c) => {
-    const y = 196 + 8 * Math.sin(t * 1.1);
-    maschine(c, 'astra', 310, y, 126, { t, on: astra, name: false });
-    type(c, 'GPT ASTRA', 310, y + 186, { size: 44, font: 'sans', weight: 700, align: 'center', sp: 6, color: P.cream, a: name });
+  // Astra steht am Anfang der Straße und zeigt sie entlang
+  layer(ctx, cam, 1.04, (c) => {
+    const [x, y, h] = [410, 902, 590];
+    kiSchatten(c, x, y, h, -0.3, 0.4, '#2a2460');
+    ki(c, 'astra', x, y, h, { t, talk: 0.8 * astra * (1 - 0.5 * stab), turn: 0.25 + 0.4 * astra, nod: -0.3 * astra, arms: 'hold', raise: 0.02 + 0.3 * astra, l: 0.4, r: 1 });
+    kiSchild(c, 'astra', x, y, h, name, 38);
   });
 }
 const bk2 = (u) => { const v = u - 1; return 1 + 2.2 * v ** 3 + 1.2 * v ** 2; };
@@ -817,12 +863,12 @@ const ziegel = () => art('zitatwand', W + 400, 800, (c) => {
   for (let j = 0; j < 24; j++) { strich(c, [[0, j * 34], [W + 400, j * 34]], 'rgba(62,28,66,.38)', 4); for (let i = 0; i < 27; i++) strich(c, [[i * 90 + (j % 2) * 45, j * 34], [i * 90 + (j % 2) * 45, j * 34 + 34]], 'rgba(62,28,66,.38)', 4); }
   form(c, kasten(0, -4, W + 400, 26), '#c98f86', sh(0, 0, 0, 24, '#ffdcb8', 0.7));
 }, 0.8);
-/** rauch 1..0, laternen 0..1 = sie leuchten auf, dunkel 0..1 = alles bis auf die mittlere Laterne wird Nacht, text(c) malt das Zitat auf die Wand */
-export function zitatwand(ctx, t, cam, { rauch = 1, laternen = 0.6, dunkel = 0, text, astra = 1 }) {
+/** still = Sekunden, seit der Schornstein aus ist: was schon draußen ist, löst sich und zieht ab, laternen 0..1 = sie leuchten auf, dunkel 0..1 = alles bis auf die mittlere Laterne wird Nacht, text(c) malt das Zitat auf die Wand */
+export function zitatwand(ctx, t, cam, { still = 0, laternen = 0.6, dunkel = 0, text, astra = 1 }) {
   layer(ctx, cam, 0.3, (c) => c.drawImage(abendwand(), -200, -80));
   layer(ctx, cam, 0.6, (c) => {
     const s = wuerfel('zitatrauch', 397, 30);
-    for (let i = 0; i < 13; i++) { const v = (i / 13 + t * 0.075) % 1; const alter = v / 0.075; const lebt = rauch >= 1 ? 1 : clamp(1 - (1 - rauch) * 9 + alter * 0.7); form(c, oval(1640 + 200 * v + 16 * Math.sin(t + i), 108 - 200 * v, 44 + 130 * v, 34 + 84 * v), rgba('#8a7aac', 0.7 * (1 - v) * lebt * (0.8 + 0.2 * s[i])), sh(1560, 180, 1680 + 200 * v, 40 - 200 * v, '#f4c0a8', 0.6)); }
+    for (let i = 0; i < 13; i++) { const v = (i / 13 + t * 0.075) % 1; const alter = v / 0.075; const lebt = still <= 0 ? 1 : clamp((alter - still) * 2.5) * (1 - s2(lin(0.5, 2.1, still))); const hoch = 70 * still * still; if (lebt <= 0) continue; form(c, oval(1640 + 200 * v + 16 * Math.sin(t + i) + 0.5 * hoch, 108 - 200 * v - hoch, 44 + 130 * v, 34 + 84 * v), rgba('#8a7aac', 0.7 * (1 - v) * lebt * (0.8 + 0.2 * s[i])), sh(1560, 180, 1680 + 200 * v, 40 - 200 * v, '#f4c0a8', 0.6)); }
     form(c, [[1594, 118], [1678, 118], [1700, 520], [1572, 520]], '#5a4a8c', sh(1594, 0, 1660, 0, '#f0a890', 0.75));
     for (const y of [140, 214]) form(c, kasten(1590, y, 92, 32), '#f3e4dc', sh(1690, 0, 1620, 0, '#8a7aa8', 0.8));
     form(c, (q) => blob(q, [[1760, 520, 1], [1800, 360], [1790, 230, 1], [1940, 230, 1], [1930, 360], [1980, 520, 1]]), '#4f4486', sh(1760, 0, 1880, 0, '#d99a94', 0.6));
@@ -832,7 +878,10 @@ export function zitatwand(ctx, t, cam, { rauch = 1, laternen = 0.6, dunkel = 0, 
     c.drawImage(ziegel(), -200, 402, W + 400, 800);
     halo(c, 960, 420, 900, P.g3, 0.35 * laternen);
     if (text) text(c);
-    if (astra > 0) { maschine(c, 'astra', 236, 640, 112, { t, on: astra, name: false }); type(c, 'GPT ASTRA', 236, 806, { size: 36, font: 'sans', weight: 700, align: 'center', sp: 4, color: P.cream, a: astra }); }
+    if (astra > 0) { // sie steht vor der Wand, angeschnitten, und sagt den Satz
+      ki(c, 'astra', 214, 1216, 760, { t, talk: astra, turn: 0.45, nod: 0.3, arms: 'hold', raise: 0.42 + 0.06 * Math.sin(t * 1.9), l: 0.3, r: 1, on: 1 });
+      kiSchild(c, 'astra', 214, 1216, 760, 1, 34);
+    }
   });
   if (dunkel > 0) flaeche(ctx, '#14183f', dunkel);
   // Laternen an einem Seil quer über die Straße, die mittlere steht genau auf der Naht

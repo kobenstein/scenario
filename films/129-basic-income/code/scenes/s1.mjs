@@ -6,7 +6,7 @@ import { debateShot, HOLE_AT, holeOutline, holeRect, speechShot, stageFloods, tu
 export default () => [
   { id: '1.01', draw: writeShot, out: { k: 'fn', lead: 0.55, dur: 1.15, fn: lineGoesDown } },
   { id: '1.04', draw: drawersShot, out: { k: 'fn', lead: 0.25, dur: 1, fn: frontsToBooths } },
-  { id: '1.05', draw: push(billsShot, 0.07, [960, 870]), out: pan({ to: 'down', lead: 0.6, dur: 1.2 }) },
+  { id: '1.05', draw: push(billsShot, 0.045, [960, 470]), out: pan({ to: 'down', lead: 0.6, dur: 1.2 }) },
   { id: '1.08', draw: push(debateShot, 0.16, [960, 560]), out: { k: 'fn', lead: 0.5, dur: 1.5, fn: stageFloods } },
   { id: '1.11', draw: push(tubShot, 0.08, [1100, 560]), out: comeOut({ shape: holeOutline, rect: holeRect, lead: 0.55, dur: 1.2 }) },
   { id: '1.12', draw: push(speechShot, 0.15, HOLE_AT), out: dive({ shape: (t, s) => pushed(holeOutline, 0.15, HOLE_AT, t, s), rect: wallRect, lead: 0.55, dur: 1.2 }) },

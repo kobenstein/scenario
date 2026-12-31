@@ -2,7 +2,8 @@
 import {
   at, c3i, clamp, form, glide, H, layer, lin, mix, morph, orb, P, q4, resample, rgba, s2, sh, W, xo, scaled, type, widthOf, words, bk, halo, kf, LOOK, mixHex, personF, personS, STRIDE, osc, flatLook, zoomTo,
 } from '../../../../bausatz/index.mjs';
-import { goldTropfen, LETZTER, maschine, topf, topfRand, zehnHaehne, zeilen } from '../lib/zeichen.mjs';
+import { goldTropfen, LETZTER, topf, topfRand, zehnHaehne, zeilen } from '../lib/zeichen.mjs';
+import { ARM, arme, figurSchatten, ki, kiArme, KOPF, nameOben, namensschild, zeichnerin } from '../lib/hook_figuren.mjs';
 import { UMSCHLAG, umschlaege, umschlag } from '../lib/naht.mjs';
 import {
   AEQUATOR, amRad, aufTisch, bettkante, boegen, ECKHAUS, etikett, faltlinie, fries, grund, hallenraum, handspiegel, HEISS, HUND, hund, innerhalb, LEUCHTE, leuchttisch, lichtschrift, NISCHEN, papierboden, papiererde, planlinien, planstriche, rohrZiel, SONNE, SPALT_X, SPIEGEL, spiegelglas, staub, stiche, stossfunken, STREIF, strasse, tisch, tischraum, voll, wanderer, wandschirm, wandschrift, weltall, zimmer, zug, zwischenbild,
@@ -118,10 +119,30 @@ export default (T) => {
   };
   const ringmitte = (v) => [v.cx, v.cy];
   const RIVALEN = [
-    { wer: 'claude', x: 410, y: 356, r: 216, wort: 'Claude', knall: -1 },
-    { wer: 'gemini', x: 960, y: 326, r: 216, wort: 'Gemini', knall: 0 },
-    { wer: 'astra', x: 1510, y: 356, r: 216, wort: 'GPT', knall: 1 },
+    { wer: 'claude', x: 410, y: 276, r: 206, wort: 'Claude', knall: -1 },
+    { wer: 'gemini', x: 960, y: 262, r: 206, wort: 'Gemini', knall: 0 },
+    { wer: 'astra', x: 1510, y: 276, r: 206, wort: 'GPT', knall: 1 },
   ];
+  const RIVALE = { h: 940, schild: 800 }; // Höhe der Figuren hinter dem Tisch, Unterkante der Namensschilder
+  /** Haltung der drei hinter dem Tisch: bei „compete“ zeigen sie aufeinander, dann meldet sich, wer genannt wird, am Ende streiten sie weiter. Kopf und Arme gehen nie schneller als eine halbe Sekunde */
+  const streit = (t, s, i) => {
+    const [stoss, c, g, a, m] = [s.w('compete'), s.w('Claude'), s.w('Gemini'), s.w('GPT'), s.w('from the makers')];
+    const eins = s2(lin(stoss - 0.6, stoss, t)) * (1 - s2(lin(c - 0.45, c + 0.15, t)));
+    const zwei = s2(lin(m + 0.15, m + 0.85, t));
+    const dran = [[c, g], [g, a], [a, m + 0.3]].map(([von, bis]) => s2(lin(von - 0.3, von + 0.2, t)) * (1 - s2(lin(bis - 0.25, bis + 0.3, t))));
+    const zank = Math.max(eins, zwei);
+    const rede = [0.5 + 0.5 * Math.sin(t * 2.6), 0.5 + 0.5 * Math.sin(t * 2.6 + 2.1), 0.5 + 0.5 * Math.sin(t * 2.6 + 4.2)][i];
+    const hin = dran.reduce((z, d, j) => z + d * Math.sign(j - i) * 0.7, 0); // zu dem, der gerade genannt wird
+    const zu = [0.75, 0.7 * Math.sin(t * 1.5), -0.75][i];
+    const wippt = 0.12 * Math.sin(t * 3.1 + i);
+    const zeig = [ARM.zeigt[0], [ARM.zeigt[1][0], ARM.zeigt[1][1] + 260 * wippt], ARM.zeigt[2]];
+    return {
+      talk: Math.max(zank * rede, 0.9 * dran[i]), turn: zu * zank + hin, tilt: 0.05 * dran[i] * Math.sin(t * 2), lean: [34, 0, -34][i] * zank, nod: 0.15 * dran[i],
+      links: arme([[ARM.hoch, ARM.weit, zeig][i], [0, zank, zank][i]], [ARM.hoch, [dran[0], 0, 0][i]]),
+      rechts: arme([[zeig, ARM.weit, ARM.haengt][i], [zank, zank, 0][i]], [ARM.hoch, [0, dran[1], dran[2]][i]]),
+      l: 0.9, r: 0.9, dran: dran[i],
+    };
+  };
   /** Wo die drei Scheiben gerade sind: erst liegen sie als ein Ring auf dem Tisch, dann steigen sie auf, stoßen zusammen und rücken voneinander ab */
   const rivalen = (t, s) => {
     const hoch = s.w('So I took');
@@ -131,11 +152,12 @@ export default (T) => {
       const eng = q4(lin(stoss - 0.75, stoss, t)) * (1 - s2(lin(stoss, stoss + 0.55, t)));
       const u = t - stoss;
       const ruck = u > 0 ? 34 * Math.exp(-3.4 * u) * Math.sin(9 * u) : 0;
+      const steigt = q4(lin(hoch + 0.3 + i * 0.09, s.we('three rivals') + 0.62 + i * 0.09, t)); // der Kopf steigt in seinen Ring hinein
       const an = s2(lin(s.w(m.wort) - 0.12, s.w(m.wort) + 0.32, t));
       const puls = u > 0 ? lin(0, 0.08, u) * Math.exp(-2.6 * u) * lin(1.9, 1.2, u) : 0; // der Stoß lässt alle kurz aufleuchten
       const weit = lin(s.w('compete') + 0.6, s.we('ChatGPT') + 0.8, t); // danach rücken sie weiter voneinander ab und kommen uns näher
       return {
-        ...m, auf, an, puls, x: mix(960, m.x - m.knall * 135 * eng + m.knall * (ruck + 52 * weit), auf), y: m.y + 7 * Math.sin(t * 0.9 + i * 2) + 14 * eng * (i === 1 ? -1 : 1) - 12 * weit, r: m.r * (1 + 0.08 * weit) * (1 + 0.05 * at(t, s.w(m.wort), 0.5, (z) => Math.sin(Math.PI * z))),
+        ...m, auf, steigt, an, puls, x: mix(960, m.x - m.knall * 105 * eng + m.knall * (0.6 * ruck + 30 * weit), auf), kx: m.x - m.knall * 105 * eng + m.knall * (0.6 * ruck + 30 * weit), y: m.y,
       };
     });
   };
@@ -145,8 +167,14 @@ export default (T) => {
     const [zwei, wenig] = [s.w('two billion'), s.w('very few')];
     const weg = s2(lin(s.w('So I took') - 0.1, s.w('So I took') + 0.7, t)); // die Glut hebt sich ab
     const phi = kf(t, [[s.w('On today') + 0.05, 0], [s.w('end of the century'), 1.5, s2], [zwei + 0.1, Math.PI + 0.66, s2]]);
+    const figuren = scheiben && weg > 0;
+    if (figuren) { // die drei kommen hinter dem Tisch hoch, er verdeckt sie bis zur Hüfte
+      tischraum(ctx, v);
+      rivalenFiguren(ctx, t, s);
+    }
     tisch(ctx, t, {
       ...v,
+      raum: !figuren,
       licht: mix(1, 0.34, s2(lin(1.2, 3.6, phi))),
       punkte: [at(t, wenig + 0.3, 0.8), 1].map((u) => u * punkte * (1 - s2(lin(0.35, 1.1, phi)))),
       phi,
@@ -195,6 +223,20 @@ export default (T) => {
     halo(ctx, x, y - 4, h * 0.62, '#5a70d0', 0.42 * schein * (1 - boden), { flat: 0.3 });
     personF(ctx, x, y, h, { t, back: 1, look: LOOK.yellow, l: 0.35, r: 1, lean: 5 * Math.sin(t * 0.7), nod, ph, amp });
   };
+  const rivalenFiguren = (ctx, t, s) => {
+    const alle = rivalen(t, s);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, 780); // darunter liegt überall der Tisch, das spart Rechenzeit
+    ctx.clip();
+    for (const i of [1, 0, 2]) {
+      const m = alle[i];
+      if (m.steigt <= 0.002) continue;
+      const hoch = 640 * (1 - m.steigt);
+      kiArme(ctx, m.wer, m.kx, m.y + KOPF * RIVALE.h + hoch, RIVALE.h, { t: t + i * 1.7, on: mix(0.78, 1, Math.max(m.an, m.puls)), glow: 0.35 + 0.35 * m.an, ...streit(t, s, i) });
+    }
+    ctx.restore();
+  };
   const rivalenBild = (ctx, t, s, v, weg) => {
     const alle = rivalen(t, s);
     // Glanz auf dem Tuch
@@ -203,7 +245,7 @@ export default (T) => {
     }
     for (const m of alle) {
       // Der Brandring hebt sich ab: aus der flachen Ellipse wird ein aufrechter Ring, aus Glut wird Cyan
-      const ringA = (1 - s2(lin(0.72, 1, m.auf))) * weg;
+      const ringA = (1 - s2(lin(0.72, 1, m.steigt))) * weg;
       if (ringA > 0) {
         const [cx, cy] = ringmitte(v);
         const rx = mix(AEQUATOR * v.rx, m.r * 0.985, m.auf);
@@ -219,23 +261,13 @@ export default (T) => {
         }
         ctx.restore();
       }
-      const da = s2(lin(0.5, 0.74, m.auf));
-      if (da > 0) {
-        ctx.save();
-        ctx.globalAlpha *= da;
-        const [cx, cy] = ringmitte(v); // die Scheibe füllt genau den Ring, der sich gerade aufrichtet
-        const [bx, by] = [mix(AEQUATOR * v.rx, m.r, m.auf) / m.r, mix(AEQUATOR * v.rx * v.k, m.r, m.auf) / m.r];
-        ctx.translate(mix(cx, m.x, m.auf), mix(cy, m.y, m.auf));
-        ctx.scale(bx, by);
-        maschine(ctx, m.wer, 0, 0, m.r, { t, on: mix(mix(0.3, 0.86, m.puls), 1, m.an), name: false });
-        ctx.restore();
-      }
       const wo = s.w(m.wort);
       const liste = { claude: [{ w: 'CLAUDE', t: wo }], gemini: [{ w: 'GEMINI', t: wo }], astra: [{ w: 'GPT', t: wo }, { w: 'ASTRA', t: s.w('Astra') }] }[m.wer];
-      words(ctx, t, liste, m.x, 640, { size: 60, align: 'center', sp: 3 });
+      namensschild(ctx, m.wer, m.kx, RIVALE.schild, bk(lin(wo - 0.22, wo + 0.28, t), 1.1), m.wer === 'astra' ? s2(lin(s.w('from the makers') - 0.3, s.w('from the makers') + 0.2, t)) : 0);
+      words(ctx, t, liste, m.kx, RIVALE.schild - 22, { size: 60, align: 'center', sp: 3 });
     }
-    stossfunken(ctx, t, t - s.w('compete'), alle, v.cy + 6, v.k);
-    type(ctx, 'FROM THE MAKERS OF CHATGPT', 1510, 682, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(s.w('from the makers') - 0.05, s.w('makers') + 0.35, t)) });
+    stossfunken(ctx, t, t - s.w('compete'), alle.map((m) => ({ ...m, x: m.kx, y: 512 })), v.cy + 6, v.k, false); // wo die Finger aufeinander zeigen
+    type(ctx, 'FROM THE MAKERS OF CHATGPT', alle[2].kx, RIVALE.schild + 22, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(s.w('from the makers') - 0.05, s.w('makers') + 0.35, t)) });
   };
 
   // ── H.10, H.11 ──
@@ -244,6 +276,20 @@ export default (T) => {
   const topfCam = (t, s) => { // erst der ganze Topf, dann hinüber zu den drei Nischen
     const u = q4(lin(s.w('First') - 0.42, s.w('each planned') + 0.45, t));
     return { x: mix(mix(-12, 25, lin(s.a - 0.5, s.w('First'), t)), 556, u), y: mix(0, -92, u), z: mix(mix(1, 1.065, lin(s.a - 0.5, s.w('First'), t)), 1.96, u) + 0.02 * u * lin(s.w('First'), s.b, t), u };
+  };
+  const STAND = { y: 690, h: 430, eng: 390 }; // die drei auf dem Papier, in der Nische etwas kleiner
+  /** Haltung am Topf: sie schauen zu ihm hin, bei „trillion“ reißen sie die Arme hoch oder zeigen, bei „the Earth“ schauen sie hinunter auf das kleine Haus */
+  const amTopf = (t, s, i) => {
+    const [geld, papier, erde, first] = [s.w('trillion'), s.w('on paper'), s.w('the Earth'), s.w('First')];
+    const staunt = s2(lin(geld - 0.15 + 0.12 * i, geld + 0.4 + 0.12 * i, t)) * (1 - s2(lin(papier - 0.3, papier + 0.4, t)));
+    const rolle = s2(lin(papier - 0.1, papier + 0.45, t)) * (1 - s2(lin(papier + 1.0, papier + 1.6, t)));
+    const haus = s2(lin(erde - 0.2, erde + 0.4, t));
+    const allein = s2(lin(first - 0.1, first + 0.5, t));
+    const redet = s2(lin(erde + 0.2, erde + 0.7, t)) * (1 - allein);
+    return {
+      turn: mix(mix(mix(-0.7, 0.6, rolle), [0.45, 0, -0.5][i], haus), 0, allein), nod: mix(0.25 * staunt - 0.5 * haus - 0.2 * rolle, -0.35, allein), talk: Math.max([0, 0.8, 0][i] * staunt, redet * (0.35 + 0.35 * Math.sin(t * 2.4 + i * 2.1))),
+      links: arme([[ARM.zeigt, ARM.hoch, ARM.tief][i], staunt], [ARM.tief, [0, 0, 0.8][i] * haus * (1 - allein)]), rechts: arme([ARM.hoch, [0, 1, 0][i] * staunt], [ARM.tief, [0.8, 0, 0][i] * haus * (1 - allein)]), l: 0.7, r: 1,
+    };
   };
   const topfBild = (ctx, t, s, { topfDa = true, scheiben = true, duDa = true, papierDa = 1 } = {}) => {
     const cam = topfCam(t, s);
@@ -254,39 +300,36 @@ export default (T) => {
       c.save();
       c.translate(0, 470 * (1 - papierDa));
       const roll = Math.sin(Math.PI * s2(lin(papier - 0.12, papier + 1.25, t)) ** 0.8);
-      papierboden(c, t, { rollt: roll });
+      papierboden(c, t, { rollt: roll, teil: 'bogen' });
       c.restore();
       const stell = NISCHEN.map((_, i) => bk(lin(first + 0.12 + i * 0.12, first + 0.72 + i * 0.12, t), 1.1));
       const eng = s2(lin(first - 0.1, first + 0.6, t));
       // die drei Scheiben im Hintergrund, später jede in ihrer Nische
       NISCHEN.forEach((n, i) => {
         faltlinie(c, n.x, lin(first - 0.16 + i * 0.12, first + 0.16 + i * 0.12, t), 1 - s2(lin(0.1, 0.5, stell[i])));
-        wandschirm(c, n.x, stell[i], eng, n.y);
+        const h = mix(STAND.h, STAND.eng, eng);
+        const kopf = STAND.y - KOPF * h;
+        wandschirm(c, n.x, stell[i], eng, kopf);
         if (!scheiben) return;
-        halo(c, n.x, n.y, 190, P.c2, 0.32 * (1 - 0.55 * eng));
-        maschine(c, n.wer, n.x, n.y, mix(n.r, 60, eng), { t, on: 1, name: false, glanz: 1 - 0.6 * eng });
-        type(c, { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' }[n.wer], n.x, mix(n.y + 136, n.y + 104, eng), { size: mix(30, 19, eng), align: 'center', sp: 2 });
+        halo(c, n.x, kopf, 190, P.c2, 0.32 * (1 - 0.55 * eng));
+        figurSchatten(c, n.x, STAND.y, h, { t: t + i, a: 0.42 * (1 - eng) });
+        form(c, (q) => q.ellipse(n.x, STAND.y + 2, 0.13 * h, 7, 0, 0, 7), rgba('#1c1640', 0.45));
         // Jede zeichnet ihren eigenen Plan
-        const zeichnet = lin(first + 0.35 + i * 0.12, s.b - 0.3, t);
-        if (zeichnet > 0) {
-          const blatt = s2(lin(first + 0.35 + i * 0.12, first + 0.85 + i * 0.12, t));
-          scaled(c, n.x, mix(700, 540, blatt), 0.2, (q) => {
-            q.save();
-            q.globalAlpha *= blatt;
-            form(q, (z) => z.rect(-270, -350, 560, 720), rgba('#04051a', 0.4));
-            form(q, (z) => z.rect(-280, -350, 560, 700), P.paper, orb(0, -900, 1100, P.c0, 0.6), sh(0, 360, 0, -100, '#8f86a8', 0.7));
-            planstriche(q, i, '#2a5c92', { dick: 11, share: zeichnet });
-            q.restore();
-          });
-        }
+        zeichnerin(c, n.wer, i, n.x, STAND.y, h, { t: t + i * 1.3, blatt: s2(lin(first + 0.35 + i * 0.12, first + 0.85 + i * 0.12, t)), share: lin(first + 0.35 + i * 0.12, s.b - 0.3, t), glow: 0.4, ...amTopf(t, s, i) });
+        nameOben(c, n.wer, n.x, STAND.y, h, mix(30, 19, eng));
       });
-      scaled(c, 1500 * -0.3, 850 * -0.3, 1.3, (q) => papiererde(q, 1500, 836, { strich: at(t, papier + 1.0, 0.75, s2), haus: lin(erde - 0.1, s.we('can live'), t) * (1 - s2(lin(first - 0.2, first + 0.3, t))), t }));
+      c.save();
+      c.translate(0, 470 * (1 - papierDa));
+      papierboden(c, t, { rollt: roll, teil: 'rolle' }); // die Ecke rollt sich vor den dreien hoch
+      c.restore();
+      const nah = cam.u > 0.97; // so nah an den Nischen liegen die gezeichnete Erde und du außerhalb des Bildes
+      if (!nah) scaled(c, 1500 * -0.3, 850 * -0.3, 1.3, (q) => papiererde(q, 1500, 836, { strich: at(t, papier + 1.0, 0.75, s2), haus: lin(erde - 0.1, s.we('can live'), t) * (1 - s2(lin(first - 0.2, first + 0.3, t))), t }));
       // Der Topf: Schatten auf dem Papier, dann du, dann er
       if (topfDa) {
         topfMitSchrift(c, t, s, x);
         staub(c, t, x, 230, 480, 200, { n: 40, a: 0.7 });
       }
-      if (duDa) schieben(c, t, s, x);
+      if (duDa && !nah) schieben(c, t, s, x);
     });
   };
   /** Der goldene Topf mit der getriebenen Summe */
@@ -328,16 +371,46 @@ export default (T) => {
   // ── H.13 ──
   const bogenLage = (t, s) => {
     const deckt = s2(lin(s.w('almost') - 0.35, s.w('plan') + 0.1, t));
-    return [[-1500, 40, -0.3, -84, 26, -0.075], [60, -1150, 0.22, 10, -44, 0.03], [1500, 60, 0.3, 92, 30, 0.088]].map(([vx, vy, vr, zx, zy, zr], i) => {
+    return [[-1500, 40, -0.3, -84, 26, -0.075], [1450, -420, 0.26, 10, -44, 0.03], [1500, 60, 0.3, 92, 30, 0.088]].map(([vx, vy, vr, zx, zy, zr], i) => {
       const da = xo(lin(s.a + 0.46 + i * 0.16, s.a + 1.14 + i * 0.16, t));
       const rest = mix(1, 0.11, deckt);
       return { x: LEUCHTE.x + mix(vx, zx * rest, da), y: LEUCHTE.y + mix(vy, zy * rest, da) + 5 * Math.sin(t * 1.1 + i * 1.7), rot: mix(vr, zr * rest, da) + 0.004 * Math.sin(t * 1.3 + i * 2) };
     });
   };
-  const bogenBild = (ctx, t, s, rohre = true) => {
+  const HINAUF = [[214, -790], [372, -850], -0.3]; // Arm, der ein wenig nach oben zeigt
+  const BRINGER = [{ wer: 'claude', x: 300, von: -560 }, { wer: 'gemini', x: 1536, von: 620 }, { wer: 'astra', x: 1782, von: 560 }];
+  const LICHTBODEN = { y: 862, h: 590 };
+  /** Die drei kommen von den Seiten und zeigen auf ihre Bögen. geht 0..1 = Gemini und GPT Astra gehen wieder, Claude geht nach hinten zur Wand */
+  const bringer = (ctx, t, s, geht = 0, ziel = null) => {
+    const [fast, plan] = [s.w('almost'), s.w('plan')];
+    for (const i of [0, 2, 1]) {
+      const m = BRINGER[i];
+      const rein = q4(lin(s.a + 0.12 + 0.1 * i, s.a + 1.12 + 0.1 * i, t));
+      const claude = i === 0;
+      const w = q4(geht);
+      const x = claude ? mix(m.x + m.von * (1 - rein), ziel?.[0] ?? m.x, w) : m.x + m.von * (1 - rein) + 640 * s2(geht);
+      const y = claude ? mix(LICHTBODEN.y, ziel?.[1] ?? 0, w) : LICHTBODEN.y;
+      const h = claude ? mix(LICHTBODEN.h, ziel?.[2] ?? 0, w) : LICHTBODEN.h;
+      if (x > W + 260 || x < -260) continue;
+      const lauf = Math.max(Math.sin(Math.PI * rein), Math.sin(Math.PI * clamp(geht)));
+      const zeigt = s2(lin(fast - 0.45 + 0.1 * i, fast + 0.15 + 0.1 * i, t)) * (1 - s2(lin(0, 0.35, geht)));
+      const an = s2(lin(plan - 0.15, plan + 0.35, t)) * (1 - s2(lin(0, 0.3, geht))); // sie schauen einander an
+      const innen = claude ? 1 : -1;
+      const hand = arme([HINAUF, zeigt], ...(claude && ziel ? [[HINAUF, s2(lin(0.6, 1, geht)) * ziel[3]]] : []));
+      halo(ctx, x, y, 300 * (h / 590), '#c98a4a', 0.34 * (1 - geht), { flat: 0.2 });
+      figurSchatten(ctx, x, y, h, { t: t + i, sx: innen * -0.55, sy: 0.05, farbe: '#05061c', a: 0.5 * (1 - geht), ph: 2 * rein + 2 * geht, amp: lauf });
+      kiArme(ctx, m.wer, x, y, h, {
+        t: t + i * 1.9, ph: 2 * rein + 2 * geht, amp: 0.9 * lauf, glow: 0.4, l: claude ? 0.2 : 1, r: claude ? 1 : 0.2,
+        turn: mix(innen * mix(0.7, [0.75, 0.55, -0.7][i] * innen, an), claude ? 0.6 : 0.8, s2(lin(0, 0.4, geht))), nod: 0.25 * zeigt, tilt: 0.09 * an * [1, -1, 1][i],
+        talk: zeigt * (0.4 + 0.4 * Math.sin(t * 2.7 + i * 2.1)), [claude ? 'rechts' : 'links']: hand,
+      });
+    }
+  };
+  const bogenBild = (ctx, t, s, rohre = true, figuren = true) => {
     leuchttisch(ctx, t);
     staub(ctx, t, LEUCHTE.x, LEUCHTE.y, 800, 420, { n: 46, a: 0.5 });
     boegen(ctx, t, bogenLage(t, s), { rohre, namen: s2(lin(s.w('all three') + 0.35, s.w('came back') + 0.3, t)) });
+    if (figuren) bringer(ctx, t, s);
   };
 
   // ── H.14, H.15 ──
@@ -345,6 +418,20 @@ export default (T) => {
   const wandZoom = (ctx, t, s, draw) => { // Fahrt auf den letzten Hahn zu, der Tropfen bleibt genau auf seiner Stelle
     const z = wandNah(t, s);
     scaled(ctx, LETZTER.x * (1 - z), LETZTER.y * (1 - z), z, draw);
+  };
+  const WANDKI = { x: 498, y: 872, h: 344 }; // Claude vor der Wand, unter den Hähnen: er verdeckt keinen
+  /** Er zeigt auf den letzten Hahn und nennt die Zahl, bei „Why“ lässt er den Arm sinken und schaut zu dir */
+  const wandHaltung = (t, s) => {
+    const frage = s2(lin(s.w('Why') - 0.15, s.w('Why') + 0.45, t));
+    return { zeigt: s2(lin(s.w('full plan') - 0.35, s.w('full plan') + 0.25, t)) * (1 - frage), frage, redet: s2(lin(s.w('gives') - 0.2, s.w('gives') + 0.1, t)) * (1 - s2(lin(s.we('ten') - 0.1, s.we('ten') + 0.25, t))) };
+  };
+  const wandClaude = (c, t, s) => {
+    const { zeigt, frage, redet } = wandHaltung(t, s);
+    const { x, y, h } = WANDKI;
+    halo(c, x, y - 0.5 * h, h * 0.8, '#5a70d0', 0.3);
+    halo(c, x, y - 6, h * 0.8, '#6f86dc', 0.5, { flat: 0.3 }); // heller Boden, davor lesen sich die Beine
+    figurSchatten(c, x, y, h, { t, sx: -0.7, sy: 0.12, farbe: '#040618', a: 0.6 });
+    kiArme(c, 'claude', x, y, h, { t, glow: 0.4, turn: 0.6, talk: 0.9 * redet, tilt: 0.1 * frage, l: 0.25, r: 1, rechts: arme([HINAUF, zeigt], [ARM.tief, 0.7 * frage]), links: arme([ARM.tief, 0.7 * frage]) });
   };
   const wandBild = (ctx, t, s, { tropfenDa = true, duDa = true } = {}) => {
     const [eins, warum, einig] = [s.w('one'), s.w('Why'), s.w('agree')];
@@ -355,21 +442,15 @@ export default (T) => {
       // CLAUDE sagt es, die Zahl läuft auf der Wand auf uns zu und wird mit jedem Wort größer
       const wer = at(t, s.w('Claude') - 0.1, 0.5);
       if (wer > 0) {
-        c.save();
-        c.globalAlpha *= clamp(wer * 1.4);
-        maschine(c, 'claude', 214, 138, 60 * mix(0.8, 1, wer), { t, on: 1, name: false, glanz: 0.7 });
-        c.restore();
-        type(c, 'CLAUDE', 298, 136, { size: 62, a: wer, sp: 2 });
-        type(c, 'THE FULL PLAN', 300, 176, { size: 27, font: 'sans', weight: 600, sp: 4, color: P.c1, a: s2(lin(s.w('full plan') - 0.05, s.w('full plan') + 0.4, t)) });
+        type(c, 'CLAUDE', 160, 136, { size: 62, a: wer, sp: 2 });
+        type(c, 'THE FULL PLAN', 162, 176, { size: 27, font: 'sans', weight: 600, sp: 4, color: P.c1, a: s2(lin(s.w('full plan') - 0.05, s.w('full plan') + 0.4, t)) });
       }
       wandschrift(c, [['AT MOST', s.w('at most')], ['1', eins], ['IN', s.w('in ten')], ['10', s.w('ten')]], { x: 360, y: 154, size: 184, t });
       staub(c, t, LETZTER.x, LETZTER.y, 420, 300, { n: 54, a: 0.75 * (0.4 + 0.6 * at(t, eins - 0.1, 0.7, s2)) });
+      wandClaude(c, t, s);
       if (duDa) amRad(c, t, { rad, von: s.w('ten') - 0.1, bis: warum + 0.45, griff, ruck });
     });
   };
-
-  // ── Platzhalter für 1.01. Agent A ersetzt diese Szene durch seine eigene und übernimmt nur umschlaege() ──
-  const PLATZHALTER_1_01 = (ctx, t) => umschlaege(ctx, t);
 
   return [
     {
@@ -577,15 +658,21 @@ export default (T) => {
           ctx.globalAlpha *= saal;
           topfBild(ctx, t, next.s, { topfDa: false, scheiben: false, duDa: false, papierDa: q4(lin(0.15, 0.9, u)) });
           ctx.restore();
-          // die drei Scheiben
-          for (const [i, m] of rivalen(t, s).entries()) {
+          // die drei gehen hinter dem Tisch hervor nach hinten auf das Papier
+          for (const i of [2, 1, 0]) {
+            const m = rivalen(t, s)[i];
             const n = NISCHEN[i];
             const w = q4(lin(0.04 + (2 - i) * 0.05, 0.84 + (2 - i) * 0.05, u));
-            const [zx, zy] = [W / 2 + cam.z * (n.x - W / 2 - cam.x), H / 2 + cam.z * (n.y - H / 2 - cam.y)];
-            const [mx, my, mr] = [mix(m.x, zx, w), mix(m.y, zy, w), mix(m.r, n.r * cam.z, w)];
-            halo(ctx, mx, my, 190 * mix(1.6, 1, w), P.c2, 0.32 * w);
-            maschine(ctx, m.wer, mx, my, mr, { t, on: 1, name: false });
-            type(ctx, { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' }[m.wer], mx, mix(640, zy + 136 * cam.z, w), { size: mix(60, 30 * cam.z, w), align: 'center', sp: mix(3, 2, w) });
+            const [zx, zy] = [W / 2 + cam.z * (n.x - W / 2 - cam.x), H / 2 + cam.z * (STAND.y - H / 2 - cam.y)];
+            const h = mix(RIVALE.h, STAND.h * cam.z, w);
+            const [mx, my] = [mix(m.kx, zx, w), mix(m.y + KOPF * RIVALE.h, zy, w)];
+            const [alt, neu] = [streit(t, s, i), amTopf(t, next.s, i)];
+            const misch = s2(lin(0, 0.5, u));
+            const arm = (seite) => [0, 1].map((k) => [0, 1].map((d) => mix(alt[seite][k][d], neu[seite][k][d], misch))).concat(mix(alt[seite][2], neu[seite][2], misch));
+            halo(ctx, mx, my - KOPF * h, 190 * mix(1.6, 1, w), P.c2, 0.32 * w);
+            figurSchatten(ctx, mx, my, h, { t: t + i, a: 0.42 * s2(lin(0.75, 1, w)) });
+            kiArme(ctx, m.wer, mx, my, h, { t: t + i * mix(1.7, 1.3, misch), glow: mix(0.7, 0.4, misch), ph: 2 * w, amp: Math.sin(Math.PI * w), l: 0.8, r: 0.95, turn: mix(alt.turn, neu.turn, misch), nod: mix(alt.nod, neu.nod, misch), lean: alt.lean * (1 - misch), talk: mix(alt.talk, neu.talk, misch), links: arm('links'), rechts: arm('rechts') });
+            nameOben(ctx, m.wer, mx, my, h, 30 * cam.z, s2(lin(0.86, 1, w)));
           }
           // Tisch → Topf
           const b = TOPF.breite * cam.z;
@@ -602,10 +689,11 @@ export default (T) => {
             else c.ellipse(jetzt.cx, jetzt.cy + jetzt.fall, jetzt.rx * eng + rest, mix(ry, 0.05 * b, zu) + rest, 0, 0, Math.PI);
           }, (c) => tisch(c, t, { ...jetzt, k: ry / jetzt.rx, raum: false, licht: 0.34, phi: 4, glut: 0.0688 }));
           if (los > 0) for (const m of rivalen(t, s)) halo(ctx, m.x, v.cy + 6, 330, P.c2, 0.5 * los, { flat: v.k * 1.25 });
-          if (los > 0) innerhalb(ctx, (c) => c.ellipse(jetzt.cx, jetzt.cy, jetzt.rx, ry, 0, 0, 7), (c) => { // der Schein der Scheiben liegt noch auf der Platte
-            for (const m of rivalen(t, s)) halo(c, m.x, m.y, m.r * 2.15 * (1 + osc(t, 0.02, m.r % 7, 1.4)), P.c2, 0.62 * los);
-          });
-          if (los > 0) type(ctx, 'FROM THE MAKERS OF CHATGPT', 1510, 682, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: los });
+          if (los > 0) for (const m of rivalen(t, s)) { // die Schilder klappen um
+            namensschild(ctx, m.wer, m.kx, RIVALE.schild, los, m.wer === 'astra' ? 1 : 0);
+            type(ctx, { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' }[m.wer], m.kx, RIVALE.schild - 22 * los, { size: 60, align: 'center', sp: 3, a: s2(lin(0.5, 1, los)) });
+            if (m.wer === 'astra') type(ctx, 'FROM THE MAKERS OF CHATGPT', m.kx, RIVALE.schild + 22, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(0.5, 1, los)) });
+          }
           ctx.save();
           ctx.globalAlpha *= gold;
           const rund = s2(lin(0.5, 0.74, u));
@@ -740,7 +828,7 @@ export default (T) => {
     {
       id: R('But all three came back'),
       draw: (ctx, t, s) => bogenBild(ctx, t, s),
-      out: { // Die Linien des Plans werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen.
+      out: (next) => ({ // Die Linien des Plans werden die Rohre an der Wand, der Leuchtkreis schrumpft zum goldenen Tropfen.
         k: 'fn', lead: 0.4, dur: 1.25,
         fn(ctx, u, before, after, t, s) {
           if (u <= 0) return before(ctx);
@@ -751,7 +839,7 @@ export default (T) => {
           const [lx, ly] = [mix(LEUCHTE.x, LETZTER.x, v), mix(LEUCHTE.y, LETZTER.y, v)];
           const papier = 1 - s2(lin(0, 0.2, u));
           // Erst geht das Papier, solange der Kreis noch steht. Dahinter wird aus der dunklen Kammer die dunkle Wand, der Kreis bleibt immer voll und deckend.
-          bogenBild(ctx, t, s, false);
+          bogenBild(ctx, t, s, false, false);
           if (papier < 1) {
             ctx.save();
             ctx.globalAlpha *= 1 - papier;
@@ -794,6 +882,10 @@ export default (T) => {
               }
             });
           }
+          { // Claude geht zur Wand, die beiden anderen nach rechts hinaus
+            const z = wandNah(t, next.s);
+            bringer(ctx, t, s, lin(0, 0.76, u), [LETZTER.x + (WANDKI.x - LETZTER.x) * z, LETZTER.y + (WANDKI.y - LETZTER.y) * z, WANDKI.h * z, wandHaltung(t, next.s).zeigt]);
+          }
           const da = s2(lin(0.74, 1, u));
           if (da > 0) {
             ctx.save();
@@ -803,7 +895,7 @@ export default (T) => {
           }
           return undefined;
         },
-      },
+      }),
     },
     {
       id: R('And still, Claude gives'),
@@ -852,6 +944,5 @@ export default (T) => {
         },
       },
     },
-    { id: R('All three had been given'), draw: PLATZHALTER_1_01 },
   ];
 };

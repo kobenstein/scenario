@@ -18,7 +18,7 @@ export default (T) => {
   // ── 4.24, 4.25 · Licht: das offene Heft · riesig: die Seiten werden Wände · ohne Ton: jemand schreibt eine Lehre, dann schreiben alle ──
   const heftCam = (t, s) => {
     const kanal = s.r(R('This channel wants'));
-    return { x: glide(t, [[s.a + 0.2, 0], [kanal + 1.4, 130], [kanal + 3.4, 60], [s.b + 1, 10]]), y: mix(0, -8, lin(s.a, s.b, t)), z: kf(t, [[s.a + 0.2, 1.0], [kanal + 1.5, 1.14, s2], [kanal + 3.3, 1.0, s2], [s.b + 1, 1.12, s2]]) };
+    return { x: glide(t, [[s.a + 0.2, 0], [kanal + 1.4, 60], [kanal + 3.4, 60], [s.b + 1, 10]]), y: mix(0, -8, lin(s.a, s.b, t)), z: kf(t, [[s.a + 0.2, 1.0], [kanal + 1.5, 1.1, s2], [kanal + 3.3, 1.0, s2], [s.b + 1, 1.12, s2]]) };
   };
   const heft = (ctx, t, s) => {
     const w = s.w('turn out well');
@@ -26,6 +26,7 @@ export default (T) => {
     heftraum(ctx, t, heftCam(t, s), {
       erste: s2(lin(s.w('came from') - 0.2, s.we('doubted') + 0.2, t)),
       puls: Math.sin(Math.PI * lin(s.w('superintelligence') - 0.1, s.we('superintelligence') + 0.4, t)),
+      hoert: s2(lin(s.w('came from') - 0.1, s.w('came from') + 0.5, t)),
       gross: fahrt(t, w - 0.15, w + 1.45),
       leute: (i) => {
         const los = w + 0.55 + [0.5, 0.25, 0.1, 0, 0.15, 0.32, 0.55][i];
@@ -151,6 +152,13 @@ export default (T) => {
       before(ctx);
       form(ctx, umriss, rgba('#f0e6cf', v), sh(1240, 0, 700, 0, '#c5ac9c', 0.7 * v), sh(900, 900, 900, 780, '#f7eddb', 0.6 * v));
       ctx.restore();
+      const da = s2(lin(0.8, 0.98, u));
+      if (da > 0) { // Schere und Reste liegen auf dem Bogen, sobald er liegt
+        ctx.save();
+        ctx.globalAlpha *= da;
+        modell(ctx, t, next.s, { wanne: false, bogen: true });
+        ctx.restore();
+      }
       if (u > 0) {
         const [kx, ky, kz] = imBild(cam, 1, KNOPF[0], KNOPF[1]);
         const [mx, my, mz] = imBild(nach, 1, MODELL.x, MODELL.y);
@@ -163,7 +171,7 @@ export default (T) => {
         if (fest < 1) form(ctx, koerper, rgba(farbe, bei), sh(kx - 420, 0, kx + 100, 0, stufe(P.g0, '#fffaf0', auf), 0.8 * bei), sh(kx + 420, 0, kx + 60, 0, stufe(P.g3, '#a79fb4', auf), 0.7 * bei));
         if (u < 0.3) type(ctx, 'SUBSCRIBE', kx, ky + 45 * kz - 90 * Math.sin(Math.PI * auf), { size: 136 * kz, align: 'center', sp: 5, color: '#2a2150', a: bei * (1 - s2(lin(0.06, 0.3, u))) });
         if (fest > 0) {
-          form(ctx, (q) => q.ellipse(...imBild(nach, 1, MODELL.x + 90, 812).slice(0, 2), 330 * mz, 30 * mz, 0, 0, 7), rgba('#2a1f4a', 0.55 * s2(fest)));
+          form(ctx, (q) => q.ellipse(...imBild(nach, 1, MODELL.x + 90, 812).slice(0, 2), 330 * mz, 30 * mz, 0, 0, 7), rgba('#2a1f4a', 0.55 * s2(fest) * (1 - da)));
           ctx.save();
           ctx.globalAlpha *= s2(fest);
           scaled(ctx, mx, my - 90 * Math.sin(Math.PI * auf), mz, (c) => papierwanne(c, 0, 0, MODELL.b, { licht: -1, hell: 1 }));
@@ -271,9 +279,8 @@ export default (T) => {
       dreh: 0.3 + 0.62 * (t - s.a),
       weg: (i) => lin(los + i * 0.17, los + i * 0.17 + 0.55, t),
       korb: lin(los + 0.4, los + 2.4, t),
-      geh: 0.95 * Math.max(0, t - (wer - 0.35)) * lin(wer - 0.35, wer + 0.2, t),
+      geh: 1.25 * Math.max(0, t - (wer - 0.35)) * lin(wer - 0.35, wer + 0.2, t),
       amp: s2(lin(wer - 0.35, wer - 0.1, t)),
-      wende: s2(lin(wer - 0.72, wer - 0.3, t)),
       licht: s2(lin(s.w('better person') - 0.06, s.w('better person') + 0.16, t)),
       dunkel: s2(lin(nie, wer + 0.8, t)),
     });
@@ -295,6 +302,8 @@ export default (T) => {
       sonne: mix(0.44, 1.02, s2(lin(s.a, nacht + 0.5, t)) * 0.35 + 0.65 * lin(akku - 0.6, nacht + 0.3, t) ** 1.6),
       cl: s2(lin(s.a - 0.1, s.a + 0.4, t)),
       ge: s2(lin(gem - 0.12, gem + 0.4, t)),
+      clRede: s2(lin(s.a - 0.1, s.a + 0.35, t)) * (1 - s2(lin(gem - 0.55, gem - 0.1, t))),
+      geRede: s2(lin(gem - 0.1, gem + 0.35, t)) * (1 - s2(lin(akku + 0.2, akku + 0.8, t))),
       offen: (i) => s2(lin(0, 0.5, t - (dach - 0.12 + (i % 6) * 0.09 + (i > 5 ? 0.16 : 0)))),
       leitung: (i) => s2(lin(0, 0.85, t - (teil - 0.1 + [0.12, 0, 0.62, 0.75][i]))),
       tank: 0.12 * s2(lin(dach + 0.6, teil, t)) + 0.88 * s2(lin(akku - 0.35, nacht + 0.55, t)),

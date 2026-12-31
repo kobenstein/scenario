@@ -1,6 +1,6 @@
 # Film #120 „The Future of AI Is Better, Not Perfect“
 
-Stand 30.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftrag Jakob 30.12.: „Bitte produziere Film #120 … komplett“). Vor dem Hochladen sieht Lino den fertigen Film. Lino hat das Skript am 30.12. für gut befunden und will den Film im anderen Konto produzieren lassen („protopia vom anderen account produzieren lassen?script is ganz gut eignetlich“). Danach wurden nur noch abgegriffene Bilder ersetzt, siehe unten.
+Stand 31.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftrag Jakob 30.12.: „Bitte produziere Film #120 … komplett“). Vor dem Hochladen sieht Lino den fertigen Film. Lino hat das Skript am 30.12. für gut befunden und will den Film im anderen Konto produzieren lassen („protopia vom anderen account produzieren lassen?script is ganz gut eignetlich“). Danach wurden nur noch abgegriffene Bilder ersetzt, siehe unten.
 
 **Gültig ist [vo-v18.txt](../../skript/vo-v18.txt)** (rund 2.580 Wörter, etwa 16 Minuten), zum Lesen [skript-v18.md](../../skript/skript-v18.md). Sie ist die freigegebene v17 mit zehn geänderten Stellen, siehe „Änderung v17 zu v18“. Die Fassungen v10 bis v17 sind Zwischenstände. **`skript/alt-v1-v9/` ist ein anderer, verworfener Film und wird nicht gebaut.**
 
@@ -15,12 +15,19 @@ Stand 30.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftr
 7. **Musik fertig:** acht Stücke M0 bis M7, eines je Kapitel, auf Stimmen geprüft (keine drin) und zur Sicherheit davon befreit. Vorgaben in `code/audio/music/prompts.json`, Dateien im privaten Repo `uebergabe/120/musik/`.
 8. **Bildplan fertig:** `code/docs/pictures.tsv` und `shots.md` (277 Zeilen, 172 Motive, Erklärgrafik 67 %), `MOTION.md` (Leitbild, Fäden, Nähte), `BAUBRIEF.md`, gemeinsame Dinge in `code/lib/f120_teile.mjs`. Die Clips laufen über `code/audio/clip_frames.sh`.
 
+9. **Alle Kapitel gebaut und zweimal kritisiert** (30.12.): Hook, s1 bis s7 in `code/scenes/`, Bauteile in `code/lib/`. Alle Noten 8,0 bis 8,5, keine offenen Muss-Punkte: `motion-kritik.md`. Prüfaufträge: `BAUBRIEF.md`, `KRITIKBRIEF.md`. Die Bühne für Clip C2 zeichnet `code/audio/clip_stage.mjs`.
+10. **Thumbnails Runde 2 fertig** (A und C neu als KI-Bild, Wunsch Jakob 30.12.): `verpackung/thumbnails.md`. H.29 zeigt das Motiv von C.
+11. **Geräusche und Mischung fertig:** 134 Geräusche per Code (`code/audio/sfx/`), `mix_film.py`, −14,0 LUFS. Gemessen, nicht gehört.
+12. **Endrender und Master fertig** (31.12.): 27.988 Bilder, −14,0 LUFS, Untertitel an drei Stellen geprüft. `pruefen.py` meldet 45 Bildsprünge, alle in Streifen angesehen: schnelle Fahrten, Übergänge und die Interviews, kein echter Fehler, keine Blitze.
+13. **Verpackung fertig:** `verpackung/` (Beschreibung, Tags, Titel, Playlist, Werbepausen). Hochladen: `code/tools/upload120.py`.
+14. **Hochgeladen und eingeplant** (31.12.): `BVluEqHaGuw`, Sa 2.1.2027, 17:00 Wien. Offen: Studio-Schritte und Sicherung in Drive, Liste in `verpackung/playlist.md`.
+
 ## Danach
-Ablauf nach Skill `good-takeoff-pipeline`: Bau je Station mit Kritik (läuft), Thumbnails, Geräusche per Code, Render, Mix, Upload.
+Ablauf nach Skill `good-takeoff-pipeline`: Studio-Schritte, Sicherung in Drive, Archiv.
 
 - **Kosten:** Für diesen Film gilt keine fal-Grenze. Die 20 Euro betreffen nur Filme, in denen Gemini und ChatGPT über fal befragt werden (Lino 30.12.). Ausgaben in [verbrauch.md](../../verbrauch.md) eintragen.
-- **Termin:** kein fester. Der fertige Film kommt auf den nächsten freien Tag um 17:00 Wien, aber **nicht vor dem 1.1.2027**, weil der Satz „From this January, New York makes the biggest labs report serious accidents“ erst dann stimmt. Kurz vor der Veröffentlichung prüfen, ob das Gesetz (RAISE Act) wirklich gilt.
-- **Thumbnails** fehlen noch.
+- **Nicht zu früh:** Der Film darf **nicht vor dem 1.1.2027**, weil der Satz „From this January, New York makes the biggest labs report serious accidents“ erst dann stimmt, also nicht davor erscheinen. Kurz vor der Veröffentlichung prüfen, ob das Gesetz (RAISE Act) wirklich gilt.
+- **Termin:** Sa 2.1.2027, 17:00 Wien (1.1., falls #129 nicht fertig ist). Lino bekommt die Vorschau gleichzeitig mit dem Einplanen (Jakob 30.12.).
 
 ## Beim Bild beachten
 - Anfang, Zukunft und Schluss spielen **an derselben Haustür** mit den Bleistiftstrichen am Türrahmen. Keine Küche, kein Küchentisch.
