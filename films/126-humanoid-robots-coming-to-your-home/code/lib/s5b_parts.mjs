@@ -1,6 +1,6 @@
 // Part 5b, 5.30 to 5.61 and the end picture: who is in there, who is let in, and your own door.
 import {
-  art, bk, blob, canvas, clamp, form, H, halo, lin, memo, mix, mixHex, orb, P, plate, limb, personF, personS, prng, rgba, s2, sh, spline, stage, trace, type, W, withUnit,
+  art, bk, blob, canvas, clamp, flatLook, form, H, halo, lin, memo, mix, mixHex, orb, P, plate, limb, personF, personS, prng, rgba, s2, sh, spline, stage, trace, type, W, withUnit,
 } from '../../../../bausatz/index.mjs';
 import { giant, giantAt, GIANT_STRIDE, pilot, POSE as STAND, thread } from './robot.mjs';
 import { bucket, goggles, sock } from './things.mjs';
@@ -15,12 +15,14 @@ import { humanInside, productSign } from './s1a_parts.mjs';
 import { bellOf, bellPlate, endlessWall, plateButton } from './doorwall.mjs';
 import { youInside } from './s3_parts.mjs';
 import { closeTowel, counter, dust, FOLD_AT, goldenWindow } from './s2a_parts.mjs';
-import { faded, framed, onItsPage, placed, within } from './s2b_parts.mjs';
+import { asPicture, faded, framed, onItsPage, placed, within } from './s2b_parts.mjs';
 
 // ═════════════════════════ tools ═════════════════════════
 /** A drawing that is painted once: still(name, draw(c), width, height, density) */
 const still = (name, draw, w = W, h = H, density = 1) => art(`s5b ${name} ${w}x${h}@${density}`, w, h, (c) => withUnit(density, () => draw(c)), density);
 const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+/** A whole picture, figures and all, at part strength: painted first, then it fades as one, and nothing in it shines through anything else */
+export const asOne = (ctx, alpha, draw) => { if (alpha > 0) asPicture(ctx, [0, 0, W, H], alpha, draw); };
 
 // ═════════════════════════ 5.30 · nobody at the controls ═════════════════════════
 /** x = where the thread hangs, y, h, yaw = how he stands, end = height of its end: there the chain of 5.29 arrives */
@@ -346,15 +348,15 @@ export function whoIsInHim(ctx, t, { near = 1, clear = 0, people = null, pane = 
     halo(ctx, 960, y - 4, 520, '#ffc061', 0.5 * clear, { flat: 0.2, grain: 0.4 });
     onItsPage(ctx, (c) => giant(c, 960, y, h, { ...pose, mode: 'glass', level: 1, l: 1, r: 0.7, eyes: clear, inside: (q) => { if (people) peopleInHim(q, t, people); } }));
   }
-  if (clear < 1) faded(ctx, 1 - clear, (c) => onItsPage(c, (q) => giant(q, 960, y, h, { ...pose, ...FULL, ground: clear > 0 ? 0 : 0.8 })));
-  if (pane > 0) faded(ctx, pane, (c) => onItsPage(c, (q) => placed(q, [960, y], k, [0, 0], (e) => {
+  asOne(ctx, 1 - clear, (c) => giant(c, 960, y, h, { ...pose, ...FULL, ground: clear > 0 ? 0 : 0.8 }));
+  asOne(ctx, pane, (c) => placed(c, [960, y], k, [0, 0], (e) => {
     homeInGlass(e, t, { scan, sold });
     BELLS.forEach(({ word, x, y: at }, i) => {
       form(e, (z) => z.roundRect(x - 40, at - 30, 80, 82, 9), '#0c4a86', sh(0, at - 32, 0, at + 10, '#8fe0ff', 0.5), sh(0, at + 56, 0, at + 20, '#072a55', 0.8));
       home.bell(e, x, at, 21, { press: pressed[i], glow: pressed[i] });
       type(e, word, x, at + 43, { size: 17, font: 'sans', weight: 800, align: 'center', sp: 0.8, color: mixHex('#e6fbff', '#ffe08a', pressed[i]) });
     });
-  })));
+  }));
   if (finger) {
     const tip = spot(...finger);
     const size = 420;
@@ -422,13 +424,13 @@ export const TAG_FIELD = [960 + (TAG.x - 960) * 1.06, 540 + (TAG.y + 20 * TAG.k 
 /** A light field in one picture is a light field in the next: into the one, out of the other. from, to = [middle x, y, width] */
 export function throughField(ctx, u, before, after, { from, to, turn = 0.46 }) {
   if (u <= 0 || u >= 1) return (u <= 0 ? before : after)(ctx);
-  const go = (draw, [x, y, w], near) => {
+  const go = (c, draw, [x, y, w], near) => {
     const zoom = Math.exp(Math.log((1.12 * W) / w) * near);
     const hold = (zoom - 1) / ((1.12 * W) / w - 1);
-    placed(ctx, [mix(x, 960, hold), mix(y, 540, hold)], zoom, [x, y], draw);
+    placed(c, [mix(x, 960, hold), mix(y, 540, hold)], zoom, [x, y], draw);
   };
-  if (u < turn + 0.05) go(before, from, Math.min(1, u / turn) ** 1.5);
-  if (u > turn - 0.05) faded(ctx, lin(turn - 0.05, turn + 0.05, u), () => go(after, to, (1 - Math.max(0, (u - turn) / (1 - turn))) ** 1.5));
+  if (u < turn + 0.05) go(ctx, before, from, Math.min(1, u / turn) ** 1.5);
+  if (u > turn - 0.05) asOne(ctx, lin(turn - 0.05, turn + 0.05, u), (c) => go(c, after, to, (1 - Math.max(0, (u - turn) / (1 - turn))) ** 1.5));
 }
 
 // ═════════════════════════ 5.38, 5.39 · the crossing at noon ═════════════════════════
@@ -672,30 +674,41 @@ function freeNote(ctx, x, y, w, t, flap) {
 }
 
 // ═════════════════════════ 5.41 to 5.43 · your door, and who is out there ═════════════════════════
-const HEADS = { step: 560, tall: 330 };
-/** Somebody passes: height of head and shoulders at x, 0..1 */
-const person = (dx) => {
-  const round = (wide) => Math.sqrt(Math.max(0, 1 - (dx / wide) ** 2));
-  return Math.max(0.52 * Math.max(0, 1 - (Math.abs(dx) / 178) ** 5) ** 0.4 + 0.07 * Math.max(0, 1 - Math.abs(dx) / 60), Math.abs(dx) < 68 ? 0.74 + 0.26 * round(68) : 0);
-};
-// Three ridges, from far to near: [height of the foot of the range, points of its crest]
+// Who passes out there, from far to near: height, height of the crown, px per second to the right, px from one to the next, where the first one is, how far they sink
+const PASSING = [{ h: 1180, crown: 380, pace: 150, step: 560, off: 90, sinks: 460 }, { h: 1420, crown: 336, pace: -250, step: 790, off: 640, sinks: 640 }, { h: 1800, crown: 250, pace: 430, step: 1080, off: 300, sinks: 900 }];
+const HEADS = [['bun', 1], ['short', 1.03], ['curl', 0.98], ['short', 0.95], ['bob', 0.99], ['short', 1]]; // hair, size
+/** One after the other, and nobody stops. gone 0..1 = the land rises, and they walk on behind it */
+function passersBy(ctx, i, walk, gone) {
+  const { h, crown, pace, step, off, sinks } = PASSING[i];
+  const along = off + pace * walk;
+  const down = sinks * gone;
+  onItsPage(ctx, (c) => {
+    for (let n = Math.ceil((-320 - along) / step); n * step + along < W + 320; n++) {
+      const [hair, size] = HEADS[(((5 * n + 2 * i) % 6) + 6) % 6];
+      personS(c, n * step + along, crown + h + down, h * size, { ph: 0.85 * walk + 0.37 * n, amp: 0.7, flip: pace < 0, look: flatLook(RANGES[i].tone[0]), hair });
+    }
+    c.globalCompositeOperation = 'source-atop'; // the evening sky on their hair and shoulders
+    sh(0, crown + down - 10, 0, crown + down + 0.22 * h, RANGES[i].tone[1], 0.55)(c);
+  });
+}
+// Three ridges, from far to near: height of the foot of the range, points of its crest, height of the land while people still pass there
 const RANGES = [
-  { base: 640, crest: [[-100, 470], [160, 400], [420, 452], [700, 300], [930, 392], [1180, 452], [1420, 330], [1660, 258], [2020, 402]], tone: ['#a68cc9', '#ffd9ae', '#8f7cc0'], pace: 74, off: 180, drift: 5 },
-  { base: 800, crest: [[-100, 560], [240, 640], [560, 540], [860, 640], [1130, 688], [1400, 610], [1700, 520], [2020, 610]], tone: ['#6c5cae', '#d9a0b4', '#5a4ca0'], pace: 118, off: 420, drift: 12 },
-  { base: 1000, crest: [[-100, 720], [180, 660], [520, 780], [900, 850], [1260, 800], [1620, 842], [2020, 716]], tone: ['#3b378a', '#9a78b8', '#2a2874'], pace: 182, off: 20, drift: 22 },
+  { base: 640, crest: [[-100, 470], [160, 400], [420, 452], [700, 300], [930, 392], [1180, 452], [1420, 330], [1660, 258], [2020, 402]], tone: ['#a68cc9', '#ffd9ae', '#8f7cc0'], flat: 700, drift: 5 },
+  { base: 800, crest: [[-100, 560], [240, 640], [560, 540], [860, 640], [1130, 688], [1400, 610], [1700, 520], [2020, 610]], tone: ['#6c5cae', '#d9a0b4', '#5a4ca0'], flat: 840, drift: 12 },
+  { base: 1000, crest: [[-100, 720], [180, 660], [520, 780], [900, 850], [1260, 800], [1620, 842], [2020, 716]], tone: ['#3b378a', '#9a78b8', '#2a2874'], flat: 980, drift: 22 },
 ];
 const crestOf = (i) => memo(`s5b crest ${i}`, () => { const line = RANGES[i].crest; return (x) => { let n = 1; while (n < line.length - 1 && line[n][0] < x) n++; const [a, b] = [line[n - 1], line[n]]; return mix(a[1], b[1], s2((x - a[0]) / (b[0] - a[0]))); }; });
 /** Your mother's house, behind the last range */
 export const FAR_HOUSE = { x: 1110, y: 476, h: 128 };
 /**
- * What is outside. lie 0..1 = the people who pass lie down and are mountains · walk = seconds they have walked · home 0..1 = there is the small house with its light
+ * What is outside. lie 0..1 = the land rises over the people who pass, and they are mountains · walk = seconds they have walked · home 0..1 = there is the small house with its light
  */
 export function beyond(ctx, t, { lie = 0, walk = 0, home: there = 1 }) {
   ctx.drawImage(still('evening behind the mountains', (c) => c.drawImage(plate(W, H, (x, y) => clamp(0.14 + 0.86 * Math.min(1, y / 520) ** 1.25 + 0.2 * Math.exp(-(((x - 1090) / 420) ** 2) - ((y - 430) / 170) ** 2)), [[0, '#3c3f9e'], [0.4, '#8b74c0'], [0.7, '#e8a59c'], [0.9, '#ffcf8e'], [1, '#fff0c4']], { grain: 0.32, seed: 52 }), 0, 0)), 0, 0);
   const past = t - 996; // everything stands in its place at that second, before and after it we drift along
   const at = FAR_HOUSE.x - RANGES[0].drift * past;
   halo(ctx, at, FAR_HOUSE.y - 40, 260, '#fff0c0', 0.5 * there, { grain: 0.3 });
-  RANGES.forEach(({ base, tone, pace, off, drift }, i) => {
+  RANGES.forEach(({ base, tone, flat, drift }, i) => {
     if (i === 0 && there > 0) { // it stands on the far side, its foot behind the crest
       ctx.save();
       ctx.globalAlpha *= there;
@@ -704,18 +717,11 @@ export function beyond(ctx, t, { lie = 0, walk = 0, home: there = 1 }) {
       halo(ctx, at, FAR_HOUSE.y - 84, 100 + 6 * Math.sin(2 * t), '#ffd36a', 0.9 * there, { grain: 0.3 });
     }
     const crest = crestOf(i);
-    const move = ((off + pace * 1.9 * walk) % HEADS.step) - HEADS.step;
     const u = s2(clamp(1.24 * lie - 0.12 * i));
-    const line = Array.from({ length: 251 }, (_, n) => {
-      const x = -40 + n * 8;
-      let up = 0;
-      for (let k = 0; k < 6; k++) up = Math.max(up, person(x - move - k * HEADS.step) * (0.9 + 0.13 * Math.sin(k * 2.4 + i)));
-      const tall = HEADS.tall * (0.86 + 0.24 * i);
-      const bob = 5 * Math.sin(7 * walk + 2 * i);
-      return [x, mix(610 + 96 * i - tall * up + bob, crest(x + drift * past), u)];
-    });
+    if (u < 1) passersBy(ctx, i, walk, s2(clamp(1.5 * lie - 0.06 * i)));
+    const line = Array.from({ length: 251 }, (_, n) => [n * 8 - 40, mix(flat, crest(n * 8 - 40 + drift * past), u)]);
     const top = Math.min(...line.map((p) => p[1]));
-    form(ctx, [[-40, 1120], ...line, [1960, 1120]], tone[0], sh(0, top - 10, 0, top + 230, tone[1], 0.8 * mix(0.55, 1, u)), sh(0, 1090, 0, base - 120, tone[2], 0.9));
+    form(ctx, [[-40, 1120], ...line, [1960, 1120]], tone[0], sh(0, top - 10, 0, top + 230, tone[1], 0.8 * u), sh(0, 1090, 0, base - 120, tone[2], 0.9));
     if (i < 2) mist(ctx, t, base - 40, 0.75 * u, i);
   });
 }
@@ -760,8 +766,9 @@ export function whoForDoor(ctx, t, { near = 0, through = 0, hand: touch = 1, rim
   if (near > 0.55) faded(ctx, lin(0.55, 0.8, near), (c) => c.drawImage(still('blue wood', (q) => {
     q.drawImage(plate(W, H, (xx, yyy) => clamp(0.34 + 0.3 * Math.exp(-(((xx - 960) / 760) ** 2)) + 0.05 * Math.sin(yyy / 9 + 3 * Math.sin(xx / 260)) + 0.1 * Math.sin(yyy / 57 + Math.sin(xx / 400))), [[0, '#101a5c'], [0.5, '#2546b4'], [1, '#6f97ff']], { grain: 0.4, seed: 73 }), 0, 0);
   }), 0, 0));
-  if (through < 1) home.peephole(ctx, x, y, r, { through: (c) => { const k = 1 / (ROUND.r * mix(1.12, 1, Math.max(near - 1, through))) / Math.exp(Math.log(3.4) * through); c.save(); c.scale(k, k); c.translate(-960, -mix(560, 540, through)); if (near > 0.3) beyond(c, t, out); c.restore(); } });
-  if (through > 0.5) faded(ctx, lin(0.5, 1, through), (c) => onItsPage(c, (q) => beyond(q, t, out))); // through the glass, and then without it
+  const [k, my] = [Math.min(1, r / ROUND.r) / mix(1.12, 1, through), mix(560, 540, through)]; // the evening in the glass: how large, and which height of it is in the middle
+  if (through < 1) home.peephole(ctx, x, y, r, { through: (c) => { c.save(); c.scale(k / r, k / r); c.translate(-960, -my); if (near > 0.3) beyond(c, t, out); c.restore(); } });
+  asOne(ctx, lin(0.4, 0.95, through), (c) => framed(c, (q) => q.arc(x, y, 0.965 * r, 0, 7), (q) => { q.translate(x, y); q.scale(k, k); q.translate(-960, -my); beyond(q, t, out); })); // the glass goes away
 }
 /** Fills the frame with what is outside once we are through */
 export const mountains = (ctx, t, walk) => beyond(ctx, t, { lie: 1, walk, home: 1 });
@@ -871,10 +878,10 @@ export function besideYou(ctx, t, { hers, yours, near = 0, close = -1 }) {
     faded(ctx, s2(lin(0.2, 0.42, near)), (c) => onItsPage(c, (q) => placed(q, at, k, NEARER.to, (z) => { closeLight(z); halo(z, 1560, 120, 900 + 12 * Math.sin(0.8 * t), '#ffd070', 0.35, { grain: 0.2 }); })));
     // the close towel comes up in the place and size of the small one and grows from there
     const foot = [[at[0] + (700 - NEARER.from[0]) * wide, at[1] + (812 - NEARER.from[1]) * wide], [at[0] + (805 - NEARER.to[0]) * k, at[1] + (1058 - NEARER.to[1]) * k]];
-    faded(ctx, lin(0.16, 0.3, near), (c) => onItsPage(c, (q) => placed(q, foot[0].map((value, i) => mix(value, foot[1][i], near)), (0.36 * wide) ** (1 - near) * k ** near, [805, 1058], (z) => {
+    asOne(ctx, lin(0.16, 0.3, near), (c) => placed(c, foot[0].map((value, i) => mix(value, foot[1][i], near)), (0.36 * wide) ** (1 - near) * k ** near, [805, 1058], (z) => {
       form(z, (e) => e.ellipse(PATTED.x - 60, PATTED.y + 0.24 * PATTED.w, 0.62 * PATTED.w, 0.07 * PATTED.w, 0, 0, 7), null, orb(PATTED.x - 60, PATTED.y + 0.24 * PATTED.w, 0.6 * PATTED.w, '#2a1c54', 0.75));
       patTowel(z, PATTED.x, PATTED.y, PATTED.w, close, { ...HERS, ...CLOSE_LIGHT, alone: 'shadow' });
-    })));
+    }));
     const there = herHand(close);
     const wideAt = ([x, y]) => [at[0] + (x - NEARER.from[0]) * wide, at[1] + (y - NEARER.from[1]) * wide];
     const nearAt = ([x, y]) => [at[0] + (x - NEARER.to[0]) * k, at[1] + (y - NEARER.to[1]) * k];
@@ -1263,13 +1270,13 @@ const waiting = (name, side) => still(`waits ${name} ${side}`, (c) => personF(c,
 /** Where your door is on the wall while the camera goes back, far 0..1: height of a door in px */
 export const wallCam = (far) => ({ x: 0.0, y: mix(0, 0.12, far), size: Math.exp(mix(Math.log(700), Math.log(172), far)), px: [mix(960, 900, far), mix(560, 610, far)] });
 /**
- * far 0..1 · gold 0..1 = the wall · you 0..1 = you wave from your door · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
+ * far 0..1, or cam = a camera of endlessWall() · gold 0..1 = the wall · you 0..1 = you wave from your door · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
  */
-export function everybodysDoor(ctx, t, { far, gold = 0, you = 1, bell, open, rung }) {
+export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, you = 1, bell, open, rung }) {
   const wall = endlessWall({
-    cam: wallCam(far), hour: gold, bell, open, rung,
+    cam, hour: gold, bell, open, rung,
     who: (c, i, j, spot) => {
-      if (i === 0 && j === 0) { faded(c, you, (q) => youInside(q, t, spot, 0)); return; }
+      if (i === 0 && j === 0) { asOne(c, you, (q) => youInside(q, t, spot, 0)); return; }
       const came = bell(i, j);
       const go = lin(0.35, 1, open(i, j)); // into the light, over the threshold
       if (came <= 0 || go >= 1) return;
@@ -1294,16 +1301,30 @@ export const outwards = (i, j) => { const n = prng(Math.abs(i * 53 + j * 131) + 
 export const bellOnWall = (far) => { const { x, y, h } = endlessWall({ cam: wallCam(far) }).at(0, 0); const [bx, by] = bellOf(0, 0); return [x + bx * h, y - by * h, 0.05 * h]; };
 
 // ═════════════════════════ 5.57, 5.58 · two fingers ═════════════════════════
-const PLATE = { x: 960, y: 470, w: 820 };
+const PLATE = { x: 960, y: 470, w: 820 }; // the button on it is as large as the bell of a door four times as high as the plate is wide
 /** The plate in the picture: [middle x, y, half its width] */
 export const PLATE_AT = [PLATE.x, PLATE.y + 0.13 * PLATE.w, 0.2 * PLATE.w];
+/** The camera of endlessWall() between the whole wall (0) and the bell by your door (1) */
+export const bellCam = (near) => {
+  const [bx, by] = bellOf(0, 0);
+  const from = bellOnWall(1);
+  return { x: bx / 1.12, y: (0.5 - by) / 1.72, size: Math.exp(mix(Math.log(wallCam(1).size), Math.log(4 * PLATE.w), near)), px: [0, 1].map((n) => mix(from[n], PLATE_AT[n], near)) };
+};
+/** The light comes out of your door on the left, so the wall gets darker to the right */
+const awayFromDoor = (ctx, near) => form(ctx, rect(-10, -10, W + 10, H + 10), null, sh(W + 260, 0, 700, 0, '#6b3f86', 0.8 * near), sh(W + 100, H + 200, 1100, 500, '#3a2a74', 0.45 * near));
+/** On the way there, over the wall as bellCam(near) shows it: its plate, and the two fingers that come */
+export function toTheBell(ctx, t, near, come) {
+  awayFromDoor(ctx, near);
+  const k = bellCam(near).size / bellCam(1).size;
+  const [x, y] = bellCam(near).px;
+  asOne(ctx, lin(0.08, 0.16, k), (c) => placed(c, [x, y], k, PLATE_AT, (q) => bellPlate(q, PLATE.x, PLATE.y, PLATE.w, { text: null })));
+  twoFingers(ctx, t, come, 0);
+}
 /** come [his, yours] 0..1 = the fingers are a finger's breadth before the bell · push 0..1 = both press · since = seconds since then */
 export function bothPress(ctx, t, { come = [1, 1], push = 0, since = -1 }) {
   ctx.drawImage(still('wall by your door', (c) => {
-    c.drawImage(plate(W, H, (x, y) => clamp(0.96 - x / 2100 + 0.08 * Math.sin(y / 300)), [[0, '#4a3c86'], [0.35, '#8d64a0'], [0.7, '#e0a07c'], [1, '#ffe0a0']], { grain: 0.34, seed: 57 }), 0, 0);
-    for (let y = -20; y < H; y += 178) { form(c, rect(0, y, W, y + 7), rgba('#4a2f6c', 0.6)); form(c, rect(0, y + 7, W, y + 12), rgba('#fff0c8', 0.4)); }
-    form(c, rect(-10, 0, 150, H), '#3d68cf', sh(-10, 0, 150, 0, '#cfe0ff', 0.7), sh(170, 0, 120, 0, '#1b2a86', 0.8));
-    form(c, rect(-10, 0, 34, H), '#fff3c4');
+    endlessWall({ cam: bellCam(1), hour: 1, open: 0.874 }).draw(c, 0); // a hair off the eighth, so it is painted at this size
+    awayFromDoor(c, 1);
   }), 0, 0);
   const lit = since < 0 ? 0 : lin(0, 0.14, since);
   const { x, y, w } = PLATE;
@@ -1315,6 +1336,12 @@ export function bothPress(ctx, t, { come = [1, 1], push = 0, since = -1 }) {
     if (u <= 0 || u >= 1) continue;
     home.lightRing(ctx, bx, by, 0.2 * w + 900 * (1 - (1 - u) ** 2), { width: 120 * (1 - u) + 14, alpha: 0.9 * (1 - u) });
   }
+  twoFingers(ctx, t, come, push);
+}
+/** His from the left, yours from the right */
+function twoFingers(ctx, t, come, push) {
+  if (come[0] + come[1] <= 0) return;
+  const [bx, by] = plateButton(PLATE.x, PLATE.y, PLATE.w);
   const tremble = (n) => 3 * Math.sin(5.2 * t + n);
   const his = { kind: 'robot', side: 'left', pose: mixHand(HAND.press, HAND.point, 0.45), yaw: 104, roll: 84, l: 1, r: 0.3, shade: 0.6, t };
   const yours = { look: WHO.you.look, side: 'right', pose: mixHand(HAND.press, HAND.point, 0.45), yaw: 104, roll: -84, l: 0.8, r: 0.4, shade: 0.55, t: t + 2 };
@@ -1384,7 +1411,7 @@ export function howItIsMade(ctx, t, { near = 1, turned = 0, pinned = 0, lit = 1,
     if (turned > 0.25) for (const side of [-1, 1]) { // you hold it out to us
       const o = { look: WHO.you.look, side: side < 0 ? 'left' : 'right', pose: HAND.pinch, yaw: 150, roll: side * -62, elbow: [x + side * (w * 0.5 + 420), y + 760], l: 0.8, r: 0.5, shade: 0.6, t: t + side };
       const [hx, hy] = aim([x + side * (w / 2 + 6), y + side * -0.025 * w * 0.5 + 0.16 * h], 'index', size, o);
-      faded(ctx, lin(0.25, 0.5, turned), (c) => onItsPage(c, (q) => hand(q, hx, hy, size, o)));
+      asOne(ctx, lin(0.25, 0.5, turned), (c) => hand(c, hx, hy, size, o));
     }
   }
   if (pinned > 0) {

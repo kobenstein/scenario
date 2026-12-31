@@ -1,5 +1,5 @@
 // Part 5a, 5.01 to 5.29: who it lets in. The lamp that was always on, the first minute from the other side, two words through every closed door, and one word more.
-import { bk, clamp, glide, lin, mix, s2, trace, xo } from '../../../../bausatz/index.mjs';
+import { bk, clamp, glide, lin, mix, s2, trace } from '../../../../bausatz/index.mjs';
 import { joins } from '../lib/joins.mjs';
 import { gaze, into, SHAPES } from '../lib/s3_parts.mjs';
 import {
@@ -84,7 +84,7 @@ function answer(t, { G }) {
 function gap(t, s) {
   const [from, to] = [s.r('5.29'), s.r('5.30')];
   const doesnt = s.T.G('inside', undefined, from) + 0.7;
-  return { near: 1 - lin(from, to - 0.5, t), away: s2(lin(doesnt, doesnt + 0.9, t)), still: from };
+  return { near: 1 - lin(from, to - 0.5, t), away: s2(lin(doesnt, doesnt + 0.9, t)) };
 }
 
 export default () => [
@@ -138,12 +138,12 @@ export default () => [
     draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '5.21', out: way(0.25, 1.2, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
+    id: '5.21', out: way(0.1, 1.15, (ctx, u, a, b, t, s) => letterIsFinger(ctx, u, a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))),
     draw(ctx, t, s) { const [one, word, into_] = [said(s, '5.21', 'one'), said(s, '5.21', 'word'), said(s, '5.22', 'in')]; twoWords(ctx, t, { apart: bk(lin(one - 0.05, word + 0.12, t)), fall: into_ + 0.04 - t, near: lin(s.a, s.b, t) }); },
   },
   {
     id: '5.23', out: way(0.35, 1.05, (ctx, u, a, b) => gaze(ctx, u, a, b, -1)),
-    draw(ctx, t, s) { const saying = said(s, '5.23', 'saying'); atTheFence(ctx, t, { curl: s2(lin(s.b - 0.75, s.b - 0.35, t)), tilt: lin(saying - 0.15, saying + 0.4, t), near: lin(s.a, s.b, t) }); },
+    draw(ctx, t, s) { const saying = said(s, '5.23', 'saying'); atTheFence(ctx, t, { wag: s2(lin(s.a + 0.95, s.a + 1.5, t)), curl: s2(lin(s.b - 0.75, s.b - 0.35, t)), tilt: lin(saying - 0.15, saying + 0.4, t), near: lin(s.a, s.b, t) }); },
   },
   {
     id: '5.24', out: way(0.6, 1.0, (ctx, u, a, b) => gaze(ctx, u, a, b, 1)),
@@ -154,7 +154,7 @@ export default () => [
   },
   {
     id: '5.26', draw: (ctx, t, s) => goodAnswer(ctx, t, answer(t, s.T)),
-    out: way(0.6, 1.7, (ctx, u, a, b, t, s) => { const { near, still } = gap(t, s); doorBetween(ctx, u, b, t, { now: answer(t, s.T), still, near }); }),
+    out: way(0.6, 1.7, (ctx, u, a, b, t, s) => doorBetween(ctx, u, b, t, { now: answer(t, s.T), still: s.r('5.29'), near: gap(t, s).near })),
   },
   { id: '5.29', out: joins['5.29'], draw: (ctx, t, s) => onTheChain(ctx, t, gap(t, s)) },
 ];

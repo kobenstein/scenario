@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, openInto, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, carpetUnderHem, coneOfEyes, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, HENRY_VIEWS, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, BIG_SCREEN, blindGoesUp, cardToWindow, CARPET_D, coneOfEyes, EYES_CLOSE, FACE_FAR, FACE_NEAR, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, ontoTheScreen, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, SCREWED, screwToWheel, SHELF, SHOULDER_VIEW, sideBySide, signTurnsOver, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, placed, within } from '../lib/s4a_parts.mjs';
@@ -54,12 +54,12 @@ const counterAt = (t, s) => {
   const home = s2(lin(last, speaks + 0.35, t));
   const first = Math.max(0, 1 - (t - s.a) / 5);
   const [close, near, eye] = [EYES_CLOSE * (1 + 0.05 * (1 - first)), 2, 11];
-  const zoom = back < 1 ? close ** (1 - back) : aside < 1 ? near ** aside : near * (eye / near) ** into;
+  const zoom = (1 + 0.05 * lin(dark, tell + 1.5, t)) * (back < 1 ? close ** (1 - back) : aside < 1 ? near ** aside : near * (eye / near) ** into);
   const at = back < 1 ? [mix(960, RIGHT_EYES[0], back), mix(460, RIGHT_EYES[1], back)] : aside < 1 ? [mix(RIGHT_EYES[0], 1460, aside), mix(RIGHT_EYES[1], 470, aside)] : [mix(mix(1460, 960, home), 960 + 76 * zoom, s2(into)), mix(470, 530, s2(into))];
   const on = back < 0.02 ? lin(inside - 0.08, inside + 0.3, t) : t < bright ? 1 - lin(dark + 0.35, dark + 0.75, t) : lin(bright + 0.02, bright + 0.4, t);
   return {
     at, zoom, from: RIGHT_EYES, eyes: on, dim: 1 - on, bright: s2(lin(bright + 0.15, bright + 0.95, t)),
-    behind: t < dark - 0.35 ? { there: lin(somebody - 1.3, somebody - 0.3, t), sit: lin(somebody - 0.35, somebody + 0.1, t), lap: lin(somebody + 0.1, somebody + 0.4, t), run: lin(somebody + 0.3, inside + 0.02, t) } : null,
+    behind: t < dark - 0.35 ? { street: 1 - s2(lin(somebody - 0.6, somebody + 0.2, t)), there: lin(somebody - 1.3, somebody - 0.3, t), sit: lin(somebody - 0.35, somebody + 0.1, t), lap: lin(somebody + 0.1, somebody + 0.4, t), run: lin(somebody + 0.3, inside + 0.02, t) } : null,
     thing: lin(thing - 0.25, thing + 0.15, t), someone: lin(someone - 0.25, someone + 0.15, t),
     yaw: -34 * s2(lin(tell + 0.2, tell + 1.2, t)) * (1 - s2(lin(last + 0.1, last + 0.8, t))), nod: 0.1 * Math.sin(1.2 * t) * back, sway: 0.25 * Math.sin(0.9 * t) * aside * (1 - s2(into)),
     away: aside, cone: s2(lin(tell + 0.15, tell + 1.45, t)), light: 1 - s2(lin(last - 0.05, last + 0.6, t)), credit: s2(lin(company - 0.1, company + 0.4, t)), flood: 0.55 * s2(lin(0.55, 1, into)),
@@ -264,12 +264,12 @@ export default (T) => [
       ownDoor(ctx, t, doorAt(t, s));
     },
     out: {
-      k: 'fn', lead: 0.8, dur: 1.7,
+      k: 'fn', lead: 0.85, dur: 2,
       fn(ctx, u, before, after, t, s) { // the cross of the screw stands as it stood, then the wheel rolls back
         const push = shelfPush(t, s);
         const [x, y, r] = SHELF.wheel;
         const z = 1 + 0.05 * push;
-        screwToWheel(ctx, u, before, (c) => toyShelf(c, t, { push, wheel: SCREWED * (1 - s2(lin(0.5, 1, u))) }), [960 + (x - 960) * z, 460 + (y - 460) * z, 0.62 * r * z]);
+        screwToWheel(ctx, u, before, (c) => toyShelf(c, t, { push, wheel: SCREWED * (1 - s2(lin(HUB_AT, 1, u))) }), [960 + (x - 960) * z, 460 + (y - 460) * z, 0.62 * r * z]);
       },
     },
   },
@@ -286,7 +286,7 @@ export default (T) => [
     draw(ctx, t, s) {
       const look = counterAt(t, s);
       const list = spoken(T, 'when there', 'in there', s.r('4.61'), { 0: '“when', 1: 'there’s', 2: 'a', 3: 'soul', 4: 'in', 5: 'there”' });
-      onCounter(ctx, t, { ...look, beam: (c) => coneOfEyes(c, t, { list, eye: [look.at[0] - 110, look.at[1] + 6], reach: look.cone, a: look.light, credit: look.credit }) });
+      onCounter(ctx, t, { ...look, beam: (c) => coneOfEyes(c, t, { list, eye: [look.at[0] - 55 * look.zoom, look.at[1] + 3 * look.zoom], reach: look.cone, a: look.light, credit: look.credit }) });
       if (look.flood > 0) { ctx.fillStyle = rgba('#ffe6a8', look.flood); ctx.fillRect(0, 0, W, H); }
     },
     out: openInto([560, 270, 800]),
@@ -382,7 +382,7 @@ export default (T) => [
       const come = lin(robot - 0.35, her, t);
       const x = mix(2160, 1330, 1 - (1 - come) ** 2);
       const stop = t - her;
-      carpetUnderHem(ctx, s2(lin(s.a + 0.7, s.b - 0.4, t)));
+      underTheHem(ctx, s2(lin(s.a + 0.7, s.b - 0.4, t)), (c) => carpet(c, s.a + 0.7, s), (c) => upTheMast(c, s.b - 0.4));
       underTheTowel(ctx, t, { x, lean: -0.012 * Math.sin(Math.PI * come) + (stop > 0 ? 0.03 * Math.exp(-3.4 * stop) * Math.sin(9 * stop) : 0), look: 0.5 * s2(lin(rolling, her, t)) });
     },
     out: { // she lifts the hem
