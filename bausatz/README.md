@@ -97,6 +97,7 @@ Alle Angaben zu einer Funktion stehen als Kommentar direkt über ihr.
 - Eine Hilfsleinwand, die jedes Bild neu gefüllt wird, vorher mit `ctx.reset()` leeren, nicht mit `clearRect`: Sonst behält sie jedes frühere Bild im Speicher, 8 MB je Bild.
 - Hilfen, die direkt ins Bild malen und dabei verschieben oder ausschneiden, stehen zwischen `ctx.save()` und `ctx.restore()`. Sonst verrutscht alles, was danach kommt.
 - Größe ändern nur mit `scaled`, `layer` oder `stage().on`. Ein nacktes `ctx.scale` macht das Korn grob oder zu fein.
+- Zwei verschachtelte `clip()` verliert die Zeichenfläche manchmal für ein einziges Bild, dann ist eine Fläche falsch gefüllt (#126). Figuren in Rahmen, Fenstern und Spiegeln zuerst auf eine eigene Leinwand malen, dann diese einmal ausschneiden. `streifen.py` zeigt den Fehler, ein Bogen nicht.
 - `ctx.globalAlpha` nur multiplizieren (`*=`). Figuren und zusammengesetzte Dinge nicht durchsichtig machen, sonst scheinen ihre Teile durch: `flatLook` nehmen oder sie hinter etwas verschwinden lassen.
 - Farben in `sh`, `orb` und `halo`, die sich mit der Zeit ändern, in Stufen führen: `mixHex(a, b, Math.round(u * 16) / 16)`. Jede Farbe wird einmal gerechnet und behalten.
 

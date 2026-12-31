@@ -146,7 +146,7 @@ test('a character that our fonts do not have is an error, not an empty box', asy
 test('clips without frames stop the final render only where they are seen', async () => {
   const given = filmFolder('clip', `export default () => [{ id: 'A.1', draw(c) { wall(c, P.navy); } }];`);
   const timingFile = new URL('audio/timing.json', given.dir);
-  fs.writeFileSync(timingFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(timingFile, 'utf8')), clips: [{ id: 'C1', start: 2.1, end: 3.9 }] }));
+  fs.writeFileSync(timingFile, JSON.stringify({ ...JSON.parse(fs.readFileSync(timingFile, 'utf8')), clips: [{ id: 'C1', start: 3.5, end: 3.9 }] })); // more than 3 s (NEAR in clips.mjs) after the first range, less after the second
   fs.writeFileSync(new URL('audio/clips_cfg.json', given.dir), JSON.stringify({ C1: { speaker: 'A B', role: 'c', year: 2026, src: 'd' } }));
   fs.writeFileSync(new URL(given.dir), `import { createFilm } from ${JSON.stringify(pathToFileURL(path.join(kit, 'index.mjs')).href)};\nexport const build = () => createFilm({ dir: import.meta.url, chunks: ['teil'], clips: { C1: { row: 'A.2' } } });`);
   const run = (...range) => spawnSync(process.execPath, [path.join(kit, 'render.mjs'), '--film', fileURLToPath(given.dir), '--out', path.join(folder, 'clip.mp4'), ...range], { encoding: 'utf8' });
