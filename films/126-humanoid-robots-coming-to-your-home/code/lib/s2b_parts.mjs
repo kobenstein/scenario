@@ -857,6 +857,12 @@ export function californiaSponge(ctx, t, { bare = false, squeeze = 0, grown = 0,
     const hx = x + mix(430, 262, bk(clamp(arrives), 0.6)) * k + 1000 * (1 - s2(arrives)) - 34 * squeeze;
     const at = [hx, y + 60 * k];
     const look = { ...fingers, elbow: [at[0] + 800, at[1] + 330], l: 0.9, r: 0.15, shade: 0.8 };
+    for (let i = 0; i < 8; i++) { // it drips
+      const [px, py] = SHORE[(i * 3) % SHORE.length];
+      const u = (t * 0.9 + i * 0.37) % 1;
+      const fall = py * k + y + 40 + 760 * u * u;
+      if (squeeze > 0.1 && fall < 952) form(q, (c) => c.ellipse(x + px * k - 8, fall, 7, 13, 0, 0, 7), '#d9f4ff');
+    }
     if (typeof bare === 'function') bare(q, 0.7 * squeeze);
     else if (!bare) coastSponge(q, x, y, h, { squeeze: 0.7 * squeeze, wet: 1, thick: [66, 40] });
     if (arrives > 0) hand(q, ...at, 520, look);
@@ -864,12 +870,6 @@ export function californiaSponge(ctx, t, { bare = false, squeeze = 0, grown = 0,
       const g = clamp(grown * 1.9 - i * 0.09);
       if (g > 0) foam(q, x + (px - 16) * k * (1 - 0.1 * squeeze), y + (py + 20 + 900 * runs * runs) * k, mix(60, 118, ((i * 7) % 5) / 4) * (0.5 + 0.5 * g) * (1 - 0.4 * runs), { n: 15, grown: g, seed: 5 + i, t, flat: 0.8 });
     });
-    for (let i = 0; i < 8; i++) { // it drips
-      const [px, py] = SHORE[(i * 3) % SHORE.length];
-      const u = (t * 0.9 + i * 0.37) % 1;
-      const fall = py * k + y + 40 + 760 * u * u;
-      if (squeeze > 0.1 && fall < 952) form(q, (c) => c.ellipse(x + px * k - 8, fall, 7, 13, 0, 0, 7), '#d9f4ff');
-    }
     if (heap > 0 && runs < 1) for (let i = 0; i < 9; i++) foam(q, 60 + i * 225, 1010 + 14 * Math.sin(i * 2.2) + 300 * runs, 175, { n: 14, grown: clamp(heap * 1.8 - Math.abs(i - 3.4) * 0.14), seed: 30 + i, t, flat: 0.45 });
     if (crew > 0) crewOfFoam(q, 960, 960 + 500 * runs, 330, t, crew);
     if (heap > 0 && runs < 1) for (let i = 0; i < 8; i++) foam(q, 170 + i * 232, 1066 + 300 * runs, 165, { n: 12, grown: clamp(heap * 1.8 - Math.abs(i - 3) * 0.14), seed: 50 + i, t: t + 1, flat: 0.45 });

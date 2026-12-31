@@ -95,6 +95,8 @@ const paperOf = (t, s) => {
     swing: 0.012 * Math.sin(1.7 * t),
   };
 };
+/** 4.02: the camera comes a little closer to the two of them, from a to b */
+const toTheTwo = (ctx, t, a, b, draw) => placed(ctx, [960, 560], 1 + 0.045 * s2(lin(a, b, t)), [960, 560], draw);
 const LAST_HELPER = [...KEPT].filter((i) => i >= 80 && i % 16 > 4 && i % 16 < 12)[0] ?? [...KEPT][0];
 const enterAt = (t, s) => {
   const u = s2(lin(s.a - 0.25, s.w('trial') + 0.1, t));
@@ -202,18 +204,18 @@ export default () => [
     },
     out: { // into the window: its cross becomes the cross of the window inside
       k: 'fn', lead: 0.45, dur: 1.25,
-      fn(ctx, u, before, after, t) {
+      fn(ctx, u, before, after, t, s) {
         const seam = 0.52;
         const zoom = 26 ** s2(lin(0, seam, u));
         const go = (zoom - 1) / 25;
         const cross = [BIG.x, BIG.y - 150];
         if (u < seam) placed(ctx, pointBetween([HOUSE.x, HOUSE.y], middle, go), zoom, [HOUSE.x, HOUSE.y], before);
-        else {
+        else toTheTwo(ctx, t, s.b, s.r('4.03'), () => {
           const out = s2(lin(seam, 1, u));
           placed(ctx, pointBetween(middle, cross, out), 4.8 ** (1 - out), cross, (c) => atTheWindow(c, t, { names: [0, 0], glow: 1 - lin(0.05, 0.85, out), frame: 1 - s2(out), part: 'window' }));
           const gap = [870, cross[1]]; // they stand nearer to us than the window, so the camera backs away between them
           placed(ctx, pointBetween(middle, gap, out), 19 ** (1 - out), gap, (c) => atTheWindow(c, t, { hand: 0, part: 'people' }));
-        }
+        });
       },
     },
   },
@@ -222,8 +224,7 @@ export default () => [
     id: '4.02',
     draw(ctx, t, s) {
       const [chair, husband] = [s.w('wheelchair'), s.w('Brian')];
-      const near = s2(lin(s.a, s.b, t));
-      placed(ctx, [960, 560], 1 + 0.045 * near, [960, 560], (c) => atTheWindow(c, t, { names: [s2(lin(Math.max(chair - 0.3, s.a + 0.8), Math.max(chair + 0.1, s.a + 1.2), t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
+      toTheTwo(ctx, t, s.a, s.b, (c) => atTheWindow(c, t, { names: [s2(lin(Math.max(chair - 0.3, s.a + 0.8), Math.max(chair + 0.1, s.a + 1.2), t)), s2(lin(husband - 0.2, husband + 0.15, t))], hand: s2(lin(husband - 0.45, husband + 0.2, t)), turn: [0.45 * s2(lin(husband - 0.1, husband + 0.5, t)) * (1 - s2(lin(s.b - 1.1, s.b - 0.4, t))), -0.4 * s2(lin(husband + 0.3, husband + 0.9, t))] }));
     },
     out: { // the sheet with their hours falls through the picture and stands up on the window sill
       k: 'fn', lead: 0.6, dur: 1.2,
@@ -468,7 +469,7 @@ export default () => [
         before(ctx);
         within(ctx, box(x, -10, W + 60, H + 20), after);
         if (u < 0.98) form(ctx, box(x - 60, -10, 62, H + 20), '#4a60b8', sh(x + 6, 0, x - 60, 0, '#eaf0ff', 0.9));
-        greatWheel(ctx, WHEEL.x, WHEEL.y, WHEEL.r, mix(doorAt(t, s).turn, 0.35, s2(u)), { lit: mix(0.35, 1, s2(u)), light: [mix(0.86, -Math.sin(a), s2(u)), mix(-0.5, -Math.cos(a), s2(u))] });
+        faded(ctx, lin(0, 0.15, u) * (1 - lin(0.85, 1, u)), () => greatWheel(ctx, WHEEL.x, WHEEL.y, WHEEL.r, mix(doorAt(t, s).turn, 0.35, s2(u)), { lit: 1, light: [mix(0.86, -Math.sin(a), s2(u)), mix(-0.5, -Math.cos(a), s2(u))] }));
       },
     },
   },
@@ -536,7 +537,7 @@ export default () => [
       doorFromAbove(ctx, t, queueAt(t, s));
     },
     out: { // the shadow of the wheelchair stays, gets up, and is somebody who sits
-      k: 'fn', lead: 0.45, dur: 1.2,
+      k: 'fn', lead: 0.45, dur: 1.1,
       fn(ctx, u, before, after) {
         const seam = 0.5;
         const chest = [776, 850];
@@ -544,7 +545,7 @@ export default () => [
           before(ctx);
           const e = s2(lin(0, seam, u));
           const size = 110 * 150 ** e;
-          asOne(ctx, mix(0.55, 1, lin(0, 0.7, e)), (c) => { c.translate(mix(990, 960, e), mix(330, 560, e)); c.transform(size / 1000, 0, mix(-0.5, 0, s2(lin(0, 0.6, e))) * (size / 1000), mix(0.6, 1, s2(lin(0, 0.6, e))) * (size / 1000), 0, 0); c.translate(42, 520); chairSide(c, 0, 0, 1000, { flat: '#1f2866', arms: 'none', rests: false }); });
+          asOne(ctx, lin(0, 0.12, u) * mix(0.55, 1, lin(0, 0.7, e)), (c) => { c.translate(mix(990, 960, e), mix(330, 560, e)); c.transform(size / 1000, 0, mix(-0.5, 0, s2(lin(0, 0.6, e))) * (size / 1000), mix(0.6, 1, s2(lin(0, 0.6, e))) * (size / 1000), 0, 0); c.translate(42, 520); chairSide(c, 0, 0, 1000, { flat: '#1f2866', arms: 'none', rests: false }); });
         } else {
           const e = s2(lin(seam, 1, u));
           placed(ctx, pointBetween([960, 560], chest, e), 9 ** (1 - e), chest, after);
@@ -587,13 +588,13 @@ export default () => [
         const up = s2(lin(0.28, 0.95, u));
         const lift = 900 * (1 - up);
         paintedPeople(ctx, t, { ...rock, last: 1 - lin(0.04, 0.16, u), dark: mix(0.9, 1, u) });
-        if (up > 0) within(ctx, (c) => { c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 40) c.lineTo(x, 470 + 250 * (Math.abs(x - 1180) / 1180) ** 1.7 + lift - 1300 * s2(lin(0.45, 1, u))); c.lineTo(W + 20, H + 20); c.closePath(); }, (c) => { c.translate(0, lift * 0.35); hillOfMissed(c, t, { walk: 0, you: false }); });
+        if (up > 0) within(ctx, (c) => { c.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 40) c.lineTo(x, 470 + 250 * (Math.abs(x - 1180) / 1180) ** 1.7 + lift - 1300 * s2(lin(0.45, 1, u))); c.lineTo(W + 20, H + 20); c.closePath(); }, (c) => { c.translate(0, lift * 0.35); hillOfMissed(c, t, { walk: 46 * (t - s.b), you: false, shade: lin(0.9, 1, u) }); });
         const go = s2(u);
         const from = [LAST_WALKER.x + rock.go, LAST_WALKER.y, LAST_WALKER.h];
         const [x, y, h] = [mix(from[0], HILL_YOU.x + 46 * (t - s.b), go), mix(from[1], HILL_YOU.y + 4, go), mix(from[2], HILL_YOU.h, go)];
         const sack = mix(from[2] * 1.02, 560, go);
         const real = lin(0, 0.12, u); // the painted one becomes you
-        ctx.save(); ctx.globalAlpha *= real; ctx.translate(x - mix(from[2] * 0.34, 44, go), y + 4); shadowSack(ctx, sack, [mix(from[2] * 0.27, 38, go), -mix(from[2] * 0.72, 72, go)], t, { colours: ['#3b3f86', '#8f9ae2', '#181c52'].map((k, i) => mixHex(k, ['#1d2462', '#7f8ee6', '#0d1240'][i], Math.round(go * 16) / 16)) }); ctx.restore();
+        ctx.save(); ctx.globalAlpha *= real; ctx.translate(x - mix(from[2] * 0.34, 44, go), y + mix(4, 2, go)); shadowSack(ctx, sack, [mix(from[2] * 0.27, 38, go), -mix(from[2] * 0.72, 72, go)], t, { colours: ['#3b3f86', '#8f9ae2', '#181c52'].map((k, i) => mixHex(k, ['#1d2462', '#7f8ee6', '#0d1240'][i], Math.round(go * 16) / 16)) }); ctx.restore();
         faded(ctx, real, () => personS(ctx, x, y, h, { t, look: WHO.you.look, hair: 'short', ph: x / (h * 0.6), amp: 0.8, lean: 0.16, arms: 'pull', l: 0.2, r: 1, shade: 0.4 }));
       },
     },
@@ -610,7 +611,7 @@ export default () => [
         const e = s2(u);
         const hill = hillAt(t, s);
         const next = landAt(t, following(s, '4.35'));
-        betweenHands(ctx, t, { ...next, you: 0, without: 0 });
+        betweenHands(ctx, t, { ...next, you: 0, shade: s2(lin(0.7, 1, u)), without: 0 });
         const out = s2(lin(0.24, 1, u));
         const gap = 1500 * s2(lin(0.24, 0.96, u));
         for (const [x0, x1, way] of [[-20, 1180, -1], [1180, W + 20, 1]]) within(ctx, box(x0 + way * gap, -20, x1 - x0, H + 40), (c) => { c.translate(way * gap, 0); hillOfMissed(c, t, { ...hill, you: false, shade: 1 - lin(0, 0.2, u), word: 1 - lin(0, 0.22, u) }); });

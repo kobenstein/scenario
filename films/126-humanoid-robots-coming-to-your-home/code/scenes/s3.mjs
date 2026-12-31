@@ -211,7 +211,7 @@ export default () => [
     draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.46, 0.98] })),
+    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.46, 0.93] })),
     draw(ctx, t, s) {
       const [press, stop, wheels, freezes] = [said(s, '3.37', 'Press'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
       const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];

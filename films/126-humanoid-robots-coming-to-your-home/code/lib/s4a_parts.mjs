@@ -1268,7 +1268,7 @@ export function outSheGoes(ctx, t, { angle = 0, fast = 1 } = {}) {
     const age = (t * 2.2 + at) % 1;
     const a = Math.PI / 2 - angle + 0.2 + a0 * 0.9;
     const d = V.r * (0.98 + 1.1 * age * speed);
-    ctx.fillStyle = rgba('#ffffff', 0.95 * (1 - age) * fast);
+    ctx.fillStyle = rgba('#ffffff', 0.95 * (1 - age) * Math.min(1, age * 9) * fast);
     ctx.beginPath();
     ctx.arc(V.x + Math.cos(a + 0.5 * age) * d, V.y + Math.sin(a + 0.5 * age) * d, 20 * size * (1 - 0.5 * age), 0, 7);
     ctx.fill();
@@ -1345,7 +1345,7 @@ export function mahjongStreet(ctx, t, { set = () => 1, last = 1, cam = 0 } = {})
     const mine = side > 0 && i === LAST_TILE;
     const s = mine ? last : set(i, side);
     if (s <= 0) continue;
-    const lift = mine ? 0.75 * (1 - s) : 1.9 * (1 - s) ** 2;
+    const lift = mine ? 0.75 * (1 - s) : 3.2 * (1 - s) ** 2;
     block(ctx, S, side, Z, i * 2 + (side > 0 ? 1 : 0), lift);
     if (mine) { // her hand holds it from above
       const [hx, hy] = S.pt(1.66, lift + 1.02, Z);
@@ -1694,7 +1694,7 @@ export const wayAcross = (u) => [mix(560, 1360, u) + 46 * Math.sin(u * TAU), 792
 /**
  * walk 0..1 = your way along the road · voice 0..1 = the ring of your voice flies over it · face 0..1 = the screen follows · phone 0..1 = the left hand holds a telephone · shut 0..1 · you 0..1 · hands 0..1 = they come out of the middle to the edges · without = −1 or 1: that hand is not there, 0 = neither
  */
-export function betweenHands(ctx, t, { walk = 0.2, voice = null, face = null, phone: tele = 0, shut = 0, you = 1, hands = 1, without = null } = {}) {
+export function betweenHands(ctx, t, { walk = 0.2, voice = null, face = null, phone: tele = 0, shut = 0, you = 1, shade = you, hands = 1, without = null } = {}) {
   form(ctx, all(), '#cfe0ff', sh(960, -200, 960, 300, '#a3c0f8', 0.7), orb(960, 330, 900, '#fff4d2', 1));
   orb(960, 316, 92, '#ffffff', 1)(ctx);
   // three ranges, the sun behind them
@@ -1716,10 +1716,10 @@ export function betweenHands(ctx, t, { walk = 0.2, voice = null, face = null, ph
   const road = Array.from({ length: 40 }, (_, i) => wayAcross(i / 39));
   form(ctx, [...road.map(([x, y, w]) => [x, y - 13 * w]), ...[...road].reverse().map(([x, y, w]) => [x, y + 13 * w])], '#f3e6d0', sh(960, 540, 960, 800, '#ffffff', 0.7));
   for (const side of [-1, 1]) if (without !== 0 && without !== side) bigHand(ctx, t, side, { hands, phone: tele, shut });
-  if (you > 0 && walk !== null) {
+  if (shade > 0) {
     const [x, y, k] = wayAcross(walk);
     const h = 104 * k;
-    asOne(ctx, 0.5 * you, (c) => form(c, limb([[x, y], [x + (x - 960) * 0.1, y + h * 0.7]], [9 * k, 6 * k]), '#1f4a66'));
+    asOne(ctx, 0.5 * shade, (c) => form(c, limb([[x, y], [x + (x - 960) * 0.1, y + h * 0.7]], [9 * k, 6 * k]), '#1f4a66'));
     faded(ctx, you, () => personS(ctx, x, y + 2, h, { look: WHO.you.look, hair: 'short', ph: (walk * 900) / (h * 0.6), amp: 1, l: 0.7, r: 0.9, shade: 0.35 }));
   }
   const fly = (u, high) => [mix(470, 1440, u), 620 - high * Math.sin(Math.PI * u)];
