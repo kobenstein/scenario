@@ -1,6 +1,6 @@
 # Film 126 · Stand zum Fortsetzen
 
-**31. Dezember 2026, 20:15 Wien: IM BAU, der ganze Film steht in einer ersten Fassung.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin fest: **Di 5. Jänner 2027, 17:00 Wien**. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
+**31. Dezember 2026, 20:30 Wien: IM BAU, der ganze Film steht in einer ersten Fassung.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
 
 Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.md`, `shots.md`. Was jeder Agent zusätzlich bekommt: `AUFTRAG-BAU.md`, `AUFTRAG-KRITIK.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"`, Skript und Kritik mit `effort: "max"`. Im Bericht die Modell-ID nennen lassen.
 
@@ -42,8 +42,8 @@ Einmal `blitz.py` über den ganzen Film, Renderzeit je Bild messen, dann 1080p a
 Werbepausen in Studio-Zeit: 2:31:03 · 4:34:17 · 8:05:07 · 10:11:18 · 13:07:12 (Minuten:Sekunden:Bilder, genau auf dem Bildschnitt, davor ist es still. Vor dem Einstellen beide Bilder im fertigen Film ansehen).
 
 ## Kurz vor dem Release neu prüfen
-Neo (Auslieferung), Tau (Einladung, Preis), Roborock, UBTECH U1, ISO 13482, Samsung (Pressetermin 5.1., 4:00 Wien) und **LG: Pressetermin am 5.1. um 17:00 Wien, genau zur Sendezeit.** `lgnewsroom.com` nie verlinken.
+Neo (Auslieferung), Tau (Einladung, Preis), Roborock, UBTECH U1, ISO 13482, Samsung (Pressetermin 5.1., 4:00 Wien) und LG (Pressetermin 5.1., 17:00 Wien): Beide liegen jetzt **nach** dem Erscheinen am 4.1., 17:00. Der Film darf also nichts als gezeigt hinstellen, was erst dort kommt. Danach einmal nachsehen, ob ein Satz im Film überholt ist, und das im angepinnten Kommentar oder in der Beschreibung ergänzen. `lgnewsroom.com` nie verlinken.
 
 ## Wo was liegt
 - Planquellen und Werkzeuge: `/mnt/project-files/scenario/film-126-home-robots/plan/` (`v8/`, `remap.py`, `merge.py`, `motion.py`, `motion-head.md`).
-- Clips, Stimme (`stimme/v8-final/`), Vorschauen: `/mnt/project-files/scenario/film-126-home-robots/{clips,stimme,bau}/`. Einzelbilder der Clips macht `code/audio/clip_frames.sh` neu.
+- Clips, Stimme (`stimme/v8-final/`), Vorschauen: `/mnt/project-files/scenario/film-126-home-robots/{clips,stimme,bau}/`. Einzelbilder der Clips machen `code/audio/clip_frames.sh`, `clip_handles.py` und `frame_c3.mjs` neu, in dieser Reihenfolge (`audio/README.md`).

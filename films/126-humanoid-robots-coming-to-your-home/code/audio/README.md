@@ -31,6 +31,16 @@ Nach einer Änderung an einer Liste reicht: `python3 sfx/all.py <ausgabe> <teil>
 | `sfx/<teil>.json` | Liste der Geräusche eines Teils. |
 | `sfx/render.py`, `kit.py`, `synth.py`, `level.py` | Liste zu Tonspur, Instrumente, Bausteine, Zeiten und Pegel. |
 
+## Bilder der echten Clips
+
+Drei Schritte, in dieser Reihenfolge, alles außerhalb des Repos:
+
+1. `cut_clips.py <roh> <isolierte Stimmen> <clips>` schneidet die Ausschnitte.
+2. `clip_frames.sh <clips> <bilder>` macht daraus Einzelbilder, `clip_handles.py <roh> <bilder> <neuer Ordner>` hängt vorn und hinten Bilder aus der Quelle an. So bewegt sich der Clip schon, während er aufgeht, und bleibt nach dem letzten Wort nicht als Standbild stehen.
+3. `CLIP_FRAMES=<neuer Ordner> node audio/frame_c3.mjs` zeichnet den Bildschirm um den kleinen Clip C3.
+
+Danach `export CLIP_FRAMES=<neuer Ordner>`. Die erste Zahl in `HANDLES` steht in `film.mjs` als `lead` beim selben Clip.
+
 ## 4b, 5a und 5b ergänzen
 
 1. `sfx/s4b.json`, `sfx/s5a.json`, `sfx/s5b.json` nach dem Muster von `s4a.json` anlegen. Solange eine Liste fehlt, wird der Teil übersprungen und genannt.
