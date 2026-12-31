@@ -26,7 +26,7 @@ const dialArt = (c) => { // 800 × 800, the middle at 400 / 400
 /** The street in the window: rows of houses, each with one lamp for its wage */
 const HOUSES = Array.from({ length: 15 }, (_, i) => { const row = Math.floor(i / 5); return { x: 26 + (i % 5) * 138 + (row % 2) * 54 - 24 * (row === 2), y: 330 + row * 108, k: 0.8 + row * 0.18, i }; });
 const ORDER = chances(533, 15);
-export const heatShot = filmed(track((s) => [[s.a - 0.7, 1500, 420, 1.16], [s.a + 0.55, 1010, 440, 1.02], [s.w('beforehand') + 0.3, 960, 440, 1.06, (u) => u], [s.w('twelve') + 0.2, 850, 440, 1.36], [s.w('if wages') - 0.1, 870, 440, 1.4, (u) => u], [s.w('disappear') + 0.35, 1190, 485, 0.93], [s.w('if all') + 0.2, 1230, 460, 0.98, (u) => u], [s.w('it never') + 0.1, 1130, 450, 0.98], [s.b + 0.8, 1010, 430, 1.1, (u) => u]]), (ctx, t, s) => {
+export const heatShot = filmed(track((s) => [[s.a - 0.7, 1500, 420, 1.16], [s.a + 0.55, 1190, 450, 0.97], [s.w('beforehand') + 0.3, 1184, 452, 1.0, (u) => u], [s.w('twelve') + 0.1, 646, 460, 1.48], [s.w('if wages') - 0.1, 636, 458, 1.5, (u) => u], [s.w('disappear') + 0.35, 1190, 485, 0.93], [s.w('if all') + 0.2, 1230, 460, 0.98, (u) => u], [s.w('it never') + 0.1, 1190, 455, 1.0], [s.b + 0.8, 1186, 445, 1.03, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(wallArt(), -400, -200, 2700, 1500);
   const winter = settle(s.w('if wages') - 0.1, s.w('disappear') + 0.6, t) * (1 - settle(s.w('and if') + 0.1, s.w('exaggerated') + 0.1, t));
   const cold = Math.round(winter * 16) / 16;

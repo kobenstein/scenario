@@ -1,5 +1,5 @@
 // What it means for you: new pillars under the floor (5.22, 5.23), your wage book (5.24, 5.25), the page before it (5.26), and sandbags in the sun (5.27).
-import { art, blob, form, halo, lin, mix, orb, osc, P, personF, personS, q4, rgba, ring, s2, sh, trace, type, words, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, form, halo, limb, lin, mix, orb, osc, P, personF, personS, q4, rgba, ring, s2, sh, trace, type, words, xo } from '../../../../bausatz/index.mjs';
 import { chances, crowd, floorEdge, pillar, placed, stamp, WHO } from './signs.mjs';
 import { filmed, fraction, inside, longShadow, rect, settle, track } from './s4_parts.mjs';
 import { becomes, night, OAK, PRINT, SEA, sheet, smallPrint, under } from './s5b_parts.mjs';
@@ -77,15 +77,33 @@ const billArt = (c) => { // 720 × 610
   type(c, 'THE WHOLE BILL', 50, 100, { size: 84, color: PRINT });
   smallPrint(c, 54, 146, 600, 14, { step: 31, thick: 6 });
 };
-const BENCHES = Array.from({ length: 12 }, (_, i) => ({ x: 130 + (i % 4) * 205 + (i % 4 > 1 ? 0 : 0), row: Math.floor(i / 4), i }));
-const place = (c, i, empty) => { // one of your people at the bench, a paper figure that stands up out of the page. origin at the fold
-  if (empty) { c.save(); Object.assign(c, { strokeStyle: rgba(PRINT, 0.75), lineWidth: 5 }); c.setLineDash([14, 11]); c.beginPath(); c.arc(0, -206, 32, 0, 7); c.moveTo(-60, -80); c.quadraticCurveTo(-62, -166, 0, -166); c.quadraticCurveTo(62, -166, 60, -80); c.stroke(); c.restore(); }
-  else inside(c, rect(-120, -420, 240, 340), (q) => personF(q, 0, 124, 380, { ...crowd(i * 5 + 1), t: 0, arms: 'carry', l: 0.9, r: 0.5, shade: 0.5, load: (k, x, y) => form(k, rect(x - 130, y + 20, 260, 60), '#8fd6c2', sh(x - 140, 0, x + 60, 0, SEA.foam, 0.8)) }));
-  form(c, rect(-96, -88, 192, 88), OAK[0], sh(0, -96, 0, -50, OAK[1], 0.85), sh(110, 0, -10, -40, OAK[2], 0.5));
-};
+/** Your people, paper figures that stand up out of the pages. Everybody does something else. x over both pages, y = their fold on the page, k = size. One place is empty */
+const CAST = [
+  { x: 300, y: 432, k: 0.74, what: 'bench', who: 1 }, { x: 610, y: 404, k: 0.7, what: 'boxes', who: 5 }, { x: 1190, y: 412, k: 0.7, what: 'measure', who: 9 }, { x: 1480, y: 424, k: 0.74, what: 'bench', who: 12 },
+  { x: 170, y: 640, k: 0.94, what: 'broom', who: 8 }, { x: 520, y: 668, k: 0.98, what: 'glass', who: 3 }, { x: 1010, y: 652, k: 0.94, what: 'empty', who: 0 }, { x: 1330, y: 680, k: 0.98, what: 'boxes', who: 14 }, { x: 1590, y: 650, k: 0.95, what: 'glass', who: 6, flip: true },
+];
+const cabinet = (c) => form(c, rect(-130, -96, 260, 96), OAK[0], sh(0, -104, 0, -56, OAK[1], 0.85), sh(140, 0, -10, -40, OAK[2], 0.5));
+const pane = (c, x, y, w, h) => { form(c, rect(x, y, w, h), '#5fb0a4', sh(x - 10, y - 10, x + w * 0.8, y + h * 0.7, SEA.foam, 0.85)); for (let i = 1; i < 9; i++) form(c, rect(x + (i * w) / 9, y, 3, h), rgba('#17565f', 0.4)); form(c, (q) => { q.rect(x - 7, y - 7, w + 14, h + 14); q.rect(x + w, y, -w, h); }, P.g3, sh(x - 20, y - 20, x + w, y + h, P.g0, 0.8)); };
+/** One of them, 420 × 460 px, the fold at 210 / 440 */
+const worker = (what, who, flip) => art(`129f worker ${what} ${who}`, 420, 460, (c) => {
+  c.translate(210, 440);
+  if (flip) c.scale(-1, 1);
+  const look = { t: 0, ...crowd(who), l: 0.9, r: 0.5, shade: 0.5 };
+  if (what === 'bench') {
+    personS(c, -84, 0, 380, { ...look, arms: 'desk', bow: 0.12, nod: -0.3 });
+    form(c, rect(-6, -168, 196, 20), OAK[0], sh(0, -172, 0, -150, OAK[1], 0.9)); for (const x of [10, 160]) form(c, rect(x, -148, 16, 148), OAK[2], sh(x - 4, 0, x + 12, 0, OAK[0], 0.8));
+    pane(c, 74, -262, 92, 90);
+  } else if (what === 'empty') { // the bench is there, nobody stands at it
+    c.save(); Object.assign(c, { strokeStyle: rgba(PRINT, 0.75), lineWidth: 6 }); c.setLineDash([15, 12]); c.beginPath(); c.arc(0, -272, 40, 0, 7); c.moveTo(-78, -100); c.quadraticCurveTo(-82, -222, 0, -222); c.quadraticCurveTo(82, -222, 78, -100); c.stroke(); c.restore();
+    cabinet(c);
+  } else if (what === 'glass') personS(c, -40, 0, 390, { ...look, arms: 'carry', ph: 0.3, amp: 0.8, loadH: 230, load: (q, x, y) => pane(q, x - 60, y - 210, 200, 470) });
+  else if (what === 'boxes') personF(c, 0, 0, 385, { ...look, arms: 'carry', load: (q, x, y) => { form(q, rect(x - 150, y - 60, 300, 210), '#a9794a', sh(x - 170, y - 80, x + 40, y + 120, '#ffdca0', 0.75)); form(q, rect(x - 22, y - 60, 44, 210), '#d8b27c'); } });
+  else if (what === 'broom') { form(c, limb([[70, -300], [106, -20]], [6, 6]), OAK[0], sh(60, 0, 110, 0, OAK[1], 0.8)); form(c, [[84, -30], [130, -36], [150, 0], [82, 0]], '#d9a050', sh(80, -40, 120, 0, P.g0, 0.7)); personS(c, -40, 0, 390, { ...look, arms: 'pull', nod: -0.4 }); }
+  else { personS(c, -60, 0, 385, { ...look, arms: 'open', act: 0.8 }); pane(c, 86, -236, 88, 236); }
+}, 1.5);
 /** The book lies on the desk: the spine is x = 960, both pages reach from y = 0 to 1080 */
 const flipAt = (t, s) => q4(lin(s.w('as nearly') - 0.55, s.w('everyone') + 0.35, t));
-export const bookShot = filmed((t, s) => { const base = track((q) => [[q.a - 0.7, 620, 430, 1.0], [q.w('those wages') + 0.2, 700, 460, 0.96, (u) => u], [q.w('you don') + 0.15, 960, 500, 0.86], [q.w('whole bill') + 0.3, 1050, 590, 0.8], [q.w('they do') + 0.1, 1090, 605, 0.82, (u) => u], [q.w('everyone') + 0.35, 960, 500, 0.83], [q.w('though') + 0.1, 970, 505, 0.86, (u) => u], [q.w('keep less') + 0.3, 985, 560, 0.85], [q.b + 0.7, 1000, 575, 0.88, (u) => u]])(t, s); return { ...base, rot: -0.1 + 0.05 * lin(s.a, s.b, t) }; }, (ctx, t, s) => {
+export const bookShot = filmed((t, s) => { const base = track((q) => [[q.a - 0.7, 620, 430, 1.0], [q.w('those wages') + 0.2, 700, 460, 0.96, (u) => u], [q.w('you don') + 0.15, 960, 500, 0.86], [q.w('whole bill') + 0.3, 1050, 590, 0.8], [q.w('they do') + 0.1, 1090, 612, 0.82, (u) => u], [q.w('everyone') + 0.35, 960, 500, 0.83], [q.w('though') + 0.1, 966, 536, 0.86, (u) => u], [q.w('keep less') + 0.3, 950, 560, 0.86], [q.b + 0.7, 920, 575, 0.9, (u) => u]])(t, s); return { ...base, rot: -0.1 + 0.05 * lin(s.a, s.b, t) }; }, (ctx, t, s) => {
   ctx.drawImage(desk(), -480, -360);
   halo(ctx, 1500, 200, 1100, '#d8ffd0', 0.16);
   form(ctx, [[60, 30], [1900, 30], [1960, 1180], [120, 1180]], rgba('#030a12', 0.5));
@@ -108,20 +126,28 @@ export const bookShot = filmed((t, s) => { const base = track((q) => [[q.a - 0.7
       const come = xo(lin(s.w('you used') - 0.35 + 0.07 * i, s.w('you used') + 0.1 + 0.07 * i, t));
       const go = s2(lin(0.05 * i, 0.55 + 0.05 * i, gone));
       if (come <= 0) continue;
+      const under = i < 7 ? 1 : 1 - lin(s.w('owners keep') - 0.15, s.w('owners keep') + 0.15, t); // the last two become the golden band
+      if (under <= 0) continue;
+      c.save(); c.globalAlpha *= under;
       const x = mix(left + COL.x, 960 + COL.x, go);
       const y = COL.y + i * COL.step - 70 * Math.sin(Math.PI * go);
       if (go > 0 && go < 1) form(c, rect(x + 16, y + 30 + 40 * Math.sin(Math.PI * go), COL.w, 66), rgba('#120a24', 0.35));
       inside(c, rect(x, y, COL.w * come, 66), (q) => stamp(q, 'one wage', 620, 66, wageRow, x, y, 1, 1.5));
+      c.restore();
     }
   };
   // ── the page before: everybody is still there
   const popUp = (c, side) => {
     const x0 = side < 0 ? left : 960;
     paper(c, `before ${side}`, x0, side, [], false);
-    BENCHES.forEach(({ x, row, i }) => {
-      const n = i + (side < 0 ? 0 : 12);
-      const up = Math.max(0.02, xo(lin(later + 0.045 * i, later + 0.5 + 0.045 * i, t)) + 0.08 * ring(t - later - 0.045 * i - 0.2, 2.6, 6));
-      placed(c, x0 + x, 392 + row * 204, 0.76, 0, (q) => { form(q, [[-96, 0], [96, 0], [140, 46 * up], [-60, 46 * up]], rgba('#2a1a3a', 0.35)); q.scale(1, up); const key = `paper worker ${n}`; const art1 = art(`129f ${key}`, 260, 440, (k) => { k.translate(130, 430); place(k, n, n === 17); }, 1); q.drawImage(art1, -130, -430, 260, 440); });
+    CAST.forEach(({ x, y, k, what, who, flip: turned }, i) => {
+      if ((x < 860) !== (side < 0)) return;
+      const up = Math.max(0.02, xo(lin(later + 0.06 * i, later + 0.55 + 0.06 * i, t)) + 0.07 * ring(t - later - 0.06 * i - 0.2, 2.6, 5));
+      placed(c, left + x, y, k, 0, (q) => {
+        form(q, [[-110, 0], [120, 0], [190, 74 * up], [-60, 74 * up]], rgba('#2a1a3a', 0.32));
+        q.transform(1, 0, 0.02 * Math.sin(t * 1.5 + i * 2), up, 0, 0); // paper: it trembles a little
+        q.drawImage(worker(what, who, turned), -210, -440, 420, 460);
+      });
     });
   };
   const spreadRight = () => { paper(ctx, 'now', 960, 1, ['NOW'], true); if (flip <= 0) spreadLeft(ctx, left); rowsMove(ctx); billOver(ctx); };
@@ -154,14 +180,13 @@ export const bookShot = filmed((t, s) => { const base = track((q) => [[q.a - 0.7
     const x = mix(960 + COL.x - 10, left, flip);
     const y0 = COL.y + 590;
     const y = mix(y0, 826, flip) + 124 * less;
-    const h = mix(150, 176, flip) - 124 * less;
+    const h = mix(196, 176, flip) - 124 * less;
     halo(ctx, x + wideBand / 2, y + h / 2, mix(500, 900, flip) * (1 - 0.4 * less), P.amber, 0.45 * shown * (1 - 0.5 * less), { flat: 0.4 });
     inside(ctx, rect(x, y, wideBand * shown, h), (c) => {
       form(c, rect(x, y, wideBand, h), P.g3, sh(x, y - 20, x + 120, y + h, P.g0, 0.9), sh(0, y + h + 20, 0, y + h * 0.4, P.g4, 0.7));
-      if (flip < 0.15) { c.globalAlpha *= 1 - lin(0, 0.15, flip); words(c, t, [{ w: 'OWNERS', t: s.w('owners keep') }, { w: 'KEEP', t: s.w('keep more') }], x + 26, y + 66, { size: 66, color: '#43231d' }); words(c, t, [{ w: 'MORE', t: s.w('more than') }, { w: 'THAN', t: s.w('than they') }, { w: 'TODAY', t: s.w('today') }], x + 26, y + 130, { size: 66, color: '#43231d' }); }
-      else if (flip >= 1) type(c, 'YOU KEEP', x + 900, 902, { size: 104, color: '#43231d', a: lin(s.w('you keep') - 0.5, s.w('you keep') - 0.25, t) * (1 - lin(0.3, 0.6, less)) });
+      if (flip < 0.15) { c.globalAlpha *= 1 - lin(0, 0.15, flip); words(c, t, [{ w: 'OWNERS', t: s.w('owners keep') }, { w: 'KEEP', t: s.w('keep more') }], x + 26, y + 84, { size: 82, color: '#43231d' }); words(c, t, [{ w: 'MORE', t: s.w('more than') }, { w: 'THAN', t: s.w('than they') }, { w: 'TODAY', t: s.w('today') }], x + 26, y + 168, { size: 82, color: '#43231d' }); }
     });
-    if (less > 0.2) words(ctx, t, [{ w: 'YOU', t: s.w('you keep') + 0.3 }, { w: 'KEEP', t: s.w('keep less') + 0.05 }, { w: 'LESS', t: s.w('less you') }], 1480, 912, { size: 112, align: 'center', color: '#43231d' });
+    if (t > s.w('you keep') - 0.1) words(ctx, t, [{ w: 'YOU', t: s.w('you keep') + 0.06 }, { w: 'KEEP', t: s.w('keep less') + 0.02 }, { w: 'LESS', t: s.w('less you') - 0.02 }], left + 60, 896, { size: 124, color: '#43231d' });
   }
 }, (t, s) => [980, 470, 1250, 0.62]);
 const wageColumn = bookShot.on(() => rect(960 - PAGE.w + COLUMN[0], COLUMN[1], COLUMN[2], COLUMN[3]));

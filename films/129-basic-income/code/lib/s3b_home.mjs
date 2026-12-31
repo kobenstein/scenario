@@ -1,8 +1,8 @@
 // LeAndra's sofa: from behind, in the half-dark (3.88 to 3.90), her house, the only one that is lit (3.91, 3.92), and everybody on the sofa (3.94).
-import { art, bk, blob, form, H, halo, lin, LOOK, mix, mixHex, orb, osc, P, personF, personS, plate, q4, rgba, s2, sh, type, W, xo } from '../../../../bausatz/index.mjs';
+import { art, blob, clamp, form, H, halo, lin, LOOK, mix, mixHex, orb, P, personF, personS, plate, q4, rgba, s2, sh, type, W } from '../../../../bausatz/index.mjs';
 import { hand, POSE } from '../../../../bausatz/hands.mjs';
-import { car, chances, crowd, glassDoor, placed, sofa, stamp, TONE, WHO } from './signs.mjs';
-import { along, bulb, INK, line, rect, room, settle } from './s3b_parts.mjs';
+import { car, chances, crowd, placed, sofa, stamp, WHO } from './signs.mjs';
+import { INK, line, rect, room, settle } from './s3b_parts.mjs';
 
 // ── 3.88 to 3.90 · six months ──
 const TEAL = ['#2c7f8c', '#a6f0e6', '#12384f'];
@@ -31,11 +31,46 @@ const sofaBehind = (ctx, x, y, k, wide = 1) => placed(ctx, x, y, k, 0, (c) => {
   stamp(c, 'sofa from behind', 1520, 490, (q) => { q.translate(10, 14); backArt(q); }, -760, -474, 1, 1.5);
   stamp(c, 'knitted blanket', 540, 390, blanketArt, -330, -486, 1, 1.5);
 });
+/** The sofa as a body, for the moment in which it turns: boxes [x0, x1, y0, y1, z0, z1] of a sofa 1160 wide, z towards us */
+const BODY = [[-500, 500, 24, 452, -250, -110], [-484, 484, 24, 236, -200, 236], [-584, -446, 24, 320, -250, 250], [446, 584, 24, 320, -250, 250]];
+const FACES = [[[0, 0, 1], (b) => [[b[0], b[3], b[5]], [b[1], b[3], b[5]], [b[1], b[2], b[5]], [b[0], b[2], b[5]]]], [[0, 0, -1], (b) => [[b[1], b[3], b[4]], [b[0], b[3], b[4]], [b[0], b[2], b[4]], [b[1], b[2], b[4]]]], [[1, 0, 0], (b) => [[b[1], b[3], b[5]], [b[1], b[3], b[4]], [b[1], b[2], b[4]], [b[1], b[2], b[5]]]], [[-1, 0, 0], (b) => [[b[0], b[3], b[4]], [b[0], b[3], b[5]], [b[0], b[2], b[5]], [b[0], b[2], b[4]]]], [[0, 1, 0], (b) => [[b[0], b[3], b[4]], [b[1], b[3], b[4]], [b[1], b[3], b[5]], [b[0], b[3], b[5]]]]];
+const rounded = (c, points, r) => { const n = points.length; points.forEach((p, i) => { const [q, o] = [points[(i + 1) % n], points[(i + n - 1) % n]]; if (!i) c.moveTo((o[0] + p[0]) / 2, (o[1] + p[1]) / 2); const [a, b] = [[q[0] - p[0], q[1] - p[1]], [o[0] - p[0], o[1] - p[1]]]; const [la, lb] = [Math.hypot(...a) || 1, Math.hypot(...b) || 1]; const half = Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1]) / la / lb))) / 2; const reach = Math.min(r, Math.min(la, lb) * 0.42 * Math.tan(half)); c.arcTo(...p, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, reach); }); c.closePath(); };
+/** Outline of a box, as it stands on the picture */
+function hull(points) {
+  const sorted = [...points].sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  const half = (list) => { const out = []; for (const p of list) { while (out.length > 1) { const [a, b] = out.slice(-2); if ((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]) > 0) break; out.pop(); } out.push(p); } return out.slice(0, -1); };
+  return [...half(sorted), ...half(sorted.reverse())];
+}
+/** x, y = middle of its feet, k = px per unit, angle 0 = towards us, π = its back, tall = how high it is drawn */
+function sofaBody(ctx, x, y, k, angle, tall) {
+  const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+  const tip = 0.13 * sin; // we see it a little from above while it turns
+  const on = ([px, py, pz]) => { const depth = pz * cos - px * sin; return [x + (px * cos + pz * sin) * k, y - py * k * tall + depth * tip * k]; };
+  const depthOf = (b) => ((b[4] + b[5]) / 2) * cos - ((b[0] + b[1]) / 2) * sin;
+  for (const b of [...BODY].sort((p, q) => depthOf(p) - depthOf(q))) {
+    const outline = hull([0, 1].flatMap((i) => [2, 3].flatMap((j) => [4, 5].map((n) => on([b[i], b[j], b[n]])))));
+    form(ctx, (c) => rounded(c, outline, 26 * k), mixHex(TEAL[0], TEAL[2], 0.4)); // no gaps where round corners meet
+    for (const [[nx, ny, nz], corners] of FACES) {
+      const towards = nz * cos - nx * sin + ny * tip;
+      if (towards < 0.02) continue;
+      const side = nx * cos + nz * sin; // the light stands on the left
+      const tone = mixHex(TEAL[0], ny ? TEAL[1] : TEAL[2], Math.round(Math.max(0, Math.min(1, ny ? 0.45 : 0.1 + 0.5 * side)) * 16) / 16);
+      const q = corners(b).map(on);
+      const [top, low] = [Math.min(...q.map(([, v]) => v)), Math.max(...q.map(([, v]) => v))];
+      form(ctx, (c) => rounded(c, q, 34 * k), tone, sh(0, top - 10 * k, 0, mix(top, low, 0.45), TEAL[1], 0.55), ny ? null : sh(0, low + 10 * k, 0, mix(top, low, 0.45), TEAL[2], 0.8));
+    }
+  }
+  if (cos < -0.05) { // her blanket hangs over the back
+    const q = [[245, 453, -252], [-142, 453, -252], [-142, 155, -252], [245, 155, -252]].map(on);
+    form(ctx, q, '#d98f4a', sh(q[0][0] - 20, q[0][1] - 20, q[2][0], q[2][1], '#ffe2a4', 0.6));
+    for (let i = 0; i < 7; i++) { const [u, v] = [(3 + 46 * i) / 298, (17 + 46 * i) / 298]; const p = (across, down) => [mix(q[0][0], q[1][0], across) + (q[3][0] - q[0][0]) * down, mix(q[0][1], q[1][1], across) + (q[3][1] - q[0][1]) * down]; form(ctx, [p(0, u), p(1, u), p(1, v), p(0, v)], ['#f3dfb4', '#a8573c'][i % 2]); }
+  }
+}
 /** 3.87 → 3.88: the sofa turns its back to us while the light goes */
-export const sofaTurns = (from, onBack, flag, to) => ({ k: 'fn', lead: 0.5, dur: 1.15, fn(ctx, u, before, after, t, s) {
+export const sofaTurns = (from, onBack, flag, to) => ({ k: 'fn', lead: 0.55, dur: 1.3, fn(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
-  const share = q4(u);
+  const share = s2(u);
   flag.gone = true;
   turning.back = true;
   before(ctx);
@@ -48,10 +83,10 @@ export const sofaTurns = (from, onBack, flag, to) => ({ k: 'fn', lead: 0.5, dur:
   const [x0, y0, w0] = from(t, s);
   const { x: x1, y: y1, k: k1 } = onBack(t);
   const [x, y, w] = [mix(x0, x1, share), mix(y0, y1, share), mix(w0, 1480 * k1, share)];
-  const wide = Math.max(0.46, Math.abs(Math.cos(Math.PI * share)));
-  const behind = lin(0.46, 0.54, share);
-  if (behind < 1) placed(ctx, x, y, 1, 0, (c) => { c.scale(wide, 1); sofa(c, 0, 0, w, { den: 1.5 }); });
-  if (behind > 0) { ctx.save(); ctx.globalAlpha *= behind; sofaBehind(ctx, x, y, w / 1480, wide); ctx.restore(); }
+  const angle = Math.PI * lin(0.02, 0.93, share);
+  const shown = [1 - lin(0.02, 0.1, share), lin(0.93, 0.985, share)];
+  if (shown[0] < 1 && shown[1] < 1) sofaBody(ctx, x, y - 6, w / 1168, angle, mix(0.93, 0.786, share));
+  for (const [i, draw] of [() => sofa(ctx, x, y, w, { den: 1.5 }), () => sofaBehind(ctx, x, y, w / 1480)].entries()) if (shown[i] > 0) { ctx.save(); ctx.globalAlpha *= shown[i]; draw(); ctx.restore(); }
   ctx.save();
   ctx.globalAlpha *= s2(lin(0.15, 0.85, u));
   monthsNight(ctx, t, to.s);
@@ -78,10 +113,11 @@ export function monthsShot(ctx, t, s) {
   form(ctx, rect(0, 850, W, 240), '#1d1d58', sh(800, 840, 800, 990, '#6a5490', 0.5));
   form(ctx, rect(0, 828, W, 24), '#2c2a6c', sh(0, 824, 0, 846, '#8a78b0', 0.5));
   const drawn = settle(s.w('six months') - 0.35, s.w('six months') + 0.2, t);
+  const moon = settle(s.a + 0.1, s.a + 0.9, t) * (1 - 0.4 * drawn);
   for (let i = 0; i < STRIPS; i++) {
-    const q = strip(i, 10 * run);
+    const q = strip(i, 46 * run);
     const a = lit(i);
-    if (i < 5) form(ctx, q, rgba('#8a78c0', 0.16 * drawn));
+    if (i < 5) { form(ctx, q, rgba('#8a86d0', 0.16 * drawn + 0.24 * moon), sh(q[0][0], 60, q[2][0], 560, '#b8b8f0', 0.3 * moon)); for (const v of [0.34, 0.67]) line(ctx, [[mix(q[0][0], q[3][0], v), mix(70, 540, v)], [mix(q[1][0], q[2][0], v), mix(86, 560, v)]], rgba('#2c2a6c', 0.5 * moon), 9); }
     if (a > 0) {
       const fade = 1 - 0.3 * over;
       form(ctx, q, rgba('#e9a45c', 0.86 * a * fade), sh(q[0][0], 60, q[2][0], 560, '#ffe6a8', 0.85 * a * fade));
@@ -190,27 +226,30 @@ export function houseShot(ctx, t, s) {
       const k = w0 < 40 ? mix(0.34, 0.9, u) : mix(1.9, 0.92, u ** 0.8);
       things.push({ y: cy, draw() {
         const dir = flip ? -1 : 1;
-        halo(ctx, cx + dir * 126 * k, cy - 14 * k, 110 * k, '#ffe6a4', 0.55, { flat: 0.5 });
+        halo(ctx, cx + dir * 122 * k, cy - 12 * k, 92 * k, '#ffc060', 0.4, { flat: 0.4 });
         form(ctx, (q) => q.ellipse(cx, cy + 2, 112 * k, 9 * k, 0, 0, 7), rgba('#12154c', 0.55));
         car(ctx, cx, cy, k, { body: paint[(r * 3 + i) % 5], lights: 1, flip });
       } });
     }
   });
-  const v = chances(392, 40);
-  for (let i = 0; i < 9; i++) {
-    const from = [x - 480 + 1000 * v[i], y + 190 + 80 * v[i + 10]];
-    const to = [x - 134 + 40 * (v[i + 20] - 0.5), y + 60];
-    const u = (t - s.w('house') + 0.1 - 1.9 * v[i + 30]) / 2.9;
-    if (u <= 0 || u >= 1) continue;
-    const [px, py] = [mix(from[0], to[0], u), mix(from[1], to[1], u ** 0.85)];
-    const h = mix(196, 150, u);
+  // they come up the drive from their cars, one after the other, and go in
+  const step = [x - 150, y + 56];
+  for (let i = 0; i < 11; i++) {
+    const arrives = s.w('where') - 0.5 + i * 0.62;
+    const speed = 104;
+    const way = speed * Math.max(0, arrives - t);
+    const angle = [1.02, 0.42, 1.42, 0.72, 0.34, 0.88, 0.44, 0.9, 0.24, 0.4, 0.88][i];
+    const inDoor = lin(arrives, arrives + 0.75, t);
+    if (inDoor >= 1) continue;
+    const [px, py] = [step[0] + way * Math.cos(angle) + 96 * inDoor, step[1] + way * Math.sin(angle) * 0.5 - 8 * inDoor];
+    const h = mix(148, 212, clamp(way * Math.sin(angle) * 0.5 / 260));
     things.push({ y: py, draw() {
       ctx.save();
-      ctx.globalAlpha *= lin(0, 0.08, u) * (1 - lin(0.92, 1, u));
+      if (inDoor > 0) { ctx.beginPath(); ctx.rect(x - 208, y - 160, 116, 240); ctx.clip(); } // behind the wall
       form(ctx, (q) => q.ellipse(px, py, 0.17 * h, 0.03 * h, 0, 0, 7), rgba('#12154c', 0.5));
-      const pose = { t: t + i, ...crowd(i * 3 + 4), ph: (u * 420) / (0.6 * h), amp: 0.85, load: dish, arms: 'carry', l: 0.7, r: 1 };
-      if (Math.abs(to[0] - from[0]) > 150) personS(ctx, px, py, h, { ...pose, flip: to[0] < from[0] });
-      else personF(ctx, px, py, h, { ...pose, back: 1, amp: 0.4 });
+      const pose = { t: t + i, ...crowd(i * 5 + 2), ph: (speed * (t - arrives)) / (0.6 * h), load: dish, arms: 'carry' };
+      if (Math.cos(angle) > 0.6 || inDoor > 0) personS(ctx, px, py, h, { ...pose, amp: 0.85, flip: inDoor <= 0, l: 0.9, r: 0.8 });
+      else personF(ctx, px, py, h, { ...pose, back: 1, amp: 0.45, l: 0.8, r: 0.6 });
       ctx.restore();
     } });
   }
@@ -223,20 +262,30 @@ export function houseShot(ctx, t, s) {
 // ── 3.94 · everybody on it ──
 export const SEAT = [500, 330, 760]; // the back rest, where the recording closes
 const SOFA_NOW = { x: 850, y: 905, w: 1580 };
-export const backRest = () => [[190, 400], [1510, 400], [1510, 660], [190, 660]];
+/** The front of its seat, under everybody */
+export const seatFront = () => [[190, 740], [1510, 740], [1510, 860], [190, 860]];
 export function familyShot(ctx, t, s) {
-  const run = lin(s.a, s.b + 0.8, t);
   ctx.drawImage(room('family', [820, 420], 1000, [[0, '#4a2440'], [0.42, '#a8583c'], [0.78, '#e2a254'], [1, '#ffdf98']], { seed: 394, flat: 0.85 }), 0, 0);
   for (const [x, y, w, h, c1] of [[210, 60, 170, 130, '#4f8f90'], [430, 90, 120, 150, '#6a4a7c'], [980, 56, 190, 140, '#c9742e'], [1240, 92, 130, 130, '#4a5fa0']]) { form(ctx, rect(x + 8, y + 10, w, h), rgba('#4a2440', 0.4)); form(ctx, rect(x, y, w, h), '#f3dfb4'); form(ctx, rect(x + 14, y + 14, w - 28, h - 28), c1, sh(x, y, x + w, y + h, '#ffe6b4', 0.5)); }
   form(ctx, rect(0, 850, W, 240), '#8a4a40', sh(800, 850, 800, 1000, '#f0b070', 0.7), sh(0, 1110, 0, 960, '#3a2044', 0.6));
   const { x, y, w } = SOFA_NOW;
   form(ctx, (q) => q.ellipse(x, y + 4, w * 0.53, 40, 0, 0, 7), rgba('#3a1c3c', 0.5));
-  const row = (list, feet) => list.forEach(([px, h, who, more], i) => personF(ctx, px, feet, h, { t: t * 1.1 + i * 1.7, ...who, sit: 1, turn: 0.55 * Math.sin(t * 1.1 + i * 2.1), nod: 0.15 * Math.sin(t * 1.9 + i), lean: 7 * Math.sin(t * 1.3 + i), l: 0.8, r: 0.8, ...more }));
-  // some stand behind it
-  for (const [i, px] of [330, 560, 1010, 1290].entries()) personF(ctx, px, 1030, 860 + 30 * (i % 2), { t: t + i, ...crowd(i * 5 + 3), turn: 0.4 * Math.sin(t * 0.9 + i * 2), l: 0.8, r: 0.8 });
+  const sits = (px, feet, h, who, more = {}) => { const n = px * 0.013; personF(ctx, px, feet, h, { t: t * 1.1 + n, ...who, sit: 1, l: 0.8, r: 0.8, ...more, turn: (more.turn ?? 0) + 0.22 * Math.sin(t * 1.2 + n), nod: (more.nod ?? 0) + 0.14 * Math.sin(t * 1.9 + n), lean: (more.lean ?? 0) + 6 * Math.sin(t * 1.3 + n) }); };
+  // two stand behind it, one leans on the back rest, one comes in with a bowl
+  personF(ctx, 262, 1092, 960, { t, ...crowd(3), turn: 0.6 + 0.15 * Math.sin(t), nod: -0.2, l: 0.8, r: 0.8 });
+  personF(ctx, 628, 1100, 940, { t: t + 2, ...crowd(9), turn: 0.4 + 0.2 * Math.sin(t * 0.9), nod: -0.35, lean: 22, l: 0.8, r: 0.8 });
+  personF(ctx, mix(1500, 1236, s2(lin(s.a - 0.4, s.a + 1.1, t))), 1070, 930, { t: t + 4, ...crowd(13), ph: t * 0.8, amp: 0.3 * (1 - lin(s.a + 0.7, s.a + 1.1, t)), turn: -0.6, nod: -0.25, arms: 'carry', load: dish, l: 0.8, r: 0.8 });
   sofa(ctx, x, y, w, { blanket: true, den: 1.5 });
-  row([[352, 700, crowd(2)], [526, 676, crowd(7)], [706, 706, WHO.leandra, { nod: 0.1 }], [884, 690, crowd(16)], [1062, 710, crowd(11)], [1240, 684, crowd(21)]], 936);
-  row([[440, 420, crowd(13)], [796, 400, crowd(4)], [1152, 430, crowd(19)]], 972); // children in front, on the floor cushions
+  // a child on the arm rest, the others have moved up, everybody a different way
+  sits(196, 836, 430, crowd(19), { turn: 0.7, lean: 6 });
+  sits(346, 938, 752, crowd(2), { turn: 0.55, lean: 12, arms: 'carry', load: dish });
+  sits(1236, 934, 668, crowd(21), { turn: -0.7, lean: -14 });
+  sits(530, 926, 640, crowd(7), { turn: -0.6, lean: -12, nod: 0.15 });
+  sits(1066, 944, 770, crowd(11), { turn: -0.35, lean: 8, arms: 'carry' });
+  sits(712, 936, 706, WHO.leandra, { turn: 0.45, nod: 0.12 });
+  sits(890, 930, 654, crowd(16), { turn: -0.65, lean: -16, arms: 'pocket' });
+  sits(1072, 860, 372, crowd(4), { turn: -0.5, lean: -8, nod: 0.1 }); // on a lap
+  sits(604, 1000, 398, crowd(13), { turn: 0.6, lean: 10, arms: 'carry', load: dish }); // on the floor
   // the ballot box and your slip
   const drop = q4(lin(s.w('sofa') - 0.3, s.w('sofa') + 0.55, t));
   const come = settle(s.a + 0.05, s.w('vote') + 0.25, t);

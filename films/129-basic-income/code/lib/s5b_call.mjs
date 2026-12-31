@@ -60,7 +60,7 @@ export const callShot = filmed(track((s) => [[s.a - 0.7, 520, 520, 1.36], [s.w('
   const k = h / 1000;
   const talk = 1 - down;
   const nod = 0.12 + 0.06 * Math.sin(t * 5) * talk * lin(s.a, s.a + 0.3, t);
-  const ear = [x + 104 * k, y - 648 * k];
+  const ear = [x + 2 * k, y - 676 * k];
   const cradle = [PHONE.x, PHONE.y - 116];
   const hold = [mix(ear[0], cradle[0], down), mix(ear[1], cradle[1], down) - 90 * Math.sin(Math.PI * down) - 14 * Math.max(0, ring(since, 4, 9))];
   personS(ctx, x, y, h, { t, sit: 1, arms: 'none', nod: nod - 0.25 * down, turn: 1, lean: 0.1 * talk - 0.15 * down, l: 0.35, r: 1, front: 1, shade: 0.7 });
