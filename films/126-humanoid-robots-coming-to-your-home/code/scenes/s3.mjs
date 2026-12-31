@@ -254,6 +254,6 @@ export default () => [
   },
   {
     id: '3.48',
-    draw(ctx, t, s) { const [open, door] = [said(s, '3.48', 'open'), said(s, '3.48', 'door')]; whyOpen(ctx, t, { up: s2(lin(s.a + 0.3, open - 0.05, t)), out: lin(door + 0.55, door + 1.15, t), dark: s2(lin(door + 0.9, s.a + 3.3, t)) }); },
+    draw(ctx, t, s) { const [open, door] = [said(s, '3.48', 'open'), said(s, '3.48', 'door')]; whyOpen(ctx, t, { up: s2(lin(s.a + 0.3, open - 0.05, t)), out: lin(door + 0.95, door + 1.65, t), dark: s2(lin(door + 1.35, s.a + 3.6, t)) }); },
   },
 ];

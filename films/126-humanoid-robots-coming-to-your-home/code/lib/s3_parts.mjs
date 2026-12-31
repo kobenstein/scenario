@@ -213,7 +213,7 @@ function drawBoard(ctx, him, yaw, out, picture, shadeColour, shadeBy, more = {})
   // thin slices, each as high as it is near
   const n = Math.max(6, Math.ceil(Math.abs(at(0, 0.5)[0] - at(1, 0.5)[0]) / 9));
   const flat = Math.abs(Math.sin(yaw)) < 0.004;
-  if (flat) { const [a, b] = [at(0, 0), at(1, 1)]; const flip = a[0] > b[0]; ctx.drawImage(picture, Math.min(a[0], b[0]), a[1], Math.abs(b[0] - a[0]), b[1] - a[1]); if (flip) return; } else {
+  if (flat) { const [a, b] = [at(0, 0), at(1, 1)]; ctx.drawImage(picture, Math.min(a[0], b[0]), a[1], Math.abs(b[0] - a[0]), b[1] - a[1]); } else {
     const mirrored = out < 0; // the board on his back reads from its own side
     for (let i = 0; i < n; i++) {
       const [u0, u1] = [i / n, (i + 1) / n];
@@ -317,7 +317,7 @@ export function sandwichMan(ctx, t, { near = 0, wet = 0, turn = 0, hatter = -1, 
   drawBoard(ctx, him, swing, boards[0].out, boards[0].picture, tint, 0.2);
   giant(ctx, him.x, him.y, him.h, stance);
   const toUs = Math.abs(Math.cos(yaw));
-  drawBoard(ctx, him, swing, boards[1].out, boards[1].picture, tint, 0.05 * wet + 0.5 * (1 - toUs));
+  drawBoard(ctx, him, swing, boards[1].out, boards[1].picture, tint, 0.5 * (1 - toUs));
   { // straps over the shoulders
     const at = onHim(him, swing, boards[1].out, 0, 26);
     for (const u of [0.2, 0.8]) form(ctx, limb([at(u, 0.02), at(u, -0.05), at(mix(u, 0.5, 0.05), -0.085)], [9 * k, 9 * k, 7 * k], 10), '#1a2a78', sh(at(u, 0)[0] - 9 * k, 0, at(u, 0)[0] + 4 * k, 0, '#6f8be0', 0.7));
@@ -443,7 +443,8 @@ export function homeInChest(ctx, t, { look, open = 0.8, way = 0, back = null, mo
     c.drawImage(cast, -400, -1060, 800, 1080);
   });
   const inside = (c) => smallHome(c, t, home);
-  giant(ctx, x, y, h, { ...options, chest: { seam: 1, light: 1, open, hinge: 'left', inside } });
+  const only = k < 2.6 ? undefined : k < 7.8 ? ['torso', 'left', 'right'] : ['torso']; // the rest of him is outside the picture by then
+  giant(ctx, x, y, h, { ...options, only, chest: { seam: 1, light: 1, open, hinge: 'left', inside } });
   if (k < 8) halo(ctx, at[0] - what[0] * k, at[1] - (what[1] + 90) * k, 150 * k, '#ffc46a', 0.4 * open, { grain: 0.3 });
 }
 
@@ -1526,8 +1527,9 @@ export function gravity(ctx, t, { heavy = 1, fall = 0, hit = -1, step = 0, slip 
     const swell = mix(0.72, 1, s2(heavy));
     const long = 1 + 0.55 * s2(lin(0.4, 1, heavy)) * (1 - lin(0, 0.16, fall)) + 0.5 * lin(0.1, 0.9, fall);
     const y = mix(DROP.y - 40 + 40 * heavy, DROP.y, 1) + (DROP.hits - DROP.y - 60) * lin(0.86, 1, fall) ** 1.6;
-    if (fall > 0) for (const [dx, up, r, slow] of [[-420, -190, 26, 0.86], [330, -330, 20, 0.8], [560, 120, 34, 0.92], [-650, 210, 18, 0.84], [-220, 420, 15, 0.9]]) bigDrop(ctx, DROP.x + dx, y + up - (1 - slow) * down * 0.55 + 260 * lin(0, 0.2, fall) - 260, r, 1.5); // others fall with it, a little slower or faster
-    if (fall < 0.03) form(ctx, limb([[DROP.x, 150], [DROP.x, y - DROP.r * swell]], [58, mix(60, 9, s2(heavy))], 20), '#5f86e0', sh(DROP.x - 30, 0, DROP.x + 10, 0, '#dfeaff', 0.8));
+    const bead = s2(lin(0.1, 0.85, heavy)); // the small ones swell with it and let go with it
+    if (bead > 0) for (const [dx, up, r, slow] of [[-420, -190, 26, 0.86], [330, -330, 20, 0.8], [560, 120, 34, 0.92], [-650, 210, 18, 0.84], [-220, 420, 15, 0.9]]) bigDrop(ctx, DROP.x + dx, y + up - (1 - slow) * down * 0.55 + 260 * lin(0, 0.2, fall) - 260, r * bead, mix(1.1, 1.5, lin(0, 0.08, fall))); // each a little slower or faster
+    if (fall < 0.03) form(ctx, limb([[DROP.x, 150], [DROP.x, y - DROP.r * swell]], [58 * (1 - lin(0, 0.03, fall)), mix(60, 9, s2(heavy)) * (1 - lin(0, 0.03, fall))], 20), '#5f86e0', sh(DROP.x - 30, 0, DROP.x + 10, 0, '#dfeaff', 0.8));
     halo(ctx, DROP.x, y, 330, '#fff4c8', 0.35);
     bigDrop(ctx, DROP.x, y, DROP.r * swell, long);
   }
@@ -1609,21 +1611,34 @@ function youInTheAir(ctx, x, y, h) {
 /** Drops that stand still in the air. a list of [x, y, r, turn] */
 const FROZEN = [[1180, 742, 30, 0.9], [1262, 640, 17, 1.2], [1100, 842, 20, 0.7], [1370, 760, 24, 1.3], [1010, 780, 14, 0.4], [1310, 520, 13, 1.5], [420, 640, 13, -0.5], [560, 790, 18, -0.2], [1450, 610, 16, 1.4], [1220, 860, 12, 0.8], [340, 470, 10, -0.8], [1560, 720, 13, 1.5]];
 const flyingRoom = () => bath({ view: FLYING_ROOM, curtain: null });
+/** The hard shadow on the floor, nine points in the same order: yours, and his, wide 0.62 … 1.5 */
+const YOUR_SHADOW = [[470, 1000], [600, 984], [800, 978], [980, 982], [1180, 996], [1210, 1008], [1000, 1016], [820, 1024], [620, 1018]];
+const hisShadow = (wide, k = 1) => [[-820, 30], [-560, -44], [-120, -70], [330, -58], [800, -22], [860, 20], [420, 66], [-160, 84], [-600, 74]].map(([x, y]) => [880 + x * wide * k, 962 + y * wide * 1.35 * k]);
+const floorShadow = (c, points, a) => form(c, (q) => blob(q, points), rgba('#04071f', a));
+/** The drops that stand in the air and glint, and the dust. his 0..1 = they make room for him */
+function hangingDrops(c, t, his) {
+  for (const [x0, y0, r0, turn] of FROZEN) {
+    const [x, y, r, live] = [x0 + 60 * his, y0 + 110 * his, r0 * (1 + 0.1 * his), 0.5 + 0.5 * Math.sin(1.7 * t + x0)];
+    bigDrop(c, x, y, r, 1.5, -turn);
+    if (live > 0.7) halo(c, x - 0.3 * r, y - 0.3 * r, 1.6 * r, '#ffffff', (live - 0.7) * 1.6);
+  }
+  dust(c, t, [500, 40, 1800, 900], { n: 60, size: 1.2 });
+}
+/** How far the camera has come to you and to him, one after the other */
+const airZoom = { you: (near) => 1 + 0.03 * near, he: (near) => 1 + 0.035 * near };
 /** Where you hang (the hip) and how tall you are, px of 3.34 */
 const HANG = { x: 860, y: 640, h: 850 };
 /** 3.34. words 0..1 */
 export function youHang(ctx, t, { words = 1, near = 0 }) {
-  placed(ctx, [960, 540], 1 + 0.03 * near, [960, 560], (c) => {
+  placed(ctx, [960, 540], airZoom.you(near), [960, 560], (c) => {
     const room = flyingRoom();
     room.back(c);
     if (words > 0) room.onWall(c, (q) => { faded(q, s2(words), (g) => type(g, 'HALF A SECOND', 92, 164, { size: 132, color: '#dfe6ff' })); });
     room.front(c, t);
     halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
-    // your shadow: small and sharp, straight below
-    form(c, (q) => blob(q, [[470, 1000], [600, 984], [800, 978], [980, 982], [1180, 996], [1210, 1008], [1000, 1016], [820, 1024], [620, 1018]]), rgba('#04071f', 0.9));
+    floorShadow(c, YOUR_SHADOW, 0.9); // small and sharp, straight below you
     c.drawImage(youFixed(), 0, 0, W, H);
-    for (const [x, y, r, turn] of FROZEN) { const live = 0.5 + 0.5 * Math.sin(1.7 * t + x); bigDrop(c, x, y, r, 1.5, -turn); if (live > 0.7) halo(c, x - 0.3 * r, y - 0.3 * r, 1.6 * r, '#ffffff', (live - 0.7) * 1.6); }
-    dust(c, t, [500, 40, 1800, 900], { n: 60, size: 1.2 });
+    hangingDrops(c, t, 0);
   });
 }
 const BIG = { x: 1600, y: 560, h: 1370 };
@@ -1639,20 +1654,18 @@ const heFixed = () => still('he in the air', (q) => {
 const outline = (name, picture) => still(`${name}, only the outline`, (q) => { q.drawImage(picture(), 0, 0, W, H); q.globalCompositeOperation = 'source-in'; q.fillStyle = '#0b0f3c'; q.fillRect(0, 0, W, H); });
 /** 3.35: grow 0..1 = his shadow takes the bath · light 0..1 is left of the morning */
 export function heHangs(ctx, t, { grow = 0, near = 0 }) {
-  placed(ctx, [960, 540], 1 + 0.035 * near, [960, 560], (c) => {
+  placed(ctx, [960, 540], airZoom.he(near), [960, 560], (c) => {
     const room = flyingRoom();
     room.back(c);
     room.front(c, t);
     halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
     // the shadow: over the whole floor, then up the wall and the tub
     const wide = mix(0.62, 1.5, grow);
-    const flat = (k, dy) => [[-820, 30], [-560, -44], [-120, -70], [330, -58], [800, -22], [860, 20], [420, 66], [-160, 84], [-600, 74]].map(([px, py]) => [880 + px * wide * k, 962 + dy + py * wide * 1.35 * k]);
-    form(c, (q) => blob(q, flat(1.06, 0)), rgba('#04071f', 0.45));
-    form(c, (q) => blob(q, flat(1, 0)), rgba('#04071f', 0.9));
+    floorShadow(c, hisShadow(wide, 1.06), 0.45);
+    floorShadow(c, hisShadow(wide), 0.9);
     if (grow > 0) { c.save(); c.globalAlpha *= 0.62 * s2(grow); c.drawImage(plate(W, H, (x, y) => lin(330, 900, y) * (0.75 + 0.25 * lin(1900, 900, x)), [[0, '#8fa0d8'], [0.5, '#3a4590'], [1, '#0a0f38']], { grain: 0.34, seed: 121 }), 0, 0); c.restore(); }
     c.drawImage(heFixed(), 0, 0, W, H);
-    for (const [x, y, r, turn] of FROZEN) { const live = 0.5 + 0.5 * Math.sin(1.7 * t + x); bigDrop(c, x + 60, y + 110, r * 1.1, 1.5, -turn); if (live > 0.7) halo(c, x + 60 - 0.3 * r, y + 110 - 0.3 * r, 1.6 * r, '#ffffff', (live - 0.7) * 1.6); }
-    dust(c, t, [500, 40, 1800, 900], { n: 60, size: 1.2 });
+    hangingDrops(c, t, 1);
   });
 }
 
@@ -1921,6 +1934,11 @@ const crowdIn = (side) => memo(`s3 crowd ${side}`, () => {
 const BIG_HAND = 790;
 const WRIST = 262; // below it he is only a machine again
 const bigHand = (side) => ({ kind: 'robot', side, pose: HAND.open, elbow: [side === 'right' ? -200 : 200, 1150], l: side === 'right' ? 0.8 : 0.15, r: side === 'right' ? 0.15 : 0.5, shade: 0.95 });
+/** [head, coat] from dim to bright, in twelve small steps: they glow and fade, nobody blinks */
+const EMBERS = (() => {
+  const main = [['#d9822e', '#8a4426'], ['#f2a843', '#a8562a'], ['#ffd27a', '#c9762e'], ['#fff0c0', '#e09a48']];
+  return Array.from({ length: 12 }, (_, i) => { const at = (i / 11) * 3; const low = Math.min(2, Math.floor(at)); return [0, 1].map((part) => mixHex(main[low][part], main[low + 1][part], at - low)); });
+})();
 /** One hand full of strangers; on 0..1 = their light runs from the wrist to the fingertips. Origin = middle of the palm */
 function handFull(ctx, side, on, t) {
   ctx.drawImage(still(`dark hand ${side}`, (c) => { c.translate(520, 620); hand(c, 0, 0, BIG_HAND, bigHand(side)); }, 1040, 1500, 1.5), -520, -620, 1040, 1500);
@@ -1936,13 +1954,13 @@ function handFull(ctx, side, on, t) {
     g.addColorStop(1, rgba('#5a2436', 0.86));
     c.fillStyle = g;
     c.fillRect(-520, -640, 1040, 1500);
-    const tones = [['#d9822e', '#8a4426'], ['#f2a843', '#a8562a'], ['#ffd27a', '#c9762e'], ['#fff0c0', '#e09a48']];
+    const tones = EMBERS;
     const lit = tones.map(() => []);
     for (const [x, y, own, up] of crowdIn(side)) {
       const share = lin(up * 0.86 + 0.08 * own, up * 0.86 + 0.08 * own + 0.06, on);
-      if (share > 0) lit[Math.min(3, Math.floor(4 * (0.55 * own + 0.45 * (0.5 + 0.5 * Math.sin(1.7 * t + 40 * own)))))].push([x + 1.6 * Math.sin(2.1 * t + 60 * own), y, share]);
+      if (share > 0) lit[Math.min(tones.length - 1, Math.floor(tones.length * (0.55 * own + 0.45 * (0.5 + 0.5 * Math.sin(1.7 * t + 40 * own)))))].push([x + 1.6 * Math.sin(2.1 * t + 60 * own), y, share]);
     }
-    lit.forEach((list, i) => { // coat first, then the heads: thousands of parts, four paths
+    lit.forEach((list, i) => { // coat first, then the heads: thousands of parts, two paths for each tone
       for (const [colour, part] of [[tones[i][1], (x, y, a) => { c.moveTo(x - 8.6 * a, y + 24); c.lineTo(x - 9.6 * a, y); c.quadraticCurveTo(x - 9 * a, y - 8 * a, x, y - 9 * a); c.quadraticCurveTo(x + 9 * a, y - 8 * a, x + 9.6 * a, y); c.lineTo(x + 8.6 * a, y + 24); c.closePath(); }], [tones[i][0], (x, y, a) => { c.moveTo(x + 6.4 * a, y - 16); c.arc(x, y - 16, 6.4 * a, 0, 7); }]]) {
         c.fillStyle = colour;
         c.beginPath();
@@ -2051,10 +2069,13 @@ export function whyOpen(ctx, t, { out = 0, up = 0, dark = 0 }) {
   const { x, y } = place.at.handle;
   const spot = [x + 375 + 5 * Math.sin(1.3 * t), y + 96 + 6 * Math.sin(0.9 * t) + 700 * (1 - up)];
   hand(ctx, ...spot, 520, { side: 'right', look: WHO.you.look, pose: HAND.reach, yaw: 150, roll: -62, elbow: [spot[0] + 900, spot[1] + 620], l: 0.75 * light + 0.1, r: 0.1, shade: 1, t });
-  const deep = 0.28 * out + 0.62 * dark;
+  const deep = 0.28 * out + 0.3 * dark; // door and hand stay readable to the last frame
   faded(ctx, deep, (c) => { c.fillStyle = '#04051a'; c.fillRect(0, 0, W, H); });
   halo(ctx, SPY.x, SPY.y, 190, '#fff0c8', 0.55 * light);
-  form(ctx, circlePts(SPY.x, SPY.y, SPY.r, 40), mixHex('#0a0c2c', '#fff4d0', light), sh(SPY.x + 26, SPY.y + 26, SPY.x - 10, SPY.y - 10, '#2c3276', 0.7 * out));
+  const hole = circlePts(SPY.x, SPY.y, SPY.r, 40);
+  form(ctx, hole, '#fff4d0');
+  within(ctx, hole, (c) => form(c, circlePts(SPY.x + 2.5 * SPY.r * light, SPY.y - 0.6 * SPY.r * light, 1.3 * SPY.r, 40), '#0a0c2c')); // his shadow slides before it
+  form(ctx, hole, null, sh(SPY.x + 26, SPY.y + 26, SPY.x - 10, SPY.y - 10, '#2c3276', 0.7 * s2(lin(0.8, 1, out))));
 }
 
 // ═════════════════════════ the ways from picture to picture ═════════════════════════
@@ -2189,7 +2210,7 @@ export function lampToMoon(ctx, u, before, after) {
   const go = s2(lin(0.3, 0.75, u));
   const patch = cone.map(([x, y], i) => [mix(x, MOON[i][0], go), mix(y, MOON[i][1], go)]);
   const change = lin(0.42, 0.6, u);
-  if (u < 0.5) { before(ctx); faded(ctx, 0.96 * s2(lin(0, 0.32, u)), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); } else { after(ctx); faded(ctx, 0.96 * (1 - s2(lin(0.6, 1, u))), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); }
+  if (u < 0.5) { before(ctx); faded(ctx, 0.96 * s2(lin(0, 0.32, u)) + 0.04 * lin(0.36, 0.48, u), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); } else { after(ctx); faded(ctx, 0.96 * (1 - s2(lin(0.6, 1, u))) + 0.04 * (1 - lin(0.52, 0.64, u)), (c) => { c.fillStyle = '#07082a'; c.fillRect(0, 0, W, H); }); }
   within(ctx, patch, (c) => {
     if (change < 1) before(c);
     faded(c, change, (q) => { after(q); });
@@ -2233,24 +2254,26 @@ export function starsBurst(ctx, u, before, after, { from, star }) {
   faded(ctx, gold, (c) => { for (const [x, y, r] of ring) { halo(c, x, y, 2.4 * r, '#ffd97a', 0.5); scaled(c, x, y, r, (q) => form(q, (g) => SHAPES.star(g), '#ffd36a', sh(1, 1, -0.6, -0.6, '#c98a34', 0.7)), 1.2 * (1 - fly)); } });
 }
 /** 3.34 → 3.35: only you turn into a dark outline, the outline grows into his, then the light finds him. The bath stays where it is */
-export function outlineGrows(ctx, u, before, after, t) {
+export function outlineGrows(ctx, u, before, after, t, s) {
   if (u <= 0) return before(ctx);
   if (u >= 1) return after(ctx);
   const [yours, his] = [outline('you', youFixed), outline('he', heFixed)];
   const grow = s2(lin(0.2, 0.74, u));
-  const zoom = 0.03 * (1 - grow);
+  const zoom = mix(airZoom.you(lin(s.a, s.b, t)), airZoom.he(lin(s.b, s.r('3.36'), t)), grow);
   if (u < 0.2) before(ctx);
   else if (u > 0.74) after(ctx);
-  else placed(ctx, [960, 540], 1 + zoom, [960, 560], (c) => { // the same bath, for as long as nobody is lit in it
+  else placed(ctx, [960, 540], zoom, [960, 560], (c) => { // the same bath, for as long as nobody is lit in it
     const room = flyingRoom();
     room.back(c);
     room.front(c, t);
     halo(c, 1560, 330, 900, '#ffd97a', 0.2, { grain: 0.3 });
-    form(c, (q) => q.ellipse(mix(840, 900, grow), mix(1000, 966, grow), mix(370, 520, grow), mix(20, 48, grow), 0, 0, 7), rgba('#04071f', 0.9));
-    for (const [x, y, r, turn] of FROZEN) bigDrop(c, x + 60 * grow, y + 110 * grow, r * (1 + 0.1 * grow), 1.5, -turn);
+    const shadow = (k) => { const his = hisShadow(0.62, k); return YOUR_SHADOW.map(([x, y], i) => [mix(x, his[i][0], grow), mix(y, his[i][1], grow)]); };
+    floorShadow(c, shadow(1.06), 0.45 * grow);
+    floorShadow(c, shadow(1), 0.9);
+    hangingDrops(c, t, grow);
   });
-  placed(ctx, [960, 540], 1 + zoom, [960, 560], (c) => faded(c, u < 0.5 ? lin(0, 0.18, u) : 1 - s2(lin(0.76, 1, u)), (q) => {
-    if (grow < 0.98) scaled(q, mix(860, 940, grow), mix(600, 640, grow), (1 + 0.35 * grow) * (1 - lin(0.75, 0.98, grow)), (g) => g.drawImage(yours, -860, -600, W, H));
+  placed(ctx, [960, 540], zoom, [960, 560], (c) => faded(c, u < 0.5 ? lin(0, 0.18, u) : 1 - s2(lin(0.76, 1, u)), (q) => {
+    if (grow < 0.98) scaled(q, mix(860, 940, grow), mix(600, 640, grow), (1 + 0.35 * grow) * (1 - s2(lin(0.3, 0.98, grow))), (g) => g.drawImage(yours, -860, -600, W, H));
     if (grow > 0.02) scaled(q, mix(860, 960, grow), mix(600, 560, grow), mix(0.42, 1, grow), (g) => g.drawImage(his, -960, -560, W, H));
   }));
 }

@@ -26,12 +26,12 @@ const picture = (i, j, size, hour, open, bell) => art(`s3 doorwall ${i === 0 && 
   }));
 
 /**
- * endlessWall({ cam, hour, open, bell, rung, who, gold })
+ * endlessWall({ cam, hour, open, bell, rung, who })
  * cam: x, y = which door is in the middle, in columns and rows, stepless · size = height of that door in px, 640 = one door, 100 = more than a hundred · yaw = degrees, 0 = from the front … 70 = along the wall, its right end is the far one · px = where the middle lies in the picture
  * hour: 'dusk' | 'morning' | share 0..1 between them (how golden the wall is)
- * open, bell = 0..1 for all or (column, row) → 0..1 · rung = (column, row) → seconds since that bell was pressed, or -1: rings run out of it
+ * open, bell = 0..1 for all or (column, row) → 0..1. A door should rest at 0, 1/4 … 1, yours also at 1/8, 3/8 …: those are kept as pictures and cost next to nothing · rung = (column, row) → seconds since that bell was pressed, or -1: rings run out of it
  * who(ctx, column, row, { x, y, h }) draws someone on the ledge before a door, called for every door in the picture, the far ones first. h = height of the door, he is as high as it
- * → { at(column, row, dx, dy) → { x, y, h } a spot in heights of the door from its threshold, draw(ctx, t) }
+ * → { at(column, row, dx, dy) → { x, y, h } a spot in heights of the door from its threshold, flat(ctx, column, row, dx, dy, (c, k) => …) draws flat on the wall from there, 1 = the height of a door, draw(ctx, t) }
  */
 export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung = null, who = null } = {}) {
   const { x: cx = 0, y: cy = 0, size = 300, yaw = 0, px = [W / 2, H / 2] } = cam;
@@ -103,19 +103,26 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
       for (const [i, j, spot] of visible) {
         const wide = value(open, i, j);
         const rings = value(bell, i, j);
-        const big = spot.h > 330 ? 680 : spot.h > 120 ? 330 : 120;
+        const big = [120, 200, 330].find((size) => spot.h <= size) ?? 680; // the size it is painted in, one picture for all doors of the same look
         flat(ctx, i, j, 0, 0, (c) => {
-          const put = (hourName, step, on, alpha) => { if (alpha <= 0) return; const base = c.globalAlpha; c.globalAlpha = base * alpha; c.drawImage(picture(i, j, big, hourName, step, on), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot); c.globalAlpha = base; };
-          for (const [name, alpha] of hours) {
-            if (big === 680 && (wide * 8) % 1 > 0) { // close to us it swings without steps, and rests in a cached one at 0, 1/8 … 1
-              const base = c.globalAlpha;
+          const swings = (wide * 8) % 1 > 0;
+          const parts = i === 0 && j === 0 ? 8 : 4; // yours in finer steps, because it may rest half open
+          const step = Math.floor(wide * parts);
+          const swing = [[(step * 8) / parts, 1], [((step + 1) * 8) / parts, wide * parts - step]]; // the next step fades in over the last one, so it moves without a jerk
+          for (const [n, [name, alpha]] of hours.entries()) {
+            const base = c.globalAlpha;
+            if (big === 680 && swings) { // close to us it is painted live
               c.globalAlpha = base * alpha;
               c.save(); smallDoor(c, 0, 0, 1, { style: styleAt(i, j), light: HOURS[name].light, open: wide, bell: rings, glow: 'gold' }); c.restore();
-              c.globalAlpha = base;
-              continue;
+            } else {
+              const steps = !swings ? [[wide * 8, 1]] : n ? [[0, 1 - wide], [8, wide]] : swing; // the second hour only needs the door shut and open: every step is a picture that costs memory
+              for (const [eighth, share] of steps) for (const [lit, on] of [[0, rings < 1 ? 1 : 0], [1, Math.min(1, rings)]]) {
+                if (share * on <= 0) continue;
+                c.globalAlpha = base * alpha * share * on;
+                c.drawImage(picture(i, j, big, name, eighth, lit), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot);
+              }
             }
-            if (rings < 1) put(name, Math.round(wide * 8), 0, alpha);
-            if (rings > 0) put(name, Math.round(wide * 8), 1, alpha * Math.min(1, rings));
+            c.globalAlpha = base;
           }
         });
         if (wide > 0 && spot.h > 24) halo(ctx, spot.x, spot.y - 0.45 * spot.h, 0.85 * spot.h, '#ffd98a', 0.34 * wide, { grain: spot.h > 330 ? 0 : 0.3, flat: 1 });
@@ -140,10 +147,15 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
       if (who) for (const [i, j, spot] of visible) who(ctx, i, j, spot);
       if (sin > 0.05) { // where the wall ends in the sky
         const end = see(farthest * GAP.x, 0)[0];
-        if (end < W + 620) {
-          const [a, b] = [0, 1].map((n) => mixHex(HOURS.dusk.sky[n], HOURS.morning.sky[n], morning));
-          if (end < W) form(ctx, [[end, 0], [W, 0], [W, H], [end, H]], a, sh(end, 0, end + 460, 0, b, 1), sh(0, H, 0, px[1], b, 0.6));
-          halo(ctx, end, px[1], 620, b, 0.75, { grain: 0.25, flat: 1 });
+        if (end < W + 620) { // two skies over each other: one colour that changes would paint new grain for every frame
+          if (end < W) for (const [name, alpha] of hours) {
+            const [a, b] = HOURS[name].sky;
+            ctx.save();
+            ctx.globalAlpha *= alpha;
+            form(ctx, [[end, 0], [W, 0], [W, H], [end, H]], a, sh(end, 0, end + 460, 0, b, 1), sh(0, H, 0, px[1], b, 0.6));
+            ctx.restore();
+          }
+          for (const [name, share] of [['dusk', 1 - morning], ['morning', morning]]) halo(ctx, end, px[1], 620, HOURS[name].sky[1], 0.75 * share, { grain: 0.25, flat: 1 });
         }
       }
     },
