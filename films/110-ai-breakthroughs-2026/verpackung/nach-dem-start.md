@@ -26,12 +26,21 @@ Zum Vergleich: #111 stand nach 24 Stunden bei 11.483 (öffentlich gezählt). #11
 - Der Film hält, die Verpackung zieht nicht: Titel und Thumbnail A sagen beide „30 Durchbrüche 2026“. Das ist eine Liste. Es fehlt, was sie mit dem Zuschauer zu tun hat (§8.8)
 - Das Testergebnis steht auf wenigen Aufrufen (827 einzelne Zuschauer), der Vorsprung von C ist also nicht sicher
 
-### Vorschlag an Lino (31.12.)
+### Vorschlag an Lino (31.12.), um 18:00 angenommen: „Bild festlegen, Titel testen“
 - **Empfohlen,** wie bei #89: Thumbnail C festlegen und einen Test „Nur Titel“ starten. Dafür löscht Studio den Thumbnail-Test samt Bericht, die Anteile stehen oben
   1. „The 30 Biggest AI Breakthroughs of 2026“ (jetzt)
   2. „AI Found What Doctors Missed“ (28 Zeichen): betrifft jeden, der Film beginnt und endet damit (Aufnahmen, die Ärzte für normal hielten)
   3. „AI Is Finding What Humans Missed“ (32 Zeichen): die These des ganzen Films, „what else did we miss?“ bei Erdbeben, Walen, Hubble und der Schriftrolle
 - Alternative: Thumbnail-Test bis etwa 12.1.2027 weiterlaufen lassen
 
+## Titel-Test, gestartet am 31.12.2026 um 18:04 (Wien)
+- Endstand des Thumbnail-Tests (29.12. 17:00 bis 31.12. 18:03, von Hand beendet): **C 37,2 %**, B 32,7 %, A 30,1 %. Der Bericht ist in Studio gelöscht, diese Zeile ist der einzige Beleg
+- Thumbnail **C „AI STARTED DISCOVERING“** ist festgelegt
+- A/B-Test „Nur Titel“ läuft mit drei Titeln: 1. „The 30 Biggest AI Breakthroughs of 2026“, 2. „AI Found What Doctors Missed“, 3. „AI Is Finding What Humans Missed“
+- Studio schätzt 13 Tage 23 Stunden, also etwa bis 14.1.2027. Nach dem Neuladen abgelesen: „Wird ausgeführt…“, alle drei Titel, öffentlich, Werbung und Mid-Rolls aktiv
+- **Bis der Test fertig ist, Titel und Thumbnail nicht anfassen,** auch nicht über die API: jede Änderung beendet ihn
+- Stand beim Start zum Vergleich: 3.135 öffentlich gezählte Aufrufe, 46 Likes, Klickrate 4,4 %
+
 ## Was noch kommt
+- Etwa 14.1.2027: Ergebnis des Titel-Tests eintragen
 - Nach 7 Tagen (5.1.2027, 17:00) Vergleich mit #74 und #108 (§15.8)

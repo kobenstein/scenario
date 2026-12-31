@@ -1,6 +1,6 @@
 # Upload und Studio, Film 110: erledigt am 28.12.2026
 
-**Video `C2HUlOHkq6o`** (zweite Fassung), **online seit Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. um 18:08 freigegeben: „ok passt so, kannst hochladen“. Konto B hat danach alles gesetzt, neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Original liegt seit 29.12. in Drive „1 Film“. Offen: Titel-Vorschlag vom 31.12., Zahlen in `nach-dem-start.md`.
+**Video `C2HUlOHkq6o`** (zweite Fassung), **online seit Di 29.12.2026, 17:00 Wien**. Lino hat am 28.12. um 18:08 freigegeben: „ok passt so, kannst hochladen“. Konto B hat danach alles gesetzt, neu geladen und abgelesen. **Bitte nichts davon noch einmal setzen.** Original liegt seit 29.12. in Drive „1 Film“. **Seit 31.12.2026, 18:04:** Thumbnail C ist festgelegt, statt des Thumbnail-Tests läuft ein Titel-Test bis etwa 14.1.2027 (`nach-dem-start.md`). Bis dahin Titel und Thumbnail nicht ändern.
 
 Die erste Fassung `7GOc4KleYNQ` geht nicht online: kein Termin mehr, nicht in der Playlist, privat, im Titel „(OLD VERSION)“. Gemacht mit `upload110.py retire`.
 
