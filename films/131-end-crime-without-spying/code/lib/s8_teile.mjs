@@ -154,7 +154,7 @@ export function wendel(line, r, n, phase = 0) {
   return out;
 }
 /** Vorhanghälften aus Samt. auf 0..1 = offen, B = Breite der Öffnung (Mitte 960), y0..y1 */
-export function samt(c, auf, t, { b = 1920, y0 = -40, y1 = H + 60, rest = 0.075, ton = ['#7c2f4c', '#f0a07c', '#2c1130'], seite = null } = {}) {
+export function samt(c, auf, t, { b = 1920, y0 = -40, y1 = H + 60, rest = 0.075, ton = ['#5a3576', '#f0a07c', '#22123c'], seite = null } = {}) {
   const n = 9;
   for (const side of seite ? [seite] : [-1, 1]) {
     const breite = mix(b / 2 + 14, b * rest, auf); const x0 = 960 + side * (b / 2 + 10);

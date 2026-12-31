@@ -35,8 +35,8 @@ export const wird = (was, fn, { lead = 0.5, dur = 1, an = 0.08, aus = 0.1, bisA 
     let A; let B;
     ohne(was, () => { if (u <= bisA) A = foto('a', before); if (u >= abB) B = foto('b', after); });
     fn(ctx, u, A, B, t, s);
-    if (u < an) legt(ctx, foto('c', before), [0, 0], [0, 0], 1, 1 - s2(u / an));
-    if (u > 1 - aus) legt(ctx, foto('c', after), [0, 0], [0, 0], 1, s2((u - 1 + aus) / aus));
+    if (u < an) legt(ctx, was === null && A ? A : foto('c', before), [0, 0], [0, 0], 1, 1 - s2(u / an));
+    if (u > 1 - aus) legt(ctx, was === null && B ? B : foto('c', after), [0, 0], [0, 0], 1, s2((u - 1 + aus) / aus));
   },
 });
 /** Kamera k-fach um den Punkt f, dazu verschoben um d */
@@ -93,6 +93,23 @@ export function polizist(ctx, x, y, h, ansicht, { look = DIENST, muetze = true, 
   const L = flat ? flatLook(flat) : look; const t = o.t ?? 0; const cycle = 2 * Math.PI * (o.ph ?? 0); const amp = o.amp ?? 0; const sit = o.sit ?? 0;
   if (ansicht === 'seite') personS(ctx, x, y, h, { hair: 'short', ...o, look: L }); else personF(ctx, x, y, h, { hair: 'short', ...o, back: ansicht === 'hinten' ? 1 : 0, look: L });
   if (muetze) scaled(ctx, x, y, h / 1000, (c) => dienstmuetze(c, ansicht === 'seite' ? mix(0, -30, sit) + 12 : (o.turn ?? 0) * 6 + (o.lean ?? 0) - 11 * amp * Math.sin(cycle), -922 + sit * 214 + (ansicht === 'seite' ? amp * (6 - 13 * Math.abs(Math.sin(cycle))) : amp * (7 - 15 * Math.abs(Math.sin(cycle)))) - 1.6 * Math.sin(t * 1.85), ansicht, { flat, l: o.l ?? 1, r: o.r ?? 0.5 }), 0, Boolean(o.flip));
+}
+
+/** Ein leerer Mantel an einem Haken, einmal gemalt. x, y = Haken, h = Länge, was: 'mann' (schwer, dunkel) | 'dienst' (Uniform, die Mütze hängt darüber), kipp = pendelt */
+export function mantelHaken(ctx, x, y, h, was, kipp = 0) {
+  const T = was === 'dienst' ? { g: '#2f5a70', d: '#122c3a', l: '#c5e4ea', k: '#d8b25a' } : { g: '#4a3a3c', d: '#1d1518', l: '#f0bd84', k: '#1d1518' };
+  const bild = art(`s7 mantel ${was}`, 900, 1200, (c) => {
+    c.translate(450, 130);
+    form(c, (q) => blob(q, [[-20, 70], [250, 160], [330, 520], [320, 960], [340, 1010, 1], [-180, 1020, 1], [-220, 300]]), 'rgba(24,14,12,.3)');
+    for (const w of [-1, 1]) form(c, (q) => blob(q, [[w * 150, 90], [w * 250, 220], [w * 292, 520], [w * 284, 720, 1], [w * 200, 730, 1], [w * 190, 480], [w * 140, 260]]), T.g, sh(w * 300, 400, w * 190, 420, w < 0 ? T.l : T.d, w < 0 ? 0.45 : 0.7), sh(w * 240, 760, w * 240, 600, T.d, 0.6));
+    form(c, (q) => blob(q, [[-34, 8, 1], [34, 8, 1], [150, 60], [214, 170], [206, 420], [238, 960, 1], [90, 985], [0, 965, 1], [-90, 985], [-238, 960, 1], [-206, 420], [-214, 170], [-150, 60]]), T.g, sh(-250, 300, -40, 420, T.l, 0.6), sh(250, 400, 60, 460, T.d, 0.85), sh(0, 1000, 0, 700, T.d, 0.45));
+    for (const v of [-120, 110, 170]) form(c, (q) => blob(q, [[v - 6, 420, 1], [v + 10, 640], [v + 16, 960, 1], [v - 12, 960, 1], [v - 4, 640]]), rgba(T.d, 0.55));
+    form(c, [[-4, 130], [5, 130], [9, 968], [-3, 968]], rgba(T.d, 0.9)); for (const v of [260, 380, 500, 620]) form(c, circlePts(30, v, 12, 18), T.k, orb(26, v - 4, 11, was === 'dienst' ? '#fff0c0' : '#8a6a5a', 0.8));
+    for (const w of [-1, 1]) { form(c, (q) => blob(q, [[w * 4, 12, 1], [w * 62, 0], [w * 118, 70], [w * 92, 190, 1], [w * 6, 132, 1]]), T.g, sh(w * 120, 180, w * 30, 20, w < 0 ? T.l : T.d, 0.5)); form(c, [[w * 80, 640], [w * 178, 628], [w * 180, 662], [w * 82, 674]], T.d, sh(0, 620, 0, 660, T.l, 0.25)); }
+    form(c, (q) => q.roundRect(-9, -40, 18, 62, 9), '#d8b25a', sh(-10, 0, 8, 0, '#fff0c0', 0.8));
+    if (was === 'dienst') { form(c, circlePts(-104, 250, 17, 24), '#d8b25a', orb(-110, 243, 16, '#fff6d8', 0.9)); dienstmuetze(c, 0, 62, 'vorn', { l: 0.9, r: 0.4, s: 1.45 }); }
+  }, 1);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(kipp); const k = h / 1000; ctx.drawImage(bild, -450 * k, -130 * k, 900 * k, 1200 * k); ctx.restore();
 }
 
 // ══ Kreide ══

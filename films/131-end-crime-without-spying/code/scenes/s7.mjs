@@ -10,7 +10,7 @@ import { hinein, passend } from '../lib/s1_teile.mjs';
 import { holz, telefon } from '../lib/s5_teile.mjs';
 import { drin, foto, fugen, legt } from '../lib/s2_teile.mjs';
 import {
-  dienstmuetze, DIENST, DIENST2, fall, flach, flaeche, HOLZW, HZ, kreidestrich, NASS, ohne, polizist, regen, RG, sicht7, spritzer, steht, VERANDA, weg, wird, wo, zug,
+  dienstmuetze, mantelHaken, DIENST, DIENST2, fall, flach, flaeche, HOLZW, HZ, kreidestrich, NASS, ohne, polizist, regen, RG, sicht7, spritzer, steht, VERANDA, weg, wird, wo, zug,
 } from '../lib/s7_teile.mjs';
 
 const nimm = (n, f) => Array.from({ length: n }, (_, i) => f(i));
@@ -19,7 +19,7 @@ const rand7 = (ctx, key, x, y, r, a, flach = 0.7) => blass(ctx, a, (c) => flaech
 /** Eine einzige ruhige Fahrt über das ganze Bild, auch durch beide Verwandlungen: k0 → k1 um den Punkt f, dazu ein Weg. ort(id, punkt, t, s) sagt, wo etwas gerade auf dem Schirm liegt */
 const FAHRT = {};
 const fahrt = (id, bis, draw, { f = [960, 540], k0 = 1, k1 = 1.07, weg: w = [0, 0], cam = null } = {}) => {
-  FAHRT[id] = cam ?? ((t, s) => { const u = lin(s.r(id) - 1.2, (bis === null ? s.r(id) + 5 : s.r(bis)) + 1.2, t); return { k: mix(1 + (k0 - 1) * 1.9, 1 + (k1 - 1) * 1.9, u), f, d: [w[0] * u, w[1] * u] }; });
+  FAHRT[id] = cam ?? ((t, s) => { const u = lin(s.r(id) - 1.2, (bis === null ? s.r(id) + 5 : s.r(bis)) + 1.2, t); return { k: mix(1 + (k0 - 1) * 2.5, 1 + (k1 - 1) * 2.5, u), f, d: [w[0] * u, w[1] * u] }; });
   return (ctx, t, s) => sicht7(ctx, FAHRT[id](t, s), (c) => draw(c, t, s));
 };
 const ort = (id, p, t, s) => wo(FAHRT[id](t, s), p);
@@ -180,15 +180,29 @@ const tapete704 = (c) => {
   for (let r = 0; r < 8; r++) for (let k = -1; k < 13; k++) { const [x, y] = [k * 168 + (r % 2 ? 84 : 0), 60 + r * 118]; c.save(); c.translate(x, y); c.rotate(0.08 * Math.sin(k * 3 + r)); c.scale(1.15, 1.15); form(c, [[-34, 0], [34, 0], [20, 17], [-20, 17]], 'rgba(150,204,206,.34)'); form(c, [[-16, -4], [0, -26], [16, -4]], 'rgba(150,204,206,.26)'); c.restore(); form(c, rect(x - 42, y + 24, 84, 3), 'rgba(150,204,206,.15)'); }
   for (let x = -40; x < W + 60; x += 168) form(c, rect(x + 82, -60, 2, 1000), 'rgba(4,14,20,.18)');
 };
+const TUER4 = { x0: 1340, x1: 1660, y0: 128, y1: 846 };
+/** Was man hinter der Tür hört, sieht man nur als Licht: ruhig, solange draußen das Blaulicht steht, danach wieder unruhig */
+const laut704 = (t, s) => { const still = s2(lin(s.r('7.04') - 0.5, s.r('7.04') + 0.1, t)) * (1 - s2(lin(s.r('7.05') + 0.05, s.r('7.05') + 0.8, t))); return { a: mix(0.92, 0.3, still) + (1 - still) * 0.16 * Math.sin(t * 5.1) * Math.sin(t * 2.3 + 1), w: 1 - still }; };
+/** Ein gefaltetes Papierboot, Mitte des Rumpfs unten bei 0/0 */
+const boot704 = (i) => art(`s7 704 boot ${i}`, 220, 190, (c) => { c.translate(110, 168); form(c, [[-34, -52], [2, -148], [38, -52]], ['#d9cdae', '#cfd6cc', '#dccfb4'][i % 3], sh(-40, -100, 30, -90, '#fff4d8', 0.85), sh(44, -60, 6, -80, '#7d8f94', 0.5)); form(c, [[-98, -62], [98, -62], [62, 0], [-62, 0]], ['#e8dcbd', '#dbe2d8', '#eadfc6'][i % 3], sh(-100, -50, 30, -20, '#fffaf0', 0.9), sh(100, 0, 20, -30, '#8a9a9c', 0.55)); form(c, [[-98, -62], [0, -40], [98, -62], [98, -57], [0, -33], [-98, -57]], 'rgba(60,72,84,.3)'); }, 1.3);
 function h704(ctx, t, s) {
-  steht(ctx, '704 tapete', tapete704, { x: -60, y: -60, w: W + 120, h: H + 120 });
-  // warmer Lichtkeil aus dem Flur, darin geht ein Schatten auf und ab
-  const an = 0.55 + 0.45 * s2(lin(s.r('7.05') - 0.1, s.r('7.05') + 0.6, t));
-  const keil = [[1440, 940], [1960, 940], [1960, 60], [1300, 180]];
-  blass(ctx, an, (c) => { form(c, keil, 'rgba(120,74,40,.28)', sh(1980, 700, 1330, 500, '#e0a05a', 0.75)); });
-  const g = (t - s.r('7.04')) * 0.95; const sx = 1660 + 190 * Math.sin(g);
-  drin(ctx, keil, (c) => flach(c, 0.66, (q) => { q.transform(1, 0, 0.06, 1, 0, 0); personF(q, sx - 40, 1300, 1080, { look: flatLook('#0a1720'), t, turn: 0.8 * Math.cos(g), ph: g * 0.8, amp: 0.25 }); }));
-  // das Blaulicht durchs Fenster
+  steht(ctx, '704 raum', (c) => {
+    tapete704(c); halo(c, 250, 470, 780, '#ffc67a', 0.62);
+    form(c, rect(-60, 846, W + 120, 26), '#5a3a22', sh(0, 842, 0, 862, '#f2c07c', 0.6)); form(c, rect(-60, 872, W + 120, 300), '#2c1d18', sh(1500, 868, 1420, 1080, '#a56f3e', 0.55), sh(100, 880, 700, 1100, '#8a5a34', 0.45)); for (let x = -40; x < W; x += 240) form(c, [[x, 872], [x + 5, 872], [x + (x - 960) * 0.3 + 5, 1140], [x + (x - 960) * 0.3, 1140]], 'rgba(10,6,6,.5)');
+    // die geschlossene Tür
+    const { x0, x1, y0, y1 } = TUER4; form(c, rect(x0 - 40, y0 - 40, x1 - x0 + 80, y1 - y0 + 40), HZ.grund, sh(x0 - 50, 0, x0 + 40, 0, HZ.licht, 0.6), sh(x1 + 50, 0, x1 - 20, 0, HZ.dunkel, 0.7)); form(c, rect(x0, y0, x1 - x0, y1 - y0), '#7b4f33', sh(x0 - 60, 480, x1, 520, HZ.hell, 0.7), sh(0, y0 - 40, 0, y0 + 200, HZ.dunkel, 0.5));
+    for (const [a, b] of [[172, 420], [462, 800]]) for (const x of [x0 + 40, x0 + 176]) { form(c, rect(x, a, 104, b - a), '#5b3823', sh(x + 110, b, x + 10, a, HZ.hell, 0.45)); form(c, rect(x + 8, a + 10, 88, b - a - 20), '#744a2f', sh(x, a, x + 90, b, '#c58a56', 0.4)); }
+    form(c, circlePts(x0 + 24, 498, 15, 22), '#d8a24a', orb(x0 + 18, 490, 14, '#fff0c0', 0.9));
+    // das Bord mit den Booten, eine kleine Lampe
+    form(c, [[70, 716], [1150, 716], [1150, 746], [70, 746]], HZ.grund, sh(0, 712, 0, 738, HZ.licht, 0.8)); form(c, rect(70, 746, 1080, 100), '#4a2c1e', sh(80, 0, 700, 0, '#b0713f', 0.55)); for (const x of [340, 610, 880]) form(c, rect(x, 750, 5, 94), 'rgba(16,8,6,.5)'); for (const x of [205, 475, 745, 1015]) form(c, circlePts(x, 796, 9, 16), '#d8a24a', orb(x - 3, 792, 9, '#fff0c0', 0.8)); form(c, rect(70, 842, 1080, 8), 'rgba(8,5,6,.6)');
+    form(c, rect(238, 600, 14, 112), '#3a5a60', sh(236, 0, 252, 0, '#bfe0de', 0.6)); form(c, (q) => q.ellipse(245, 714, 48, 9, 0, 0, 7), '#21444c'); form(c, [[190, 470], [300, 470], [336, 606], [154, 606]], '#ffd894', orb(245, 560, 120, '#fffbe6', 0.95), sh(150, 470, 210, 540, '#d79a5c', 0.35));
+  }, { x: -60, y: -60, w: W + 120, h: H + 120 });
+  const L = laut704(t, s);
+  // unter der Tür: Licht, das sich bewegt
+  { const m = 1500 + 70 * Math.sin(t * 1.9) * L.w; form(ctx, rect(TUER4.x0 + 4, 838, TUER4.x1 - TUER4.x0 - 8, 9), '#3a2216'); ctx.save(); ctx.globalAlpha *= L.a; form(ctx, rect(TUER4.x0 + 4, 838, TUER4.x1 - TUER4.x0 - 8, 9), '#ffdf9a', orb(m, 842, 150, '#fffdf0', 0.9)); ctx.globalCompositeOperation = 'screen'; form(ctx, [[TUER4.x0 + 4, 850], [TUER4.x1 - 4, 850], [TUER4.x1 + 120, 1040], [TUER4.x0 - 120, 1040]], null, sh(m, 846, m - 10, 1030, '#ffb65c', 0.75)); ctx.restore(); halo(ctx, m, 846, 300, '#ffc878', 0.34 * L.a, { flat: 0.4 }); }
+  // die Boote auf dem Bord zittern mit
+  [420, 592, 764, 936, 1078].forEach((x, i) => { const b = boot704(i); const k = [1, 0.86, 0.94, 0.8, 0.7][i]; ctx.save(); ctx.translate(x, 718); form(ctx, (q) => q.ellipse(16 * k, 0, 74 * k, 7, 0, 0, 7), 'rgba(20,10,8,.45)'); ctx.rotate(0.034 * L.w * Math.sin(t * 6.1 + i * 1.7) * (0.6 + 0.4 * Math.sin(t * 2.3 + 1))); ctx.scale(k, k); ctx.drawImage(b, -110, -168, 220, 190); ctx.restore(); });
+  // das Blaulicht durchs Fenster gegenüber
   const b = blau704(t, s);
   if (!weg('blau') && b.k > 0.01) {
     const Q = fenster704(b); const auf = (u, v) => [mix(mix(Q[0][0], Q[1][0], u), mix(Q[3][0], Q[2][0], u), v), mix(mix(Q[0][1], Q[1][1], u), mix(Q[3][1], Q[2][1], u), v)];
@@ -196,15 +210,7 @@ function h704(ctx, t, s) {
     for (const [u0, u1, v0, v1] of [[0, 0.47, 0, 0.43], [0.53, 1, 0, 0.43], [0, 0.47, 0.5, 1], [0.53, 1, 0.5, 1]]) form(ctx, [auf(u0, v0), auf(u1, v0), auf(u1, v1), auf(u0, v1)], '#2b67b0', sh(...auf(1, 0), ...auf(0, 1), '#9ed4ff', 0.75));
     ctx.restore(); halo(ctx, b.x, 390, 760, '#5aa4ff', 0.42 * b.k);
   }
-  // vorn: Bettpfosten, Decke, der Junge von hinten
-  steht(ctx, '704 bett', (c) => {
-    form(c, rect(-60, 846, W + 120, 14), '#163f4c'); form(c, rect(-60, 860, W + 120, 300), '#071a23');
-    form(c, rect(286, 640, 34, 520), HZ.dunkel, sh(326, 0, 290, 0, '#c58a52', 0.6)); form(c, circlePts(303, 630, 30, 24), HZ.grund, orb(316, 618, 28, '#f0be84', 0.8));
-    form(c, (q) => q.roundRect(300, 720, 700, 62, 20), HZ.dunkel, sh(1000, 700, 500, 760, '#b57c48', 0.5)); form(c, rect(966, 640, 34, 520), HZ.dunkel, sh(1006, 0, 970, 0, '#c58a52', 0.75)); form(c, circlePts(983, 630, 30, 24), HZ.grund, orb(996, 618, 28, '#f0be84', 0.9));
-    for (let x = 372; x < 960; x += 92) form(c, rect(x, 776, 18, 200), HZ.dunkel, sh(x + 20, 0, x, 0, '#a8703f', 0.5));
-  }, { y: 560, h: 560, x: -60, w: W + 120 });
-  if (!weg('leute')) personF(ctx, 640, 1330, 830, { ...JUNGE, t, back: 1, away: 0.92 - 0.12 * s2(lin(s.r('7.05'), s.r('7.05') + 0.6, t)), turn: 0.5 * s2(lin(s.r('7.05'), s.r('7.05') + 0.7, t)), l: 0.15 + 0.5 * b.k, r: 0.6, shade: 0.8 });
-  steht(ctx, '704 decke', (c) => { form(c, (q) => blob(q, [[250, 1200, 1], [250, 990], [420, 930], [640, 954], [860, 928], [1060, 980], [1080, 1200, 1]]), '#1d4c5c', sh(1080, 960, 760, 1060, '#d79a5c', 0.45), sh(240, 940, 520, 1060, '#4a96a4', 0.5)); for (const x of [420, 600, 790, 940]) form(c, (q) => blob(q, [[x, 950, 1], [x + 40, 1010], [x + 10, 1140, 1], [x - 24, 1140, 1], [x + 10, 1010]]), 'rgba(6,24,32,.4)'); }, { y: 900, h: 220 });
+  rand7(ctx, '704', 860, 560, 1080, 0.55);
 }
 // 7.03 ⇒ 7.04: wir fahren unter der nächsten Lampe durch, sie wird blau und ist das Fenster aus Blaulicht auf der Tapete
 const nach704 = wird('blau', (ctx, u, A, B, t, s) => {
@@ -222,39 +228,34 @@ const nach704 = wird('blau', (ctx, u, A, B, t, s) => {
   ctx.restore(); halo(ctx, m[0], m[1], 760, '#5aa4ff', 0.42 * blauer * aus);
 }, { lead: 0.5, dur: 0.95, an: 0.1, aus: 0.12 });
 
-// ══ 7.06 · der Junge im schmalen Flur zwischen zwei Schatten, die bis unter die Decke reichen ══
-const mannWand = (c, seite, { t = 0, muetze = false, farbe = '#07151c', lehnt = 0 } = {}) => { // Schatten auf der Seitenwand: außen riesig, nach innen kleiner
-  c.save(); c.translate(960 + seite * 640, 1010); c.transform(0.66, seite * 0.17, seite * (0.06 + lehnt), 1.0, 0, 0);
-  personF(c, 0, 0, 860, { look: flatLook(farbe), t, turn: -seite * 0.9, lean: -seite * 30, arms: 'pocket' });
-  if (muetze) scaled(c, -seite * 6 - seite * 30, 0, 0.86, (q) => dienstmuetze(q, 0, -922 - 1.6 * Math.sin(t * 1.85), 'seite', { flat: farbe }), 0, seite > 0);
-  c.restore();
+// ══ 7.06, 7.07 · der helle Flur: links am Haken der schwere Mantel des Mannes, rechts der Uniformmantel mit der Mütze. Eine einzige Wand, die Kamera fährt an ihr entlang ══
+const WEITER7 = 1180; const HAKEN7 = { mann: 430, dienst: 1490, y: 262 }; // 1180 = zehn Tapetenbahnen
+/** Die Flurwand mit Tapete, Hakenleiste, Fußleiste und Dielen. lx, ly = wo das Licht liegt */
+const flur7 = (c, key, lx, ly, r, stark = 0.8) => {
+  flaeche(c, key, -60, -60, W + 120, H + 120, (x, y) => 0.16 + stark * fall(x, y, lx, ly, r, 0.85), [[0, '#0b252d'], [0.28, '#23474a'], [0.5, '#6b6a4c'], [0.75, '#b98650'], [1, '#ffd894']]);
+  for (let x = -40; x < W + 60; x += 118) { form(c, rect(x, -60, 34, 906), 'rgba(70,46,24,.13)'); form(c, rect(x + 12, -60, 3, 906), 'rgba(255,224,160,.12)'); }
+  form(c, rect(-60, 236, W + 120, 38), HZ.grund, sh(0, 230, 0, 258, HZ.licht, 0.7), sh(0, 280, 0, 262, HZ.dunkel, 0.7)); form(c, rect(-60, 274, W + 120, 8), 'rgba(24,14,10,.35)');
+  form(c, rect(-60, 846, W + 120, 26), '#5a3a22', sh(0, 842, 0, 862, '#f2c07c', 0.75)); form(c, rect(-60, 872, W + 120, 300), '#3a241a', sh(lx, 870, lx, 1110, '#b57c48', 0.7)); for (let x = -40; x < W; x += 236) form(c, [[x, 872], [x + 5, 872], [x + (x - 960) * 0.3 + 5, 1140], [x + (x - 960) * 0.3, 1140]], 'rgba(10,6,6,.4)');
 };
-const flur706 = (c) => {
-  flaeche(c, '706 raum', -60, -60, W + 120, H + 120, (x, y) => 0.1 + 0.78 * fall(x, y, 960, 760, 760, 0.95), [[0, '#06161d'], [0.3, '#17363c'], [0.55, '#5f5a42'], [0.8, '#c08a50'], [1, '#ffd998']]);
-  // Wände laufen auf eine Tür zu
-  form(c, [[660, 150], [1260, 150], [1260, 830], [660, 830]], '#7a6040', sh(960, 860, 960, 200, '#f2c27a', 0.7), sh(960, 120, 960, 420, '#1f2d2c', 0.7));
-  for (const side of [-1, 1]) { const X = (v) => 960 + side * v; form(c, [[X(300), 150], [X(300), 830], [X(1040), 1180], [X(1040), -220]], '#4c4f3e', sh(X(300), 800, X(960), 420, '#d8a260', 0.8), sh(X(900), -80, X(420), 260, '#0d2329', 0.7)); form(c, [[X(300), 640], [X(300), 652], [X(1040), 800], [X(1040), 776]], '#2c2a22'); form(c, [[X(300), 812], [X(300), 832], [X(1040), 1190], [X(1040), 1140]], '#3a2a1e', sh(X(300), 800, X(800), 1000, '#e8b070', 0.5)); for (let k = 0; k < 9; k++) { const v = 330 + k * 78 + k * k * 1.5; strich(c, [[X(v), 652 + (v - 300) * 0.2 + 4], [X(v), 830 + (v - 300) * 0.47]], 'rgba(20,18,16,.35)', 3); } }
-  form(c, [[660, 830], [1260, 830], [2000, 1180], [-80, 1180]], '#5a3c26', sh(960, 830, 960, 1140, '#f0b870', 0.75)); for (const v of [-0.95, -0.7, -0.45, -0.2, 0.05, 0.3, 0.55, 0.8]) strich(c, [[960 + v * 300, 832], [960 + v * 1050, 1180]], 'rgba(30,16,10,.45)', 4);
-  form(c, [[660, 150], [1260, 150], [2000, -220], [-80, -220]], '#0f262c', sh(960, 160, 960, -100, '#6d5a3c', 0.5));
-};
+const kleid7 = (ctx, t) => mantelHaken(ctx, HAKEN7.mann, HAKEN7.y, 540, 'mann', 0.006 * Math.sin(t * 0.9));
 function h706(ctx, t, s) {
-  steht(ctx, '706 flur', flur706, { x: -60, y: -60, w: W + 120, h: H + 120 });
-  haustuer(ctx, 960, 830, 420, { licht: 0.25, tag: 0.45, t });
-  const o = s.r('7.06');
-  if (!weg('schatten')) {
-    const [a, b] = [s2(lin(s.w('the man') - 0.25, s.w('the man') + 0.25, t)), s2(lin(s.w('and the') - 0.02, s.w('and the') + 0.45, t))];
-    for (const [side, k] of [[-1, a], [1, b]]) drin(ctx, side < 0 ? [[660, 150], [660, 830], [-80, 1180], [-80, -220]] : [[1260, 150], [1260, 830], [2000, 1180], [2000, -220]], (c) => flach(c, 0.82, (q) => mannWand(q, side, { t, muetze: side > 0, lehnt: 0.03 + 0.05 * s2(lin(o, o + 2.4, t)) + 0.05 * k })));
-  }
-  halo(ctx, 960, 900, 560, '#ffd08a', 0.42 + 0.04 * Math.sin(t * 2.1), { flat: 0.42 });
+  steht(ctx, '706 flur', (c) => flur7(c, '706 raum', 960, 640, 860, 0.72), { x: -60, y: -60, w: W + 120, h: H + 120 });
+  steht(ctx, '706 tuer', (c) => { c.save(); c.beginPath(); c.rect(780, 60, 360, 900); c.clip(); haustuer(c, 960, 850, 540, { licht: 1, tag: 0.8 }); c.restore(); }, { x: 760, y: 60, w: 400, h: 840, dichte: 1.2 });
+  halo(ctx, 960, 270, 420, '#ffe2a0', 0.4 + 0.04 * Math.sin(t * 1.3)); faecher(ctx, 960, 868, 520, { an: 0.62, flach: 0.42, farbe: '#ffc878' });
+  kleid7(ctx, t);
+  // rechts das Uniformstück im letzten Rest Blaulicht
+  halo(ctx, HAKEN7.dienst, 520, 470, '#6fb4ff', 0.3 + 0.1 * Math.sin(t * 1.7)); mantelHaken(ctx, HAKEN7.dienst, HAKEN7.y, 520, 'dienst', 0.006 * Math.sin(t * 0.8 + 2));
+  rand7(ctx, '706', 960, 600, 1000, 0.62);
   if (weg('leute')) return;
-  const dreh = kf6(t, [[s.w('both'), 0], [s.w('the man') - 0.1, -0.85], [s.w('and the') + 0.05, -0.85], [s.w('police') - 0.02, 0.85], [s.w('police') + 0.75, 0.85], [s.w('police') + 1.15, 0.1]]);
-  wurf(ctx, 960, 934, 400, [70, 250], (c) => personF(c, 0, 0, 1000, { look: flatLook('#24160f'), t }), 0.55);
-  personF(ctx, 960, 936, 400, { ...JUNGE, t, turn: dreh, nod: 0.35 * Math.abs(dreh), l: 0.8, r: 0.8, shade: 0.7 });
+  const keys = (a) => kf6(t, [[s.w('both'), 0], [s.w('the man') - 0.1, -a], [s.w('and the') + 0.05, -a], [s.w('police') - 0.02, a], [s.w('police') + 0.6, a], [s.w('police') + 1, 0.1 * a]]);
+  const dreh = keys(0.85); const x = 960 - keys(46);
+  wurf(ctx, x, 948, 410, [24, 110], (c) => personF(c, 0, 0, 1000, { look: flatLook('#24160f'), t }), 0.5);
+  personF(ctx, x, 950, 410, { ...JUNGE, t, turn: dreh, nod: 0.3 * Math.abs(dreh), l: 0.8, r: 0.8, shade: 0.6 });
 }
 const kf6 = (t, keys) => { if (t <= keys[0][0]) return keys[0][1]; for (let i = 1; i < keys.length; i++) if (t < keys[i][0]) return mix(keys[i - 1][1], keys[i][1], s2(lin(keys[i - 1][0], keys[i][0], t))); return keys.at(-1)[1]; };
 // 7.05 ⇒ 7.06: die Tapete reißt von oben nach unten in zwei Hälften, dahinter liegt der Flur
 const RISS = nimm(23, (i) => [Math.sin(i * 2.7) * 26 + Math.sin(i * 7.1) * 16, i / 22]);
-const nach706 = wird('leute', (ctx, u, A, B) => {
+const nach706 = wird(null, (ctx, u, A, B) => {
   const riss = lin(0, 0.42, u); const auf = q4(lin(0.2, 1, u)); const mx = 1180;
   legt(ctx, B, [960, 540], [960, 540], mix(1.12, 1, auf));
   const kante = (side) => RISS.map(([dx, v]) => { const offen = clamp((riss * 1.25 - v) * 4); const g = offen * (14 + 1080 * auf * (1 + 0.16 * (1 - v))); return [mix(960, mx, 1 - auf * 0) + dx + side * g, mix(-30, H + 30, v)]; });
@@ -266,38 +267,37 @@ const nach706 = wird('leute', (ctx, u, A, B) => {
   }
 }, { lead: 0.42, dur: 1.1 });
 
-// ══ 7.07 · nur noch Schatten an der Wand: der kleine richtet sich auf und wächst über den anderen hinaus ══
-const pendel707 = (t, s) => { const u = t - s.r('7.07'); return 0.15 * Math.exp(-Math.max(0, u - 1.2) * 1.3) * Math.sin(u * 3.1 + 0.6); };
-const LAMPE7 = [1010, -40, 260];
+// ══ 7.07 · weiter links an derselben Wand: die Mutter steht vor der Tür der Kinder, sie richtet sich auf. Im Bild sind nur sie, ihr Licht und sein leerer Mantel ══
+const SCHIRM7 = [[392, 486], [548, 486], [604, 640], [336, 640]]; const MUTTER = { look: dress(['#5b4478', '#ffd9a8', '#2a1c3c'], 'light', { hair: '#17131f', jaw: 0.92 }), hair: 'bob' };
 function h707(ctx, t, s) {
-  const a = pendel707(t, s); const [lx, ly] = [LAMPE7[0] + LAMPE7[2] * Math.sin(a), LAMPE7[1] + LAMPE7[2] * Math.cos(a)];
-  steht(ctx, '707 wand', (c) => {
-    flaeche(c, '707', -60, -60, W + 120, H + 120, (x, y) => 0.12 + 0.86 * fall(x, y, 1010, 520, 860, 0.85), [[0, '#07181f'], [0.28, '#1a383c'], [0.5, '#5f5a42'], [0.75, '#b98650'], [1, '#ffd894']]);
-    for (let x = -40; x < W + 60; x += 118) { form(c, rect(x, -60, 34, 900), 'rgba(70,46,24,.13)'); form(c, rect(x + 12, -60, 3, 900), 'rgba(255,224,160,.12)'); }
-    form(c, rect(-60, 846, W + 120, 26), '#5a3a22', sh(0, 842, 0, 862, '#f2c07c', 0.75)); form(c, rect(-60, 872, W + 120, 300), '#2a1a14', sh(960, 870, 960, 1100, '#8a5a34', 0.6)); for (let x = -40; x < W; x += 240) form(c, [[x, 872], [x + 5, 872], [x + (x - 960) * 0.3 + 5, 1140], [x + (x - 960) * 0.3, 1140]], 'rgba(10,6,6,.5)');
+  steht(ctx, '707 flur', (c) => {
+    flur7(c, '707 raum', 520, 600, 860, 0.7);
+    // die Tür der Kinder, daran ein gemaltes Boot
+    form(c, rect(-60, 246, 330, 600), HZ.grund, sh(290, 0, 200, 0, HZ.licht, 0.8)); form(c, rect(-60, 286, 290, 560), '#8a5a38', sh(260, 560, -40, 500, HZ.licht, 0.7)); for (const [a, b] of [[320, 540], [580, 810]]) form(c, rect(-40, a, 224, b - a), '#74482c', sh(200, a, -20, b, HZ.hell, 0.55)); form(c, circlePts(204, 590, 13, 20), '#d8a24a', orb(208, 584, 13, '#fff0c0', 0.9));
+    c.save(); c.translate(76, 420); c.rotate(-0.05); form(c, rect(-66, -50, 132, 100), '#efe6cc', sh(80, -50, -40, 40, '#fffaf0', 0.8)); form(c, [[-36, 8], [36, 8], [22, 28], [-22, 28]], '#2b52b4'); form(c, [[-12, 2], [2, -32], [16, 2]], '#d79a3c'); c.restore();
+    form(c, rect(-60, 838, 290, 9), '#fff0c0'); halo(c, 90, 850, 260, '#ffd894', 0.5, { flat: 0.4 });
+    // die Kommode mit der Lampe
+    form(c, rect(330, 768, 280, 92), '#5a3826', sh(330, 760, 560, 800, HZ.hell, 0.6)); form(c, rect(318, 752, 304, 20), HZ.grund, sh(0, 748, 0, 770, HZ.licht, 0.95)); form(c, circlePts(470, 814, 9, 16), '#d8a24a'); form(c, (q) => blob(q, [[448, 752, 1], [440, 712], [462, 672], [462, 640, 1], [478, 640, 1], [478, 672], [500, 712], [492, 752, 1]]), '#2b6d76', sh(440, 700, 480, 710, '#a9dde0', 0.7));
   }, { x: -60, y: -60, w: W + 120, h: H + 120 });
-  const wx = -a * 420; // alle Schatten wandern gegen die Lampe
-  const hoch = q4(lin(s.w('his mother') - 0.05, s.w('defended') + 0.35, t)); const weicht = c3i(lin(s.w('defended') + 0.12, s.w('herself') + 0.62, t));
-  if (!weg('schatten')) drin(ctx, rect(-60, -60, W + 120, 932), (c) => {
-    flach(c, 0.84, (q) => { q.save(); q.translate(520 + wx - 760 * weicht, 880); q.rotate(-0.34 * weicht); mann707(q, t, 1 - 0.12 * weicht); q.restore(); 
-    const g = mix(250, 1000, hoch); personF(q, mix(1560, 1300, hoch) + wx * mix(0.4, 1, hoch), mix(874, 1080, hoch), g, { look: flatLook('#0a1a20'), hair: 'bob', t, turn: -0.5 * hoch, nod: mix(-0.9, 0.25, hoch), lean: mix(26, 0, hoch), wind: 0.25 * hoch * (1 - hoch) * 4 }); });
-  });
-  strich(ctx, [[LAMPE7[0], -60], [lx, ly]], '#12222a', 7); halo(ctx, lx, ly + 70, 520, '#ffdf9c', 0.5);
-  ctx.save(); ctx.translate(lx, ly); ctx.rotate(-a); form(ctx, [[-30, -8], [30, -8], [120, 84], [-120, 84]], '#1d4c5a', sh(-120, 80, 40, 0, '#8cc4c8', 0.7), sh(120, 90, 30, 20, '#08202a', 0.7)); form(ctx, (q) => q.ellipse(0, 84, 118, 17, 0, 0, 7), '#fff2c4'); form(ctx, (q) => q.arc(0, 96, 32, 0, 7), '#fffbe6'); ctx.restore();
+  form(ctx, SCHIRM7, '#ffe2a8', orb(470, 590, 150, '#fffdf0', 0.95), sh(330, 480, 420, 560, '#d79a5c', 0.3)); const an = 0.4 + 0.03 * Math.sin(t * 2.1); halo(ctx, 470, 580, 620, '#ffdf9c', an);
+  ctx.save(); ctx.translate(WEITER7, 0); kleid7(ctx, t); ctx.restore();
+  const hoch = q4(lin(s.w('his mother') - 0.1, s.w('defended') + 0.45, t)); const vor = s2(lin(s.w('defended') - 0.1, s.w('herself') + 0.3, t));
+  const x = 800 + 46 * vor; const [y, h] = [946, 590];
+  // sie richtet sich auf, und das Licht der Lampe reicht bis hinter seinen Mantel; ihr eigener Schatten bleibt so groß wie sie
+  halo(ctx, 1000, 520, 900, '#ffd58a', 0.22 * hoch);
+  drin(ctx, rect(-60, -60, W + 120, 906), (c) => flach(c, 0.4, (q) => personS(q, x + 205, 930, h * 1.04, { look: flatLook('#1c241f'), hair: 'bob', t, bow: 0.22 * (1 - hoch), nod: mix(-0.8, 0.2, hoch) })));
+  if (weg('leute')) return;
+  wurf(ctx, x, y - 2, h, [210, 60], (c) => personS(c, 0, 0, 1000, { look: flatLook('#1c100c'), hair: 'bob' }), 0.5);
+  personS(ctx, x, y, h, { ...MUTTER, t, bow: 0.22 * (1 - hoch), nod: mix(-0.8, 0.2, hoch), ph: x / (STRIDE * h), amp: 0.5 * Math.sin(Math.PI * vor), l: 1, r: 0.25, shade: 0.7 });
+  rand7(ctx, '707', 760, 600, 1080, 0.66);
 }
-const mann707 = (c, t, k = 1) => personF(c, 0, 60, 820 * k, { look: flatLook('#0a1a20'), t, turn: 0.9, lean: 22, arms: 'pocket' });
-// 7.06 ⇒ 7.07: der linke Schatten bleibt stehen, die Kamera dreht sich zu seiner Wand, Junge und Tür ziehen rechts hinaus
-const nach707 = wird(['schatten'], (ctx, u, A, B, t, s) => {
-  const e = q4(u); const x = mix(0, 1500, e);
-  legt(ctx, A, [0, 0], [x, 0], 1 + 0.12 * e);
-  const k = mix(420, -20, 1); const kante = mix(-60, W + 80, s2(lin(0, 0.96, e))) ; void k;
-  drin(ctx, [[-80, -40], [kante, -40 - 0], [kante - 60 * Math.sin(Math.PI * e), H + 40], [-80, H + 40]], (c) => legt(c, B, [0, 0], [-300 * (1 - e), 0]));
-  form(ctx, [[kante - 4, -40], [kante + 16, -40], [kante + 16 - 60 * Math.sin(Math.PI * e), H + 40], [kante - 4 - 60 * Math.sin(Math.PI * e), H + 40]], '#1c1610', sh(kante + 16, 0, kante - 8, 0, '#d9a666', 0.7));
-  // der Schatten selbst: aus der Schräge der Seitenwand in die Fläche
-  const wx = -pendel707(t, s) * 420; const v = s2(e);
-  drin(ctx, rect(-60, -60, W + 120, 932 + 200 * (1 - v)), (o) => flach(o, 0.84, (c) => { c.translate(mix(320, 520 + wx, v), mix(1010, 880, v)); c.transform(mix(0.66, 1, v), mix(-0.17, 0, v), mix(-0.14, 0, v), 1, 0, 0); personF(c, 0, mix(0, 60, v), mix(940, 820, v), { look: flatLook('#0a1a20'), t, turn: 0.9, lean: mix(30, 22, v), arms: 'pocket' }); }));
-  const andere = 1 - s2(lin(0, 0.3, u)); if (andere > 0) drin(ctx, [[1260 + x, 150], [1260 + x, 830], [2000 + x, 1180], [2000 + x, -220]], (c) => flach(c, 0.82 * andere, (q) => { q.translate(x, 0); mannWand(q, 1, { t, muetze: true, lehnt: 0.13 }); }));
-}, { lead: 0.5, dur: 1.05, an: 0.1, aus: 0.12 });
+// 7.06 ⇒ 7.07: die Kamera fährt an der Wand entlang nach links, der Mantel am Haken bleibt derselbe Mantel
+const nach707 = { k: 'fn', lead: 0.5, dur: 1.15, fn: (ctx, u, before, after) => {
+  if (u <= 0) { before(ctx); return; } if (u >= 1) { after(ctx); return; }
+  const A = foto('a', before); const dx = WEITER7 * q4(u); const da = s2(lin(0, 0.25, u)); const rest = s2(lin(0.8, 1, u));
+  const B = foto('b', (c) => { after(c); if (rest < 1) { c.save(); c.globalCompositeOperation = 'destination-in'; const g = c.createLinearGradient(560 + WEITER7, 0, 740 + WEITER7, 0); g.addColorStop(0, '#000'); g.addColorStop(1, rgba('#000000', rest)); c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore(); } });
+  legt(ctx, A, [0, 0], [dx, 0]); legt(ctx, B, [0, 0], [dx - WEITER7, 0], 1, da);
+} };
 
 // ══ 7.08 · das Formular: ein Wort steht darauf, zehn Zeilen bleiben leer, der Stift wird schon zugemacht ══
 const BLATT8 = { x: 420, y: 44, w: 900, h: 1100, r: -0.022 };
@@ -334,20 +334,20 @@ function h708(ctx, t, s) {
 }
 const blatt8 = (ctx, Q = blattQ8(), mitLinien = true) => {
   form(ctx, Q.map(([x, y]) => [x + 22, y + 26]), 'rgba(14,6,6,.55)');
-  form(ctx, Q, '#cdbf9f', sh(Q[0][0], Q[0][1], mix(Q[0][0], Q[2][0], 0.7), mix(Q[0][1], Q[2][1], 0.6), '#f4ead0', 0.9), sh(Q[2][0], Q[2][1], mix(Q[2][0], Q[0][0], 0.4), mix(Q[2][1], Q[0][1], 0.4), '#8a7a66', 0.55));
+  form(ctx, Q, '#b5a684', sh(Q[0][0], Q[0][1], mix(Q[0][0], Q[2][0], 0.7), mix(Q[0][1], Q[2][1], 0.6), '#e8dcbc', 0.85), sh(Q[2][0], Q[2][1], mix(Q[2][0], Q[0][0], 0.4), mix(Q[2][1], Q[0][1], 0.4), '#8a7a66', 0.55));
   if (!mitLinien) return;
   for (let i = 0; i < 10; i++) form(ctx, linie8(i), 'rgba(24,44,54,.7)');
   const k = (x, y, w, h, f) => form(ctx, rect(x, y, w, h).map(auf8), f); k(BLATT8.x + 90, 104, 300, 12, 'rgba(24,44,54,.4)'); k(BLATT8.x + 640, 96, 170, 40, 'rgba(24,44,54,.16)'); k(BLATT8.x + 90, 386, 720, 5, 'rgba(24,44,54,.85)');
 };
-// 7.07 ⇒ 7.08: der Lichtfleck der Lampe zieht sich zusammen, wird eckig und ist das Blatt
-const nach708 = wird(['schatten', 'blatt', 'worte', 'hand'], (ctx, u, A, B, t, s) => {
-  const e = q4(lin(0.05, 0.92, u)); const Qz = orte('7.08', blattQ8(), t, s); const ziel = resample([...Qz, Qz[0]], 100).slice(0, 100); const kreis = passend(ziel, circlePts(1000, 520, 640, 100)); const P0 = kreis.map(([x, y], i) => [mix(x, ziel[i][0], e), mix(y, ziel[i][1], e)]);
-  legt(ctx, A, [0, 0], [0, 0]); legt(ctx, B, [0, 0], [0, 0], 1, s2(lin(0.3, 0.72, u)));
-  { // Dunkel rings um den Fleck, damit nichts doppelt steht
-    const d = Math.sin(Math.PI * clamp(u * 1.02)) ** 0.7; ctx.save(); ctx.beginPath(); ctx.rect(-20, -20, W + 40, H + 40); P0.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fillStyle = `rgba(5,18,25,${0.66 * d})`; ctx.fill('evenodd'); ctx.restore(); }
-  const papier = s2(lin(0.12, 0.55, u)); if (papier > 0) blass(ctx, papier, (c) => { form(c, P0.map(([x, y]) => [x + 22, y + 26]), 'rgba(14,6,6,.4)'); form(c, P0, '#cdbf9f', sh(P0[0][0] - 400, 100, 1000, 700, '#f4ead0', 0.9), sh(1400, 1100, 900, 600, '#8a7a66', 0.55)); });
-  const neu = s2(lin(0.72, 0.96, u)); if (neu > 0) sicht7(ctx, FAHRT['7.08'](t, s), (c) => blass(c, neu, (q) => blatt8(q)));
-}, { lead: 0.5, dur: 1.05, an: 0.14, aus: 0.12 });
+// 7.07 ⇒ 7.08: wir fahren auf den hellen Lampenschirm zu, er wird gerade und ist das Blatt
+const nach708 = wird(['blatt', 'worte', 'hand'], (ctx, u, A, B, t, s) => {
+  const e = q4(lin(0, 0.72, u)); const m = [470, 563]; const k = mix(1, 4.6, e); const M = [mix(m[0], 870, e), mix(m[1], 560, e)]; const Qz = orte('7.08', blattQ8(), t, s);
+  legt(ctx, A, m, M, k); legt(ctx, B, [0, 0], [0, 0], 1, s2(lin(0.28, 0.56, u)));
+  const Q0 = SCHIRM7.map(([x, y]) => [M[0] + (x - m[0]) * k, M[1] + (y - m[1]) * k]); const Q = zug(Q0, Qz, s2(lin(0.3, 0.9, u)));
+  const papier = s2(lin(0.3, 0.8, u)); blass(ctx, s2(lin(0.45, 0.8, u)), (c) => form(c, Q.map(([x, y]) => [x + 22, y + 26]), 'rgba(14,6,6,.45)')); form(ctx, Q, '#ffe2a8', orb(M[0], M[1] + 27 * k, 150 * k, '#fffdf0', 0.95)); halo(ctx, M[0], M[1], 620 * Math.min(k, 2), '#ffdf9c', 0.5 * (1 - s2(lin(0.1, 0.5, u))));
+  blass(ctx, papier, (c) => form(c, Q, '#b5a684', sh(Q[0][0], Q[0][1], mix(Q[0][0], Q[2][0], 0.7), mix(Q[0][1], Q[2][1], 0.6), '#e8dcbc', 0.85), sh(Q[2][0], Q[2][1], mix(Q[2][0], Q[0][0], 0.4), mix(Q[2][1], Q[0][1], 0.4), '#8a7a66', 0.55)));
+  const neu = s2(lin(0.82, 1, u)); if (neu > 0) sicht7(ctx, FAHRT['7.08'](t, s), (c) => blass(c, neu, (q) => blatt8(q)));
+}, { lead: 0.5, dur: 1.1, an: 0.06, aus: 0.1 });
 
 // ══ 7.09 · die Nacht hindurch: Scheinwerfer wie zwei Arme, der Himmel wird hell, STATE LINE ══
 const S9 = stage({ x: 0, h: 2.75, d: 9, yh: 392, f: 1500 });
@@ -424,7 +424,7 @@ const nach709 = wird(['blatt', 'hand', 'worte', 'streifen'], (ctx, u, A, B, t, s
   const los = q4(lin(0.02, 0.8, u));
   for (const side of [-1, 1]) { const x = (y) => { const [p, q] = side < 0 ? [Q[0], Q[3]] : [Q[1], Q[2]]; return mix(p[0], q[0], (y - p[1]) / (q[1] - p[1])); }; drin(ctx, [[side < 0 ? -50 : W + 50, -20], [x(-20) + side * 1500 * los, -20], [x(H + 20) + side * 1500 * los, H + 20], [side < 0 ? -50 : W + 50, H + 20]], (c) => legt(c, A, [0, 0], [side * 1500 * los, 0])); }
   const da = 1 - s2(lin(0.62, 0.98, u)); blass(ctx, da, (c) => form(c, Q, '#0a1f29', sh(960, 0, 960, 600, '#2f626c', 0.5)));
-  blass(ctx, 1 - kipp, (c) => { form(c, Q, '#cdbf9f', sh(Q[0][0], Q[0][1], Q[2][0], Q[2][1], '#f4ead0', 0.8)); });
+  blass(ctx, 1 - kipp, (c) => { form(c, Q, '#b5a684', sh(Q[0][0], Q[0][1], Q[2][0], Q[2][1], '#f4ead0', 0.8)); });
   for (let i = 0; i < 10; i++) { const k = 9 - i; const z = k * 6 - (((D % 6) + 6) % 6) - 6; const L0 = orte('7.08', linie8(i), t, s); const L1 = strich9(Math.max(-5.6, z), D); const ziel = [L1[0], L1[3], L1[2], L1[1]]; const v = q4(lin(0.015 * i, 0.9 + 0.01 * i, u)); form(ctx, zug(L0, ziel, v), mixHex('#182c36', '#ffecbe', Math.round(kipp * 10) / 10)); }
 }, { lead: 0.52, dur: 1.15, an: 0.12, aus: 0.1 });
 
@@ -624,12 +624,10 @@ function h714(ctx, t, s) {
   form(ctx, rect(X14[0] - 30, BODEN14 - 9, TX14 - X14[0] + 30, 20), '#c9a35c');
   if (!weg('linien')) { dachlinie14(ctx, D); treppenlinie14(ctx, T); }
   if (weg('leute')) return;
-  // Leute: sie schieben die alte Truhe Stufe für Stufe hinunter. Zuerst die Einheit, dann sieht man alle anderen
-  const alle = lin(s.r('7.16') - 0.1, s.r('7.16') + 0.7, t); const kiste = mix(520, 1130, s2(lin(s.w('home fell') - 0.2, s.w('half') + 0.5, t))) + 60 * s2(lin(s.r('7.16'), s.r('7.17'), t)); const ky = stand14(kiste + 60, d);
-  const geht = lin(s.w('home fell') - 0.4, s.w('home fell'), t) * (1 - lin(s.w('half') + 0.3, s.w('half') + 0.8, t)); const h = 236;
-  const wer = [[-128, DIENST, 'short', 0], [-214, dress(['#7a4a5e', '#ffdca4', '#3f2438'], 'brown', { hair: '#17131f' }), 'bun', 1], [-300, dress(['#5d7038', '#ffe3a0', '#2c3a22'], 'deep', { hair: '#0c0f22' }), 'short', 1]];
-  for (const [dx, look, hair, spaet] of wer.toReversed()) { const e = spaet ? s2(lin(0, 0.8, alle)) : 1; if (e <= 0) continue; const x = kiste + dx - (1 - e) * 560; if (x < X14[0] + 30) continue; const y = stand14(x, d); if (spaet) personS(ctx, x, y, h, { look, hair, t, arms: 'open', act: 0.1, bow: 0.2, ph: schritt(x, h), amp: Math.max(0.4 * geht, 0.7 * (1 - e)), l: 0.4, r: 0.9, shade: 0.7 }); else polizist(ctx, x, y, h, 'seite', { t, arms: 'open', act: 0.1, bow: 0.2, ph: schritt(x, h), amp: 0.7 * geht, l: 0.4, r: 0.9, shade: 0.7 }); }
-  ctx.save(); ctx.translate(kiste, ky); form(ctx, (q) => q.roundRect(-64, -118, 150, 118, 10), '#5a3a52', sh(100, -140, 0, -40, '#f2b27a', 0.8), sh(-64, 0, 20, -40, '#24142a', 0.7)); form(ctx, (q) => q.roundRect(-72, -140, 166, 36, 14), '#7a5068', sh(100, -150, 0, -110, '#ffd9a0', 0.9)); for (const x of [-34, 48]) form(ctx, rect(x, -140, 12, 140), '#c9a35c'); ctx.restore();
+  // Leute: die Treppe sinkt, wo sie gehen. Zuerst geht nur die Einheit hinunter, dann sieht man, wer noch alles auf den Stufen steht
+  const alle = lin(s.r('7.16') - 0.1, s.r('7.16') + 0.9, t); const h = 236; const vorn = mix(392, 1090, s2(lin(s.w('home fell') - 0.35, s.w('half') + 0.55, t))) + 70 * s2(lin(s.r('7.16'), s.r('7.17'), t)); const tempo = 4 * (() => { const u = lin(s.w('home fell') - 0.35, s.w('half') + 0.55, t); return u * (1 - u); })();
+  const wer = [[0, null, null, 0], [-190, dress(['#6d4a86', '#ffdca4', '#33213f'], 'brown', { hair: '#17131f' }), 'bun', 1], [-380, dress(['#5d7038', '#ffe3a0', '#2c3a22'], 'deep', { hair: '#0c0f22' }), 'short', 1], [-560, dress(['#2f7a80', '#ffe6b0', '#174b57'], 'tan', { hair: '#6b4326' }), 'bob', 1]];
+  for (const [dx, look, hair, spaet] of wer.toReversed()) { const e = spaet ? s2(lin(0, 0.85, alle)) : 1; if (e <= 0) continue; const x = vorn + dx - (1 - e) * 420; if (x < X14[0] + 40) continue; const y = stand14(x, d); const o = { t, arms: 'down', nod: 0.12, ph: schritt(x, h), amp: 0.75 * (spaet ? 1 - e : clamp(tempo)), l: 0.4, r: 0.9, shade: 0.7 }; drin(ctx, rect(X14[0] + 6, 0, X14[1] - X14[0], H), (c) => { if (look) personS(c, x, y, h, { look, hair, ...o }); else polizist(c, x, y, h, 'seite', o); }); }
   if (alle > 0) { const e = s2(alle); const x = 1420 + (1 - e) * 60; blass(ctx, s2(lin(0, 0.45, alle)), (c) => { const y = stand14(1380, d); haende14(c, x, y, h * 1.04, e, t); }); }
 }
 const GAST14 = dress(['#a8703e', '#ffe6b0', '#5a3622'], 'light', { hair: '#6b4326' });
@@ -641,8 +639,8 @@ const worte714 = (ctx, t, s) => {
   if (weg('worte')) return; const o = s.r('7.14');
   steigt(ctx, 'NASHVILLE', 262, 140, 92, lin(s.w('Nashville') - 0.2, s.w('Nashville') + 0.4, t), { color: P.cream, sp: 4 }); void o;
   steigt(ctx, 'ALL MURDERS: RECORD', 262, 236, 72, lin(s.w('murders') - 0.1, s.w('murders') + 0.6, t), { color: '#bff0f0', sp: 2 });
-  const k = lin(s.w('killings') - 0.05, s.w('killings') + 0.55, t); steigt(ctx, 'KILLINGS AT HOME:', 372, 808, 64, k, { color: P.cream, sp: 2 }); steigt(ctx, 'DOWN BY ABOUT HALF', 372, 880, 64, lin(s.w('home fell') + 0.2, s.w('half') + 0.1, t), { color: '#ffd98c', sp: 2 });
-  const n = lin(s.w('prove') - 0.15, s.w('prove') + 0.5, t); if (n > 0) { const v = '#cfeef0'; steigt(ctx, 'NO PROOF IT WAS', 1030, 836, 46, n, { color: v, sp: 2 }); steigt(ctx, 'THE UNIT ALONE', 1030, 882, 46, lin(s.w('did that') - 0.1, s.w('alone') + 0.1, t), { color: v, sp: 2 }); }
+  const k = lin(s.w('killings') - 0.05, s.w('killings') + 0.55, t); steigt(ctx, 'KILLINGS AT HOME:', 372, 782, 64, k, { color: P.cream, sp: 2 }); steigt(ctx, 'DOWN BY ABOUT HALF', 372, 850, 64, lin(s.w('home fell') + 0.2, s.w('half') + 0.1, t), { color: '#ffd98c', sp: 2 });
+  const n = lin(s.w('prove') - 0.15, s.w('prove') + 0.5, t); if (n > 0) { const v = '#cfeef0'; steigt(ctx, 'NO PROOF IT WAS', 976, 866, 38, n, { color: v, sp: 2 }); steigt(ctx, 'THE UNIT ALONE', 1264, 866, 38, lin(s.w('did that') - 0.1, s.w('alone') + 0.1, t), { color: v, sp: 2 }); }
 };
 // 7.13 ⇒ 7.14: wir folgen den zwei Schnüren nach unten, dabei strecken sie sich: Dach und Treppe
 const nach714 = wird(['kabel', 'linien', 'worte', 'leute'], (ctx, u, A, B, t, s) => {
@@ -967,10 +965,10 @@ function h730(ctx, t, s) {
 }
 // 7.29 ⇒ 7.30: das Licht des Telefons wird eine Linie quer durchs Land, an ihr geht das Bild auf
 const nach730 = wird(null, (ctx, u, A, B, t, s) => {
-  const e = q4(lin(0, 0.5, u)); const auf = c3i(lin(0.3, 0.8, u)) * 0.35 + 0.65 * s2(lin(0.38, 1, u)); const y = ort('7.30', [0, FUSS30], t, s)[1]; const Q0 = orte('7.28', schirm28Q(TEL28.x + 60 + 3 * Math.sin(t * 1.9), TEL28.y + 4 * Math.sin(t * 1.3)), t, s); const Q = zug(Q0, [[-60, y - 5], [W + 60, y - 5], [W + 60, y + 5], [-60, y + 5]], e);
-  legt(ctx, A, [0, 0], [0, 0]); blass(ctx, 0.55 * s2(lin(0, 0.4, u)), (c) => form(c, rect(-10, -10, W + 20, H + 20), '#041019'));
+  const e = q4(lin(0, 0.5, u)); const auf = c3i(lin(0.3, 0.8, u)) * 0.35 + 0.65 * s2(lin(0.38, 1, u)); const y = ort('7.30', [0, FUSS30], t, s)[1]; const Q0 = orte('7.28', schirm28Q(TEL28.x + 60 + 3 * Math.sin(t * 1.9), TEL28.y + 4 * Math.sin(t * 1.3)), t, s); const m0 = [(Q0[0][0] + Q0[2][0]) / 2, (Q0[0][1] + Q0[2][1]) / 2]; const zu = q4(lin(0.04, 0.42, u)); const lang = q4(lin(0.24, 0.62, u)); const my = mix(m0[1], y, zu); const Q1 = [[m0[0] - 190, my - 5], [m0[0] + 190, my - 5], [m0[0] + 190, my + 5], [m0[0] - 190, my + 5]]; const Q = zug(zug(Q0, Q1, zu), [[-60, y - 5], [W + 60, y - 5], [W + 60, y + 5], [-60, y + 5]], lang); const hell = s2(lin(0, 0.16, u));
+  legt(ctx, A, [0, 0], [0, 0]); blass(ctx, 0.96 * s2(lin(0.06, 0.34, u)), (c) => form(c, rect(-10, -10, W + 20, H + 20), '#041019'));
   if (auf > 0) { const [o, n] = [y * (1 - auf), y + (H - y) * auf]; drin(ctx, rect(-20, o, W + 40, n - o), (c) => { legt(c, B, [0, 0], [0, 0]); }); for (const [z, f] of [[o, 1], [n, 1]]) if (auf < 0.99) form(ctx, rect(-20, z - 3, W + 40, 6), rgba('#d9f4ea', f * (1 - auf))); }
-  blass(ctx, 1 - s2(lin(0.45, 0.8, u)), (c) => { halo(c, 960, y, 900 * e + 200, '#c9fff2', 0.5, { flat: mix(1, 0.3, e) }); form(c, Q, '#e6fff6'); });
+  blass(ctx, 1 - s2(lin(0.45, 0.8, u)), (c) => { halo(c, mix(m0[0], 960, lang), my, 420 + 700 * lang, '#c9fff2', 0.5, { flat: mix(1, 0.3, zu) }); blass(c, hell, (q) => form(q, Q, '#e6fff6')); }); void e;
 }, { lead: 0.42, dur: 1.15, an: 0.07, aus: 0.06 });
 
 // ══ 7.31 · über seinem Kopf geht das Telefon von Hand zu Hand ══
@@ -1014,7 +1012,7 @@ function h732(ctx, t, s) {
   ki(ctx, 'claude', 1620, 262, 66, { name: 'unten', schrift: 34, t, wach: s2(lin(s.w('Claude') - 0.2, s.w('Claude') + 0.3, t)) });
   const da32 = s2(lin(s.r('7.32') + 0.4, s.r('7.32') + 1.05, t)); if (da32 > 0) wurf(ctx, 700, 938, 500, [140, 70], (c) => personF(c, 0, 0, 1000, { look: flatLook('#1d2a2c'), hair: 'curl' }), 0.35 * da32);
   if (!weg('kind')) { kind32(ctx, 700, 938, 500, t); }
-  if (!weg('leute')) {
+  if (!weg('schwester')) {
     form(ctx, (q) => q.roundRect(1080, 772, 190, 30, 12), '#174b57', sh(1080, 760, 1180, 800, '#8cd0d2', 0.8)); for (const x of [1104, 1236]) form(ctx, rect(x, 800, 12, 138), '#0f3543');
     wurf(ctx, 1160, 940, 780, [160, 60], (c) => personF(c, 0, 0, 1000, { look: flatLook('#1d2a2c'), sit: 1 }), 0.3);
     const fragt = s2(lin(s.w('asks') - 0.4, s.w('asks') + 0.2, t)); personS(ctx, 1160, 940, 780, { look: PFLEGE, hair: 'bun', t, flip: true, sit: 1, arms: 'open', act: 0.15 + 0.4 * fragt, bow: 0.06 + 0.06 * fragt, nod: -0.15, l: 0.4, r: 1, shade: 0.55 });
@@ -1030,25 +1028,55 @@ const nach732 = wird(['kind', 'blase'], (ctx, u, A, B, t, s) => {
 }, { lead: 0.42, dur: 1.15, an: 0.05, aus: 0.05 });
 
 // ══ 7.33 bis 7.35 · Packpapier: MINE in jedem Umriss, Linien zu denen, denen man es sagen kann ══
-const KIDS33 = [{ x: 520, y: 742, h: 540, arm: 1, f: '#1b7f8a' }, { x: 880, y: 748, h: 556, arm: 0.3, f: '#c8641e' }, { x: 1240, y: 742, h: 536, arm: 0.2, f: '#3f7a3a' }];
+const KIDS33 = [{ x: 520, y: 742, h: 540, arm: 1, f: '#1b7f8a' }, { x: 880, y: 748, h: 556, arm: 0.3, f: '#7a4f9a' }, { x: 1240, y: 742, h: 536, arm: 0.2, f: '#3f7a3a' }];
 const umriss33 = (k) => { const K = KIDS33[k]; const a = (side) => { const hoch = side < 0 ? K.arm : [0.3, 0.55, 1][k]; const E = [mix(226, 262, hoch), mix(-520, -716, hoch)]; const F = [mix(276, 372, hoch), mix(-330, -930, hoch)]; const S0 = [118, -700]; const n = (p, q, d) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [((q[1] - p[1]) / l) * d, (-(q[0] - p[0]) / l) * d]; }; const [n1, n2] = [n(S0, E, 42), n(E, F, 36)]; const v = [(F[0] - E[0]) / Math.hypot(F[0] - E[0], F[1] - E[1]), (F[1] - E[1]) / Math.hypot(F[0] - E[0], F[1] - E[1])]; const plus = (p, q, f = 1) => [p[0] + q[0] * f, p[1] + q[1] * f]; const m = [(n1[0] + n2[0]) / 2, (n1[1] + n2[1]) / 2]; return [plus(S0, n1), plus(E, m), plus(F, n2, 0.9), plus(plus(F, v, 40), n2, 1.35), plus(F, v, 92), plus(plus(F, v, 40), n2, -1.35), plus(F, n2, -0.9), plus(E, m, -1), plus(S0, n1, -1), [156, -560]]; }; const half = (side) => [[26, -1000], [104, -950], [116, -862], [62, -790], ...a(side), [168, -420], [206, -120], [262, -34], [236, 4], [120, 0], [96, -70], [44, -350]].map(([x, y]) => [side * x, y]); const pts = [...half(1), [0, -388], ...half(-1).toReversed()]; return spline([...pts, pts[0]], 260).map(([x, y]) => [K.x + (x * K.h) / 1000, K.y + (y * K.h) / 1000]); };
 const ERWACHSEN33 = [[156, 330, WHO.mappe], [1716, 556, { look: dress(['#2f7a80', '#ffe6b0', '#174b57'], 'deep', { hair: '#17131f' }), hair: 'short' }], [1716, 300, { look: dress(['#a8703e', '#ffe6b0', '#5a3622'], 'light', { hair: '#8a5a2a' }), hair: 'bob' }]];
 const linie33 = (k) => spline([[[300, 262], [236, 250], [262, 324]], [[1010, 560], [1130, 690], [1360, 670], [1606, 556]], [[1462, 262], [1530, 236], [1606, 300]]][k], 40);
 const MALT33 = [[330, 930, -70, '#e0a030', 'light', '#6b4326'], [712, 950, -90, '#8a3f5e', 'deep', '#17131f'], [1080, 940, -100, '#3a7f8a', 'tan', '#8a5a2a']];
+/** Ein dicker Wachsmalstift mit Papierhülse, Spitze bei 0/0, er zeigt nach links */
+const wachs33 = (ctx, x, y, a, f, l = 170) => { ctx.save(); ctx.translate(x, y); ctx.rotate(a); form(ctx, (q) => q.roundRect(24, 8, l - 10, 34, 8), 'rgba(80,46,22,.35)'); form(ctx, [[0, -5], [30, -17], [30, 17], [0, 5]], f, sh(0, -16, 6, 10, '#fff0cc', 0.55)); form(ctx, (q) => q.roundRect(28, -18, l - 28, 36, 7), f, sh(0, -22, 0, 10, '#fff6dc', 0.7), sh(0, 22, 0, 2, '#20140f', 0.4)); for (const v of [44, l - 26]) form(ctx, rect(v, -18, 7, 36), 'rgba(24,16,14,.55)'); form(ctx, (q) => q.ellipse(28 + (l - 62) / 2 + 10, 0, 26, 9, 0, 0, 7), 'rgba(255,246,220,.75)'); ctx.restore(); };
+/** Wachsmalstriche, die eine Fläche ausmalen */
+const malt33 = (c, pfad, f, seed) => { drin(c, pfad, (q) => { form(q, rect(-700, -1200, 1400, 1400), f); const random = prng(seed); for (let i = 0; i < 90; i++) { const [x, y] = [-420 + 840 * random(), -1060 + 1080 * random()]; strich(q, [[x, y], [x + 70, y - 60 - 20 * random()]], random() > 0.45 ? 'rgba(255,244,214,.3)' : 'rgba(40,20,30,.16)', 9); } }); };
+const HAUT33 = ['#e2ac7c', '#9a623c', '#cf9468']; const HAAR33 = ['#6b4326', '#2a1c1a', '#b9812f']; const HOSE33 = ['#c9973a', '#7a4f9a', '#2f5a9a'];
+/** Das ausgemalte Kind im Umriss: Haut, Haare, Pullover oder Kleid, Hose, Schuhe. Gemalt wie von Kinderhand */
+const puppe33 = (k) => art(`s7 733 puppe ${k}`, 560, 700, (c) => {
+  const K = KIDS33[k]; c.translate(280, 600); c.scale(K.h / 1000, K.h / 1000); const L = umriss33(k).map(([x, y]) => [((x - K.x) * 1000) / K.h, ((y - K.y) * 1000) / K.h]);
+  drin(c, L, (q) => {
+    malt33(q, rect(-600, -1100, 1200, 1200), HAUT33[k], 40 + k);
+    if (k !== 1) malt33(q, [[-240, -420], [240, -420], [300, 60], [-300, 60]], HOSE33[k], 50 + k);
+    malt33(q, [[-70, -812], [70, -812], [250, -760], [250, -470], [214, -400], [-214, -400], [-250, -470], [-250, -760]], K.f, 60 + k);
+    malt33(q, rect(-400, -62, 800, 120), '#3a2a3a', 70 + k);
+    if (k === 0) for (const y of [-770, -690, -450]) form(q, rect(-300, y, 600, 26), 'rgba(255,244,214,.8)');
+  });
+  if (k === 1) { const R = [[-150, -520], [150, -520], [262, -210], [174, -190], [88, -212], [0, -188], [-88, -212], [-174, -190], [-262, -210]]; malt33(c, R, K.f, 81); const D = [...R, R[0]]; strich(c, resample(D, 80), mixHex(K.f, '#1b1412', 0.25), 16); for (const [x, y] of [[-150, -270], [-50, -260], [60, -262], [160, -276], [-100, -330], [104, -334]]) form(c, circlePts(x, y, 17, 14), '#ffe6a4'); }
+  // Haare über den Rand hinaus
+  const random = prng(90 + k); const H0 = HAAR33[k];
+  if (k === 0) for (let i = 0; i < 16; i++) { const a = Math.PI * (0.98 + 1.04 * (i / 15)); const [x, y] = [112 * Math.cos(a), -900 + 104 * Math.sin(a)]; strich(c, nimm(22, (n) => { const w = n * 0.62; const q = 8 + n * 1.3; return [x + q * Math.cos(w), y + q * Math.sin(w)]; }), H0, 12); }
+  if (k === 1) { form(c, (q) => blob(q, [[-118, -870, 1], [-104, -980], [0, -1024], [104, -980], [118, -870, 1], [60, -950], [-60, -950]]), H0); for (const w of [-1, 1]) { form(c, circlePts(w * 146, -968, 52, 26), H0); strich(c, nimm(40, (n) => [w * 146 + n * 1.2 * Math.cos(n * 0.55), -968 + n * 1.2 * Math.sin(n * 0.55)]), '#5a3a34', 7); form(c, circlePts(w * 112, -936, 17, 12), '#ffe6a4'); } }
+  if (k === 2) for (let i = 0; i < 20; i++) { const a = Math.PI * (1.02 + 0.96 * (i / 19)); strich(c, [[96 * Math.cos(a), -884 + 92 * Math.sin(a)], [(148 + 22 * random()) * Math.cos(a), -884 + (146 + 24 * random()) * Math.sin(a)]], H0, 20); }
+}, 1.4);
+/** Was sie sonst noch aufs Papier gemalt haben: Sonne, Blumen, Schmetterling, Stern */
+const gemalt33 = (c) => {
+  { const [x, y] = [312, 128]; for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.2832; strich(c, [[x + 56 * Math.cos(a), y + 56 * Math.sin(a)], [x + 84 * Math.cos(a), y + 84 * Math.sin(a)]], '#e0a030', 9); } strich(c, nimm(90, (n) => [x + n * 0.48 * Math.cos(n * 0.5), y + n * 0.48 * Math.sin(n * 0.5)]), '#e0a030', 9); }
+  for (const [x, y, f, r] of [[700, 640, '#e0a030', 20], [738, 676, '#5a7fc0', 14], [1064, 650, '#1b7f8a', 19], [330, 640, '#7a4f9a', 19], [1452, 610, '#e0a030', 16]]) { strich(c, [[x, y + 14], [x + 4, y + 70]], '#3f7a3a', 7); for (let i = 0; i < 6; i++) form(c, circlePts(x + r * Math.cos(i * 1.047), y + r * Math.sin(i * 1.047), r * 0.62, 14), f); form(c, circlePts(x, y, r * 0.5, 14), '#fff0c0'); }
+  { const [x, y] = [1070, 470]; for (const w of [-1, 1]) for (const [dy, q] of [[-18, 24], [16, 17]]) form(c, circlePts(x + w * 23, y + dy, q, 20), w < 0 ? '#5a7fc0' : '#e0a030'); strich(c, [[x, y - 34], [x, y + 32]], '#3a2a3a', 7); }
+};
 function h733(ctx, t, s) {
   steht(ctx, '733 papier', (c) => {
     flaeche(c, '733 boden', -60, -60, W + 120, H + 120, (x, y) => 0.24 + 0.36 * fall(x, y, 700, 300, 1100), NASS); for (let x = -60; x < W + 60; x += 150) form(c, rect(x, -60, 4, H + 120), 'rgba(4,16,22,.4)');
-    const Q = [[196, 44], [1560, 28], [1574, 1016], [206, 1034]]; form(c, Q.map(([x, y]) => [x + 16, y + 20]), 'rgba(3,12,18,.5)'); form(c, Q, '#c39a66', orb(620, 380, 900, '#f2d6a0', 0.95), sh(1574, 1016, 1250, 780, '#8a5f3a', 0.6)); const random = prng(33); drin(c, Q, (q) => { for (let i = 0; i < 420; i++) { const [x, y, l] = [200 + 1350 * random(), 40 + 980 * random(), 10 + 24 * random()]; strich(q, [[x, y], [x + l, y + 6 * random() - 3]], random() > 0.5 ? 'rgba(110,70,40,.2)' : 'rgba(255,240,206,.28)', 1.6); } for (const x of [430, 1010]) form(q, [[x, 40], [x + 12, 40], [x + 20, 1040], [x + 4, 1040]], 'rgba(110,70,40,.14)', sh(x + 12, 0, x, 0, '#fff0cc', 0.4)); });
+    const Q = [[196, 44], [1560, 28], [1574, 1016], [206, 1034]]; form(c, Q.map(([x, y]) => [x + 16, y + 20]), 'rgba(3,12,18,.5)'); form(c, Q, '#c39a66', orb(620, 380, 900, '#e6c48c', 0.85), sh(1574, 1016, 1250, 780, '#8a5f3a', 0.6)); const random = prng(33); drin(c, Q, (q) => { for (let i = 0; i < 420; i++) { const [x, y, l] = [200 + 1350 * random(), 40 + 980 * random(), 10 + 24 * random()]; strich(q, [[x, y], [x + l, y + 6 * random() - 3]], random() > 0.5 ? 'rgba(110,70,40,.2)' : 'rgba(255,240,206,.28)', 1.6); } for (const x of [430, 1010]) form(q, [[x, 40], [x + 12, 40], [x + 20, 1040], [x + 4, 1040]], 'rgba(110,70,40,.14)', sh(x + 12, 0, x, 0, '#fff0cc', 0.4)); });
     form(c, (g) => blob(g, [[1560, 28, 1], [1598, 60], [1610, 520], [1600, 990], [1574, 1016, 1]]), '#e0bc84', sh(1610, 0, 1566, 0, '#7d5638', 0.8)); // die Rolle am Rand
-    for (const [x, y, a, f] of [[1330, 950, 0.4, '#1b7f8a'], [1400, 976, -0.7, '#c8641e'], [1470, 936, 1.1, '#3f7a3a']]) { c.save(); c.translate(x, y); c.rotate(a); form(c, (q) => q.roundRect(-34, -9, 68, 18, 8), f, sh(0, -10, 0, 6, '#fff0cc', 0.5)); c.restore(); }
+    gemalt33(c); wachs33(c, 1462, 402, 0.5, '#1b7f8a', 150); wachs33(c, 1448, 486, -0.16, '#e0a030', 138);
+    for (const [x, y, a, f] of [[1330, 950, 0.4, '#1b7f8a'], [1400, 976, -0.7, '#7a4f9a'], [1470, 936, 1.1, '#3f7a3a']]) { c.save(); c.translate(x, y); c.rotate(a); form(c, (q) => q.roundRect(-34, -9, 68, 18, 8), f, sh(0, -10, 0, 6, '#fff0cc', 0.5)); c.restore(); }
   });
-  rand7(ctx, '733', 900, 620, 860, 0.8);
+  rand7(ctx, '733', 900, 560, 800, 0.95);
   const o = s.r('7.33'); const wann = [o - 0.3, o + 0.5, o + 0.9];
   KIDS33.forEach((K, k) => {
-    if (k === 0 && weg('umriss')) return; const u = k === 0 ? 1 : lin(wann[k], wann[k] + 1.5, t); if (u <= 0) return; const L = umrissL33(k); const n = Math.max(2, Math.round((L.length - 1) * u)); const voll = k === 0 ? 1 : s2(lin(wann[k] + 1.4, wann[k] + 2, t)); if (voll > 0) blass(ctx, 0.2 * voll, (c) => form(c, L, K.f));
+    if (k === 0 && weg('umriss')) return; const u = k === 0 ? 1 : lin(wann[k], wann[k] + 1.5, t); if (u <= 0) return; const L = umrissL33(k); const n = Math.max(2, Math.round((L.length - 1) * u)); const voll = k === 0 ? 1 : s2(lin(wann[k] + 1.4, wann[k] + 2, t)); void voll;
+    const mal = k === 0 ? 1 : lin(wann[k] + 0.35, wann[k] + 1.9, t); if (mal > 0) { const oben = K.y - 1.12 * K.h; const y = oben + 1.16 * K.h * mal; drin(ctx, mal >= 1 ? rect(K.x - 290, oben - 20, 580, 720) : [[K.x - 290, oben - 20], [K.x + 290, oben - 20], ...nimm(25, (n) => [K.x + 290 - n * 24.2, y + (n % 2 ? 16 : -16)])], (c) => c.drawImage(puppe33(k), K.x - 280, K.y - 600, 560, 700)); }
     kreide33(ctx, L.slice(0, n + 1), K.f, k); 
-    if (u < 1) { const [x, y] = L[n]; const [fx] = [x + 6]; ctx.save(); ctx.translate(fx, y); ctx.rotate(-0.9); form(ctx, (q) => q.roundRect(-6, -8, 54, 16, 7), K.f); ctx.restore(); }
-    const m = s2(lin(s.w('belongs') - 0.35 + k * 0.22, s.w('belongs') + 0.15 + k * 0.22, t)); if (m > 0) { ctx.save(); ctx.translate(K.x, K.y - 0.545 * K.h); ctx.rotate([-0.06, 0.04, -0.03][k]); ctx.scale(mix(0.6, 1, bk(m)), mix(0.6, 1, bk(m))); type(ctx, 'MINE', 0, 26, { size: 74, align: 'center', color: mixHex(K.f, '#1b1412', 0.45), sp: 3, a: m }); ctx.restore(); }
+    if (u < 1) { const [x, y] = L[n]; const [fx] = [x + 6]; void fx; malhand33(ctx, x, y, k); }
+    const m = s2(lin(s.w('belongs') - 0.35 + k * 0.22, s.w('belongs') + 0.15 + k * 0.22, t)); if (m > 0) { ctx.save(); ctx.translate(K.x, K.y - 0.545 * K.h); ctx.rotate([-0.06, 0.04, -0.03][k]); ctx.scale(mix(0.6, 1, bk(m)), mix(0.6, 1, bk(m))); type(ctx, 'MINE', 0, 26, { size: 74, align: 'center', color: '#fff6dc', sp: 3, a: m }); ctx.restore(); }
   });
   // Linien zu drei Erwachsenen
   ERWACHSEN33.forEach(([x, y, wer], k) => { const u = s2(lin(s.w('whom') - 0.1 + k * 0.26, s.w('whom') + 0.6 + k * 0.26, t)); const da = s2(lin(s.w('whom') - 0.5 + k * 0.26, s.w('whom') + 0.2 + k * 0.26, t)); if (u > 0) { const L = linie33(k); const n = Math.round(40 * u); strich(ctx, L.slice(0, n + 1).map(([a, b]) => [a + 3, b + 5]), 'rgba(70,40,20,.3)', 8); strich(ctx, L.slice(0, n + 1), KIDS33[k].f, 8); if (u > 0.97) { form(ctx, circlePts(...L.at(-1), 13, 18), KIDS33[k].f); } } if (da > 0) personOben(ctx, x + (k ? 330 : -330) * (1 - da), y, 172, { wer, richtung: k ? 180 : 0, ph: da * 1.3, amp: 0.7 * (1 - da), licht: [-0.7, -0.7], blick: 8 * Math.sin(t * 1.1 + k * 2) }); });
@@ -1062,6 +1090,8 @@ function h733(ctx, t, s) {
   if (!weg('striche')) strecke35(t, s).forEach((q) => strich(ctx, q, KIDS33[2].f, 8));
   steigt(ctx, 'NOT PROVEN TO STOP IT', 1060, 862, 46, lin(s.w('Nobody has') + 0.1, s.w('proven') + 0.3, t), { align: 'center', color: '#101a1a', sp: 1 });
 }
+/** Eine Kinderhand mit dickem Stift, Stiftspitze bei x, y */
+const malhand33 = (ctx, x, y, k) => { const look = [dress(['#e0a030', '#ffe6b0', '#8a5a1a'], 'light'), dress(['#8a3f7e', '#ffe6b0', '#4a2044'], 'deep'), dress(['#3a7f8a', '#ffe6b0', '#1d4650'], 'tan')][k]; ctx.drawImage(art(`s7 733 hand ${k}`, 640, 1080, (c) => { wachs33(c, 40, 40, 0.72, KIDS33[k].f, 170); const o = { pose: POSE.fine, side: 'right', yaw: 300, roll: -38, look, l: 0.8, r: 0.3, top: 0.5, shade: 0.6, elbow: [470, 1120] }; const [ax, ay] = aim([112, 92], 'index', 170, o); hand(c, ax, ay, 170, o); }, 1.4), x - 40, y - 40, 640, 1080); };
 const umrissL33 = (k) => memo(`s7 733 umriss ${k}`, () => { const L = umriss33(k); return resample([...L, L[0]], 160); });
 /** Erst nah an die Umrisse, dann hinüber zu den Erwachsenen, dann alles */
 const cam733 = (t, s) => { const o = s.r('7.33'); const nah = s2(lin(o + 0.6, s.w('belongs') + 0.4, t)); const hin = s2(lin(s.w('you') , s.w('tell') + 0.5, t)); const alles = s2(lin(s.r('7.34') + 0.5, s.w('about') + 0.4, t)); const k = mix(1 + 0.12 * nah - 0.1 * hin, 1, alles) + 0.055 * lin(s.r('7.34') + 2, s.r('7.36') + 0.7, t); return { k, f: [960, 640], d: [mix(mix(56 * nah, 0, hin), 0, alles), mix(-14 * nah, 0, alles)] }; };
@@ -1071,33 +1101,47 @@ const strecke35 = (t, s) => { const u = lin(s.w('Nobody has') - 0.1, s.w('stop')
 const nach733 = wird(['umriss', 'blase', 'leute'], (ctx, u, A, B, t, s) => {
   const { x, y, w } = BLASE32; const hh = w * 0.5; const von = resample(orte('7.32', [...nimm(41, (i) => { const a = -1.5708 + (i / 40) * 6.2832; const ec = (v) => Math.sign(v) * Math.abs(v) ** 0.5; return [x + (w / 2) * ec(Math.cos(a)), y + (hh / 2) * ec(Math.sin(a))]; })], t, s), 161); const nach = orte('7.33', umrissL33(0), t, s);
   const bb = (Q) => { const X = Q.map((q) => q[0]); const Y = Q.map((q) => q[1]); return rect(Math.min(...X), Math.min(...Y), Math.max(...X) - Math.min(...X), Math.max(...Y) - Math.min(...Y)); };
-  umher(ctx, u, A, B, bb(von), bb(nach), (c, Q, e) => { const N = passend(von.slice(0, 160), nach.slice(0, 160)); const L = zug(von.slice(0, 160), N, s2(lin(0.1, 0.95, u))); L.push(L[0]); blass(c, 1 - 0.8 * s2(lin(0.35, 0.95, u)), (q) => form(q, L, mixHex('#fbf1d8', KIDS33[0].f, Math.round(s2(lin(0.5, 1, u)) * 10) / 10))); strich(c, L, mixHex('#c4b594', KIDS33[0].f, Math.round(e * 10) / 10), mix(4, 11, e)); });
+  umher(ctx, u, A, B, bb(von), bb(nach), (c, Q, e) => { const N = passend(von.slice(0, 160), nach.slice(0, 160)); const L = zug(von.slice(0, 160), N, s2(lin(0.1, 0.95, u))); L.push(L[0]); blass(c, 1 - s2(lin(0.12, 0.5, u)), (q) => form(q, L, mixHex('#fbf1d8', KIDS33[0].f, Math.round(s2(lin(0.5, 1, u)) * 10) / 10))); blass(c, s2(lin(0.18, 0.6, u)), (q) => { const X = L.map((p) => p[0]); const Y = L.map((p) => p[1]); const [a, b, d, f] = [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y)]; const M = memo('s7 733 mass', () => { const m = umrissL33(0); const K = KIDS33[0]; const mx = m.map((p) => p[0] - K.x + 280); const my = m.map((p) => p[1] - K.y + 600); return [Math.min(...mx), Math.max(...mx), Math.min(...my), Math.max(...my)]; }); const [kx, ky] = [(b - a) / (M[1] - M[0]), (f - d) / (M[3] - M[2])]; q.drawImage(puppe33(0), a - M[0] * kx, d - M[2] * ky, 560 * kx, 700 * ky); }); strich(c, L, mixHex('#c4b594', KIDS33[0].f, Math.round(e * 10) / 10), mix(4, 11, e)); });
 }, { lead: 0.35, dur: 1.15, an: 0.06, aus: 0.12 });
 
-// ══ 7.36 · wenige kleine Lichter auf einem großen dunklen Hang, neben jedem jetzt ein großes ══
-const LICHT36 = [[330, 850], [560, 690], [905, 905], [1010, 640], [1240, 770], [1420, 560], [1660, 800]];
-const hang36 = (x) => 560 - 250 * Math.sin(clamp((x + 100) / 2300) * 2.4) + 26 * Math.sin(x * 0.006);
+// ══ 7.36 · wenige kleine Papierboote mit Licht auf einem großen dunklen See, neben jedes kommt jetzt ein großes Boot mit Laterne ══
+const LICHT36 = [[340, 768], [620, 640], [872, 846], [1010, 560], [1190, 706], [1480, 572], [1590, 846]]; const SEITE36 = [-1, -1, -1, 1, 1, 1, 1]; const UFER36 = 430;
+const g36 = (y) => 0.62 + 0.55 * ((y - 520) / 340);
+const wiegt36 = (i, t) => [3 * Math.sin(t * 0.7 + i * 1.9), 3.5 * Math.sin(t * 1.15 + i * 2.3), 0.035 * Math.sin(t * 0.95 + i * 1.3)];
+/** Wo die Laterne des großen Boots i hängt, wenn es angekommen ist */
+const laterne36 = (i, t) => { const [x, y] = LICHT36[i]; const g = g36(y); const w = SEITE36[i]; const [a, b] = wiegt36(i + 0.4, t); return [x + (w * (236 - 116) + a) * g, y + (b - 128) * g]; };
+const GAST36 = [WHO.mappe, { look: dress(['#2f7a80', '#ffe6b0', '#174b57'], 'deep', { hair: '#17131f' }), hair: 'short' }, { look: dress(['#a8703e', '#ffe6b0', '#5a3622'], 'light', { hair: '#8a5a2a' }), hair: 'bob' }];
+/** Ein Holzboot von der Seite mit einem Menschen darin, am Bug (links) hängt die Laterne. Wasserlinie bei 0 */
+const kahn36 = (k) => art(`s7 736 kahn ${k}`, 420, 380, (c) => { c.translate(210, 320);
+  drin(c, rect(-200, -330, 400, 306), (q) => personF(q, 34, 34, 272, { ...GAST36[k], t: 0, arms: 'pocket', turn: -0.7, nod: 0.25, l: 1, r: 0.25, shade: 0.75 }));
+  form(c, limb7([[-150, -30], [-146, -168], [-116, -178]], [5, 4]), '#5a3a22', sh(-160, 0, -140, 0, '#f2c07c', 0.6));
+  form(c, (q) => blob(q, [[-192, -66, 1], [-110, -44], [0, -38], [110, -44], [186, -62, 1], [160, -12], [120, 10, 1], [-128, 10, 1], [-166, -14]]), '#6a4426', sh(-190, -40, -40, -10, '#ffcf8a', 0.75), sh(190, 10, 60, -20, '#1d120f', 0.7)); for (const v of [-24, -6]) strich(c, [[-168, v - 8], [0, v + 4], [162, v - 8]], 'rgba(24,12,10,.4)', 3); strich(c, [[-192, -66], [-110, -45], [0, -39], [110, -45], [186, -62]], '#d79a5c', 6);
+}, 1.3);
 function h736(ctx, t, s) {
-  steht(ctx, '736 hang', (c) => {
-    flaeche(c, '736 himmel', -60, -60, W + 120, H + 120, (x, y) => 0.12 + 0.5 * clamp((y + 60) / 640) ** 1.6 + 0.2 * fall(x, y, 1500, 420, 800, 0.6), NASS); const random = prng(36); for (let i = 0; i < 90; i++) form(c, (q) => q.arc(W * random(), 300 * random(), 1.2 + 1.8 * random(), 0, 7), 'rgba(214,240,240,.65)');
-    form(c, (q) => blob(q, [[-80, 620, 1], [300, 470], [760, 520], [1300, 380], [1700, 300], [2000, 360, 1], [2000, 1160, 1], [-80, 1160, 1]]), '#123f4b', sh(1500, 260, 1300, 620, '#5fa6b0', 0.55));
-    const L = nimm(40, (i) => [-60 + i * 53, hang36(-60 + i * 53) + 40]); form(c, [...L, [W + 60, 1160], [-60, 1160]], '#0a2c36', sh(1100, 330, 960, 760, '#2f7a84', 0.6)); form(c, (q) => blob(q, [[-80, 900, 1], [360, 780], [900, 830], [1500, 690], [2000, 640, 1], [2000, 1160, 1], [-80, 1160, 1]]), '#072029', sh(1300, 700, 1150, 940, '#1f5a66', 0.6));
-    for (let i = 0; i < 260; i++) { const x = W * random(); const y = hang36(x) + 70 + (H - hang36(x)) * random(); strich(c, [[x, y], [x + 7 * random() - 3, y - 12 - 16 * random()]], 'rgba(95,166,176,.22)', 2.6); }
-    for (const [x, g] of [[120, 1.2], [760, 0.7], [1560, 0.85], [1830, 1.3]]) { const y = hang36(x) + 60; form(c, limb7([[x, y], [x + 5, y - 90 * g]], [9 * g, 5 * g]), '#04141b'); for (const [dx, dy, r] of [[0, -150, 66], [-44, -112, 46], [42, -108, 48]]) form(c, circlePts(x + dx * g, y + dy * g, r * g, 20), '#06202a', orb(x + (dx + 40) * g, y + (dy - 30) * g, r * g, '#2f7a84', 0.5)); }
+  steht(ctx, '736 see', (c) => {
+    flaeche(c, '736 himmel', -60, -60, W + 120, UFER36 + 80, (x, y) => 0.12 + 0.4 * clamp((y + 60) / 480) ** 1.6 + 0.18 * fall(x, y, 1350, 400, 700, 0.6), NASS); const random = prng(36); for (let i = 0; i < 70; i++) form(c, (q) => q.arc(W * random(), 260 * random(), 1.2 + 1.8 * random(), 0, 7), 'rgba(214,240,240,.65)');
+    form(c, (q) => blob(q, [[-80, 330, 1], [260, 250], [620, 330], [1000, 270], [1420, 340], [1760, 230], [2000, 280, 1], [2000, UFER36 + 10, 1], [-80, UFER36 + 10, 1]]), '#0f3a46', sh(1300, 220, 1250, 430, '#4a96a4', 0.45)); form(c, (q) => blob(q, [[-80, 400, 1], [400, 372], [900, 404], [1500, 380], [2000, 396, 1], [2000, UFER36 + 10, 1], [-80, UFER36 + 10, 1]]), '#072029');
+    flaeche(c, '736 wasser', -60, UFER36, W + 120, H - UFER36 + 60, (x, y) => 0.2 + 0.3 * fall(x, y, 1250, UFER36, 760, 0.35) + 0.1 * clamp((y - UFER36) / 600), NASS); form(c, rect(-60, UFER36, W + 120, 4), 'rgba(159,218,219,.4)');
   });
-  LICHT36.forEach(([x, y], i) => {
-    const f = 1 + 0.06 * Math.sin(t * 4.1 + i * 2); const klein = weg('lichter') ? 0 : 1; const g = 0.75 + 0.5 * ((y - 500) / 400);
-    if (klein) { halo(ctx, x, y - 30 * g, 130 * g, '#d9fff2', 0.75 * f); form(ctx, (q) => q.ellipse(x, y + 6, 74 * g, 13 * g, 0, 0, 7), null, orb(x, y + 6, 74 * g, '#d9fff2', 0.5)); lampe36(ctx, x, y, 62 * g, '#e6fff6', t + i); }
-    const a = lin(s.w('someone') - 0.25 + i * 0.11, s.w('someone') + 0.4 + i * 0.11, t); if (a > 0) { const e = bk(a); const dx = (i % 2 ? -78 : 78) * g; halo(ctx, x + dx, y - 80 * g, 330 * g * f, P.amber, 0.85 * s2(a)); form(ctx, (q) => q.ellipse(x + dx, y + 8, 190 * g, 30 * g, 0, 0, 7), null, orb(x + dx, y + 8, 180 * g, '#ffc468', 0.65 * s2(a))); ctx.save(); ctx.globalAlpha *= Math.min(1, a * 3); lampe36(ctx, x + dx, y, 150 * g * e, '#ffdc8c', t + i * 3); ctx.restore(); }
+  // ruhige Wellen
+  { const random = prng(37); for (let i = 0; i < 64; i++) { const v = random() ** 1.5; const y = UFER36 + 14 + v * 640; const l = (40 + 90 * random()) * (0.4 + v); const x = ((W + 300) * random() + t * (5 + 12 * v)) % (W + 300) - 150; form(ctx, (q) => q.ellipse(x, y, l, 1.3 + 2 * v, 0, 0, 7), `rgba(140,208,210,${(0.09 + 0.09 * Math.sin(t * 0.9 + i)).toFixed(3)})`); } }
+  const spiegel = (x, y, g, f, a, b) => { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha *= a; for (let n = 0; n < 11; n++) { const v = n / 10; form(ctx, (q) => q.ellipse(x + 7 * g * Math.sin(t * 1.7 + n * 1.1 + x), y + (10 + 118 * v) * g, b * g * (1 - 0.55 * v) * (0.8 + 0.2 * Math.sin(t * 2.3 + n * 2)), 4.6 * g, 0, 0, 7), rgba(f, 0.62 * (1 - v))); } ctx.restore(); };
+  const klein = !weg('lichter');
+  LICHT36.map((L, i) => [L, i]).sort((a, b) => a[0][1] - b[0][1]).forEach(([[x, y], i]) => {
+    const g = g36(y); const w = SEITE36[i]; const f = 1 + 0.06 * Math.sin(t * 4.1 + i * 2);
+    const a = lin(s.w('someone') - 0.7 + i * 0.12, s.w('someone') + 0.55 + i * 0.12, t);
+    if (a > 0) { const e = q4(a); const da = s2(lin(0, 0.2, a)); const [bx, by, br] = wiegt36(i + 0.4, t); const X = x + (w * (236 + 330 * (1 - e)) + bx) * g; const Y = y + by * g; blass(ctx, da, (c) => { halo(c, X - w * 116 * g, Y - 128 * g, 300 * g * f, P.amber, 0.72); });
+      ctx.save(); ctx.globalAlpha *= da; spiegel(X - w * 116 * g, y, g, '#ffc468', da, 58); form(ctx, (q) => q.ellipse(X, y + 12 * g, 176 * g, 11 * g, 0, 0, 7), 'rgba(2,12,18,.55)'); ctx.translate(X, Y); ctx.rotate(br * 0.6); ctx.scale(w * g, g); ctx.drawImage(kahn36(i % 3), -210, -320, 420, 380); lampe36(ctx, -116, -84, 92, '#ffdc8c'); ctx.restore(); }
+    if (klein) { const [bx, by, br] = wiegt36(i, t); halo(ctx, x, y - 30 * g, 130 * g, '#d9fff2', 0.7 * f); spiegel(x, y, g, '#d9fff2', 0.8, 34); ctx.save(); ctx.translate(x + bx * g, y + by * g); ctx.rotate(br * 1.6); ctx.scale(0.58 * g, 0.58 * g); ctx.drawImage(boot704(1), -110, -168, 220, 190); form(ctx, circlePts(0, -84, 26, 24), '#f4fff8', orb(0, -84, 30, '#ffffff', 0.9)); halo(ctx, 0, -84, 90, '#e6fff6', 0.8); ctx.restore(); }
   });
 }
-/** Eine Laterne zum Tragen, die im Gras steht: x, y = Fuß, h = Höhe */
+/** Eine Laterne zum Tragen: x, y = Fuß, h = Höhe */
 const lampe36 = (ctx, x, y, h, f) => scaled(ctx, x, y, h / 100, (c) => { c.strokeStyle = '#04141b'; c.lineWidth = 5; c.beginPath(); c.arc(0, -78, 20, Math.PI, 0); c.stroke(); form(c, (q) => q.roundRect(-24, -80, 48, 72, 8), f, orb(0, -40, 34, '#ffffff', 0.95)); form(c, [[-30, -76], [-18, -92], [18, -92], [30, -76]], '#0d3541', sh(-30, -94, 0, -76, '#7fc0c6', 0.7)); form(c, rect(-30, -12, 60, 12), '#0d3541'); for (const v of [-24, 19]) form(c, rect(v, -78, 5, 70), '#0d3541'); });
 const nach736 = wird(['striche', 'lichter'], (ctx, u, A, B, t, s) => {
-  const e = q4(lin(0.05, 0.95, u)); const r = mix(0, 1, e); // das Papier gleitet nach oben links weg, darunter liegt der Hang
+  const e = q4(lin(0.05, 0.95, u)); const r = mix(0, 1, e); // das Papier gleitet nach oben links weg, darunter liegt der See
   legt(ctx, B, [0, 0], [0, 260 * (1 - e)]); drin(ctx, [[-20, -20], [W + 20, -20], [W + 20, mix(H + 400, -420, r)], [-20, mix(H + 20, -40, r)]], (c) => { legt(c, A, [0, 0], [-60 * e, -560 * e]); });
   const y0 = mix(H + 20, -40, r); const y1 = mix(H + 400, -420, r); form(ctx, [[-20, y0 - 8], [W + 20, y1 - 8], [W + 20, y1 + 26], [-20, y0 + 26]], '#e0bc84', sh(0, y0 + 20, 20, y0 - 20, '#7d5638', 0.7));
-  const Q = strecke35(t, s).slice(-7); while (Q.length < 7) Q.push(Q.at(-1) ?? [[1500, 900], [1540, 905]]); LICHT36.forEach(([x, y], i) => { const v = s2(clamp(u * 1.35 - i * 0.05)); const g = 0.75 + 0.5 * ((y - 500) / 400); const [a, b] = orte('7.33', Q[i], t, s); const z = ort('7.36', [x, y - 32 * g], t, s); const L = [a, b].map((p, k) => [mix(p[0], z[0] + (k ? 8 : -8) * g, v), mix(p[1], z[1], v)]); halo(ctx, (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2, 130 * g * v, '#d9fff2', 0.75 * v); strich(ctx, L, mixHex(KIDS33[2].f, '#e6fff6', Math.round(v * 10) / 10), mix(8, 30 * g, v)); });
+  const Q = strecke35(t, s).slice(-7); while (Q.length < 7) Q.push(Q.at(-1) ?? [[1500, 900], [1540, 905]]); LICHT36.forEach(([x, y], i) => { const v = s2(clamp(u * 1.35 - i * 0.05)); const g = g36(y); const [a, b] = orte('7.33', Q[i], t, s); const z = ort('7.36', [x, y - 48 * g], t, s); const L = [a, b].map((p, k) => [mix(p[0], z[0] + (k ? 8 : -8) * g, v), mix(p[1], z[1], v)]); halo(ctx, (L[0][0] + L[1][0]) / 2, (L[0][1] + L[1][1]) / 2, 130 * g * v, '#d9fff2', 0.75 * v); strich(ctx, L, mixHex(KIDS33[2].f, '#e6fff6', Math.round(v * 10) / 10), mix(8, 30 * g, v)); });
 }, { lead: 0.45, dur: 1.2, an: 0.06, aus: 0.14 });
 
 // ══ 7.37 · die Tür von 5.27 aus echtem Holz, sie geht von innen ganz weit auf ══
@@ -1119,7 +1163,7 @@ function h737(ctx, t, s) {
   const n = 34; const m = 470; for (let i = 0; i < n; i++) { const [a, b] = [i / n, (i + 1) / n]; const g = (v) => 1 + tief * v; const [xa, xb] = [X0 + breit * a * g(a), X0 + breit * b * g(b)]; if (xb - xa < 0.05) continue; const k = g((a + b) / 2); ctx.drawImage(blatt, a * 680, 0, 680 / n, 974, xa, m + (-90 - m) * k, xb - xa + 1, 974 * k); }
   { const k = 1 + tief; const x = X0 + breit * k; form(ctx, rect(x - 2, m + (-90 - m) * k, 5 + 24 * Math.sin(w), 974 * k), HZ.hell, sh(x + 30, 0, x, 0, HZ.licht, 0.9)); const gx = X0 + breit * 0.856 * (1 + tief * 0.856); const gk = 1 + tief * 0.856; const gy = m + (640 - m) * gk; if (!weg('griff')) { ctx.save(); ctx.translate(gx, gy); ctx.scale(Math.max(0.12, Math.cos(w)) * gk, gk); klinke(ctx, 0, 0, 236, { material: 'holz', druck: druck * (1 - 0.6 * auf) }); ctx.restore(); } }
 }
-const nach737 = { k: 'fn', lead: 0.45, dur: 1.15, fn: (ctx, u, before, after, t, s) => { const [x, y] = LICHT36[4]; const g = 0.75 + 0.5 * ((y - 500) / 400); hinein(ctx, u, before, after, { von: resample(orte('7.36', nimm(41, (i) => [x + 78 * g + 40 * g * Math.cos((i / 40) * 6.2832 - 1.57), y - 66 * g + 52 * g * Math.sin((i / 40) * 6.2832 - 1.57)]), t, s), 80), nach: [GRIFF37[0], GRIFF37[1], 340], rand: '#ffe9b4', auf: [0.15, 0.85] }); } };
+const nach737 = { k: 'fn', lead: 0.45, dur: 1.15, fn: (ctx, u, before, after, t, s) => { const g = g36(LICHT36[4][1]); const [x, y] = laterne36(4, t); hinein(ctx, u, before, after, { von: resample(orte('7.36', nimm(41, (i) => [x + 26 * g * Math.cos((i / 40) * 6.2832 - 1.57), y + 38 * g * Math.sin((i / 40) * 6.2832 - 1.57)]), t, s), 80), nach: [GRIFF37[0], GRIFF37[1], 340], rand: '#ffe9b4', auf: [0.15, 0.85] }); } };
 
 // ══ 7.38, 7.39 · die Bretterwand: drei kleine Türen, von Hand eingesetzt, dazwischen und danach nur Bretter ══
 const FUSS38 = 760; const TUER38 = [960, 2600, 4250]; const WAND38 = 900;
@@ -1201,7 +1245,7 @@ export default () => [
   { id: '7.17', draw: fahrt('7.17', '7.18', h717, { f: [1100, 560], k0: 1, k1: 1.08 }), out: nach718 },
   { id: '7.18', draw: fahrt('7.18', '7.19', h718, { f: [900, 540], k0: 1.0, k1: 1.07 }), out: nach719 },
   { id: '7.19', draw: fahrt('7.19', '7.21', h719, { f: [1120, 620], k0: 1.0, k1: 1.13 }), out: nach721 },
-  { id: '7.21', draw: fahrt('7.21', '7.25', h721, { f: [960, 520], k0: 1, k1: 1.06 }), out: nach725 },
+  { id: '7.21', draw: fahrt('7.21', '7.25', h721, { f: [960, 520], k0: 1, k1: 1.045 }), out: nach725 },
   { id: '7.25', draw: (() => { const f = fahrt('7.25', '7.27', h725, { cam: cam725 }); return (ctx, t, s) => { f(ctx, t, s); schild25(ctx, t, s); }; })(), out: nach727 },
   { id: '7.27', draw: fahrt('7.27', '7.28', h727, { f: [900, 620], k0: 1, k1: 1.07 }), out: nach728 },
   { id: '7.28', draw: fahrt('7.28', '7.30', h728, { f: [1000, 560], k0: 1, k1: 1.07 }), out: nach730 },

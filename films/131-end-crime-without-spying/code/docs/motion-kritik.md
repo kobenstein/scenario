@@ -512,3 +512,141 @@ Geprüft: Vorschau 10:34 bis 13:14, erst ohne Ton, dann gegen MOTIVE.md, dann ge
 Knoten am Objektiv · Leiter · Schraffur und Kratzer · Mappen mit YES · sechs Spuren vor der Tür · Pappdächer · Mikrofon · Rolltor · Halle mit Tauben · Schachteln als Laternen · vier Rahmen · Fäden über das Land · leere Fächer · Stadtplan · Streifenstapel · REASON zum Umklappen · Plankentausch · Frau in der Tür. Die Sprünge 12:30 bis 12:33 und 12:41 bis 12:44 sind gewolltes Tippen und Stapeln.
 
 **Danach:** kein Muss offen. Ehrlich geschätzt 7,5 bis 8. Gemessen: Bewegung 0,67 (vorher 0,62), Helligkeit 83. Die geänderten Stellen brauchen in 1080p 75 bis 265 ms je Bild. `pruefen.mjs` ist nicht gelaufen. Die Note muss jemand anderer geben.
+
+## Station 5, Runde 2
+Geprüft: frische Vorschau der geänderten Stellen aus Runde 1, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder. Motivliste und Referenzbilder lagen in derselben Arbeitsrunde vor. Die Noten standen, bevor Runde 1 gelesen wurde.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+### Schwächste Szene
+**5.03 → 5.04 · 8:56.8:** „Du“ wird durchsichtig eingeblendet.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 5.03 → 5.04: „du“ kurz durchsichtig (8:56.7) | behoben: du kommst als ganze Figur von links herein |
+
+### Kann (offen)
+Bewegung 0,67 statt 0,8, in dieser Runde nicht angefasst.
+
+### Bleibt so
+Alles aus Runde 1, dazu die gesenkte Hallenwand und die Hauswand als Wischblende.
+
+**Danach:** kein Muss offen. Es bleibt bei 8. `pruefen.mjs` lief nur über 8:50 bis 9:02, ohne Befund.
+
+## Station 6, Runde 2
+Geprüft: frische Vorschau der geänderten Stellen aus Runde 1, gleiche Reihenfolge.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 8 |
+| Stil | 8 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 7,5 |
+| Übergänge | 8 |
+| Abwechslung | 8 |
+| **Gesamt** | **8** |
+
+### Muss
+Keines gefunden. Die elf Punkte aus Runde 1 sind an den angesehenen Stellen erledigt.
+
+### Kann (offen)
+Unverändert aus Runde 1.
+
+### Bleibt so
+Alles aus Runde 1.
+
+**Danach:** nichts geändert, `pruefen.mjs` nicht gelaufen. Es bleibt bei 8.
+
+## Station 7, Runde 1
+Geprüft: Vorschau 13:13.6 bis 15:39.9, erst ohne Ton, dann gegen MOTIVE.md, dann gegen die Referenzbilder.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 6,5 |
+| Stil | 7,5 |
+| Eigene Motive | 6 |
+| Bewegung und Kamera | 6,5 |
+| Übergänge | 7 |
+| Abwechslung | 8 |
+| **Gesamt** | **6** |
+
+### Die fünf schwächsten Szenen
+1. **7.04 bis 7.07 · 13:26.5:** Ein Kind auf dem Bett im dunklen Zimmer, daneben ein großer Schatten, danach zwei Riesenschatten.
+2. **7.33 bis 7.35 · 15:09:** Leere Körperumrisse auf Packpapier erinnern an einen Tatort.
+3. **7.36 · 15:23.4:** Laternen auf dem Hang wirken wie Grablichter und gleichen #117.
+4. **7.15, 7.16 · 14:06.4:** Unter „KILLINGS AT HOME“ schieben Leute eine Truhe in den Keller.
+5. **7.29 → 7.30 · 14:57.9:** Ein weißes Viereck liegt schief vor dem Telefon.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | 7.04, 7.05: Bett, dunkles Zimmer, Schatten (13:26.5 bis 13:30) | behoben: Bord mit Papierbooten, eine geschlossene Tür. Das Blaulicht steht im Raum und geht, danach flackert das Licht unter der Tür weiter und die Boote zittern. Kein Kind im Bild |
+| 2 | 7.06: Kind zwischen zwei Riesenschatten (13:30 bis 13:34) | behoben: heller Flur, am Haken links der Mantel des Mannes, rechts der Uniformmantel mit Mütze, beide leer. Der Junge steht vor der Haustür und schaut nach beiden Seiten |
+| 3 | 7.07: der kleine Schatten las sich als Kind vor einem Riesen (13:34 bis 13:37) | behoben: dieselbe Wand weiter links, die Mutter richtet sich im Lampenlicht auf, ihr Schatten bleibt so groß wie sie |
+| 4 | 7.15, 7.16: Truhe wirkt wie ein Sarg (14:06 bis 14:11) | behoben: die Treppe sinkt, wo Leute gehen, erst die Einheit, dann alle anderen. Keine Werte, nur Richtung |
+| 5 | 7.29 → 7.30: weißes Viereck (14:57.8 bis 14:58.4) | behoben: der Bildschirm wird hell, das Bild dunkel, der Schirm klappt zur Lichtlinie zusammen |
+| 6 | 7.33 bis 7.35: Umrisse (15:09 bis 15:23) | behoben: ausgemalte Kinder mit Haaren, Streifen, Punktekleid. Kinderhände malen mit dicken Stiften, dazu Sonne, Blumen, Schmetterling. Kein Umriss steht je allein leer da |
+| 7 | 7.36: Grablichter, Doppelung mit #117 (15:23 bis 15:28.5) | behoben: sieben kleine Papierboote mit Licht auf einem dunklen See, neben jedes kommt ein großes Boot mit Laterne und einem Menschen |
+| 8 | 7.08: zu hell (13:37 bis 13:41) | behoben: Blatt und Tisch eine Stufe dunkler |
+| 9 | 7.32 → 7.33: die Krankenschwester ist schlagartig weg (15:09) | behoben: sie bleibt, bis das Papier sie zudeckt |
+| 10 | Bewegung 0,55 | teilweise: Kamerafahrten verstärkt, jetzt 0,64 |
+| 11 | Rechenzeit | teilweise: 14:52.6 höchstens noch rund 380 ms (vorher bis 1,1 s), 14:23.6 unverändert rund 335 ms, ruhige Bilder meist 60 bis 250 ms |
+
+### Kann (offen)
+7.27 → 7.28: um die Karte steht kurz ein dunkler Kasten (14:51.8) · STATE LINE kommt auch in #126 vor · 7.25 ähnelt dem Klassenzimmer aus #123.
+
+### Bleibt so
+Kreide am Bordstein · Krankenhausflur · Rückspiegel · Milchglas 1994 · Telefonsaal · Haus im Schnitt · zwei Tore · Klemmbrett im Regen · Oberlicht mit elf Scheiben · zehn Türen · leere Sprechblase · Tür aus echtem Holz · Bretterwand.
+
+**Danach:** kein Muss offen bis auf die Messwerte in 10 und 11. Helligkeit rund 91, Soll bis 90. `pruefen.mjs` lief über die ganze Station. Die einzige Meldung, DOWN BY ABOUT HALF in den Untertiteln, ist behoben. Ehrlich geschätzt 7,5 bis 8. Die Note muss jemand anderer geben.
+
+## Station 8 und Schluss, Runde 1
+Geprüft: Vorschau 15:40 bis 18:28 und das Endbild mit Kachelflächen, gleiche Reihenfolge.
+
+| | Note |
+|---|---|
+| Bild zeigt den Satz | 7 |
+| Stil | 7,5 |
+| Eigene Motive | 8 |
+| Bewegung und Kamera | 6,5 |
+| Übergänge | 6,5 |
+| Abwechslung | 8 |
+| **Gesamt** | **6,5** |
+
+### Die fünf schwächsten Szenen
+1. **S.03, S.04 · 16:50:** Leute gehen von uns weg ins Licht und werden zu Schemen, das liest sich als Verstorbene. Die zwei Säulen schweben.
+2. **S.15 → S.16 · 17:38.6:** Laub deckt das Bild 0,3 s ganz zu.
+3. **S.17 → S.18 · 17:50.2:** Zwei Fächer liegen schief übereinander.
+4. **S.06 · 17:06:** Die Werkbank verdeckt „du“.
+5. **S.04 → S.05 · 17:00.7:** Das Bild ist fast nur cremefarben.
+
+### Muss
+| | Stelle | Status |
+|---|---|---|
+| 1 | S.03, S.04 (16:50 bis 17:00) | behoben: die Leute queren das Tal oder kommen uns entgegen, die Mitte bleibt frei. Die Säulen sind Türpfosten mit Schwelle und Sturz NEARLY UNSOLVABLE (wörtlich aus dem Satz), dahinter geht die Sonne auf |
+| 2 | S.04 → S.05 (17:00.3 bis 17:01.5) | behoben: Fahrt durch die Pfosten, zurück aus der offenen Tür über der Treppe |
+| 3 | S.06 (17:06) | behoben: die Bank steht rechts |
+| 4 | S.10: oranger Ärmel, Bild leer (17:19.7) | behoben: Ärmel pflaumenfarben, längere Kamerafahrt. Von oben bleibt es ein ruhiges Bild |
+| 5 | S.15 → S.16 (17:38.3 bis 17:39.5) | behoben: in der Mitte bleibt immer ein Spalt offen |
+| 6 | S.17 → S.18 (17:49.5 bis 17:50.6) | behoben: der Fächer liegt deckungsgleich auf Tür und Telefon |
+| 7 | Vorhang, Kalender, Geldbeutel, Hobel und Türblatt wirkten rot (8.03, 8.04, 8.07, S.06, S.10) | behoben: Pflaume und Braun |
+| 8 | Helligkeit 92 | behoben: 89. 8.13, 8.17, 8.18, S.03, S.04 und S.12 sind dunkler |
+| 9 | Bewegung 0,47 | teilweise: Kamerafahrten verstärkt, jetzt 0,57 |
+| 10 | Rechenzeit | teilweise: 15:55 210 ms, 16:52 rund 255 ms, 17:54 rund 265 ms, 16:37.6 rund 380 ms (Verwandlung) |
+
+### Kann (offen)
+Tauben in 8.13 wirken aus der Ferne wie Enten · 8.07 wirkt ein wenig gefesselt · Wege in 8.09 wie Ranken · Eimer FREE ist orange · S.11 → S.12 Text kurz halb verschwunden · S.21 → S.23 Filmrolle durchsichtig über der Blase · MAINE in 8.13 kurz von einer Taube verdeckt.
+
+### Bleibt so
+Lichter über dem ganzen Land · Astras Bühne · sieben Perlen · Schachteln Amerikas · zugemauertes Suchfeld · Gericht mit einem Hebel · Berg MORE THAN HALF · fehlende Stufe · zwei Eimer · Blase als Mond · Fenster über fünfzig Jahre · Heimweg ohne Angst · Endbild (Kachelflächen und Abo-Knopf frei).
+
+**Danach:** kein Muss offen bis auf die Messwerte in 9 und 10. `pruefen.mjs` lief über 15:41 bis 18:23. Einzige Meldung war SUBSCRIBE mit 0 px im ersten Bild des Aufklappens, behoben. Ehrlich geschätzt 7,5 bis 8. Die Note muss jemand anderer geben.

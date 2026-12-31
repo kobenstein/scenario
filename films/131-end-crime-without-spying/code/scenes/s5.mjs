@@ -229,6 +229,14 @@ const cam504 = (t, s) => fahrt(t, s, '5.04', '5.06', [-14, 14], [14, -14], [1, 1
 const laeufer = (z0, z1) => { const p = []; for (let i = 0; i <= 14; i++) p.push(S4.pt(-0.86, 0, mix(z0, z1, i / 14))); for (let i = 14; i >= 0; i--) p.push(S4.pt(0.86, 0, mix(z0, z1, i / 14))); return p; };
 const HAUBEN4 = [[6.1, 'we', 'made it'], [2.9, 'w', 'hard'], [0.05, 'w', 'refuse']];
 const haube4 = (t, s, i) => { const [z, , wort] = HAUBEN4[i]; const los = s.w(wort) - 0.35; return { u: q4(lin(los, los + 0.85, t)), z: mix(-4.6, z, q4(lin(los, los + 0.85, t))) }; };
+/** du legst das Tuch hin und schiebst nach. her 0..1 = so weit bist du schon hereingekommen */
+const du504 = (c, t, s, her = 1) => {
+  const [x0, dy] = S4.pt(-1.72, 0, -0.2); const dx = x0 - 620 * (1 - her); const g = 1.72 * S4.k(-0.2);
+  const schub = Math.max(...HAUBEN4.map((_, i) => Math.sin(Math.PI * haube4(t, s, i).u)));
+  const legt_ = 1 - s2(lin(s.w('shortcut') + 0.1, s.w('after all') + 0.2, t));
+  wurf(c, dx, dy, g, [-150, 60], (q) => personS(q, 0, 0, 1000, { look: flatLook('#0b0616'), bow: 0.18 + 0.45 * legt_ + 0.16 * schub, arms: 'pull' }), 0.7);
+  personS(c, dx, dy, g, { ...du, t, bow: 0.18 + 0.45 * legt_ + 0.16 * schub, arms: 'pull', nod: 0.2 * (1 - legt_), l: 0.1, r: 1, shade: 0.6, ph: her * 1.5, amp: her < 1 ? 0.7 * Math.min(1, (1 - her) * 5) : 0 });
+};
 function h504(ctx, t, s) {
   const cam = cam504(t, s);
   ebene(ctx, cam, 0.5, '504 wand', (c) => {
@@ -257,12 +265,7 @@ function h504(ctx, t, s) {
       if (an > 0) { const fy = y - 0.93 * k; halo(c, x, fy, 0.8 * k, P.amber, 0.75 * an * (0.95 + 0.05 * Math.sin(t * 7 + i + way))); form(c, (q) => q.ellipse(x, fy, 0.034 * k, 0.085 * k * an, 0.06 * Math.sin(t * 5 + i), 0, 7), P.g0); }
     }
     HAUBEN4.forEach((_, i) => { const o = haube4(t, s, i); if (o.u > 0 && !(traeger === 'haube' && i === 2)) { const [x, y] = S4.pt(0, 0.02, o.z); if (y < 1500) haube(c, x, y, 1.42 * S4.k(o.z)); } });
-    // du legst es hin und schiebst nach
-    const [dx, dy] = S4.pt(-1.72, 0, -0.2); const g = 1.72 * S4.k(-0.2);
-    const schub = Math.max(...HAUBEN4.map((_, i) => Math.sin(Math.PI * haube4(t, s, i).u)));
-    const legt_ = 1 - s2(lin(s.w('shortcut') + 0.1, s.w('after all') + 0.2, t));
-    wurf(c, dx, dy, g, [-150, 60], (q) => personS(q, 0, 0, 1000, { look: flatLook('#0b0616'), bow: 0.18 + 0.45 * legt_ + 0.16 * schub, arms: 'pull' }), 0.7);
-    personS(c, dx, dy, g, { ...du, t, bow: 0.18 + 0.45 * legt_ + 0.16 * schub, arms: 'pull', nod: 0.2 * (1 - legt_), l: 0.1, r: 1, shade: 0.6 });
+    du504(c, t, s);
   });
 }
 // 5.03 ⇒ 5.04: der Knoten geht auf, die Fußleiste steigt und ist die Hallenkante, der Umhang streckt sich zum Läufer vor den dreien
@@ -281,6 +284,7 @@ const nach504 = wird('laeufer', (ctx, u, A, B, t, s) => {
   const v = s2(lin(0.06, 0.92, u)); const c3 = cam503(t, { r: s.r }); const c4 = cam504(t, { r: s.r });
   const von = UMHANG3.map((p) => ort(c3, 1, p).slice(0, 2)); const nach = laeufer(...LAUF4).map((p) => ort(c4, 1, p).slice(0, 2));
   lappen(ctx, verwandelt(von, nach, v), { t: t * (1 - v), licht: [mix(0.2, 0, v), mix(1, -1, s2(lin(0.3, 0.8, u)))] });
+  layer(ctx, c4, 1, (c) => du504(c, t, s, q4(lin(0.1, 0.95, u)))); // du kommst als Ganzes herein, das Tuch in den Händen
 }, { lead: 0.42, dur: 1.15, aus: 0.14, bisA: -1 });
 
 // ══ 5.06 · die Tafel ganz nah: Kameras wie Austern, Telefone als Berg, 5.07 das winzige Haus voller Mikrofone ══
