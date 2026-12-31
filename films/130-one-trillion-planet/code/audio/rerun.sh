@@ -15,6 +15,7 @@ rm -rf "$W/clipwav"; mkdir -p "$W/clipwav" "$W/out"
 if [ "$CLIPS" != none ] && [ -d "$CLIPS" ]; then $PY "$HERE/clips_wav.py" "$W/clipwav" "$CLIPS"; else echo "no clips dir ($CLIPS): PLACEHOLDER = silent clip slots of the estimated length"; fi
 $PY "$HERE/build_vo.py" "$HERE" "$W" "$W/clipwav"
 $PY "$HERE/clips_json.py" "$HERE" "$W/clipwav"
+(cd "$HERE/.." && $PY ../../../bausatz/shotliste.py)   # neue Zeiten auch ins Bild: data/rows.json. Ohne das kommen alle Bilder um die Clip-Längen verschoben (31.12.)
 $PY "$HERE/mix.py" "$HERE" "$W"
 $PY "$HERE/subs.py" "$HERE" "$W/out"; cp "$W/out/subtitles.ass" "$W/out/untertitel.ass"
 cp "$W/mix.wav" "$W/mix.m4a" "$W/vo_master.wav" "$W/out/"; ffmpeg -v error -y -i "$W/vo_master.wav" -c:a pcm_s16le "$W/out/vo.wav"; ffmpeg -v error -y -i "$W/vo_master.wav" -c:a aac -b:a 192k "$W/out/vo.m4a"

@@ -880,5 +880,17 @@
   ],
   "thumbnail_quelle": "films/131-end-crime-without-spying/verpackung (f131-a-kamera = Upload, f131-b-handschellen, f131-c-auge)",
   "code_herkunft": "films/131-end-crime-without-spying/code"
+ },
+ {
+  "nr": 130,
+  "ordner": "130-one-trillion-planet",
+  "titel": "I Gave 3 AIs $1 Trillion a Year to Fix the Planet",
+  "video": "gdw8_MwWLrk",
+  "veroeffentlicht": "2027-01-01T16:00:00Z",
+  "skript_quellen": [
+   "films/130-one-trillion-planet/skript"
+  ],
+  "thumbnail_quelle": "films/130-one-trillion-planet/verpackung/thumbs (f130-a-one-trillion = Upload, f130-b-vs-climate-change, f130-c-wanne)",
+  "code_herkunft": "films/130-one-trillion-planet/code"
  }
 ]

@@ -1,8 +1,8 @@
 {
  "C1": {
   "file": "C1.mp4",
-  "in": null,
-  "out": null,
+  "in": 10.15,
+  "out": 15.0,
   "len": null,
   "speaker": "Vivek Shandas",
   "role": "professor, Portland State University",
@@ -25,12 +25,13 @@
   "est_dur": 4.5,
   "tc_note": "0:19:47.0-51.5",
   "year": "2021",
-  "src": "US House Science Committee"
+  "src": "US House Science Committee",
+  "einordnung": "Vivek Shandas, a professor in Portland, had seen it coming."
  },
  "C3": {
   "file": "C3.mp4",
-  "in": null,
-  "out": null,
+  "in": 2.86,
+  "out": 10.6,
   "len": null,
   "speaker": "Michael Mann",
   "role": "climate scientist",
@@ -57,12 +58,13 @@
   "est_dur": 7.4,
   "tc_note": "1:03:22.7-30.1",
   "year": "2022",
-  "src": "US House hearing"
+  "src": "US House hearing",
+  "einordnung": "Michael Mann, a climate scientist, told the US Congress the same thing."
  },
  "C4": {
   "file": "C4.mp4",
-  "in": null,
-  "out": null,
+  "in": 2.57,
+  "out": 13.0,
   "len": null,
   "speaker": "Ben Santer",
   "role": "climate scientist",
@@ -91,12 +93,13 @@
   "est_dur": 9.7,
   "tc_note": "0:02:32.0-41.7",
   "year": "2015",
-  "src": "UQx Denial101x (CC BY)"
+  "src": "UQx Denial101x (CC BY)",
+  "einordnung": "He went looking for anything else that could have made it."
  },
  "C5": {
   "file": "C5.mp4",
-  "in": null,
-  "out": null,
+  "in": 2.95,
+  "out": 13.6,
   "len": null,
   "speaker": "Katharine Hayhoe",
   "role": "climate scientist",
@@ -105,20 +108,20 @@
   "lt_name": "KATHARINE HAYHOE",
   "lt_sub": "ORIGINAL FOOTAGE · CLIMATE SCIENTIST · EEI INTERNATIONAL, 2021",
   "url": "https://www.youtube.com/watch?v=21WqBRoIDFA&t=2772s",
-  "transcript": "If we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
+  "transcript": "Because if we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
   "cues": [
-   "If we begin the conversation",
-   "by judging, by guilting,",
-   "by condemning people,",
+   "Because if we begin",
+   "the conversation by judging,",
+   "by guilting, by condemning people,",
    "that is not going to change",
    "people's minds.",
    "It is just going to",
    "turn people off."
   ],
   "align": [
-   "if we begin the conversation",
-   "by judging by gilding",
-   "by condemning people",
+   "because if we begin",
+   "the conversation by judging",
+   "by gilding by condemning people",
    "that is not going to change",
    "people's minds",
    "it is just going to",
@@ -127,12 +130,13 @@
   "est_dur": 10.0,
   "tc_note": "0:46:12.5-23.0",
   "year": "2021",
-  "src": "EEI International"
+  "src": "EEI International",
+  "einordnung": "So a plan that needs billions of saints is a bad plan."
  },
  "C6": {
   "file": "C6.mp4",
-  "in": null,
-  "out": null,
+  "in": 2.87,
+  "out": 9.15,
   "len": null,
   "speaker": "Peter Hille",
   "role": "works in Appalachian coal country",
@@ -161,12 +165,13 @@
   "est_dur": 6.1,
   "tc_note": "0:44:34.0-40.1",
   "year": "2019",
-  "src": "US House hearing"
+  "src": "US House hearing",
+  "einordnung": "He told Congress what towns like these need."
  },
  "C7": {
   "file": "C7.mp4",
-  "in": null,
-  "out": null,
+  "in": 2.87,
+  "out": 8.6,
   "len": null,
   "speaker": "Susan Solomon",
   "role": "atmospheric scientist",
@@ -175,22 +180,23 @@
   "lt_name": "SUSAN SOLOMON",
   "lt_sub": "ORIGINAL FOOTAGE · ATMOSPHERIC SCIENTIST · FUTURE OF LIFE INSTITUTE, 2021",
   "url": "https://www.youtube.com/watch?v=7hwh-uDo-6A&t=4405s",
-  "transcript": "And the ozone layer is actually finally beginning to heal. So, it's a real testimony to their success.",
+  "transcript": "And the ozone layer is actually finally beginning to heal. So it's real testimony to their success.",
   "cues": [
    "And the ozone layer is actually",
    "finally beginning to heal.",
-   "So, it's a real testimony",
+   "So it's real testimony",
    "to their success."
   ],
   "align": [
    "and the ozone layer is actually",
    "finally beginning to heal",
-   "so it's a real testimony",
+   "so it's real testimony",
    "to their success"
   ],
   "est_dur": 5.2,
   "tc_note": "1:13:25.2-30.4",
   "year": "2021",
-  "src": "Future of Life Institute"
+  "src": "Future of Life Institute",
+  "einordnung": "She gives the credit to the people who built the replacements."
  }
 }
