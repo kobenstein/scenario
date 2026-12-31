@@ -155,7 +155,7 @@ Typ: E Erklärgrafik (1) · M Mischung (0,5) · S Szene · W Leitbild/Welt · C 
 | 3.32 | 6:55.1 | 2.0 | S | Nikisha was in the same study. | Nikisha (Tannengrün) steht an ihrem Ende vor dem Haus, drei Kinder auf der Veranda | B |
 | 3.33 | 6:57.1 | 5.5 | E | She has three children, and she lives out in the country, where the better jobs were an hour and a half away. | ⇐ Die Straße als Lineal von oben, 1½ HOURS als Maßlinie | N* |
 | 3.34 | 7:02.6 | 3.2 | E | The ones nearby didn't pay enough to cover child care. | Der Streifen PAY ist kürzer als CHILD CARE | B |
-| 3.35 | 7:05.8 | 6.3 | E | "I was grateful to receive it," she says, "but I don't really feel like it made a major difference in my life." | Das Zitat steht auf dem Straßenrand wie Reklametafeln hintereinander, das Auto fährt daran vorbei. NIKISHA | B* |
+| 3.35 | 7:05.8 | 6.3 | E | "I was grateful to receive it," she says, "but I don't really feel like it made a major difference in my life." | Drei Tafeln, die letzte: “it made a major difference in my life.” | B* |
 | 3.36 | 7:12.1 | 1.8 | S | That one stayed with me. | ⇐ Die Fotos der anderen Geschichten fallen von der Pinnwand, eins bleibt | N |
 | 3.37 | 7:13.9 | 3.2 | E | A thousand dollars, and three kids. | Ein Umschlag, daneben drei Kinderteller; er deckt gerade einen | B |
 | 3.38 | 7:17.2 | 5.2 | E | So would this plan make a difference, if you're on your own with a child and the pay is low? | ⇐ der Teller wird die Wohnung einer Mutter mit Kind, darunter liegt der goldene Boden, sie steht noch auf dem Türsims | N |

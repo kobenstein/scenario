@@ -120,7 +120,7 @@ export const pipesShot = filmed(pipesCam, (ctx, t, s) => {
 export const letterOutline = pipesShot.on([[-0.5, -0.31], [0.5, -0.31], [0.5, 0.31], [-0.5, 0.31]].map(([x, y]) => [LETTER.x + x * LETTER.w, LETTER.y - 6 + y * LETTER.w * FLAT]));
 
 // ── 4.06, 4.07 · no form, and what else hangs in the hall ──
-const PAGE = { x: 1130, y: 560, w: 1290 };
+const PAGE = { x: 1262, y: 572, w: 1120 };
 const upArt = () => art('129e hall close', 2200, 2400, (c) => { // origin −140, −1250: the wall over the mat, very near
   form(c, rect(0, 0, 2200, 2130), '#3a4f70', sh(1500, 200, 700, 900, '#93a9c0', 0.75), sh(-60, 2300, 500, 1200, COLD.ink, 0.8));
   form(c, rect(0, 1980, 2200, 150), '#293b59', sh(0, 1970, 0, 2060, COLD.fog, 0.6));
@@ -145,24 +145,24 @@ const questionForm = (c) => { // 380 × 520
   c.fillStyle = rgba(INK, 0.45);
   for (let i = 0; i < 7; i++) { c.fillRect(74, 190 + i * 44, 250 - (i % 3) * 60, 7); c.strokeStyle = rgba(INK, 0.6); c.lineWidth = 3; c.strokeRect(40, 180 + i * 44, 20, 20); }
 };
-export const quoteShot = filmed(track((s) => [[s.a - 0.6, 960, 600, 1.12], [s.a + 0.6, 960, 596, 1.1, (u) => u], [s.w('off') + 0.25, 1000, 560, 1.0, (u) => u], [s.w('health') + 0.1, 960, -640, 1.24], [s.b + 0.7, 980, -650, 1.44, (u) => u]]), (ctx, t, s) => {
+export const quoteShot = filmed(track((s) => [[s.a - 0.6, 940, 600, 1.02], [s.a + 0.6, 940, 598, 1.02, (u) => u], [s.w('off') + 0.25, 1040, 566, 1.08, (u) => u], [s.w('health') + 0.1, 960, -640, 1.24], [s.b + 0.7, 980, -650, 1.44, (u) => u]]), (ctx, t, s) => {
   const [form1, off, goes, job, get, pub] = [s.w('no form'), s.we('laid off'), s.w('goes'), s.w('job'), s.w('you get'), s.w('public')];
   ctx.drawImage(upArt(), -140, -1250);
   // the letter leans on the wall
-  form(ctx, [[PAGE.x - 610, 890], [PAGE.x + 680, 890], [PAGE.x + 800, 950], [PAGE.x - 520, 950]], rgba(COLD.ink, 0.5));
+  form(ctx, [[PAGE.x - 540, 890], [PAGE.x + 590, 890], [PAGE.x + 700, 950], [PAGE.x - 460, 950]], rgba(COLD.ink, 0.5));
   halo(ctx, PAGE.x, PAGE.y, 1000, P.amber, 0.25);
   envelope(ctx, PAGE.x, PAGE.y - 60, PAGE.w, { face: true, rot: -0.012, den: 2 });
   const line = (from, to, map) => s.T.GW(from, to, s.a).map(({ w, s: at }, i) => ({ w: map?.[i] ?? w.replace(/["”“]/g, ''), t: at }));
-  words(ctx, t, line('no form', 'why', { 0: '“no' }), PAGE.x - 560, 520, { size: 142, color: '#35264f', rot: 0 });
-  words(ctx, t, line('you were', 'off', { 3: 'off”' }), PAGE.x - 560, 676, { size: 142, color: '#35264f' });
-  type(ctx, 'GEMINI', PAGE.x - 552, 780, { size: 40, font: 'sans', weight: 700, sp: 8, color: '#3f63b8' });
+  words(ctx, t, line('no form', 'why', { 0: '“no' }), PAGE.x - 486, 540, { size: 134, color: '#35264f', rot: 0 });
+  words(ctx, t, line('you were', 'off', { 3: 'off”' }), PAGE.x - 486, 688, { size: 134, color: '#35264f' });
+  type(ctx, 'GEMINI', PAGE.x - 480, 794, { size: 40, font: 'sans', weight: 700, sp: 8, color: '#3f63b8' });
   // Gemini sends the form with the question away
   const kick = lin(form1 + 0.05, form1 + 0.8, t);
   const fall = kick ** 1.7;
-  placed(ctx, 60 - 60 * fall, 968, 1, -0.05 - 1.62 * fall, (c) => stamp(c, 'question form', 380, 520, questionForm, -190, -520, 1, 1.5));
-  longShadow(ctx, 400, 966, 470, -0.7, 0.05, COLD.ink, 0.5);
+  placed(ctx, 250 - 190 * fall, 968, 1, -0.05 - 1.62 * fall, (c) => stamp(c, 'question form', 380, 520, questionForm, -190, -520, 1, 1.5));
+  longShadow(ctx, 590, 966, 470, -0.7, 0.05, COLD.ink, 0.5);
   const turned = lin(form1 + 0.48, form1 + 0.76, t); // it turns round to us and on
-  placed(ctx, 400 - 26 * Math.sin(Math.PI * lin(form1 - 0.25, form1 + 0.35, t)), 966, 1, 0, (c) => { c.scale(Math.max(0.12, Math.abs(Math.cos(Math.PI * turned))), 1); aiFigure(c, 0, 0, 600, { who: 'gemini', t, talk: lin(form1 - 0.1, form1, t) * (1 - lin(off, off + 0.3, t)), arms: 'hold', flip: turned < 0.5, raise: 0.25 + 0.6 * settle(form1 + 0.7, form1 + 1.1, t), turn: 0.2, tilt: 0.08 * Math.sin(t * 2), l: 0.4, r: 1 }); });
+  placed(ctx, 590 - 26 * Math.sin(Math.PI * lin(form1 - 0.25, form1 + 0.35, t)), 966, 1, 0, (c) => { c.scale(Math.max(0.12, Math.abs(Math.cos(Math.PI * turned))), 1); aiFigure(c, 0, 0, 600, { who: 'gemini', t, talk: lin(form1 - 0.1, form1, t) * (1 - lin(off, off + 0.3, t)), arms: 'hold', flip: turned < 0.5, raise: 0.25 + 0.6 * settle(form1 + 0.7, form1 + 1.1, t), turn: 0.2, tilt: 0.08 * Math.sin(t * 2), l: 0.4, r: 1 }); });
   // an umbrella and the keys to the flat hang there as well
   placed(ctx, 1440, -842, 1, 0.03 * Math.sin(t * 1.3), (c) => stamp(c, 'umbrella on the hook', 150, 640, (q) => { q.strokeStyle = '#8f6126'; q.lineWidth = 17; q.lineCap = 'round'; q.beginPath(); q.moveTo(75, 170); q.lineTo(75, 66); q.arc(48, 62, 27, 0, -Math.PI, true); q.stroke(); form(q, [[62, 160], [88, 160], [116, 540], [75, 632], [34, 540]], '#2f5a74', sh(20, 0, 86, 0, '#a9d0dc', 0.75), sh(130, 0, 80, 0, COLD.ink, 0.7)); form(q, rect(44, 380, 62, 16), COLD.fog); }, -48, -34, 1, 2));
   placed(ctx, 560, -842, 1, 0.05 * Math.sin(t * 1.9 + 2), (c) => stamp(c, 'keys on the hook', 120, 260, (q) => { q.strokeStyle = TONE.steel[0]; q.lineWidth = 7; q.beginPath(); q.arc(60, 46, 34, 0, 7); q.stroke(); for (const [r, col] of [[0.25, TONE.steel], [-0.3, TONE.brass]]) { q.save(); q.translate(60, 78); q.rotate(r); form(q, (g) => g.arc(0, 26, 24, 0, 7), col[0], sh(-24, 0, 10, 30, col[1], 0.9)); form(q, rect(-7, 44, 14, 110), col[0], sh(-8, 0, 4, 0, col[1], 0.9)); for (const y of [118, 138]) form(q, rect(6, y, 17, 10), col[0]); q.restore(); } }, -60, -12, 1, 2));

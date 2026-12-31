@@ -23,3 +23,7 @@
 **K** S.45 „apply“ Zettel abreißen · S.47 „badge“ Piep · S.48 „second“ Piep · S.49 „red“ Ablehnton · S.50 „horrible“ Atem · S.51 „box“ Karton · S.52 „months“ bis „got“ Wischer · S.53 „drive“ Motor · S.54 „fits“ Schlüssel dreht, Tür · S.55 „past“ Uhrticken · S.56 „poster“ Wände klappen weg · S.57 „second half“ Goldbuchstaben klacken · S.59 „calculator“ Tasten · S.60 „can't“ Aufprall · S.62 „answer“ Ballons · S.63 „brochure“ Papier faltet · S.64 „still“ Klinke, Knarren · S.65 „eighty“ Bäume ploppen · S.66 „last one“ Rauschen · S.68 „rent“ Papier, „paid“ Stempel · S.69 „next month“, „from then“ Dielen · S.71 „What“ bis „do“ Buchstaben ins Gras · S.74 „go so well“ bis „everyone“ Erdklumpen setzen auf · S.75 „subscribe“ Brett · S.76 „films“ Bleistift · S.78 „waitlist“ Reißzwecke
 
 **Nach Kritik B** Besen und Papierball 2:09,4 bis 2:11,3 · 2.19 „money“ Umschlag gefangen · 2.21 „pays“ geworfen · 2.27 Band und Zettel · 2.31 Stufe sinkt in zwei Rucken · Bleistift aufgehoben 4:34,5
+
+**Nach Kritik C** 3.15 Laterne an 5:44,6 · 3.18 Schritte zur Kante 5:53,3 bis 5:54,4 · 3.42 alte Ringe fallen ab „cancels“, Schild kippt 7:32,6 · 3.46 drei Einkäufe 7:43,1 / 7:43,3 / 7:43,5, Zettel 7:43,7 · 3.47 zwei Federstriche 7:46,9 / 7:47,1 · 3.50 Hupe 7:56,2 (nicht 7:49,6)
+
+**Nach Kritik E** 4.21 Pappe klappt hoch 11:32,7 · 5.12 Rollladen 12:53,4 bis 12:54,4 · 5.14 Finger trommeln ab 13:04,3 · 5.15 Drehung 13:06,2 bis 13:07,6, Hände auf den Tisch 13:07,9

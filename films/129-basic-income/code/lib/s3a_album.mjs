@@ -87,7 +87,7 @@ export const albumShot = filmed(track((s) => [[s.a - 1, START.x, START.y, START.
   const how = { look: WHO.you.look, pose: POSE.pinch, side: 'right', yaw: 20, roll: -30, pitch: 2, l: 0.9, r: 0.3, top: 0.7, shade: 0.7 };
   const own = handAt(0, 0, 400, how).grip;
   hand(ctx, at[0] - own.x, at[1] - own.y, 400, { ...how, elbow: [at[0] + 420, at[1] + 820] });
-}, (t, s) => [1240, 460, 1150, 0.78, '#231a4c']);
+}, (t, s) => [1240, 460, 1100, 0.9, '#231a4c']);
 export const pageOutline = albumShot.on([[PAGE.x - PAGE.w + 120, 270], [PAGE.x - PAGE.w + 910, 270], [PAGE.x - PAGE.w + 910, 700], [PAGE.x - PAGE.w + 120, 700]]);
 
 // ── 3.24 to 3.26 · a thousand people: 25 rows of 40 ──

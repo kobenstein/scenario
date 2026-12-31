@@ -1,6 +1,7 @@
 // What a tax on huge fortunes fills (4.22, 4.23), three bills with an empty line, and a thimble (4.24, 4.25).
-import { art, blob, bk, form, halo, lin, mix, mixHex, orb, osc, P, rgba, ring, sh, type, words } from '../../../../bausatz/index.mjs';
-import { aiFigure, between, chances, jagged, pillar, placed, TONE } from './signs.mjs';
+import { art, blob, bk, dress, form, halo, lin, mix, mixHex, orb, osc, P, rgba, ring, sh, type, words } from '../../../../bausatz/index.mjs';
+import { hand, handAt, mixPose, POSE } from '../../../../bausatz/hands.mjs';
+import { aiFigure, between, chances, jagged, pillar, placed, stamp, TONE } from './signs.mjs';
 import { along } from './s3b_parts.mjs';
 import { carried, COLD, filmed, fraction, ground, handOver, INK, inside, masked, nightfall, pool, rect, settle, track } from './s4_parts.mjs';
 import { drawSign, signOutline, signShot } from './s4_rain.mjs';
@@ -82,7 +83,7 @@ export const shaftShot = filmed(track((s) => [[s.a - 0.7, 1010, 348, 1.2], [s.w(
   if (mark > 0) { form(ctx, rect(mix(HOLE.r + 20, HOLE.l - 10, mark), QUARTER - 4, (HOLE.r - HOLE.l + 30) * mark, 8), P.cream); form(ctx, rect(HOLE.r + 10, QUARTER - 4, 250, 8), rgba(P.cream, mark)); }
   words(ctx, t, [{ w: 'ABOUT', t: s.w('maybe') - 0.05 }], 1344, QUARTER + 84, { size: 92 });
   const four = lin(s.w('quarter') - 0.1, s.w('quarter') + 0.25, t);
-  if (four > 0) { ctx.save(); ctx.globalAlpha *= four; fraction(ctx, '1', '4', 1620, QUARTER + 86, 112, P.g1); ctx.restore(); }
+  if (four > 0) { ctx.save(); ctx.globalAlpha *= four; fraction(ctx, '1', '4', 1620, QUARTER + 86, 112, P.g0); ctx.restore(); }
   words(ctx, t, [{ w: 'AT', t: s.w('at best') - 0.05 }, { w: 'BEST', t: s.w('best') - 0.05 }], 1344, QUARTER + 148, { size: 52, font: 'sans', weight: 700, sp: 6 });
   // three of them measure it, each from its own place
   NICHES.forEach(({ who, x, y: foot, dir }, i) => {
@@ -159,30 +160,39 @@ const planArt = (c, x, top) => {
   type(c, 'WEALTH TAX', x - 194, y + 48, { size: 56, font: 'sans', weight: 700, color: INK });
   for (let i = 0; i < 8; i++) form(c, rect(x - 194 + i * 50, y + 118, 32, 8), '#5a6fa8'); // the line for it stays empty
 };
-const THIMBLE = { x: 2330, y: 752, w: 420, h: 560 };
-const thimbleSide = (() => { const { x, y, w, h } = THIMBLE; const r = w * 0.39; return [[x + w / 2, y - h], [x + r, y - r], ...Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return [x + r * Math.cos(a), y - r + r * Math.sin(a)]; }), [x - w / 2, y - h]]; })();
-const sewingArt = () => art('129e sewing things', 1100, 760, (c) => { // origin x − 420 / y − 680
-  c.translate(420 - THIMBLE.x, 680 - THIMBLE.y);
-  const { x, y, w, h } = THIMBLE;
-  // a spool and a needle beside it say how small it all is
-  form(c, (q) => q.roundRect(x + 330, y - 330, 250, 330, 10), '#3c5a94', sh(x + 320, 0, x + 440, 0, '#b8cbf2', 0.9), sh(x + 590, 0, x + 450, 0, '#141f49', 0.9));
-  for (let i = 0; i < 19; i++) form(c, rect(x + 330, y - 322 + i * 17, 250, 4), rgba('#141f49', 0.45));
-  for (const yy of [y - 372, y - 24]) form(c, (q) => q.roundRect(x + 296, yy, 318, 46, 12), '#a47a4c', sh(x + 290, 0, x + 440, 0, '#f0d2a0', 0.9), sh(x + 620, 0, x + 470, 0, '#4a3030', 0.85));
-  form(c, [[x - 392, y + 6], [x + 86, y - 640], [x + 104, y - 652], [x + 116, y - 640], [x + 104, y - 622]].map(([px, py]) => [px - 20, py]), '#dfe8ef', sh(x - 60, y - 300, x - 40, y - 285, '#5b708f', 0.7));
-  form(c, (q) => q.ellipse(x, y - 22, 236, 56, 0, 0, 7), '#33406e', sh(x - 220, y - 60, x, y, '#8f9fd8', 0.8), sh(0, y + 40, 0, y - 20, '#0c1430', 0.8)); // a small cushion
-}, 1.5);
-const THIMBLE_BOX = [THIMBLE.x - 260, THIMBLE.y - 620, 520, 640];
-const thimbleArt = () => art('129e thimble', 520, 640, (c) => {
-  c.translate(-THIMBLE_BOX[0], -THIMBLE_BOX[1]);
-  const { x, y, w, h } = THIMBLE;
-  form(c, thimbleSide, '#8497b2', sh(x - w * 0.5, 0, x - w * 0.06, 0, '#f2f7fb', 0.95), sh(x + w * 0.5, 0, x + w * 0.02, 0, '#25324f', 0.95));
-  inside(c, thimbleSide, (q) => { for (let row = 0; row < 15; row++) { const py = y - h + 128 + row * 30; const deep = Math.max(0, py - (y - w * 0.39)) / (w * 0.39); const half = w * mix(0.485, 0.4, Math.min(1, row / 9)) * Math.sqrt(Math.max(0, 1 - deep ** 2)); for (let i = -11; i <= 11; i++) { const a = ((i + (row % 2) / 2) / 11) * (Math.PI / 2); const [px, squash] = [x + half * Math.sin(a), Math.cos(a) * 0.85 + 0.15]; form(q, (g) => g.ellipse(px, py + 10 * Math.cos(a), 9 * squash, 9, 0, 0, 7), rgba('#33456a', 0.85)); form(q, (g) => g.ellipse(px, py + 10 * Math.cos(a) + 9, 7 * squash, 2, 0, 0, 7), rgba('#eef5fa', 0.7)); } } });
-  form(c, (q) => { q.moveTo(x - w / 2 - 12, y - h); q.quadraticCurveTo(x, y - h + 74, x + w / 2 + 12, y - h); q.lineTo(x + w / 2 + 7, y - h + 44); q.quadraticCurveTo(x, y - h + 118, x - w / 2 - 7, y - h + 44); q.closePath(); }, '#a9bacd', sh(x - w / 2, 0, x, 0, '#ffffff', 0.9), sh(x + w / 2, 0, x + 40, 0, '#3a4a6a', 0.9));
-  form(c, (q) => q.ellipse(x, y - h, w / 2 + 12, 38, 0, 0, 7), '#c9d6e2', sh(0, y - h - 40, 0, y - h, '#ffffff', 0.8));
-  form(c, (q) => q.ellipse(x, y - h + 3, w / 2 - 8, 29, 0, 0, 7), '#18233e', sh(x + w / 2, 0, x + 60, 0, '#6f86a6', 0.7));
-}, 1.5);
+const THIMBLE = { x: 2330, y: 540, w: 210, h: 250 };
+const thimbleSide = (() => { const { x, y, w, h } = THIMBLE; const r = w * 0.42; return [[x + w / 2, y - h], [x + r, y - r], ...Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return [x + r * Math.cos(a), y - r + r * Math.sin(a)]; }), [x - w / 2, y - h]]; })();
+const RIM = THIMBLE.y - THIMBLE.h;
+const spoolArt = (c) => { // 330 × 430, says how small it all is
+  form(c, (q) => q.roundRect(40, 50, 250, 330, 10), '#3c5a94', sh(30, 0, 150, 0, '#b8cbf2', 0.9), sh(300, 0, 160, 0, '#141f49', 0.9));
+  for (let i = 0; i < 19; i++) form(c, rect(40, 58 + i * 17, 250, 4), rgba('#141f49', 0.45));
+  for (const y of [8, 366]) form(c, (q) => q.roundRect(6, y, 318, 46, 12), '#a47a4c', sh(0, 0, 150, 0, '#f0d2a0', 0.9), sh(330, 0, 180, 0, '#4a3030', 0.85));
+};
+/** The thimble as it is painted, 420 × 500 in a sheet with 50 px at the sides and 60 above */
+const SHEET = { w: 420, h: 500, left: 50, top: 60 };
+const thimbleArt = () => art('129e thimble', 520, 580, (c) => {
+  c.translate(260, SHEET.top + SHEET.h);
+  const { w, h } = SHEET;
+  const r = w * 0.42;
+  const side = [[w / 2, -h], [r, -r], ...Array.from({ length: 13 }, (_, i) => { const a = (i / 12) * Math.PI; return [r * Math.cos(a), -r + r * Math.sin(a)]; }), [-w / 2, -h]];
+  form(c, side, '#8497b2', sh(-w * 0.5, 0, -w * 0.06, 0, '#f2f7fb', 0.95), sh(w * 0.5, 0, w * 0.02, 0, '#25324f', 0.95));
+  inside(c, side, (q) => { for (let row = 0; row < 12; row++) { const py = -h + 134 + row * 34; const deep = Math.max(0, py + r) / r; const half = w * mix(0.485, 0.42, Math.min(1, row / 6)) * Math.sqrt(Math.max(0, 1 - deep ** 2)); for (let i = -9; i <= 9; i++) { const a = ((i + (row % 2) / 2) / 9) * (Math.PI / 2); const [px, squash] = [half * Math.sin(a), Math.cos(a) * 0.85 + 0.15]; form(q, (g) => g.ellipse(px, py + 10 * Math.cos(a), 11 * squash, 11, 0, 0, 7), rgba('#33456a', 0.85)); form(q, (g) => g.ellipse(px, py + 10 * Math.cos(a) + 11, 8 * squash, 2.6, 0, 0, 7), rgba('#eef5fa', 0.7)); } } });
+  form(c, (q) => { q.moveTo(-w / 2 - 12, -h); q.quadraticCurveTo(0, -h + 74, w / 2 + 12, -h); q.lineTo(w / 2 + 7, -h + 44); q.quadraticCurveTo(0, -h + 118, -w / 2 - 7, -h + 44); q.closePath(); }, '#a9bacd', sh(-w / 2, 0, 0, 0, '#ffffff', 0.9), sh(w / 2, 0, 40, 0, '#3a4a6a', 0.9));
+  form(c, (q) => q.ellipse(0, -h, w / 2 + 12, 38, 0, 0, 7), '#c9d6e2', sh(0, -h - 40, 0, -h, '#ffffff', 0.8));
+  form(c, (q) => q.ellipse(0, -h + 3, w / 2 - 8, 29, 0, 0, 7), '#18233e', sh(w / 2, 0, 60, 0, '#6f86a6', 0.7));
+}, 1);
+const dropArt = () => art('129e drop in the thimble', 420, 60, (c) => form(c, (q) => q.ellipse(210, 30, SHEET.w / 2 - 10, 26, 0, 0, 7), P.g2, sh(30, 0, 250, 0, P.g0, 0.9)), 1);
+/** Between thumb and forefinger of a hand as large as the thimble is small */
+const HAND = (() => {
+  const [size, look] = [1120, { pose: mixPose(POSE.pinch3, POSE.mug, 0.72), yaw: 90, roll: 40, pitch: 2, look: dress('slate', 'tan'), l: 0.75, r: 0.35 }];
+  const { thumb, index } = handAt(0, 0, size, look);
+  return { size, look, x: THIMBLE.x - (thumb[0] + index[0]) / 2, y: THIMBLE.y - 0.5 * THIMBLE.h - (thumb[1] + index[1]) / 2 };
+})();
+const handArt = (only) => art(`129e thimble hand ${only}`, 1100, 1200, (c) => { c.translate(550, 700); hand(c, 0, 0, HAND.size, { ...HAND.look, only }); }, 1);
+const heldAt = (t, s) => { const [stocks, less] = [s.w('stocks'), s.w('less')]; return [5 * Math.sin(t * 1.1), 90 * (1 - settle(stocks - 0.5, stocks + 0.25, t)) + 6 * Math.sin(t * 1.7) + 16 * Math.max(0, ring(t - less - 0.02, 1.8, 5))]; };
+const drawHand = (ctx, only) => ctx.drawImage(handArt(only), HAND.x - 550, HAND.y - 700, 1100, 1200);
 export const billsShot = filmed(track((s) => [[s.a - 0.7, 830, 500, 1.12], [s.w('plan') - 0.1, 800, 506, 1.08, (u) => u], [s.w('stocks') + 0.1, 2080, 440, 1.0], [s.b + 0.8, 2140, 440, 1.07, (u) => u]]), (ctx, t, s) => {
-  ctx.drawImage(deskRoom(), -300, -60);
+  ctx.drawImage(deskRoom(), -300, -112);
   const none = s.w('none');
   ['claude', 'chatgpt', 'gemini'].forEach((who, i) => {
     const x = 330 + i * 480;
@@ -192,32 +202,50 @@ export const billsShot = filmed(track((s) => [[s.a - 0.7, 830, 500, 1.12], [s.w(
   });
   form(ctx, rect(-300, 742, 3400, 600), '#33435f', sh(0, 736, 0, 850, '#9db0c4', 0.75), sh(0, 1150, 0, 860, COLD.ink, 0.9));
   form(ctx, rect(-300, 736, 3400, 10), '#c5d2dc');
-  form(ctx, (q) => q.ellipse(THIMBLE.x + 180, 772, 420, 22, 0, 0, 7), rgba(COLD.ink, 0.55));
-  ctx.drawImage(sewingArt(), THIMBLE.x - 420, THIMBLE.y - 680, 1100, 760);
-  if (!billsShot.gone) ctx.drawImage(thimbleArt(), ...THIMBLE_BOX);
-  form(ctx, (q) => q.ellipse(THIMBLE.x, THIMBLE.y - 4, 220, 30, 0, 0.1, Math.PI - 0.1), '#33406e', sh(THIMBLE.x - 220, 0, THIMBLE.x, 0, '#7f8fc8', 0.7));
-  halo(ctx, THIMBLE.x, 200, 280, P.amber, (0.25 + 0.3 * lin(s.w('less') - 0.1, s.w('less') + 0.2, t)) * (1 - lin(s.b - 1.1, s.b - 0.55, t)));
+  form(ctx, (q) => q.ellipse(2900, 800, 150, 16, 0, 0, 7), rgba(COLD.ink, 0.55));
+  stamp(ctx, 'thread spool', 330, 430, spoolArt, 2800, 606, 0.47, 1);
+  halo(ctx, THIMBLE.x, RIM, 280, P.amber, (0.25 + 0.3 * lin(s.w('less') - 0.1, s.w('less') + 0.2, t)) * (1 - lin(s.b - 1.1, s.b - 0.55, t)));
   const [stocks, less] = [s.w('stocks'), s.w('less')];
+  const [dx, dy] = heldAt(t, s);
   words(ctx, t, [{ w: 'TAX', t: s.w('tax on') }, { w: 'ON', t: s.w('tax on') + 0.15 }], 1530, 330, { size: 118 });
   words(ctx, t, [{ w: 'TRADING', t: s.w('trading') }], 1530, 450, { size: 118 });
   words(ctx, t, [{ w: 'STOCKS', t: stocks }], 1530, 570, { size: 118 });
   // one drop
   const fall = lin(less - 0.42, less + 0.02, t);
   const hang = lin(stocks + 0.1, less - 0.42, t);
-  if (hang > 0 && fall < 1) { const r = 25 * hang; const y = mix(-40, 10, hang) + 180 * fall ** 2; form(ctx, (q) => { q.moveTo(THIMBLE.x, y - 2.4 * r); q.bezierCurveTo(THIMBLE.x + r * 0.5, y - r, THIMBLE.x + r, y - r * 0.5, THIMBLE.x + r, y); q.arc(THIMBLE.x, y, r, 0, Math.PI); q.bezierCurveTo(THIMBLE.x - r, y - r * 0.5, THIMBLE.x - r * 0.5, y - r, THIMBLE.x, y - 2.4 * r); }, P.g2, sh(THIMBLE.x - r, 0, THIMBLE.x + 4, 0, P.g0, 0.95)); }
+  if (hang > 0 && fall < 1) { const r = 25 * hang; const y = mix(-40, 10, hang) + (RIM + dy - 6) * fall ** 2; form(ctx, (q) => { q.moveTo(THIMBLE.x, y - 2.4 * r); q.bezierCurveTo(THIMBLE.x + r * 0.5, y - r, THIMBLE.x + r, y - r * 0.5, THIMBLE.x + r, y); q.arc(THIMBLE.x, y, r, 0, Math.PI); q.bezierCurveTo(THIMBLE.x - r, y - r * 0.5, THIMBLE.x - r * 0.5, y - r, THIMBLE.x, y - 2.4 * r); }, P.g2, sh(THIMBLE.x - r, 0, THIMBLE.x + 4, 0, P.g0, 0.95)); }
+  ctx.save();
+  ctx.translate(dx, dy);
+  drawHand(ctx, 'behind');
+  const k = THIMBLE.w / SHEET.w;
+  if (!billsShot.gone) ctx.drawImage(thimbleArt(), THIMBLE.x - 260 * k, THIMBLE.y - (SHEET.top + SHEET.h) * k, 520 * k, 580 * k);
+  const full = settle(less, less + 0.35, t) * (billsShot.gone ? 0 : 1); // one drop, and it is full
+  if (full > 0) ctx.drawImage(dropArt(), THIMBLE.x - 210 * k * full, RIM + 2 + 3 * (1 - full) - 30 * k * full, 420 * k * full, 60 * k * full);
+  drawHand(ctx, 'before');
+  ctx.restore();
   const splash = lin(less + 0.02, less + 0.5, t);
-  if (splash > 0 && splash < 1) for (let i = 0; i < 5; i++) form(ctx, (q) => q.arc(THIMBLE.x + (i - 2) * 44 * splash, 190 - 60 * Math.sin(Math.PI * splash) - 8 * (i % 2), 7 * (1 - splash), 0, 7), P.g1);
+  if (splash > 0 && splash < 1) for (let i = 0; i < 5; i++) form(ctx, (q) => q.arc(THIMBLE.x + (i - 2) * 44 * splash, RIM - 90 * Math.sin(Math.PI * splash) - 8 * (i % 2), 7 * (1 - splash), 0, 7), P.g1);
 }, (t, s) => [960, 430, 1400, 0.45]);
-export const thimbleOutline = billsShot.on(thimbleSide);
+export const thimbleOutline = billsShot.on((t, s) => { const [dx, dy] = heldAt(t, s); return thimbleSide.map(([x, y]) => [x + dx, y + dy]); });
+/** The thumb that lies over the thimble, where it is on the screen */
+export const overThimble = (ctx, t, s) => {
+  const { at, z } = billsShot.cam(t, s);
+  ctx.translate(960, 540);
+  ctx.scale(z, z);
+  ctx.translate(-at[0], -at[1]);
+  ctx.translate(...heldAt(t, s));
+  drawHand(ctx, 'before');
+};
 /** The thimble on its way: outline on the screen, dimples 0..1 = how much of its own surface still shows */
 export const drawThimble = (ctx, outline, dimples) => {
   const [xs, ys] = [0, 1].map((axis) => outline.map((point) => point[axis]));
   const [l, r, a, b] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   form(ctx, outline, '#8497b2', sh(l, 0, mix(l, r, 0.45), 0, '#f2f7fb', 0.95), sh(r, 0, mix(l, r, 0.55), 0, '#25324f', 0.9));
   if (dimples <= 0) return;
-  const [kx, ky] = [(r - l) / THIMBLE.w, (b - a) / THIMBLE.h];
+  const [kx, ky] = [(r - l) / SHEET.w, (b - a) / SHEET.h];
   ctx.save();
   ctx.globalAlpha *= dimples;
-  ctx.drawImage(thimbleArt(), l - 50 * kx, a - 60 * ky, 520 * kx, 640 * ky);
+  ctx.drawImage(thimbleArt(), l - SHEET.left * kx, a - SHEET.top * ky, 520 * kx, 580 * ky);
+  ctx.drawImage(dropArt(), (l + r) / 2 - 210 * kx, a - 26 * ky, 420 * kx, 60 * ky); // the drop is still in it
   ctx.restore();
 };

@@ -17,3 +17,5 @@
 | 31.12. | Bau Station J: S.01 bis S.41 | Agent | claude-opus-5-6 | high | 383.038 |
 | 31.12. | Bau Station K: S.42 bis Ende | Agent | claude-opus-5-6 | high | 247.005 |
 | 31.12. | Kritik Runde 1, Station B | Agent | claude-opus-5-6 | high | 338.239 |
+| 31.12. | Kritik Runde 1, Station C | Agent | claude-opus-5-6 | high | 135.730 |
+| 31.12. | Kritik Runde 1, Station E | Agent | claude-opus-5-6 | high | 319.398 |

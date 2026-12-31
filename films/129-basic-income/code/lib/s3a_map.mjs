@@ -3,7 +3,7 @@ import { art, blob, form, halo, lin, mix, orb, P, personF, personS, personT, pla
 import { booth, chances, crowd, envelope, WHO } from './signs.mjs';
 import { inside, rect, settle, sleeveArm } from './s4_parts.mjs';
 import { above, flatOn, lettered } from './s2_parts.mjs';
-import { extra } from './s3b_parts.mjs';
+import { bulb, extra } from './s3b_parts.mjs';
 import { shade } from './s3a_parts.mjs';
 
 // ── the floor: x, y in metres, one metre is about 200 km ──
@@ -54,8 +54,12 @@ const BOOTHS = [['claude', -2.3], ['astra', 0], ['gemini', 2.3]];
 const ROW = -10;
 /** The closed curtain in the middle: the bathroom curtain shrinks into it */
 export const curtainOutline = (t, s) => { const S = mapCam(t, s); const [x, y] = S.p(0, ROW); const h = 2.55 * S.k * S.up; const w = h * 0.525; return rect(x - w * 0.42, y - h * 0.87, w * 0.84, h * 0.69); };
-/** The glow over Stockton, it becomes the street lamp */
-export const stocktonGlow = (t, s) => { const [x, y] = mapCam(t, s).p(...STOCKTON, 1.75); return Array.from({ length: 24 }, (_, i) => [x + 44 * Math.cos((i * Math.PI) / 12), y + 44 * Math.sin((i * Math.PI) / 12)]); };
+/** The street lamp behind Tomas: foot on the floor and height */
+const POST = { at: [STOCKTON[0] - 0.62, STOCKTON[1] - 0.25], high: 2.35 };
+/** Its light, the camera flies into it and comes out under the lamp of his street */
+export const stocktonGlow = (t, s) => { const S = mapCam(t, s); const [[x, y], r] = [S.p(...POST.at, POST.high), 0.13 * S.k]; return Array.from({ length: 24 }, (_, i) => [x + r * Math.cos((i * Math.PI) / 12), y + 0.06 * S.k + r * Math.sin((i * Math.PI) / 12)]); };
+/** While the camera flies into the lamp its light fills the opening, then it clears */
+export const lampLight = (ctx, open, share) => { const a = lin(0, 0.12, share) * (1 - settle(0.42, 0.8, share)); if (a > 0) { ctx.save(); ctx.globalAlpha *= a; form(ctx, open, '#ffe9b4'); ctx.restore(); } };
 /** Where you walk: from the booths down to Stockton */
 const WAY = [[0.95, -9.3], [0.6, -8.6], [-4, -6.6], [-8.6, -3.6], [STOCKTON[0] + 1.25, STOCKTON[1] + 0.12]];
 const youAt = (t, s) => {
@@ -78,7 +82,7 @@ export function mapShot(ctx, t, s) {
   if (wallEnd > 0) form(ctx, rect(-10, -10, 1940, wallEnd + 10), '#171c5a', orb(960, wallEnd, 900, '#3b46a0', 0.8));
   // the words on the floor
   const paint = (gone, list, x, y, size, color) => S.floor(ctx, 0, (c) => lettered(c, x, y, (q) => { q.globalAlpha *= gone; words(q, t, list, 0, 0, { size: size * 100, align: 'center', color, sp: 6 }); }));
-  const leave = 1 - settle(s.w('go by') - 0.35, s.w('go by') + 0.1, t); // lettering is gone before the camera cuts it
+  const leave = 1 - settle(s.r('3.15') - 0.3, s.r('3.15') + 0.05, t); // lettering is gone before the camera cuts it
   if (S.k < 180) {
     paint(1 - settle(s.w('less') - 0.45, s.w('less') + 0.1, t), [{ w: 'EVERY', t: s.w('every') }, { w: 'MONTH,', t: s.w('month') }, { w: 'NO', t: s.w('no conditions') }, { w: 'CONDITIONS', t: s.w('conditions') }], 0.2, 10.15, 2.1, P.g1);
     paint(leave, [{ w: 'AND', t: s.w('and it') }, { w: 'IT', t: s.w('it stopped') }, { w: 'ENDED', t: stop }], -14.6, 4.3, 1.02, P.cream);
@@ -102,12 +106,16 @@ export function mapShot(ctx, t, s) {
     if (i === 0 && S.k > 90) personF(ctx, x, y, h * 1.12, { t, ...WHO.tomas, l: 0.6, r: 1, shade: 0.5 });
     else extra(ctx, `city ${i}`, x, y, h, 0.02 * Math.sin(t * 1.4 + i), (c) => personF(c, 0, 0, 1000, { ...(i ? crowd(i * 3 + 1) : WHO.tomas), l: 0.7, r: 1, shade: 0.5 }));
     const months = Math.min(Math.floor((Math.min(t, stop) - s.w('sent') + 0.1 - 0.02 * i) / beat) + 1, YEAR);
-    for (let m = Math.max(0, months - 7); m < months; m++) {
-      const fall = lin(0, 0.34, t - (s.w('sent') - 0.1 + 0.02 * i + m * beat));
+    const newest = t - (s.w('sent') - 0.1 + 0.02 * i + (months - 1) * beat);
+    for (let m = Math.max(0, months - 8); m < months; m++) {
+      const age = t - (s.w('sent') - 0.1 + 0.02 * i + m * beat);
+      const fall = lin(0, 0.34, age);
+      const seen = lin(0, 0.16, age) * (m === months - 8 ? 1 - lin(0, 0.3, newest) : 1); // the oldest one goes when the pile is high enough
+      if (seen <= 0) continue;
       const low = Math.min(m, 6 + m - Math.max(0, months - 7)) * 0.06;
       const [ex, ey] = S.p(at[0] + 0.62, at[1] + 0.25, low * 0.8 + 3.2 * (1 - xi(fall)));
       const w = 0.72 * S.k;
-      ctx.drawImage(letter(), ex - w / 2, ey - w * 0.55, w, w * 0.75);
+      ctx.save(); ctx.globalAlpha *= seen; ctx.drawImage(letter(), ex - w / 2, ey - w * 0.55, w, w * 0.75); ctx.restore();
     }
   }
   // the months as posts in the sea, shorter than the dashed line of this plan
@@ -158,16 +166,23 @@ export function mapShot(ctx, t, s) {
   form(ctx, flatOn(S, [[you.at[0] - 0.15, you.at[1]], [you.at[0] + 0.2, you.at[1]], [you.at[0] + 1.3, you.at[1] + 1.5], [you.at[0] + 0.8, you.at[1] + 1.6]]), rgba('#080b30', 0.4));
   if (turn <= 0) {
     personF(ctx, px, py, h, { t, ...WHO.you, back: 1, arms: 'none', l: 1, r: 0.3, shade: 0.7 });
-    const reach = 1 - settle(s.w('machines') - 0.05, s.w('machines') + 0.3, t);
-    const to = [px - mix(0.16, 0.42, reach) * h, py - mix(0.44, 0.7, reach) * h];
-    sleeveArm(ctx, [[px + 0.118 * h, py - 0.745 * h], [px + 0.16 * h, py - 0.6 * h], [px + 0.135 * h, py - 0.45 * h]], h, WHO.you.look, { lit: 0.3 });
-    sleeveArm(ctx, [[px - 0.118 * h, py - 0.745 * h], [px - mix(0.17, 0.27, reach) * h, py - 0.62 * h], to], h, WHO.you.look);
+    const reach = 1 - settle(s.w('machines') - 0.15, s.w('machines') + 0.22, t);
+    const to = [px - mix(0.118, 0.42, reach) * h, py - mix(0.46, 0.7, reach) * h];
+    sleeveArm(ctx, [[px + 0.103 * h, py - 0.745 * h], [px + 0.128 * h, py - 0.6 * h], [px + 0.118 * h, py - 0.46 * h]], h, WHO.you.look, { lit: 0.65 });
+    sleeveArm(ctx, [[px - mix(0.103, 0.118, reach) * h, py - 0.745 * h], [px - mix(0.128, 0.27, reach) * h, py - mix(0.6, 0.62, reach) * h], to], h, WHO.you.look);
   } else if (turn < 0.5) personT(ctx, px, py, h, { t, ...WHO.you, back: 1, side: -1, u: 1 - 2 * turn, l: 1, r: 0.4 });
   else if (turn < 1) personT(ctx, px, py, h, { t, ...WHO.you, side: -1, u: 2 * turn - 1, l: 1, r: 0.4 });
   else if (you.side) personS(ctx, px, py, h, { t, ...WHO.you, flip: true, ph: t * 1.25, amp: 0.95 * you.go, l: 0.4, r: 1 });
   else personF(ctx, px, py, h, { t, ...WHO.you, ph: t * 1.25, amp: you.go * 0.9, l: 0.8, r: 0.6 });
-  const near = settle(s.w('go by') - 0.2, s.b, t);
-  if (near > 0) halo(ctx, ...S.p(...STOCKTON, 1.75), 1.9 * S.k * near, P.amber, 0.8 * near);
+  const near = settle(s.w('rather') - 0.1, s.w('go by') + 0.3, t);
+  if (near > 0) { // the lamp in his street goes on
+    const [[fx, fy], [lx, ly]] = [S.p(...POST.at), S.p(...POST.at, POST.high * near)];
+    form(ctx, rect(fx - 0.035 * S.k, ly, 0.07 * S.k, fy - ly), '#2a2560', sh(fx + 0.05 * S.k, 0, fx - 0.03 * S.k, 0, '#ffcf90', 0.8));
+    form(ctx, [[-0.26, 0.03], [-0.1, -0.15], [0.1, -0.15], [0.26, 0.03]].map(([a, b]) => [lx + a * S.k * near, ly + b * S.k * near]), '#2a2560');
+    const on = settle(s.w('go by') - 0.1, s.w('go by') + 0.25, t);
+    halo(ctx, lx, ly, 1.7 * S.k * near, P.amber, 0.85 * on);
+    bulb(ctx, lx, ly + 0.06 * S.k, 0.13 * S.k * near * Math.max(0.3, on));
+  }
   const [gx, gy] = near > 0 ? S.p(...STOCKTON, 1) : [960, 560];
   shade(ctx, mix(960, gx, near), mix(560, gy, near), 1500, 0.5, '#0b0f3a');
 }

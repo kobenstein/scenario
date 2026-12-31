@@ -1,5 +1,5 @@
 // Shared tools of station E (4.01 to 5.16): the cold colours of chapter 4, a camera that never rests, dusk, shadows on the ground, a jolt.
-import { art, canvas, clamp, form, H, kf, limb, lin, mix, mixHex, orb, plate, q4, rgba, s2, sh, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, handShape, kf, limb, lin, mix, mixHex, orb, plate, q4, rgba, s2, sh, trace, type, W, withUnit } from '../../../../bausatz/index.mjs';
 
 /** Cold blue-grey, dark to light, and the gold that is left */
 export const COLD = { ink: '#0a1222', deep: '#142038', slate: '#263854', steel: '#445a7c', mist: '#7d93b2', fog: '#b4c4d6', white: '#e4ecf2' };
@@ -120,6 +120,28 @@ export function sleeveArm(ctx, points, h, look, { lit = 0.8 } = {}) {
   const [skin, skinLit, skinDark] = look.skin;
   form(ctx, (c) => c.ellipse(hx, hy, 34 * k, 30 * k, 0, 0, 7), skin, orb(hx - 14 * k, hy - 14 * k, 34 * k, skinLit, 0.7), sh(hx + 30 * k, hy + 34 * k, hx, hy, skinDark, 0.7));
   form(ctx, limb([points[0], points[1], [mix(points[1][0], hx, 0.84), mix(points[1][1], hy, 0.84)]], [56 * k, 48 * k, 38 * k]), base, sh(points[1][0] - 70 * k, y0, points[1][0] + 20 * k, y0 + 30 * k, edge, lit), sh(points[1][0] + 90 * k, y0 + 60 * k, points[1][0], y0, dark, 0.8));
+}
+/** A slimmer arm for people with arms: 'none' whose hand closes round an edge or a stick: shoulder, elbow, palm on the screen. The bones are as long as those of personF when the elbow lies .15 h from the shoulder. way = where the fingers point (radians) */
+export function gripArm(ctx, [shoulder, elbow, palm], h, look, { l = 0.4, r = 0.4, way = -Math.PI / 2, thumb = -1, size = 1 } = {}) {
+  const k = h / 1000;
+  const [base, edge, dark] = look.coat;
+  const long = Math.hypot(palm[0] - elbow[0], palm[1] - elbow[1]) || 1;
+  const wrist = [palm[0] - ((palm[0] - elbow[0]) / long) * 27 * k, palm[1] - ((palm[1] - elbow[1]) / long) * 27 * k];
+  handShape(ctx, look, ...palm, way, palm[0] < shoulder[0] ? -1 : 1, 1.12 * k * size, thumb);
+  const outline = limb([shoulder, elbow, wrist], [47 * k, 44 * k, 32 * k]);
+  const xs = outline.map(([x]) => x);
+  const [left, right] = [Math.min(...xs), Math.max(...xs)];
+  form(ctx, outline, base, sh(left - 16 * k, 0, left + 48 * k, 0, edge, l), sh(right + 16 * k, 0, right - 48 * k, 0, edge, r), sh(...elbow.map((v) => v + 50 * k), ...elbow, dark, 0.5));
+}
+/** Where the elbow lies between shoulder and palm for a body of height h, side = −1 | 1 the way it points (outward) */
+export function elbowOf([sx, sy], [px, py], h, side) {
+  const [upper, fore] = [0.15 * h, 0.16 * h];
+  const d = Math.min(Math.hypot(px - sx, py - sy) || 1, upper + fore - 0.001 * h);
+  const along = (upper * upper - fore * fore + d * d) / (2 * d);
+  const out = Math.sqrt(Math.max(0, upper * upper - along * along));
+  const [ux, uy] = [(px - sx) / d, (py - sy) / d];
+  const turn = -uy * side + 0.35 * ux >= 0 ? 1 : -1; // outward and rather down than up
+  return [sx + ux * along - uy * out * turn, sy + uy * along + ux * out * turn];
 }
 /**
  * Upright bars of the old picture wander one place to the right and become thin shafts of the new one. Behind each of them lies the new picture already.

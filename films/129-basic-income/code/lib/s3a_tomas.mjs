@@ -54,11 +54,19 @@ const boxArt = (c) => { // 1100 × 900, origin −160 / −340 of the picture
   form(c, (q) => { q.moveTo(x, y + h); q.lineTo(x, y + 150); q.quadraticCurveTo(x + 6, y, x + 90, y); q.lineTo(x + w + 80, y + 4); q.lineTo(x + w + 10, y + 130); q.lineTo(x + w, y + h); q.closePath(); }, '#6f86c4', sh(x + w * 0.3, y - 40, x + w * 0.5, y + 130, '#e8ecff', 0.95), sh(x, y + h + 60, x + 60, y + h - 160, '#26336f', 0.85));
   c.fillStyle = rgba('#26336f', 0.5); c.fillRect(x + 4, y + h - 34, w - 4, 5);
 };
-export const mailboxShot = filmed(track((s) => [[s.a - 0.7, 760, 470, 1.36], [s.w('Tomas') + 0.6, 890, 500, 1.18, (u) => u], [s.w('five') - 0.1, 960, 520, 1.0, (u) => u], [s.w('five') + 0.7, 800, 540, 1.24], [s.b + 0.8, 880, 548, 1.42, (u) => u]]), (ctx, t, s) => {
+export const mailboxShot = filmed(track((s) => [[s.a - 0.7, 760, 470, 1.36], [s.w('Tomas') + 0.6, 890, 500, 1.22, (u) => u], [s.w('five') - 0.1, 960, 520, 1.0, (u) => u], [s.w('five') + 0.7, 800, 540, 1.24], [s.b + 0.8, 842, 556, 1.32, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(street(), -260, -180);
   // the lamp goes out, it is still light
   form(ctx, rect(LAMP[0] - 7, LAMP[1], 14, 760), '#4a4470', sh(LAMP[0] + 12, 0, LAMP[0] - 4, 0, '#ffcf90', 0.8));
   form(ctx, [[LAMP[0] - 58, LAMP[1] + 6], [LAMP[0] - 24, LAMP[1] - 34], [LAMP[0] + 24, LAMP[1] - 34], [LAMP[0] + 58, LAMP[1] + 6]], '#4a4470');
+  // the sign of his town, on the lamp post
+  const named = settle(s.w('Stockton') - 0.35, s.w('Stockton') + 0.05, t);
+  if (named > 0) placed(ctx, LAMP[0], 322, 1, 0.012 * Math.sin(t * 1.9), (c) => {
+    c.scale(named, 1);
+    form(c, rect(4, -30, 508, 76), rgba('#23305a', 0.35));
+    form(c, (q) => q.roundRect(-8, -40, 512, 76, 8), '#1f5c4c', sh(-10, -60, 300, 40, '#a4d4ae', 0.45));
+    type(c, 'STOCKTON, CALIFORNIA', 250, 11, { size: 35, align: 'center', color: '#fff6de', font: 'sans', weight: 700, sp: 1 });
+  });
   halo(ctx, ...LAMP, 300, P.amber, 0.9);
   bulb(ctx, LAMP[0], LAMP[1] + 16, 30);
   // Tomas from behind, on his way home
@@ -73,7 +81,7 @@ export const mailboxShot = filmed(track((s) => [[s.a - 0.7, 760, 470, 1.36], [s.
   form(ctx, flapRaw, '#2a2350', orb(x + w + 60, y + 240, 220, '#ffcf7a', 0.95 * flap + 0.05));
   const post = settle(s.w('five') - 0.35, s.w('five') + 0.05, t);
   if (post > 0) inside(ctx, flapRaw, (c) => envelope(c, x + w + 90 + 30 * (1 - post), y + 260, 190, { rot: -0.1, glow: 0.4 }));
-  if (flap < 1) { // hinged below: it folds down towards us
+  { // hinged below: it folds down towards us
     const low = y + h;
     form(ctx, flapRaw.map(([px, py]) => [px + 36 * flap, low - (low - py) * Math.cos(flap * 2.6) + 30 * Math.sin(flap * 2.6)]), '#8ea2dc', sh(x + w + 200, y, x + w + 20, y + 200, '#fff0d0', 0.9), sh(x + w, low, x + w + 60, low - 120, '#3a4a94', 0.7));
     if (flap < 0.3) form(ctx, (q) => q.roundRect(x + w + 82, y + 44, 34, 60, 12), '#4a5aa4');
@@ -114,6 +122,7 @@ const gapArt = () => art('129c gap', 3700, 1900, (c) => { // origin −700 / −
   form(c, [[EDGE, GROUND + 30], [EDGE + 60, GROUND + 60], [EDGE + 44, 1640], [EDGE, 1640]], '#6b4248', sh(EDGE + 70, 0, EDGE, 0, '#2a1c44', 0.8));
   form(c, [[FAR, GROUND + 30], [FAR - 60, GROUND + 60], [FAR - 44, 1640], [FAR, 1640]], '#b06f58', sh(FAR - 60, 600, FAR, 900, '#ffc48a', 0.8), sh(0, 1300, 0, 900, '#2a1c44', 0.9));
 }, 1);
+const evenCloud = () => art('129c evening cloud', 640, 96, (c) => form(c, (q) => blob(q, [[10, 62], [110, 40], [220, 44], [330, 18], [450, 38], [560, 44], [632, 62], [470, 76], [250, 82], [90, 74]]), rgba('#f6c9a2', 0.62), sh(0, 96, 0, 30, '#fff0cc', 0.8), sh(0, 0, 0, 50, '#7f86a8', 0.5)), 1);
 const cardArt = (c) => { // time card 300 × 430
   form(c, (q) => { q.moveTo(0, 0); q.lineTo(262, 0); q.lineTo(300, 40); q.lineTo(300, 430); q.lineTo(0, 430); q.closePath(); }, '#efdfbd', sh(-10, -10, 160, 220, '#fffbec', 0.9), sh(320, 440, 180, 260, '#a8928e', 0.6));
   type(c, 'PAID BY', 26, 74, { size: 38, color: INK, font: 'sans', weight: 700 });
@@ -122,9 +131,11 @@ const cardArt = (c) => { // time card 300 × 430
   for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(24, 160 + i * 44); c.lineTo(276, 160 + i * 44); c.stroke(); }
   c.beginPath(); c.moveTo(108, 140); c.lineTo(108, 404); c.moveTo(194, 140); c.lineTo(194, 404); c.stroke();
 };
-const gapCam = track((s) => [[s.a - 0.8, 1660, 410, 1.95], [s.w('But') - 0.15, 1560, 430, 1.5, (u) => u], [s.w('hour') + 0.2, 1080, 480, 1.0], [s.w('would') + 0.1, 1050, 560, 1.08, (u) => u], [s.w('two hundred') + 0.2, 1075, 562, 1.1], [s.w('first') - 0.1, 1060, 552, 1.16, (u) => u], [s.w('came') + 0.1, 1080, 470, 1.0], [s.b + 0.8, 1440, 420, 1.34]]);
+const gapCam = track((s) => [[s.a - 0.8, 1660, 410, 1.95], [s.w('had a') + 0.1, 1560, 410, 1.6, (u) => u], [s.w('job') + 0.1, 1130, 430, 1.13], [s.w('But') + 0.1, 1090, 445, 1.04, (u) => u], [s.w('hour') + 0.2, 1080, 500, 1.0], [s.w('would') + 0.1, 1055, 590, 1.1, (u) => u], [s.w('two hundred') + 0.2, 1070, 612, 1.1], [s.w('first') - 0.1, 1045, 602, 1.2, (u) => u], [s.w('came') + 0.1, 1080, 470, 1.0], [s.b + 0.8, 1440, 420, 1.34]]);
 export const gapShot = filmed(gapCam, (ctx, t, s) => {
   ctx.drawImage(gapArt(), -700, -400);
+  // long evening clouds drift towards the office
+  inside(ctx, rect(-700, -400, 2140, 760), (c) => [[-300, 250, 1], [420, 150, 1.25], [1000, 285, 0.8], [-640, 110, 1.1]].forEach(([cx, cy, k], i) => c.drawImage(evenCloud(), -700 + ((cx + 700 + (34 + 9 * i) * (t - s.a)) % 2300) - 160, cy, 640 * k, 96 * k)));
   // the door, ajar; it opens wide when he comes
   const wide = settle(s.w('went') + 0.45, s.b + 0.35, t);
   const ajar = 0.2 + 0.03 * Math.sin(t * 1.1) + 0.05 * settle(s.w('chance'), s.w('job'), t) + 0.68 * wide;
@@ -135,7 +146,16 @@ export const gapShot = filmed(gapCam, (ctx, t, s) => {
   ctx.globalAlpha *= 0.55;
   form(ctx, [[x, GROUND + 4], [x + w * ajar, GROUND + 4], [x + w * ajar - 200, GROUND + 34], [x - 330, GROUND + 34]], '#fff2c0');
   ctx.restore();
-  halo(ctx, x + 60, y + 260, 420, P.amber, 0.35 + 0.35 * ajar);
+  halo(ctx, x + 60, y + 260, 520, P.amber, 0.5 + 0.35 * ajar);
+  // a band of its light reaches over to him
+  const beam = settle(s.w('chance') - 0.3, s.w('job') + 0.1, t) * (1 - 0.55 * settle(s.w('But'), s.w('hour'), t)) * (1 + 0.06 * Math.sin(t * 2.3));
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha *= 0.32 * Math.min(1, beam);
+  const glow = ctx.createLinearGradient(x + 20, 0, 420, 0);
+  glow.addColorStop(0, '#ffcf80'); glow.addColorStop(1, rgba('#ffb060', 0));
+  form(ctx, [[x + 10, y + 30], [x + 10, y + h - 10], [480, y + h + 6], [480, y + 330]], glow);
+  ctx.restore();
   const lead = x + w * ajar; // the free edge of the leaf, the hinge is on the right
   const rise = 22 * ajar;
   form(ctx, [[lead, y - rise], [x + w, y], [x + w, y + h], [lead, y + h + rise]], '#8a4f3c', sh(lead - 20, y, x + w - 40, y + 120, '#f2b07a', 0.9), sh(x + w + 20, y + h, x + w - 80, y + 200, '#40223e', 0.8));
@@ -149,14 +169,14 @@ export const gapShot = filmed(gapCam, (ctx, t, s) => {
   // what the day would cost, on the far wall of the gap
   ctx.save();
   ctx.globalAlpha *= 1 - settle(s.w('went') - 0.2, s.w('went') + 0.25, t);
-  words(ctx, t, [{ w: 'ONE', t: s.w('the day') - 0.1 }, { w: 'DAY', t: s.w('day off') }, { w: 'OFF', t: s.w('off for') }], 1075, 730, { size: 92, align: 'center', color: P.cream });
-  words(ctx, t, [{ w: '=', t: s.w('cost') }, { w: '−$200', t: s.w('two hundred') }], 1075, 836, { size: 126, align: 'center', color: P.g1 });
+  words(ctx, t, [{ w: 'ONE', t: s.w('the day') - 0.1 }, { w: 'DAY', t: s.w('day off') }, { w: 'OFF', t: s.w('off for') }], 1075, 726, { size: 86, align: 'center', color: P.cream });
+  words(ctx, t, [{ w: '=', t: s.w('cost') }, { w: '−$200', t: s.w('two hundred') }], 1075, 828, { size: 106, align: 'center', color: P.g1 });
   ctx.restore();
   // the time card hangs above it
   const come = settle(s.w('paid') - 0.35, s.w('hour') + 0.1, t) * (1 - settle(s.w('first') - 0.1, s.w('first') + 0.4, t));
   if (come > 0) placed(ctx, 1075, -500 + 590 * come, 0.8, 0.05 * Math.sin(t * 1.7), (c) => {
-    form(c, rect(-2, -700, 4, 730), '#5a3a48');
-    placed(c, 0, 30, 0.96, 0, (q) => { stamp(q, 'c time card', 310, 440, cardArt, -150, 0, 1, 1.5); for (let i = 0; i < 6; i++) { const at = s.w('hour') - 0.1 + 0.16 * i; if (t > at) for (const k of [0, 1]) form(q, rect(-34 + 86 * k - 0, 146 + i * 44 - 14 * 0, 62, 7), rgba('#4a4fa8', 0.9)); } });
+    form(c, rect(-4, -900, 8, 930), '#3a2a4e');
+    placed(c, 0, 30, 0.96, 0, (q) => { stamp(q, 'c time card', 310, 440, cardArt, -150, 0, 1, 1.5); for (let i = 0; i < 6; i++) { const at = s.w('hour') - 0.1 + 0.16 * i; if (t > at) for (const k of [0, 1]) form(q, rect(-34 + 86 * k, 146 + i * 44, 62 * lin(at + 0.05 * k, at + 0.05 * k + 0.12, t), 8), rgba('#4a4fa8', 0.9)); } });
   });
   // the first payment lies down as a bridge
   const [fall, flat] = [lin(s.w('first') - 0.1, s.w('came') + 0.05, t), settle(s.w('came') - 0.2, s.w('came') + 0.2, t)];
@@ -168,11 +188,12 @@ export const gapShot = filmed(gapCam, (ctx, t, s) => {
   }
   // Tomas
   const go = s.w('came') + 0.12;
-  const px = t < go ? 650 : Math.min(1650, 650 + 575 * (t - go) - 70 * (1 - Math.exp(-3 * (t - go))));
+  const step = lin(s.w('But') + 0.1, s.w('hour') + 0.1, t); // he comes to the edge and stops
+  const px = t < go ? mix(520, 650, step) : Math.min(1650, 650 + 575 * (t - go) - 70 * (1 - Math.exp(-3 * (t - go))));
   const bounce = t > go && px > EDGE && px < FAR ? 5 * Math.abs(Math.sin(t * 9)) : 0;
   longShadow(ctx, px, GROUND + 6, 400, 0.9, 0.07, '#23305a', 0.4);
-  personS(ctx, px, GROUND - (px > EDGE - 50 && px < FAR + 50 ? 12 : 0) + bounce, 410, { t, ...WHO.tomas, ph: (px - 650) / (STRIDE * 410), amp: settle(go, go + 0.2, t), nod: 0.2 * settle(s.w('cost') - 0.3, s.w('cost'), t) - 0.35 * settle(s.w('cost'), s.w('two hundred'), t) * (1 - settle(s.w('first') - 0.1, s.w('first') + 0.2, t)), l: 1, r: 0.4, shade: 0.6 });
-}, (t, s) => { const [x, y] = [mix(1600, 1040, settle(s.w('But'), s.w('hour'), t)), 460]; return [mix(x, 1640, settle(s.w('went'), s.b, t)), y, 1150, 0.7, '#1c2a55']; });
+  personS(ctx, px, GROUND - (px > EDGE - 50 && px < FAR + 50 ? 12 : 0) + bounce, 410, { t, ...WHO.tomas, ph: (px - 650) / (STRIDE * 410), amp: Math.max(settle(go, go + 0.2, t), 0.7 * Math.min(1, 6 * step * (1 - step))), nod: 0.2 * settle(s.w('cost') - 0.3, s.w('cost'), t) - 0.35 * settle(s.w('cost'), s.w('two hundred'), t) * (1 - settle(s.w('first') - 0.1, s.w('first') + 0.2, t)), l: 1, r: 0.4, shade: 0.6 });
+}, (t, s) => { const [x, y] = [mix(1600, 1040, settle(s.w('had a'), s.w('job'), t)), 460]; return [mix(x, 1640, settle(s.w('went'), s.b, t)), y, 1150, 0.7, '#1c2a55']; });
 export const doorOutline = gapShot.on([[DOOR.x, DOOR.y], [DOOR.x + DOOR.w, DOOR.y], [DOOR.x + DOOR.w, DOOR.y + DOOR.h], [DOOR.x, DOOR.y + DOOR.h]]);
 
 // ── 3.20 · the hall ──
@@ -215,6 +236,6 @@ export const lectureShot = filmed(track((s) => [[s.a - 0.8, 1080, 560, 1.18], [s
   words(ctx, t, [{ w: 'MAYOR', t: s.w('mayor') }, { w: 'OF', t: s.w('mayor') + 0.12 }, { w: 'STOCKTON', t: s.w('mayor') + 0.22 }], 1590, 806, { size: 34, align: 'center', color: P.g0, font: 'sans', weight: 700, sp: 1 });
   words(ctx, t, [{ w: 'BACK', t: s.w('back then') }, { w: 'THEN', t: s.w('then') }], 1590, 852, { size: 34, align: 'center', color: P.g0, font: 'sans', weight: 700, sp: 1 });
   // the first row, close to us
-  [[90, 5], [470, 9], [860, 14]].forEach(([px, who], i) => personF(ctx, px + 8 * osc(t, 1, i * 2, 1), 1560, 900, { t: t + i, ...crowd(who), back: 1, sit: 1, away: 1, turn: 0.3, l: 0.2, r: 1, shade: 0.9 }));
+  [[60, 1590, 1000, 5, 0.5], [330, 1530, 800, 21, -0.5], [800, 1575, 930, 8, 0.35], [1010, 1520, 780, 16, 0.2]].forEach(([px, foot, tall, who, turn], i) => personF(ctx, px + 8 * osc(t, 1, i * 2, 1), foot, tall, { t: t + i, ...crowd(who), back: 1, sit: 1, away: 1, turn: turn + 0.1 * Math.sin(t * 0.9 + 2 * i), l: 0.2, r: 1, shade: 0.9 }));
 }, (t, s) => { const on = settle(s.w('mayor') - 0.3, s.w('back then') + 0.3, t); return [1140, 460, mix(900, 1300, on), mix(0.66, 0.52, on), '#0d0f38']; });
 function sheer(ctx) { const g = ctx.createLinearGradient(0, 84, 0, 1010); g.addColorStop(0, '#ffe7b0'); g.addColorStop(1, 'rgba(255,231,176,0)'); return g; }
