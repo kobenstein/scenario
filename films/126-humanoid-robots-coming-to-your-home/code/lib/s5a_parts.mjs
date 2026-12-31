@@ -709,8 +709,8 @@ export function stripesAreSlats(ctx, u, before, after) {
 
 // ═════════════════════════ 5.10, 5.11 · it squeezes back, and nobody does ═════════════════════════
 const MEET = { x: 930, y: 690, size: 830 };
-/** The line in the picture down to which nothing but light is left, in the slope of a wrist: from her fingertips (0) past her elbow (1) */
-const emptyTo = (u) => { const x = mix(1500, -260, u); return [[x + 60, -60], [W + 400, -60], [W + 400, H + 60], [x - 60, H + 60]]; };
+/** From her fingertips (0) past her elbow (1) nothing but light is left: to the left of x she is whole, over `wide` she goes. Her hand has an edge, her arm goes like mist */
+const emptyFrom = (u) => { const x = mix(1500, -340, u); return { x, wide: mix(440, 60, lin(300, 640, x)) }; };
 /** Her hand round yours before she closes it: the fingers are loose, the thumb is up */
 const RESTING = { ...HAND.clasp, thumb: [10, 80, 52, 20, 10], index: [2, 24, 37, 19], middle: [0, 26, 39, 19], ring: [-2, 26, 39, 19], little: [-6, 24, 37, 17] };
 const STRIP = [545, 770]; // the middle of the strip of sun on the blanket
@@ -739,9 +739,9 @@ export function sunStrip(ctx, u, before, after) {
 export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0, drain = 0, near = 0 } = {}) {
   ctx.save();
   const k = 1 + 0.2 * near;
-  ctx.translate(960, 800);
+  ctx.translate(960, 1000);
   ctx.scale(k, k);
-  ctx.translate(-960, -800);
+  ctx.translate(-960, -1000);
   const wanders = mix(44, -64, near); // the sun goes on
   ctx.drawImage(sunOnHands(), -0.15 * W, wanders - 0.15 * H, 1.3 * W, 1.3 * H);
   ctx.save();
@@ -751,9 +751,8 @@ export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0
   form(ctx, (c) => c.ellipse(MEET.x + 40, MEET.y + 190, 860, 74, 0.02, 0, 7), rgba('#241446', 0.62));
   const light = { l: 0.2, r: 1, top: 1, under: 0, shade: 0.7 };
   const limp = 0.95 * s2(yours);
-  const sink = 26 * s2(yours);
   const pair = (c, kind) => {
-    const [x, y] = [MEET.x - 1.5 * press, MEET.y + sink];
+    const [x, y] = [MEET.x - 1.5 * press, MEET.y];
     const both = { yaw: 60 - 4 * press, roll: 90, at: [0, -260, 170 - 70 * s2(yours)], way: [0.2, 0.97, -0.1] };
     const holder = { kind, limp, glass: 1 - 0.82 * drain, elbow: [-900, 940], pose: mixHand(RESTING, HAND.clasp, clamp(1.02 * hold + 0.06 * press - 0.5 * s2(yours), 0, 1.1)) };
     if (kind === 'glove') openWrist(c, x, y, MEET.size, { ...both, ...holder });
@@ -763,11 +762,22 @@ export function squeezesBack(ctx, t, { hold = 0, press = 0, empty = 0, yours = 0
   else {
     if (empty <= 0) pair(ctx, 'soft');
     else {
-      const right = emptyTo(empty);
-      framed(ctx, right, (c) => pair(c, 'glove'));
-      framed(ctx, [[-400, -60], right[0], right[3], [-400, H + 60]], (c) => pair(c, 'soft'));
-      const x = right[0][0];
-      halo(ctx, x - 40, MEET.y - 20, 240, P.c1, 0.5 * Math.sin(Math.PI * empty), { grain: 0.35 });
+      const { x, wide } = emptyFrom(empty);
+      framed(ctx, [[x + 60, -60], [W + 400, -60], [W + 400, H + 60], [x - 60, H + 60]], (c) => pair(c, 'glove'));
+      const [left, q] = page('s5a she goes', ctx.canvas.width, ctx.canvas.height);
+      q.setTransform(ctx.getTransform());
+      pair(q, 'soft');
+      const wave = (op, colour, ...stops) => { // a slanting wave of colour over what is left of her, stops = [x, strength] from left to right
+        const [from, to] = [stops[0][0], stops.at(-1)[0]];
+        const g = q.createLinearGradient(from, 540, to, 540 + 0.1 * (to - from));
+        for (const [at, a] of stops) g.addColorStop((at - from) / (to - from), rgba(colour, a));
+        q.globalCompositeOperation = op;
+        q.fillStyle = g;
+        q.fillRect(-400, -60, W + 800, H + 120);
+      };
+      if (x < 660) wave('source-atop', P.c2, [x - 300, 0], [Math.min(x + 0.45 * wide, 480), 0.85 * lin(660, 460, x)], [560, 0]); // her arm is light before it is gone
+      wave('destination-out', '#000000', [x, 0], [x + wide, 1]);
+      ctx.save(); ctx.resetTransform(); ctx.drawImage(left, 0, 0); ctx.restore();
     }
   }
   ctx.restore();
@@ -851,11 +861,11 @@ export function foldsAreHills(ctx, u, before, after) {
   before(ctx);
   const line = crest({ ...HOME(0) }).map(([x, y]) => [x, mix(y, 945, 0.42)]);
   const e = s2(lin(0.02, 0.44, u));
-  const glove = (i) => { const v = i / (line.length - 1); return [mix(480, 1346, v), 734 - Math.sin(Math.PI * v) ** 0.5 * (156 + 40 * Math.sin(13 * v) + 26 * Math.sin(29 * v + 1))]; };
+  const glove = (i) => { const v = i / (line.length - 1); return [mix(480, 1346, v), 696 - Math.sin(Math.PI * v) ** 0.5 * (156 + 40 * Math.sin(13 * v) + 26 * Math.sin(29 * v + 1))]; };
   const wide = s2(lin(0, 0.34, u)); // first the folds run out to both sides, then the hills go down in front of them
   const now = line.map((p, i) => { const g = glove(i); return [mix(g[0], p[0], wide), mix(g[1], p[1], e)]; });
-  const deep = mix(24, 700, s2(lin(0.12, 0.5, u)));
-  const land = [...now, ...now.map(([x, y], i) => [x, y + deep * Math.sin(Math.PI * clamp(0.02 + (0.96 * i) / (line.length - 1))) ** mix(0.6, 0.02, lin(0.2, 0.34, u))]).reverse()];
+  const deep = mix(24, 700, s2(lin(0.12, 0.58, u)));
+  const land = [...now, ...now.map(([x, y], i) => [x, y + deep * Math.sin(Math.PI * clamp(0.02 + (0.96 * i) / (line.length - 1))) ** mix(0.6, 0.02, s2(lin(0.18, 0.46, u)))]).reverse()];
   const up = 1500 * s2(lin(0.3, 1, u)) ** 1.2;
   const night = [...now.map(([x, y], i) => [x, y - up * (0.72 + 0.28 * Math.sin((Math.PI * i) / (line.length - 1)))]), ...[...now].reverse()];
   const show = lin(0, 0.14, u);
@@ -1037,9 +1047,9 @@ const cutHouse = () => still('cut house', (c) => {
  * 5.16, the house cut open exactly along the way through the door. reach 0..1 = your hand goes to the handle · near = camera · moth(ctx) goes round the lamp
  */
 export function bothSides(ctx, t, { reach = 0, near = 0 }) {
-  const k = 1 + 0.13 * near;
+  const k = 1 + 0.12 * near;
   ctx.save();
-  ctx.translate(960 * (1 - k), 700 * (1 - k));
+  ctx.translate(960 * (1 - k), 500 * (1 - k));
   ctx.scale(k, k);
   ctx.drawImage(cutHouse(), 0, 0, W, H);
   const lamp = [1064, 168];
@@ -1106,7 +1116,7 @@ const soft = (points) => (q) => blob(q, points);
 const EYE = [960, 506]; // where all the doors run together
 const DEEP = 0.82; // from one door to the next, in distances at which a door stands in full size
 const [HOLE_W, HOLE_H] = [600, 880];
-const FACE = { w: 2500, h: 1560, x: 1250, y: 1440 }; // one house front, origin = middle of the threshold
+const FACE = { w: 2800, h: 1560, x: 1400, y: 1440 }; // one house front, origin = middle of the threshold
 const hole = (c) => c.rect(-HOLE_W / 2, -HOLE_H, HOLE_W, HOLE_H);
 /** The five fronts, from today back to the cave. wall(c, r) paints the front, leaf(c, r) what closes it, in the units of the front */
 const FRONTS = [

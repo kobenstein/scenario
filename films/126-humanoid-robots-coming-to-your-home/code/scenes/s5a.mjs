@@ -54,7 +54,7 @@ function doors(t, { T }) {
   const [closed, who, enough, whoever, knocked, stood] = [at('closed', 924), at("who's", 925.4), at('enough', 926.9), at('whoever', 928), at('knocked', 928.4), at('stood', 929.5)];
   const first = [closed - 3.94, closed - 2.89, closed - 1.94, closed - 0.99, closed];
   const k = first.map((time) => time + 0.06);
-  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.36], [stood + 1.2, -0.14]]);
+  const p = glide(t, [[k[0] - 0.9, -0.34], [k[0], -0.1], [k[0] + 0.5, 0], ...[1, 2, 3].flatMap((i) => [[k[i] - 0.05, i - 0.07], [k[i] + 0.42, i + 0.03]]), [k[4] - 0.08, 3.94], [k[4] + 0.58, 4], [who + 0.8, -0.24], [enough + 0.1, -0.46], [stood + 1.2, -0.29]]);
   const shut = s2(lin(enough - 0.2, enough + 0.25, t));
   return {
     p,
@@ -108,7 +108,7 @@ export default () => [
       const press = 0.6 * Math.sin(3.2 * (t - sq)) * lin(sq + 0.4, sq + 0.7, t) * (1 - lin(all, itself, t));
       squeezesBack(ctx, t, {
         hold: 0.06 * Math.sin(1.6 * t) * (1 - lin(sq - 0.3, sq, t)) + s2(lin(sq - 0.12, sq + 0.5, t)), press, near: lin(s.a, s.b, t),
-        empty: s2(lin(all - 0.12, itself + 0.62, t)), yours: s2(lin(nobody - 0.08, nobody + 0.62, t)), drain: s2(lin(nobody + 0.45, hand_ + 0.4, t)),
+        empty: glide(t, [[all - 0.12, 0], [itself + 0.12, 0.56], [itself + 0.8, 1]]), yours: s2(lin(nobody - 0.08, nobody + 0.62, t)), drain: s2(lin(nobody + 0.45, hand_ + 0.4, t)),
       });
     },
   },

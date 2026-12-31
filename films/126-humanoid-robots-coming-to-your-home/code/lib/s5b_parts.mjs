@@ -86,7 +86,7 @@ export function nobodyThere(ctx, t, { level = 0, grown = 0, dive = 0, swing = 0,
   if (whole) him.only = undefined;
   if (level < 1) giant(ctx, ...foot, h, him);
   if (level > 0) onItsPage(ctx, (c) => {
-    giant(c, ...foot, h, { ...him, ...FULL });
+    giant(c, ...foot, h, { ...him, ...FULL, ground: level < 1 ? 0 : him.ground }); // his shadow never leaves
     const top = foot[1] - h * 1.02 * level;
     if (level >= 1) return;
     const wave = Array.from({ length: 41 }, (_, i) => [foot[0] - 420 + 21 * i, top + 7 * Math.sin(i * 0.9 + 6 * t) + 4 * Math.sin(i * 0.37 - 4 * t)]);
@@ -1201,7 +1201,7 @@ function theParty(ctx, t, { blow, hat, come, was }) {
   const door = lin(0, 0.4, come); // the little door shuts, and is only a chest again
   const him = come < 1 ? { ...mixPose(measuring(t, was.no), stooping(t), s2(lin(0.02, 0.9, come))), chest: door < 1 ? { ...inHisChest(father('lean', t, { yaw: 14 + 16 * was.no })), open: 1 - s2(lin(0, 0.7, door)), light: 1 - door, seam: 1 - lin(0.6, 1, door) } : null } : stooping(t);
   const { head, hands: { right } } = giantAt(x, y, h, { ...him, chest: null });
-  if (come < 1) asOne(ctx, 1 - lin(0, 0.14, come), (c) => crookedShelf(c, t, was.falls, { off: [0, 3000, 0] }));
+  if (come < 1) asOne(ctx, 1 - lin(0.08, 0.18, come), (c) => crookedShelf(c, t, was.falls, { off: [0, 3000, 0] }));
   onItsPage(ctx, (q) => giant(q, x, y, h, him));
   const down = lin(0, 0.46, come);
   if (down < 1) { // he lets go of the spirit level, and the pot slides off the end
@@ -1214,7 +1214,7 @@ function theParty(ctx, t, { blow, hat, come, was }) {
     for (const [a, b] of [[-20, 10], [-46, 22]]) form(c, [[-34 + (a + 46) * 0.25 + 4, b - 24], [30 - (a + 46) * 0.3, b - 38], [27 - (a + 46) * 0.3, b - 50], [-30 + (a + 46) * 0.25 + 4, b - 36]], '#fff3da');
     form(c, (q) => q.arc(2, -96, 11, 0, 7), '#fff3da', orb(-1, -99, 11, '#ffffff', 0.9));
   }, -0.2 + 0.05 * Math.sin(2.3 * t) + 0.1 * hat);
-  garland(ctx, t, { blow, come, falls: was.falls });
+  asOne(ctx, come < 1 ? lin(0, 0.1, come) : 1, (c) => garland(c, t, { blow, come, falls: was.falls }));
   faded(ctx, lin(0.6, 1, come), (c) => paperBits(c, t));
   youBlow(ctx, t, blow, lin(0.3, 1, come));
 }
@@ -1298,8 +1298,8 @@ const PRODUCT = [BARE.x, BARE.y, 480];
 /** His little door as it stands open a crack: [middle x, y, half its width] */
 const DOOR_BARE = [BARE.x, BARE.y, 147];
 const warmRoom = (ctx) => ctx.drawImage(still('warm room', (c) => c.drawImage(plate(W, H, (x, y) => clamp(0.98 - Math.hypot((x - 1800) / 1700, (y - 260) / 1200)), [[0, '#1f1c62'], [0.4, '#4a3c98'], [0.72, '#a8709c'], [1, '#ffcb90']], { grain: 0.34, seed: 95 }), 0, 0)), 0, 0);
-/** 5.49 → 5.50: in on the one empty sign, the board stays behind, and he comes up from below and wears it */
-export function wearsIt(ctx, u, before, after, t) {
+/** 5.49 → 5.50: in on the one empty sign, the board stays behind, and he comes up from below and wears it. grip 0..1 as for underTheSign() */
+export function wearsIt(ctx, u, before, after, t, grip) {
   if (u <= 0 || u >= 1) return (u <= 0 ? before : after)(ctx);
   const ease = s2(lin(0, 0.74, u));
   const size = EMPTY_SIGN[2] * (PRODUCT[2] / EMPTY_SIGN[2]) ** ease;
@@ -1309,11 +1309,12 @@ export function wearsIt(ctx, u, before, after, t) {
   faded(ctx, s2(lin(0.24, 0.6, u)), warmRoom);
   const [x, y] = ON_CHEST();
   const below = 1900 * (1 - lin(0.3, 0.98, u)) ** 2.4;
-  if (below < 1890) onItsPage(ctx, (q) => giant(q, x, y + below, BARE.h, bareHim(t, 0, 0.12)));
+  if (below < 1890) onItsPage(ctx, (q) => giant(q, x, y + below, BARE.h, { ...bareHim(t), chest: null })); // the little door is still a secret
   const written = s2(lin(0.5, 0.95, u));
   const [w, h] = [2 * size, mix(0.4, 0.62, s2(lin(0.1, 0.6, u))) * 2 * size];
   placed(ctx, at, 1, [0, 0], (c) => form(c, (q) => q.roundRect(-w / 2, -h / 2, w, h, 0.02 * w), mixHex('#d9cbd6', '#fff3da', s2(lin(0.1, 0.6, u))), sh(-w / 2, -h / 2, 0, 0, '#ffffff', 0.7), sh(w / 2, h / 2, w / 8, 0, '#a99ac8', 0.6)));
   asOne(ctx, written, (c) => productSign(c, ...at, w, { peel: 0.02 }));
+  yourGrip(ctx, t, { grip });
 }
 /** peel 0..1 = two fingers lift the corner · off 0..1 = the sign comes off · open 0..1 the door that was under it all the time, light 0..1 */
 export function underTheSign(ctx, t, { grip = 1, peel = 0, off = 0, open = 0, light = 0 }) {
@@ -1334,16 +1335,20 @@ export function underTheSign(ctx, t, { grip = 1, peel = 0, off = 0, open = 0, li
     if (go > 0) form(c, rect(-w / 2 + 60 * go, -0.31 * w + 80 * go, w / 2 + 60 * go, 0.31 * w + 80 * go), rgba('#1a1246', 0.35 * (1 - go)));
     productSign(c, 0, 0, w, { peel: Math.max(peel, 0.02) });
   }, turn);
-  if (grip > 0 && off < 1) {
-    const cut = 0.34 * peel * w;
-    const corner = [w / 2 - 0.72 * cut, 0.31 * w - 0.62 * cut];
-    const spin = [Math.cos(turn), Math.sin(turn)];
-    const from = [BARE.x + shift[0] - w / 2, BARE.y + shift[1]];
-    const at = [from[0] + (corner[0] + w / 2) * spin[0] - corner[1] * spin[1], from[1] + (corner[0] + w / 2) * spin[1] + corner[1] * spin[0]];
-    const o = { look: WHO.you.look, side: 'right', pose: HAND.pinch, yaw: 150, roll: -48, elbow: [at[0] + 620, at[1] + 760], l: 0.3, r: 1, shade: 0.7, t };
-    const [hx, hy] = aim([at[0] + 700 * (1 - s2(grip)), at[1] + 620 * (1 - s2(grip))], 'index', 400, o);
-    hand(ctx, hx, hy, 400, o);
-  }
+  if (off < 1) yourGrip(ctx, t, { grip, peel, shift, turn });
+}
+/** Your hand comes to the lower right corner of the sign, grip 0..1, and goes with it */
+function yourGrip(ctx, t, { grip, peel = 0, shift = [0, 0], turn = 0 }) {
+  if (grip <= 0) return;
+  const w = 2 * PRODUCT[2];
+  const cut = 0.34 * peel * w;
+  const corner = [w / 2 - 0.72 * cut, 0.31 * w - 0.62 * cut];
+  const spin = [Math.cos(turn), Math.sin(turn)];
+  const from = [BARE.x + shift[0] - w / 2, BARE.y + shift[1]];
+  const at = [from[0] + (corner[0] + w / 2) * spin[0] - corner[1] * spin[1], from[1] + (corner[0] + w / 2) * spin[1] + corner[1] * spin[0]];
+  const o = { look: WHO.you.look, side: 'right', pose: HAND.pinch, yaw: 150, roll: -48, elbow: [at[0] + 620, at[1] + 760], l: 0.3, r: 1, shade: 0.7, t };
+  const [hx, hy] = aim([at[0] + 700 * (1 - s2(grip)), at[1] + 620 * (1 - s2(grip))], 'index', 400, o);
+  hand(ctx, hx, hy, 400, o);
 }
 
 // ═════════════════════════ 5.52, 5.53 · who's in there · it's me ═════════════════════════
@@ -1424,8 +1429,8 @@ const wallCam = (far) => ({ x: 0.0, y: mix(0, 0.12, far), size: Math.exp(mix(Mat
  * far 0..1, or cam = a camera of endlessWall() · gold 0..1 = the wall · you 0..1 = you wave from your door · bell(i, j), open(i, j) 0..1, rung(i, j) = seconds
  */
 export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, you = 1, bell, open, rung }) {
-  const wall = endlessWall({
-    cam, hour: gold, bell, open, rung,
+  const wall = (hour) => endlessWall({
+    cam, hour, bell, open, rung,
     who: (c, i, j, spot) => {
       if (i === 0 && j === 0) { asOne(c, you, (q) => youInside(q, t, spot, 0)); return; }
       const came = bell(i, j);
@@ -1443,8 +1448,8 @@ export function everybodysDoor(ctx, t, { far, cam = wallCam(far), gold = 0, you 
       c.restore();
     },
   });
-  wall.draw(ctx, t);
-  return wall;
+  if (gold < 1) wall('dusk').draw(ctx, t);
+  asOne(ctx, gold, (c) => wall('morning').draw(c, t)); // one whole wall over the other: in between endlessWall() keeps the dark boards until the last picture
 }
 /** In what order they come and the doors go open: a wave from your door outwards, 0..1 */
 export const outwards = (i, j) => { const n = prng(Math.abs(i * 53 + j * 131) + 7)(); return clamp(Math.hypot(i * 1.12, j * 1.72) / 8.6 + 0.16 * (n - 0.5)); };

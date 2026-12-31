@@ -127,11 +127,14 @@ function whoRings(ctx, t, s) {
   const at = [first + 0.15, mostly + 0.1, strangers + 0.05, ring - 0.05];
   strangersRing(ctx, t, { press: (i) => lin(at[i] - 0.5, at[i], t) * (1 - run(t, at[i] + 0.3, at[i] + 0.8)), since: (i) => t - at[i] });
 }
+/** Your hand comes to the corner of the sign */
+const takesHold = (t, s) => run(t, s.r('5.50') + 0.22, s.r('5.50') + 0.76);
 /** 5.50, 5.51: the sign comes off, and there it was all the time */
 function whatItLetsIn(ctx, t, s) {
   const [can, who, inn] = [said(s, '5.50', 'what'), said(s, '5.51', 'who'), said(s, '5.51', 'in')];
   const ajar = run(t, who - 0.05, inn) * (1 - run(t, s.r('5.52') - 0.22, s.r('5.52') + 0.06)); // and it shuts again, or nobody could ring
-  underTheSign(ctx, t, { grip: run(t, s.a + 0.1, s.a + 0.65), peel: run(t, s.a + 0.7, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.34 * ajar, light: 0.12 + 0.88 * ajar });
+  const inside = run(t, who - 0.42, who - 0.06); // first there is light under it
+  underTheSign(ctx, t, { grip: takesHold(t, s), peel: run(t, s.a + 0.78, can + 0.5), off: lin(can + 0.45, s.r('5.51') + 0.22, t), open: 0.34 * ajar, light: 0.12 + 0.88 * inside });
 }
 /** 5.52, 5.53: the bell, your question, and the voice */
 function atYourDoor(ctx, t, s) {
@@ -181,7 +184,10 @@ function theEnd(ctx, t, s) {
 }
 
 export default () => [
-  { id: '5.30', draw: whoRunsIt, out: way(0.38, 1.2, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: [285, 170, 460], to: [960, 985, 400] })) },
+  { id: '5.30', draw: whoRunsIt, out: way(0.38, 1.2, (ctx, u, before, after) => { // through his skin
+    throughField(ctx, u, before, after, { from: [240, 500, 330], to: [960, 985, 400] });
+    veil(ctx, '#1f86c2', 0.75 * lin(0.3, 0.46, u) * s2(lin(1, 0.46, u)));
+  }) },
   { id: '5.34', draw: decided, out: way(0.5, 1.0, (ctx, u, before, after, t, s) => glassCloses(ctx, u, before, after, t, kitIn(t, s))) },
   { id: '5.36', draw: answerIn, out: way(0.45, 1.3, (ctx, u, before, after, t, s) => throughField(ctx, u, before, after, { from: TAG_FIELD, to: signAt(...himAt(t, s)), turn: 0.42 })) },
   { id: '5.38', draw: atNoon, out: way(0.4, 1.2, (ctx, u, before, after, t, s) => onlyHisBucket(ctx, u, before, after, bucketAt(...himAt(t, s)))) },
@@ -191,10 +197,13 @@ export default () => [
   { id: '5.45', draw: secondPair, out: way(0, 1.3, (ctx, u, before, after) => throughField(ctx, lin(0.24, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => (u > 0 && u < 1 ? party(ctx, t, s, { come: u, was: aboutTheShelf(t, s) }) : (u > 0 ? after : before)(ctx))) },
   { id: '5.48', draw: party, out: way(0.45, 1.05, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (c, near) => party(c, t, s, { near }))) },
-  { id: '5.49', draw: whoRings, out: way(0.35, 1.0, wearsIt) },
+  { id: '5.49', draw: whoRings, out: way(0.35, 1.0, (ctx, u, before, after, t, s) => wearsIt(ctx, u, before, after, t, takesHold(t, s))) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
   { id: '5.52', draw: atYourDoor, out: way(0.3, 1.1, (ctx, u, before, after) => throughField(ctx, u, before, after, { from: COAT_BACK, to: COAT_FRONT() })) },
   { id: '5.54', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
-  { id: '5.57', draw: together, out: way(0.12, 1.0, (ctx, u, before, after, t, s) => { throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)) }); veil(ctx, '#e3a245', 0.45 * s2(lin(0.3, 0, Math.abs(u - 0.47)))); }) },
+  { id: '5.57', draw: together, out: way(0.12, 1.3, (ctx, u, before, after, t, s) => { // the gold of the bell is the light of your lamp
+    throughField(ctx, u, before, after, { from: LIT_BUTTON, to: LAMP_LIGHT(atDesk(t, s)), turn: 0.36 });
+    veil(ctx, '#e3a245', 0.45 * s2(lin(0.25, 0, Math.abs(u - 0.37))));
+  }) },
   { id: '5.59', draw: theEnd },
 ];

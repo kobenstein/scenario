@@ -179,7 +179,7 @@ const pushedBack = (t, s) => {
     joy: s2(lin(play + 0.65, play + 1.1, t)), glow: lin(was - 0.15, him + 0.12, t), him: s2(lin(him - 0.05, him + 0.25, t)), near: lin(start, end, t),
   };
 };
-const boardStep = (t, s) => 7 * lin(s.r('4.80') + 0.2, s.r('4.81') - 0.45, t);
+const boardStep = (t, s) => { const [start, end] = [s.r('4.80') + 0.2, s.r('4.81') - 0.45]; return (7 * Math.max(0, t - start)) / (end - start); }; // goes on, so its tail comes to rest as well
 const boardAt = (t, s, away = 1) => {
   const [voice, computer] = [said(s, '4.80', 'voice'), said(s, '4.80', 'computer')];
   return { step: boardStep(t, s), from: hisLight(1, away), voice: t > voice - 0.2 ? t - voice + 0.2 : null, warm: s2(lin(voice - 0.1, computer + 0.8, t)) };
@@ -423,7 +423,7 @@ export default (T) => [
     draw(ctx, t, s) {
       upTheMast(ctx, t, mastLook(t, s));
     },
-    out: { k: 'fn', lead: 0.5, dur: 1.25, fn: (ctx, u, before, after, t, s) => playedBack(ctx, t, { ...pushedBack(t, s), back: s2(u), mast: mastLook(t, s) }) },
+    out: { k: 'fn', lead: 0.5, dur: 1.2, fn: (ctx, u, before, after, t, s) => playedBack(ctx, t, { ...pushedBack(t, s), back: s2(u), mast: mastLook(t, s) }) },
   },
   // ── 4.78 and 4.79 · it wanted to play, it was him ──
   {
@@ -433,11 +433,11 @@ export default (T) => [
     },
     out: {
       k: 'fn', lead: 0.45, dur: 1.15,
-      fn(ctx, u, before, after, t, s) { // we go over to him, the room goes out of focus, the board comes up in front of it
+      fn(ctx, u, before, after, t, s) { // we go over to him, the room goes out of focus, the board comes down in front of it
         const focus = s2(lin(0.4, 0.8, u));
         const away = s2(lin(0, 0.66, u));
         if (focus < 1) playedBack(ctx, t, { ...pushedBack(t, s), away });
-        letterBoard(ctx, t, { ...boardAt(t, s, away), room: focus, up: -1000 * (1 - s2(lin(0.22, 1, u))) });
+        letterBoard(ctx, t, { ...boardAt(t, s, away), room: focus, up: 1000 * (1 - s2(lin(0.22, 1, u))) });
       },
     },
   },
@@ -451,10 +451,10 @@ export default (T) => [
       k: 'fn', lead: 0.4, dur: 0.95,
       fn(ctx, u, before, after, t, s) { // the board goes up, the mast comes, and the last letter falls onto the note
         const go = s2(lin(0, 0.85, u));
-        const name = nameAt(t, s);
-        letterBoard(ctx, t, { ...boardAt(t, s), lost: 0.01 + 0.99 * s2(lin(0, 0.3, u)), up: 1000 * go });
-        nameOnTheMast(ctx, t, { ...name, fallen: 0, room: s2(lin(0.2, 0.9, u)), rise: 1100 * (1 - s2(lin(0.12, 0.95, u))) });
-        fallingLetter(ctx, u, name);
+        const [name, board] = [nameAt(t, s), boardAt(t, s)];
+        letterBoard(ctx, t, { ...board, lost: 0.01 + 0.99 * s2(lin(0, 0.3, u)), up: 1000 * go });
+        nameOnTheMast(ctx, t, { ...name, fallen: 0, room: s2(lin(0.5, 1, u)), rise: 1100 * (1 - s2(lin(0.12, 0.95, u))) });
+        fallingLetter(ctx, u, board, name);
       },
     },
   },
