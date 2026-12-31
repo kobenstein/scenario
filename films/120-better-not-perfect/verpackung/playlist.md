@@ -16,5 +16,6 @@ Vier, im Studio als m:ss:Bild. Sie liegen in der Stille nach dem Musikende und v
 
 # YouTube
 - Video `BVluEqHaGuw`, privat hochgeladen 31.12.2026, erscheint Sa 2.1.2027 um 17:00 Wien. Thumbnail A gesetzt, in der Playlist.
-- Noch im Studio: Werbung an, Werbepausen, Endscreen, Test A/B/C, englische Untertitel (`.srt`), KI-Kennzeichnung prüfen, Urheberrecht prüfen, Kurs-Kommentar anpinnen.
+- **Studio erledigt am 31.12., nach Neuladen abgelesen. Bitte nichts davon noch einmal setzen:** Werbung an („Nichts davon“), die vier Pausen von oben, automatisch aus, keine Warnung · A/B-Test mit den drei Thumbnails gespeichert, startet mit der Veröffentlichung · Endscreen 15:18 bis Schluss · Untertitel Englisch mit Zeitangaben (Zeilen bei 84 %) · bezahlte Werbung Nein, KI-Kennzeichnung Ja, nicht für Kinder · kein Urheberrechtsanspruch.
+- Offen: am Sa 2.1. nach 17:00 Kurs-Kommentar anpinnen und nachsehen, ob der Test läuft. Master liegt geprüft auf Jakobs MacBook, nach Google Drive erst, wenn dort Platz ist.
 - Master: 15:33, 3.020.377.469 Bytes, sha256 `228242bf422d2fefbf213be0597997eeefe034fa584205cd0c1011e42cfe05c1`.
