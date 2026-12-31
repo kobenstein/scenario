@@ -1,9 +1,9 @@
 // S.26 to S.29: you at the wheel of a truck. One morning it backs out of the yard without you, a little better than you do it, and the envelope sticks in the letter box anyway.
 import { art, form, halo, kf, limb, lin, mix, orb, P, personF, rgba, sh, xo } from '../../../../bausatz/index.mjs';
 import { ground } from './s7_parts.mjs';
-import { beam, DAWN_STOPS, motes, placed, rect, settle } from './sa_parts.mjs';
+import { DAWN_STOPS, motes, placed, rect, settle } from './sa_parts.mjs';
 import { machine, WHO } from './signs.mjs';
-import { filmed, longShadow, sleeveArm, track } from './s4_parts.mjs';
+import { elbowOf, filmed, gripArm, longShadow, track } from './s4_parts.mjs';
 import { tree } from './s3a_parts.mjs';
 
 const INK = '#0e1230';
@@ -39,7 +39,7 @@ export const cabShot = filmed((t, s) => { const u = lin(s.a - 0.7, s.b + 0.7, t)
   Object.assign(ctx, { strokeStyle: '#7a6a94', lineWidth: 9 }); ctx.beginPath(); ctx.ellipse(wx, wy - 14, 392, 236, 0, 3.5, 6.1); ctx.stroke();
   ctx.restore();
   for (const a of [0.15, 2.99, 1.57]) form(ctx, limb([[wx, wy + 20], on(a).map((v, k) => (v + [wx, wy + 20][k]) / 2), on(a)], [40, 26, 20]), '#171c44', sh(wx, wy - 80, wx, wy + 60, '#6a6a9c', 0.5));
-  for (const side of [-1, 1]) sleeveArm(ctx, [[wx + side * 210, 850], [wx + side * 400, 930], on(side < 0 ? 3.62 : -0.48)], 1560, WHO.you.look);
+  for (const side of [-1, 1]) { const a = side < 0 ? 3.5 : -0.36; const [shoulder, palm] = [[wx + side * 168, 712], on(a)]; gripArm(ctx, [shoulder, hangingElbow(shoulder, palm, 1500), palm], 1500, WHO.you.look, { l: side < 0 ? 0.15 : 0.5, r: 1, way: -Math.PI / 2 - side * 0.5 + steer * 2, thumb: side, size: 1.1 }); }
   personF(ctx, wx, 1950, 1650, { t, ...WHO.you, back: 1, arms: 'none', turn: 0.2 + steer * 2, lean: 40 * steer, l: 0.35, r: 1, shade: 0.7 });
 }, (t, s) => [1080, 470, 1450, 0.5, INK]);
 /** The windscreen from inside, into which the night land shrinks */
@@ -57,8 +57,26 @@ const truckArt = () => art('129j truck', TRUCK.w + 200, TRUCK.h + 40, (c) => {
   form(c, rect(250, 690, 500, 170), '#141a3c'); for (let i = 0; i < 6; i++) form(c, rect(262, 704 + i * 26, 476, 12), '#8fa6c4', sh(740, 0, 400, 0, '#fff0d0', 0.8));
   for (const x of [170, 830]) form(c, (q) => q.arc(x, 770, 48, 0, 7), P.g2, orb(x, 760, 46, P.g0, 1));
   form(c, rect(84, 900, 832, 74), '#26304f', sh(920, 890, 600, 970, '#c9b0a0', 0.6));
-  for (const side of [-1, 1]) { const x = 500 + side * 455; form(c, limb([[500 + side * 400, 350], [x, 330], [x, 420]], [9, 9, 9]), '#141a3c'); form(c, (q) => q.roundRect(x - 34, 330, 68, 190, 14), '#1c2448', sh(x + 40, 0, x - 20, 0, '#d9b098', 0.7)); }
 }, 1);
+/** The elbow below the line from shoulder to palm: hands on a wheel, seen from behind */
+const hangingElbow = (a, b, h) => {
+  const e = elbowOf(a, b, h, 1);
+  const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+  const off = (2 * ((e[0] - a[0]) * -dy + (e[1] - a[1]) * dx)) / (dx * dx + dy * dy);
+  const other = [e[0] + off * dy, e[1] - off * dx];
+  return other[1] > e[1] ? other : e;
+};
+/** Its two mirrors: out 1 = as on the road, 0 = folded in, to get through a narrow gate */
+function mirrors(c, out) {
+  for (const side of [-1, 1]) {
+    c.save();
+    c.translate(500 + side * 398, 0);
+    c.scale(side * mix(0.16, 1, out), 1);
+    form(c, limb([[0, 350], [57, 330], [57, 420]], [9, 9, 9]), '#141a3c');
+    form(c, (q) => q.roundRect(23, 330, 68, 190, 14), '#1c2448', side > 0 ? sh(97, 0, 37, 0, '#d9b098', 0.7) : sh(17, 0, 77, 0, '#d9b098', 0.7));
+    c.restore();
+  }
+}
 const yardArt = () => art('129j yard', 2700, 1300, (c) => {
   c.translate(300, 100);
   c.drawImage(ground('j yard sky', 2700, 720, [[1950, 600, 420, 2.2, 0.82]], { stops: DAWN_STOPS, low: 0.2, seed: 983 }), -300, -100);
@@ -67,7 +85,7 @@ const yardArt = () => art('129j yard', 2700, 1300, (c) => {
   form(c, [[780, 612], [1000, 612], [1420, 1200], [60, 1200]], '#4a4668', sh(1500, 700, 800, 1000, '#d99a80', 0.45)); // the way out
   for (const side of [-1, 1]) for (let i = 0; i < 13; i++) { const v = i / 13; const x = 890 + side * (330 + 2.2 * 130 * i * 0.42); if (x < 2380 && x > -280) form(c, rect(x - 5, 520, 10, 170), '#2c2f58', sh(x + 8, 0, x - 2, 0, '#e0a888', 0.7)); }
   for (const side of [-1, 1]) for (const y of [540, 600, 660]) form(c, side < 0 ? rect(-300, y, 850, 9) : rect(1230, y, 1170, 9), '#2c2f58', sh(0, y - 3, 0, y + 8, '#e0a888', 0.6));
-  tree(c, 250, 560, 330, 984, ['#4a5a68', '#ffd9a0', '#26305a'], 1);
+  tree(c, 20, 560, 250, 984, ['#4a5a68', '#ffd9a0', '#26305a'], 1);
   tree(c, 2010, 560, 260, 985, ['#5a6a68', '#ffe0a8', '#2c3860'], 1);
 }, 1);
 const GATE_AT = 0.42; // size of the truck when it stands in the gate
@@ -82,10 +100,18 @@ function truck(ctx, t, s) {
   placed(ctx, x, foot + shake, k, 0, (c) => {
     c.drawImage(truckArt(), -TRUCK.w / 2 - 100, -TRUCK.h + 8);
     c.translate(-TRUCK.w / 2, -TRUCK.h + 8);
+    mirrors(c, 1 - settle(0.66, 0.54, k) * settle(0.27, 0.34, k));
     machine(c, 660, 500, 74, { on: settle(s.a - 0.2, s.a + 0.2, t), glow: 0.9, t });
     for (const lamp of [170, 830]) halo(c, lamp, 770, 230, P.g1, 0.55 + 0.1 * Math.sin(t * 3));
   });
 }
+/** Your lunch box, x, y = the hand on its handle */
+const lunchBox = (ctx, x, y, t) => placed(ctx, x, y, 1, 0.03 * Math.sin(t * 1.9), (c) => {
+  c.save(); Object.assign(c, { strokeStyle: '#26304f', lineWidth: 11 }); c.beginPath(); c.roundRect(-34, -4, 68, 60, 18); c.stroke(); c.restore();
+  form(c, (q) => { q.moveTo(-82, 150); q.lineTo(-82, 74); q.quadraticCurveTo(-80, 34, -40, 34); q.lineTo(40, 34); q.quadraticCurveTo(80, 34, 82, 74); q.lineTo(82, 150); q.closePath(); }, '#3f6a72', sh(100, 10, -20, 110, '#ffe6b8', 0.85), sh(-90, 170, -10, 90, '#16234a', 0.8));
+  form(c, rect(-82, 76, 164, 7), '#1f3448');
+  for (const px of [-44, 44]) form(c, rect(px - 9, 68, 18, 26), '#c9a06a', sh(px + 12, 0, px - 6, 0, '#fff0cc', 0.9));
+});
 /** The letter box at the gate, near to us. up 0..1 = its flag, x, y = its middle */
 const BOX = { x: 2020, y: 560 };
 function letterBox(ctx, up, t) {
@@ -111,15 +137,22 @@ export const yardShot = filmed(track((s) => [
   if (inFront) for (const side of [-1, 1]) post(ctx, side);
   truck(ctx, t, s);
   if (!inFront) for (const side of [-1, 1]) post(ctx, side);
-  beam(ctx, [[1800, 100], [2300, 420]], [[200, 1200], [1300, 1200]], { a: 0.14, colour: '#ffd9a0' });
-  // you stand there with your lunch box and very nearly clap
-  const claps = settle(s.w('better') - 0.2, s.w('better') + 0.3, t);
-  const beat = claps * (0.5 + 0.5 * Math.cos((t - s.w('better')) * 11)) * (1 - settle(s.w('you do it') + 0.05, s.w('you do it') + 0.3, t));
+  // you stand there with your lunch box and want to wave it through, but it does not need you: you scratch your head
   const [x, y, h] = [330, 1240, 960];
   longShadow(ctx, x, y - 20, h, -0.5, -0.06, INK, 0.4);
-  const apart = mix(74, 26, beat);
-  for (const side of [-1, 1]) sleeveArm(ctx, [[x + side * 118, y - 740], [x + side * 168 + (side > 0 ? 60 : 0) * claps, y - 560], [mix(x + side * 146, x + 262 + side * apart, claps), mix(y - 430, y - 700, claps)]], h, WHO.you.look);
-  personF(ctx, x, y, h, { t, ...WHO.you, back: 1, arms: 'none', turn: 0.35, nod: 0.1, l: 0.3, r: 1, shade: 0.7 });
+  personF(ctx, x, y, h, { t, ...WHO.you, back: 1, arms: 'none', turn: mix(0.35, 0.6, settle(s.w('better') - 0.1, s.w('better') + 0.4, t)), nod: 0.1, l: 0.3, r: 1, shade: 0.7 });
+  const waves = settle(s.w('backs') - 0.35, s.w('backs') + 0.1, t);
+  const drops = settle(s.w('own') - 0.15, s.w('own') + 0.45, t);
+  const wonders = settle(s.w('better') - 0.35, s.w('better') + 0.2, t);
+  const wag = 46 * Math.sin((t - s.w('backs')) * 9.5) * waves * (1 - drops);
+  const rub = 9 * Math.sin((t - s.w('better')) * 15) * wonders;
+  const pose = (rest, up, head) => rest.map((v, i) => mix(mix(mix(v, up[i], waves), rest[i], drops), head[i], wonders));
+  const elbow = pose([150, -598], [252, -790], [214, -846]);
+  const palm = pose([152, -446], [280 + wag, -936], [66 + rub, -886 + rub * 0.4]);
+  const bend = 74 * 4 * wonders * (1 - wonders); // on its way up the hand goes round the shoulder, not through it
+  gripArm(ctx, [[x + 104, y - 742], [x + elbow[0] + bend * 0.6, y + elbow[1]], [x + palm[0] + bend, y + palm[1]]], h, WHO.you.look, { l: 0.15, r: 1, way: mix(mix(mix(Math.PI / 2, -1.45 + wag * 0.006, waves), Math.PI / 2, drops), Math.PI + 0.35, wonders), thumb: -1 });
+  lunchBox(ctx, x - 154, y - 424, t);
+  gripArm(ctx, [[x - 104, y - 742], [x - 154, y - 598], [x - 154, y - 446]], h, WHO.you.look, { l: 0.3, r: 0.1, way: Math.PI / 2, thumb: 0 });
   if (t > s.w('you do it') - 0.6) letterBox(ctx, xo(lin(s.w('money') + 0.1, s.w('money') + 0.45, t)), t);
   motes(ctx, t, { x: 200, y: 200, w: 1700, h: 700, count: 20, seed: 41, a: 0.4 });
 }, (t, s) => [1060, 540, 1500, 0.46, INK]);

@@ -62,7 +62,7 @@ export const dawnShot = filmed(cam, (ctx, t, s) => {
     nod: 0.15 - 0.4 * down + 0.2 * seated, turn: 1, l: 0.25, r: 1, front: 0.8, shade: 0.6, lean: 0.15 * seated,
   });
   petals(ctx, t, { count: 12, seed: 2, box: [0, 200, 2200, 800], speed: 60, size: 7, a: 0.7 });
-}, () => [1080, 560, 1600, 0.22, '#3a2a6e']);
+}, () => [1250, 560, 1350, 0.44, '#241d58']);
 
 /** Patches, nails, a board that does not lie straight */
 function flaws(ctx, t, s) {

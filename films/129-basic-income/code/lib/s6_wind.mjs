@@ -131,7 +131,7 @@ export function landShot(ctx, t, s) {
   }
   if (blown > 0 && front < 32) { ctx.save(); ctx.globalAlpha *= 1 - s2(lin(24, 32, front)); wind(ctx, S, front, t); ctx.restore(); }
   if (blown > 0.3) petals(ctx, t, { count: 34, seed: 8, speed: 260, size: 9, a: 0.85 * lin(0.3, 0.6, blown) });
-  nightfall(ctx, 960, 470, 1350, mix(0.5, 0.2, blown), '#221a58');
+  nightfall(ctx, 960, 470, 1350, mix(0.5, 0.46, blown), '#221a58');
   watch(ctx, t, s);
 }
 function darkHalf(ctx, S, a) {

@@ -3020,7 +3020,7 @@
 "dur": 5.91,
 "text": "\"No tax rate replaces goods that were never made,\" says Claude, and I can't argue with that.",
 "type": "E",
-"picture": "⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern",
+"picture": "⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude; du drehst dich um und zuckst mit den Schultern",
 "mark": "N"
 },
 {
@@ -3029,7 +3029,7 @@
 "dur": 3.11,
 "text": "And even when it holds, some people lose.",
 "type": "E",
-"picture": "⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute",
+"picture": "⇐ Leute stehen auf großen beschrifteten Stapeln, die sinken; gestrichelt die Höhe von heute",
 "mark": "N"
 },
 {
@@ -3038,7 +3038,7 @@
 "dur": 2.43,
 "text": "That couple with the good salaries does.",
 "type": "E",
-"picture": "Das Paar mit den Aktentaschen",
+"picture": "GOOD SALARIES groß auf dem Stapel",
 "mark": "B"
 },
 {
@@ -3047,7 +3047,7 @@
 "dur": 5.17,
 "text": "If you're old and live mostly on savings, or on a private pension, you can, too.",
 "type": "E",
-"picture": "Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION",
+"picture": "SAVINGS und PRIVATE PENSION groß auf den Stapeln",
 "mark": "B"
 },
 {
@@ -3389,7 +3389,7 @@
 "dur": 2.11,
 "text": "The shopping carts come out of the river.",
 "type": "S",
-"picture": "⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe",
+"picture": "⇐ Vier ziehen große Einkaufswagen aus dem Fluss, in einem sitzt eine Ente",
 "mark": "N"
 },
 {
@@ -3416,7 +3416,7 @@
 "dur": 3.8,
 "text": "Thanksgiving makes it all the way to the pie without politics.",
 "type": "S",
-"picture": "⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult",
+"picture": "⇐ Ein Redner am Pult in der Sprechblase, eine Gabel zersticht sie",
 "mark": "N*"
 },
 {
@@ -4109,7 +4109,7 @@
 "dur": 3.72,
 "text": "It backs out of the yard on its own, a little better than you do it.",
 "type": "S",
-"picture": "Der Lkw frontal, rückwärts genau durch das enge Hoftor",
+"picture": "Du winkst den Lkw ein, er klappt im engen Tor die Spiegel an, du kratzt dich am Hinterkopf",
 "mark": "B"
 },
 {
@@ -4145,7 +4145,7 @@
 "dur": 5.16,
 "text": "At some point you're standing in the hallway with a screwdriver, and there's nothing left to fix.",
 "type": "S",
-"picture": "Am Ende der Fahrt der Flur: du, der Schraubenzieher, alles gerade",
+"picture": "⇐ Du trittst im Flur aus dem letzten Zimmer, die Tür fällt hinter dir zu",
 "mark": "B*"
 },
 {
@@ -4163,7 +4163,7 @@
 "dur": 4.08,
 "text": "When you didn't show up at the loading dock, somebody called and yelled at you.",
 "type": "S",
-"picture": "⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen",
+"picture": "⇐ Gezackte Schallwellen laufen aus dem Hörer über die Rampe, die gestrichelte Gestalt zuckt",
 "mark": "N"
 },
 {
@@ -4226,7 +4226,7 @@
 "dur": 2.99,
 "text": "It just drove them nuts that the thing leaks.",
 "type": "S",
-"picture": "Ein Tropfen fällt von einer Duschtür, beide zeigen darauf",
+"picture": "Beide schieben ihr Fenster auf, lehnen sich heraus und zeigen auf den Tropfen",
 "mark": "B*"
 },
 {

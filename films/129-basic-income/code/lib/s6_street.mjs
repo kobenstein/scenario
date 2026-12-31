@@ -3,7 +3,7 @@ import { art, bk, form, halo, lin, mix, orb, P, personF, q4, rgba, s2, sh, type,
 import { booth, boothPoint, chances, machine, MACHINES, placed, ballpoint, WHO } from './signs.mjs';
 import { filmed, rect, settle, track } from './s4_parts.mjs';
 import { bulb } from './s3b_parts.mjs';
-import { air, cutTo, folk, INK, LILAC, little, petals, SPRING, tree, under } from './s6_parts.mjs';
+import { air, cutTo, folk, INK, LILAC, little, mixHex, petals, SPRING, tree, under } from './s6_parts.mjs';
 
 // ── the street, seen from the roof opposite ──
 const DISC = { x: 960, y: 560, r: 112 };
@@ -13,7 +13,7 @@ const TONES = [SPRING.peach, SPRING.teal, SPRING.lav, SPRING.rose, SPRING.mint, 
 const YOU = { x: 1130, y: 900, h: 330 };
 const houseArt = (i) => { const { w, tone } = HOUSES[i]; return art(`129h party house ${i}`, w + 40, 420, (c) => {
   const [dark, base, lit] = TONES[tone]; c.translate(20, 410); const h = 220 + (i % 3) * 26;
-  form(c, rect(0, -h, w, h), base, sh(0, -h, w * 0.7, 0, lit, 0.75), sh(w * 1.1, 20, w * 0.6, -60, dark, 0.5));
+  form(c, rect(0, -h, w, h), mixHex(base, dark, 0.35), sh(0, -h, w * 0.7, 0, lit, 0.45), sh(w * 1.1, 20, w * 0.5, -60, dark, 0.8));
   form(c, [[-18, -h], [w * 0.5, -h - 104], [w + 18, -h]], TONES[(tone + 2) % 6][0], sh(0, -h - 110, w * 0.5, -h, TONES[(tone + 2) % 6][1], 0.9));
   form(c, rect(w * 0.16, -h - 110, 26, 66), dark);
   for (const [x, y] of [[0.12, 0.8], [0.44, 0.8], [0.74, 0.8], [0.12, 0.42]]) { form(c, rect(w * x - 5, -h * y - 5, 54, 64), '#fff1d6'); form(c, rect(w * x, -h * y, 44, 54), '#4a4390', sh(w * x, -h * y, w * x + 44, -h * y + 54, '#a7a0e6', 0.7)); }
@@ -21,20 +21,22 @@ const houseArt = (i) => { const { w, tone } = HOUSES[i]; return art(`129h party 
 }, 1.5); };
 const roofArt = (i) => { const { w, tone } = ROOFS[i]; return art(`129h party roof ${i}`, w + 40, 320, (c) => {
   const [dark, base, lit] = TONES[tone]; c.translate(20, 40); form(c, rect(60, -34, 34, 70), dark, sh(56, 0, 90, 0, lit, 0.6));
-  form(c, [[34, 0], [w - 34, 0], [w, 280], [0, 280]], base, sh(0, -10, 0, 200, lit, 0.85)); c.strokeStyle = rgba(dark, 0.4); c.lineWidth = 6; for (let y = 34; y < 280; y += 36) { c.beginPath(); c.moveTo(30 - y * 0.12, y); c.lineTo(w - 30 + y * 0.12, y); c.stroke(); } form(c, rect(26, -8, w - 52, 14), '#fff1d6');
+  form(c, [[34, 0], [w - 34, 0], [w, 280], [0, 280]], mixHex(base, dark, 0.4), sh(0, -10, 0, 200, lit, 0.5)); c.strokeStyle = rgba(dark, 0.4); c.lineWidth = 6; for (let y = 34; y < 280; y += 36) { c.beginPath(); c.moveTo(30 - y * 0.12, y); c.lineTo(w - 30 + y * 0.12, y); c.stroke(); } form(c, rect(26, -8, w - 52, 14), '#fff1d6');
 }, 1.5); };
 const groundArt = () => art('129h party ground', 2500, 1400, (c) => {
-  c.drawImage(air('party', 2500, 1400, [[1250, 760, 760, 1.6, 0.66], [1250, 160, 700, 2, 0.3]], { stops: [[0, '#2a2468'], [0.3, '#4d3f94'], [0.55, '#7a62b2'], [0.8, '#b98ab8'], [1, '#f0b4a4']], low: 0.16, seed: 1620, den: 1 }), 0, 0, 2500, 1400);
+  c.drawImage(air('party', 2500, 1400, [[1250, 760, 760, 1.6, 0.66], [1250, 160, 700, 2, 0.3]], { stops: [[0, '#1d1a52'], [0.3, '#36307c'], [0.55, '#594a9a'], [0.8, '#8e6ba6'], [1, '#d89a98']], low: 0.14, seed: 1620, den: 1 }), 0, 0, 2500, 1400);
   // sky and far roofs over the houses, the pavement in front of them
-  form(c, rect(0, 0, 2500, 420), '#6f78cc', sh(0, 420, 0, 120, '#ffc9b0', 0.9)); const v = chances(1621, 60); for (let i = 0; i < 22; i++) { const [x, w, h] = [i * 120 - 30, 90 + 60 * v[i], 60 + 90 * v[i + 22]]; form(c, [[x, 440], [x, 330 - h * 0.5], [x + w / 2, 280 - h * 0.5], [x + w, 330 - h * 0.5], [x + w, 440]], i % 2 ? '#8a7cce' : '#a287cc', sh(0, 240, 0, 420, '#ffc0b4', 0.5)); }
-  form(c, rect(0, 568, 2500, 34), '#c99cc0', sh(0, 560, 0, 600, '#ffe0c8', 0.8)); form(c, rect(0, 1030, 2500, 30), '#c99cc0', sh(0, 1024, 0, 1060, '#ffe0c8', 0.7));
+  form(c, rect(0, 0, 2500, 420), '#3c4394', sh(0, 440, 0, 160, '#f0a08c', 0.85)); const v = chances(1621, 60); for (let i = 0; i < 22; i++) { const [x, w, h] = [i * 120 - 30, 90 + 60 * v[i], 60 + 90 * v[i + 22]]; form(c, [[x, 440], [x, 330 - h * 0.5], [x + w / 2, 280 - h * 0.5], [x + w, 330 - h * 0.5], [x + w, 440]], i % 2 ? '#5a4f9e' : '#6d5aa4', sh(0, 240, 0, 420, '#e09a94', 0.4)); }
+  form(c, rect(0, 568, 2500, 34), '#8d6fa6', sh(0, 560, 0, 600, '#eab8a8', 0.7)); form(c, rect(0, 1030, 2500, 30), '#8d6fa6', sh(0, 1024, 0, 1060, '#eab8a8', 0.6));
 }, 1);
 /** Golden stripes from the disc to every door: points of a soft curve */
 const LINES = [...HOUSES.map(({ door, foot }) => [door, foot + 4]), ...ROOFS.map(({ door, top }) => [door, top])];
 const curve = ([x, y]) => { const from = [DISC.x, DISC.y + 96]; const up = y < DISC.y; const bend = up ? 470 : 760; return Array.from({ length: 41 }, (_, i) => { const u = i / 40; const a = (1 - u) ** 3; const b = 3 * u * (1 - u) ** 2; const c = 3 * u * u * (1 - u); const d = u ** 3; return [a * from[0] + b * mix(from[0], x, 0.25) + c * x + d * x, a * from[1] + b * (up ? 700 : 740) + c * (up ? bend + 60 : bend) + d * y]; }); };
 const CURVES = LINES.map(curve);
-const FOLK = (() => { const list = []; HOUSES.forEach(({ door }, i) => { for (const k of [0, 1]) list.push({ door: [door, 424], to: [door + (k ? 78 : -46) + 24 * Math.sin(i * 3), 505 + k * 40 + 18 * Math.cos(i * 5)], h: 178, i: i * 2 + k, back: 0 }); }); ROOFS.forEach(({ door }, i) => { for (const k of [0, 1, 2]) list.push({ door: [door, 960], to: [door + (k - 1) * 120, 850 - (k % 2) * 34 + 12 * Math.sin(i * 4)], h: 236, i: 20 + i * 3 + k, back: 1 }); }); [[640, 770, 0], [1420, 760, 0], [820, 830, 1], [560, 690, 0], [1500, 670, 0]].forEach(([x, y, back], k) => list.push({ door: [x < 960 ? 300 : 1650, 700], to: [x, y], h: 215, i: 34 + k, back })); list.forEach((who) => { const off = who.to[0] - DISC.x; if (Math.abs(off) < 165 && who.to[1] < 640) who.to[0] = DISC.x + (off < 0 ? -175 : 175); }); return list.sort((a, b) => a.to[1] - b.to[1]); })();
+const FOLK = (() => { const list = []; HOUSES.forEach(({ door }, i) => { for (const k of [0, 1]) list.push({ door: [door, 424], to: [door + (k ? 78 : -46) + 24 * Math.sin(i * 3), 505 + k * 40 + 18 * Math.cos(i * 5)], h: 178, i: i * 2 + k, back: 0 }); }); ROOFS.forEach(({ door }, i) => { for (const k of [0, 1, 2]) list.push({ door: [door, 1190], to: [door + (k - 1) * 120, 850 - (k % 2) * 34 + 12 * Math.sin(i * 4)], h: 236, i: 20 + i * 3 + k, back: 1 }); }); [[640, 780, 0, 215], [1410, 770, 0, 222], [800, 850, 1, 232], [540, 690, 0, 200], [1510, 680, 0, 204], [1240, 712, 1, 150], [1330, 716, 1, 208], [700, 672, 0, 140]].forEach(([x, y, back, h], k) => list.push({ here: 1, to: [x, y], h, i: 34 + k, back })); list.forEach((who) => { const off = who.to[0] - DISC.x; if (Math.abs(off) < 165 && who.to[1] < 640) who.to[0] = DISC.x + (off < 0 ? -175 : 175); }); return list.sort((a, b) => a.to[1] - b.to[1]); })();
 export const bottle = (ctx, x, y, k, rot) => placed(ctx, x, y, k, rot, (c) => c.drawImage(art('129h beer bottle', 60, 180, (q) => { form(q, (p) => { p.moveTo(23, 10); p.lineTo(37, 10); p.lineTo(39, 62); p.quadraticCurveTo(54, 78, 54, 100); p.lineTo(54, 172); p.lineTo(6, 172); p.lineTo(6, 100); p.quadraticCurveTo(6, 78, 21, 62); p.closePath(); }, '#3f9a7c', sh(4, 0, 34, 0, '#c4f6d4', 0.9), sh(60, 0, 40, 0, '#1d5a5c', 0.7)); form(q, rect(8, 108, 44, 36), '#ffe9b0'); }, 2), -30, -100, 60, 180));
+/** How high somebody lifts the bottle, and with which hand */
+const LIFTS = [1, 0.7, 0.88, 0.5];
 /** The time of the feast: after „heard myself“ everything goes on ever slower */
 const slowly = (t, s) => { const at = s.w('heard') - 0.15; return t < at ? t : at + 0.9 * (1 - Math.exp(-(t - at) / 0.9)); };
 const cam = track((s) => [[s.a - 0.6, 960, 600, 1.42], [s.w('everybody') - 0.25, 960, 600, 1.3], [s.w('cut') + 0.35, 960, 545, 1.02], [s.w('opens') + 0.1, 960, 550, 1.0], [s.w('and right') + 0.1, 1010, 580, 1.12], [s.w('myself') + 0.1, YOU.x, 740, 2.0], [s.b + 0.7, YOU.x, 740, 2.08, (u) => u]]);
@@ -45,7 +47,7 @@ export const streetShot = filmed(cam, (ctx, now, s) => {
   const cut = s.w('everybody') - 0.05;
   const reach = (i) => { const far = Math.abs(LINES[i][0] - DISC.x) / 1100; return lin(cut + 0.1 * far, s.w('cut') + 0.05 + 0.25 * far, t); };
   // houses with lights that go on when the stripe arrives
-  HOUSES.forEach(({ x, w, foot }, i) => { ctx.drawImage(houseArt(i), x - 20, foot - 410, w + 40, 420); const on = settle(0.9, 1, reach(i)); if (on > 0) { const h = 220 + (i % 3) * 26; ctx.save(); ctx.globalAlpha *= on; for (const [px, py] of [[0.12, 0.8], [0.44, 0.8], [0.74, 0.8], [0.12, 0.42]]) form(ctx, rect(x + w * px, foot - h * py, 44, 54), '#ffdf9a', orb(x + w * px + 22, foot - h * py + 30, 40, '#fff8dc', 0.9)); halo(ctx, x + w * 0.62, foot - 50, 130, '#ffe2a0', 0.7); form(ctx, rect(x + w * 0.62 - 30, foot - 108, 60, 108), '#ffd98c', orb(x + w * 0.62, foot - 40, 80, '#fff8dc', 0.9)); ctx.restore(); } });
+  HOUSES.forEach(({ x, w, foot }, i) => { ctx.drawImage(houseArt(i), x - 20, foot - 410, w + 40, 420); const on = Math.max(i % 3 === 1 ? 0.55 : 0, settle(0.9, 1, reach(i))); if (on > 0) { const h = 220 + (i % 3) * 26; ctx.save(); ctx.globalAlpha *= on; for (const [px, py] of [[0.12, 0.8], [0.44, 0.8], [0.74, 0.8], [0.12, 0.42]]) form(ctx, rect(x + w * px, foot - h * py, 44, 54), '#ffdf9a', orb(x + w * px + 22, foot - h * py + 30, 40, '#fff8dc', 0.9)); halo(ctx, x + w * 0.62, foot - 50, 130, '#ffe2a0', 0.7); form(ctx, rect(x + w * 0.62 - 30, foot - 108, 60, 108), '#ffd98c', orb(x + w * 0.62, foot - 40, 80, '#fff8dc', 0.9)); ctx.restore(); } });
   for (const [x, k, tone] of [[402, 0.62, 0], [962, 0.6, 1], [1522, 0.62, 2]]) { under(ctx, x, 556, 40, 0.25); tree(ctx, x, 556, k, tone, 0.03 * Math.sin(t * 2 + x)); }
   // the stripes
   Object.assign(ctx, { lineCap: 'round', lineJoin: 'round' });
@@ -67,19 +69,27 @@ export const streetShot = filmed(cam, (ctx, now, s) => {
   // people step out, gather, and open their beer
   const drink = s.w('opens') - 0.02;
   const hold = (i) => { const late = drink + 0.35 * ((i * 7) % 10) / 10; return [bk(lin(late, late + 0.3, t), 1.4), late + 0.3]; };
-  const one = ({ door, to, h, i, back }) => {
-    const out = s2(lin(s.w('cut') - 0.1 + 0.05 * (i % 7), s.w('opens') - 0.15 + 0.04 * (i % 5), t)); if (out <= 0) return;
-    const [x, y] = [mix(door[0], to[0], out), mix(door[1], to[1], out)];
+  const one = ({ door, here, to, h: tall, i, back }) => {
+    const out = here ? 1 : lin(s.w('cut') - 0.1 + 0.05 * (i % 7), s.w('opens') - 0.1 + 0.04 * (i % 5), t); if (out <= 0) return;
+    const house = !here && door[1] < 500; // through the door: first across it, then out and towards us
+    const way = house ? s2(lin(0.2, 1, out)) : s2(out);
+    const [x, y] = here ? to : [mix(door[0] - (house ? 52 * (1 - lin(0, 0.2, out)) : 0), to[0], way), mix(door[1], to[1], way)];
+    const h = house ? tall * mix(0.55, 1, way) : tall;
     const [lift, popped] = hold(i); const step = Math.round(4 * Math.max(0, Math.min(1, lift)));
-    const hop = 9 * Math.abs(Math.sin(t * 4.4 + i * 1.7)) * settle(popped, popped + 0.2, t); const walk = 5 * Math.abs(Math.sin(t * 11 + i)) * Math.sin(Math.PI * out);
+    const jump = here ? 26 * Math.exp(-5 * Math.max(0, t - learn - 0.1)) * settle(learn, learn + 0.1, t) : 0;
+    const hop = 9 * Math.abs(Math.sin(t * 4.4 + i * 1.7)) * settle(popped, popped + 0.2, t) + jump; const walk = here ? 0 : 5 * Math.abs(Math.sin(t * 11 + i)) * Math.sin(Math.PI * out);
     const rock = 0.035 * Math.sin(t * 4.4 + i * 1.7);
-    ctx.save(); ctx.globalAlpha *= lin(0, 0.12, out);
+    const side = i % 5 < 2 ? -1 : 1;
+    const most = LIFTS[(i % 16) % 4]; const raise = (step / 4) * most;
+    ctx.save();
+    if (house && out < 0.2) { ctx.beginPath(); ctx.rect(door[0] - 30, door[1] - 114, 60, 140); ctx.clip(); }
     under(ctx, x, y + 2, h * 0.17, 0.3);
-    const raise = step / 4;
+    ctx.save(); ctx.translate(x, 0); ctx.scale(side, 1); ctx.translate(-x, 0);
     little(ctx, `party ${i % 16} ${back} ${step}`, x, y - hop - walk, h, rock, { ...folk((i * 5) % 16), back, arms: 'reach', raise, l: 0.7, r: 0.5 });
     const [hx, hy] = [mix(212, 178, raise), mix(-600, -1096, raise)];
     placed(ctx, x, y - hop - walk, h / 1000, rock, (c) => bottle(c, hx, hy, 1.15, 0.1));
-    foamAt(ctx, x + (hx * h) / 1000, y - hop + ((hy - 110) * h) / 1000, h / 178, t, popped - 0.12, i);
+    ctx.restore();
+    foamAt(ctx, x + (side * hx * h) / 1000, y - hop + ((hy - 110) * h) / 1000, h / 178, t, popped - 0.12, i);
     ctx.restore();
   };
   const [upper, lower] = [FOLK.filter(({ to }) => to[1] <= YOU.y - 40), FOLK.filter(({ to }) => to[1] > YOU.y - 40)];
@@ -90,16 +100,15 @@ export const streetShot = filmed(cam, (ctx, now, s) => {
   // you: the bottle in the air, and suddenly you listen
   const come = s2(lin(s.w('cut') + 0.1, s.w('opens') - 0.1, t));
   if (come > 0) {
-    const [lift, popped] = hold(3); const { h } = YOU; const [x, y] = [mix(1330, YOU.x, come), mix(960, YOU.y, come)];
+    const [lift, popped] = hold(3); const { h } = YOU; const [x, y] = [mix(1190, YOU.x, come), mix(1440, YOU.y, come)];
     const raise = Math.max(0, lift) * 0.9 * (1 - 0.18 * calm); const hop = 8 * Math.abs(Math.sin(t * 4.4)) * settle(popped, popped + 0.2, t) * (1 - calm);
-    ctx.save(); ctx.globalAlpha *= lin(0, 0.12, come); under(ctx, x, y + 2, h * 0.18, 0.35);
+    under(ctx, x, y + 2, h * 0.18, 0.35);
     personF(ctx, x, y - hop, h, { t: now, ...WHO.you, arms: 'reach', raise: Math.min(1, raise), turn: 0.45 * calm, nod: -0.16 * calm, ph: come * 3, amp: Math.sin(Math.PI * come), l: 0.7, r: 0.7 });
     const [hx, hy] = [mix(212, 178, raise), mix(-600, -1096, raise)];
     bottle(ctx, x + (hx * h) / 1000, y - hop + (hy * h) / 1000, 1.15 * h / 1000, 0.1 + 0.03 * Math.sin(now * 2));
     foamAt(ctx, x + (hx * h) / 1000, y - hop + ((hy - 110) * h) / 1000, h / 178, t, popped - 0.12, 3);
-    ctx.restore();
   }
-}, () => [960, 560, 1700, 0.28, '#3a2a6e']);
+}, () => [960, 560, 1550, 0.36, '#1c1a52']);
 /** The cap flies off, foam follows: x, y = the mouth of the bottle, k = size */
 function foamAt(ctx, x, y, k, t, start, i) {
   const u = t - start; if (u <= 0) return;
@@ -116,7 +125,7 @@ export const paintLight = (ctx, { x, y, w }, share, t) => { halo(ctx, x, y, w * 
 const SHEET = { x: 180, y: 40, w: 1560, h: 930 };
 const PENCIL = '#5a4f96';
 const draftArt = () => art('129h draft', SHEET.w, SHEET.h, (c) => {
-  form(c, rect(0, 0, SHEET.w, SHEET.h), '#d9c8cc', sh(0, 0, 1000, 660, '#f6e8d6', 0.85), sh(SHEET.w, SHEET.h, 800, 420, '#a993c0', 0.7));
+  form(c, rect(0, 0, SHEET.w, SHEET.h), '#c2aebf', sh(0, 0, 900, 600, '#ead9cc', 0.8), sh(SHEET.w, SHEET.h, 700, 360, '#8573a8', 0.75));
   Object.assign(c, { strokeStyle: PENCIL, lineWidth: 5, lineJoin: 'round', lineCap: 'round' });
   const stroke = (points, close) => { c.beginPath(); points.forEach((p) => c.lineTo(...p)); if (close) c.closePath(); c.stroke(); };
   for (let i = 0; i < 6; i++) { const x = 50 + i * 248; const w = 214; const h = 170 + (i % 3) * 24; const y = 400; stroke([[x, y], [x, y - h], [x + w, y - h], [x + w, y]]); stroke([[x - 14, y - h], [x + w / 2, y - h - 86], [x + w + 14, y - h]], true); for (const [px, py] of [[0.12, 0.8], [0.42, 0.8], [0.72, 0.8]]) stroke([[x + w * px, y - h * py], [x + w * px + 38, y - h * py], [x + w * px + 38, y - h * py + 46], [x + w * px, y - h * py + 46]], true); stroke([[x + w * 0.6, y], [x + w * 0.6, y - 90], [x + w * 0.6 + 52, y - 90], [x + w * 0.6 + 52, y]]); c.globalAlpha = 0.35; for (let k = 0; k < 9; k++) stroke([[x + 8 + k * 9, y - 8], [x + 8 + k * 9 + 26, y - 60]]); c.globalAlpha = 1; }
@@ -131,21 +140,25 @@ const sketch = (ctx, x, y, h, sip, rock, you) => placed(ctx, x, y, h / 1000, roc
   const [ex, ey] = [mix(230, 250, sip), mix(-820, -760, sip)]; const [hx, hy] = [mix(180, 120, sip), mix(-1060, -930, sip)];
   c.beginPath(); c.moveTo(100, -740); c.lineTo(ex, ey); c.lineTo(hx, hy); c.stroke(); placed(c, hx, hy, 1, mix(0.1, -1.15, sip), (q) => { q.fillStyle = you ? '#ffe2a0' : '#f8efe2'; q.beginPath(); q.moveTo(-28, 40); q.lineTo(-28, -40); q.lineTo(-10, -70); q.lineTo(-10, -120); q.lineTo(10, -120); q.lineTo(10, -70); q.lineTo(28, -40); q.lineTo(28, 40); q.closePath(); q.fill(); q.stroke(); });
 });
-const deskArt = () => art('129h desk', 2300, 1300, (c) => c.drawImage(air('desk', 2300, 1300, [[1000, 500, 900, 1.5, 0.5]], { stops: LILAC, low: 0.12, seed: 1630 }), 0, 0, 2300, 1300), 0.75);
+const deskArt = () => art('129h desk', 2300, 1300, (c) => c.drawImage(air('desk', 2300, 1300, [[1000, 500, 900, 1.5, 0.5]], { stops: LILAC, low: 0.02, seed: 1630 }), 0, 0, 2300, 1300), 0.75);
 export const draftShot = filmed(track((s) => [[s.a - 0.7, 1130, 501, 2.0], [s.a + 0.55, 1120, 501, 1.9], [s.w('drinking') + 0.15, 985, 500, 1.24], [s.w('passed') + 0.1, 960, 520, 1.0], [s.b + 0.6, 960, 525, 0.97, (u) => u]]), (ctx, t, s) => {
   ctx.drawImage(deskArt(), -190, -110, 2300, 1300);
   const S = SHEET;
   form(ctx, rect(S.x + 26, S.y + 34, S.w, S.h), rgba(INK, 0.45));
   ctx.drawImage(draftArt(), S.x, S.y, S.w, S.h);
-  for (let i = 0; i < 9; i++) { const x = S.x + 130 + i * 164; const you = i === 5; const sip = 0.5 + 0.5 * Math.sin(t * 2.3 + i * 2.1); sketch(ctx, x, S.y + 600 + (i % 2) * 26, you ? 300 : 256, s2(sip), 0.03 * Math.sin(t * 3 + i), you); }
+  for (let i = 0; i < 9; i++) { const x = S.x + 130 + i * 164; const you = i === 5; const sip = 0.5 + 0.5 * Math.sin(t * 2.3 + i * 2.1); sketch(ctx, x, S.y + 560 + (i % 2) * 26, you ? 300 : 256, s2(sip), 0.03 * Math.sin(t * 3 + i), you); }
   // what it is: a law without a signature
-  const word = (text, phrase, x, y, size) => { const u = lin(s.w(phrase) - 0.1, s.w(phrase) + 0.18, t); if (u > 0) type(ctx, text, x, y + 14 * (1 - xo(u)), { size, a: u, color: '#3a2a6e' }); };
-  word('A LAW', 'law', S.x + 150, S.y + 760, 112); word('NOBODY', 'nobody', S.x + 500, S.y + 760, 112); word('HAS PASSED', 'has passed', S.x + 935, S.y + 760, 88);
-  ctx.strokeStyle = PENCIL; ctx.lineWidth = 5; ctx.setLineDash([22, 16]); ctx.lineDashOffset = -t * 26; ctx.beginPath(); ctx.moveTo(S.x + 150, S.y + 868); ctx.lineTo(S.x + 980, S.y + 868); ctx.stroke(); ctx.beginPath(); ctx.arc(S.x + 1290, S.y + 846, 58, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  const words = [['A LAW', 'law'], ['NOBODY', 'nobody'], ['HAS PASSED', 'has passed']];
+  const size = 116; const gap = 0.34 * size;
+  const wide = words.map(([text]) => widthOf(ctx, text, { size }));
+  let left = S.x + (S.w - wide.reduce((sum, w) => sum + w, 2 * gap)) / 2;
+  const first = left;
+  words.forEach(([text, phrase], i) => { const u = lin(s.w(phrase) - 0.1, s.w(phrase) + 0.18, t); if (u > 0) type(ctx, text, left, S.y + 712 + 14 * (1 - xo(u)), { size, a: u, color: '#3a2a6e' }); left += wide[i] + gap; });
+  ctx.strokeStyle = PENCIL; ctx.lineWidth = 5; ctx.setLineDash([22, 16]); ctx.lineDashOffset = -t * 26; ctx.beginPath(); ctx.moveTo(first, S.y + 822); ctx.lineTo(first + 830, S.y + 822); ctx.stroke(); ctx.beginPath(); ctx.arc(S.x + 1330, S.y + 812, 52, 0, 7); ctx.stroke(); ctx.setLineDash([]);
   // the pen comes to the line, and lies down again
   const near = s2(lin(s.w('law') - 0.4, s.w('nobody'), t)) * (1 - s2(lin(s.w('passed') - 0.1, s.w('passed') + 0.45, t)));
-  ballpoint(ctx, mix(S.x + 1010, S.x + 640, near), mix(S.y + 905, S.y + 852, near) + 5 * Math.sin(t * 7) * near, 340, mix(0.06, -0.55, near));
-}, () => [960, 520, 1450, 0.40, '#231d57']);
+  ballpoint(ctx, mix(S.x + 1000, first + 60, near), mix(S.y + 884, S.y + 816, near) + 5 * Math.sin(t * 7) * near, 340, mix(0.06, 0.3, near));
+}, () => [900, 500, 1350, 0.44, '#1c174c']);
 /** The colour leaves the street from the edge inwards, you are the last, and what remains is a drawing */
 export const drains = ({ lead = 0.6, dur = 1.5 } = {}) => () => ({
   k: 'fn', lead, dur,
@@ -166,7 +179,7 @@ const hallArt = () => art('129h question hall', 2300, 1300, (c) => {
   form(c, rect(0, 1080, 2300, 220), '#33296e', sh(0, 1070, 0, 1240, '#d79ac0', 0.5));
 }, 0.75);
 const backArt = () => art('129h back of the sheet', BACK.w, BACK.h, (c) => {
-  form(c, rect(0, 0, BACK.w, BACK.h), '#e2d2d2', sh(0, 0, 900, 420, '#f8ecdc', 0.85), sh(BACK.w, BACK.h, 700, 220, '#b09ac4', 0.65));
+  form(c, rect(0, 0, BACK.w, BACK.h), '#cdbac4', sh(0, 0, 900, 420, '#eedfd0', 0.8), sh(BACK.w, BACK.h, 700, 220, '#9680b0', 0.7));
   // the street shines through from the other side
   c.save(); c.translate(BACK.w, 0); c.scale(-BACK.w / SHEET.w, BACK.w / SHEET.w); c.globalAlpha = 0.09; c.drawImage(draftArt(), 0, 30, SHEET.w, SHEET.h); c.restore();
 }, 1.25);
@@ -212,4 +225,4 @@ export const questionShot = filmed(track((s) => [[s.a - 0.6, 960, 300, 1.4], [s.
   const throb = 1 + 0.025 * Math.sin(t * 3.4) * (1 - move);
   type(ctx, '?', mix(BACK.x, end, move), mix(BACK.y + 146, ys[2], move), { size: big * throb, align: 'center', color: '#5f4fa6', a: show });
   ctx.restore();
-}, () => [960, 480, 1500, 0.40, '#1c1748']);
+}, () => [960, 480, 1350, 0.46, '#1c1748']);

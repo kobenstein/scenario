@@ -12,7 +12,7 @@ const camAt = (t, s) => { const u = lin(s.r('S.01') + 0.2, s.r('S.03') + 0.6, t)
 const you = (ctx, t, S, { sit = 0, step = 0, turn = 0, nod = 0.2 } = {}) => {
   const [x, y] = S.pt(YOU.x, 0, YOU.z);
   const h = YOU.h * S.k(YOU.z);
-  const tip = [x - 1.5 * h, y + 0.2 * h];
+  const tip = [x - mix(1.5, 0.95, sit) * h, y + mix(0.2, 0.15, sit) * h]; // who sits throws a shorter shadow
   form(ctx, (c) => { c.moveTo(x - 0.09 * h, y); c.lineTo(x + 0.1 * h, y); c.lineTo(tip[0] + 0.12 * h, tip[1]); c.quadraticCurveTo(tip[0] - 0.05 * h, tip[1] + 0.09 * h, tip[0] - 0.12 * h, tip[1] - 0.02 * h); c.closePath(); }, rgba('#3a1a34', 0.5));
   personF(ctx, x, y, h, { t, look: WHO.you.look, ph: 0.25, amp: step, sit, turn, nod, l: 0.5, r: 1, shade: 0.6 });
   return [x, y, h];
@@ -100,6 +100,7 @@ export function roomShot(ctx, t, s) {
   form(ctx, front, '#5a4668', sh(front[1][0], 0, front[0][0] + 200, 0, '#a07f80', 0.7));
   form(ctx, (c) => { const [a, b, d, e] = blanket(S); c.moveTo(...a); c.lineTo(...b); c.lineTo(...d); for (let i = 1; i <= 6; i++) { const u = i / 6; c.quadraticCurveTo(mix(d[0], e[0], u - 1 / 12), d[1] + (i % 2 ? 10 : -4), mix(d[0], e[0], u), d[1]); } c.closePath(); }, '#e6d8ba', sh(front[1][0] + 20, 0, S.X(X(0.6), BED.z0), 0, '#fff8e4', 0.85), sh(0, front[2][1] + 14, 0, front[0][1] + 30, '#9a8794', 0.55));
   const sat = s2(lin(s.w('what do you') - 0.35, s.w('what do you') + 0.45, t));
+  { const [dx, dy] = S.pt(YOU.x, BED.y, BED.z0 + 0.35); form(ctx, (c) => c.ellipse(dx, dy, 0.5 * bk, 0.09 * bk, 0, 0, 7), rgba('#6a5878', 0.22 * sat)); } // the mattress gives way under you
   you(ctx, t, S, { sit: sat, turn: mix(0, 0.5 * Math.sin(1.3 * (t - s.a)), sat), nod: mix(0.2, -0.1, sat) });
   beam(ctx, [[W + 60, 40], [W + 60, 360]], [S.pt(X(-1.5), 0, -3.4), S.pt(X(2.6), 0, -4.8)], { colour: '#ffdca0', a: 0.34 });
   motes(ctx, t, { x: 700, y: 120, w: 1200, h: 620, count: 22, seed: 5, a: 0.6 });

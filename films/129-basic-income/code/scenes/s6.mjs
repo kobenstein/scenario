@@ -8,22 +8,22 @@ import { bandsShot, endOfStreet, dinnerShot, feastShot, horseShot, labShot, labW
 import { discOutline, draftShot, drains, paintLight, questionShot, streetShot } from '../lib/s6_street.mjs';
 import { pageOver } from '../lib/s7_parts.mjs';
 import { through } from '../lib/s2_ways.mjs';
-import { glideOn, turns } from '../lib/s6_parts.mjs';
+import { APRICOT, fineRim, glideOn, turns } from '../lib/s6_parts.mjs';
 
 export default () => [
   { id: '6.01', draw: dawnShot, out: glideOn({ dir: [0, 1], lead: 0.5, dur: 1.15 }) },
-  { id: '6.03', draw: landShot, out: through(doorOutline, { lead: 0.6, dur: 1.3 }) },
+  { id: '6.03', draw: landShot, out: through(doorOutline, { lead: 0.6, dur: 1.3, rim: fineRim(APRICOT, { edge: '#c9a9ee' }) }) },
   { id: '6.07', draw: bossShot, out: turns({ from: basketOutline, to: headOutline, paint: paintHead, hide: [roarShot], fit: 'h', lead: 0.42, dur: 0.85 }) },
   { id: '6.09', draw: roarShot, out: through(exitDoor, { lead: 0.35, dur: 0.85 }) },
   { id: '6.11', draw: bagsShot, out: turns({ from: bagOutline, to: bucketOutline, paint: paintBucket, hide: [scrubShot], fit: 'h', lead: 0.4, dur: 0.9 }) },
-  { id: '6.12', draw: scrubShot, out: glideOn({ dir: [1, 0], lead: 0.45, dur: 0.95 }) },
+  { id: '6.12', draw: scrubShot, out: glideOn({ dir: [1, 0], lead: 0.6, dur: 0.95 }) },
   { id: '6.13', draw: weekShot, out: turns({ from: fOutline, to: bedOutline, paint: paintBed, hide: [weekShot, bedShot], lead: 0.36, dur: 0.85 }) },
-  { id: '6.15', draw: bedShot, out: turns({ from: blanketOutline, to: tentOutline, paint: paintTent, hide: [tentShot], lead: 0.42, dur: 0.75 }) },
-  { id: '6.17', draw: tentShot, out: through(tentSlit, { lead: 0.3, dur: 0.95 }) },
+  { id: '6.15', draw: bedShot, out: turns({ from: blanketOutline, to: tentOutline, paint: paintTent, hide: [tentShot], lead: 0.56, dur: 0.75 }) },
+  { id: '6.17', draw: tentShot, out: through(tentSlit, { lead: 0.16, dur: 0.8, rim: fineRim(APRICOT, { from: 0.2 }) }) },
   { id: '6.18', draw: concertShot, out: turns({ from: recorderOutline, to: remoteOutline, paint: paintRemote, hide: [remoteShot], fit: 'h', lead: 0.42, dur: 0.95 }) },
   { id: '6.19', draw: remoteShot, out: glideOn({ dir: [0, 1], lead: 0.45, dur: 0.95 }) },
-  { id: '6.20', draw: washShot, out: turns({ from: foamOutline, to: beerFoam, paint: paintFoam, hide: [washShot, friendsShot], lead: 0.5, dur: 0.85 }) },
-  { id: '6.21', draw: friendsShot, out: glideOn({ dir: [0, 1], lead: 0.3, dur: 0.85 }) },
+  { id: '6.20', draw: washShot, out: turns({ from: foamOutline, to: beerFoam, paint: paintFoam, hide: [washShot, friendsShot], lead: 0.58, dur: 0.85 }) },
+  { id: '6.21', draw: friendsShot, out: glideOn({ dir: [0, 1], lead: 0.2, dur: 0.8 }) },
   { id: '6.22', draw: soonShot, out: glideOn({ dir: [1, 0], edge: 900, lead: 0.45, dur: 1.2 }) },
   { id: '6.23', draw: carShot, out: turns({ from: discOnTruck, to: discAtTill, paint: paintDisc, hide: [carShot, tillShot], lead: 0.42, dur: 0.9 }) },
   { id: '6.24', draw: tillShot, out: turns({ from: coinOutline, to: moonOutline, paint: paintCoin, hide: [tillShot, barShot], lead: 0.4, dur: 0.9 }) },
