@@ -1659,7 +1659,7 @@ export function heHangs(ctx, t, { grow = 0, near = 0 }) {
 // ═════════════════════════ 3.36, 3.39, 3.40 · with Henry's eyes ═════════════════════════
 /** 3.36: he stands at the end of the bed again, on two legs, up to the ceiling. sway = radians, up 0..1 = his shadow has climbed over the blanket (from the picture before), there 0..1 = he himself is seen, name 0..1 */
 export function atTheFoot(ctx, t, { sway = 0, name = 0, shadow = 0, dim = 0, there = 1, near = 0 }) {
-  placed(ctx, [960, 540], 1 + 0.04 * near, [960, 620], (c) => {
+  placed(ctx, [960, 540], 1 + 0.04 * near, [960, 606], (c) => {
     henryPillow(c, t, {
       shadow, dim,
       foot: (q) => {

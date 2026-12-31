@@ -77,7 +77,7 @@ function theWall(ctx, t, s) {
     cam, hour: s2(lin(good - 0.5, every + 0.5, t)),
     bell: (i, j) => (i === 1 && j === 0 ? lin(one - 0.04, one + 0.05, t) : lin(0, 0.12, rings(i, j))),
     rung: (i, j) => (rings(i, j) >= 0 ? rings(i, j) : i === 1 && j === 0 && pressed >= 0 ? pressed % 1.6 : -1),
-    open: (i, j) => (i === 0 && j === 0 ? 0.62 : 0.94) * s2(lin(0, 0.7, opens(i, j))),
+    open: (i, j) => (i === 0 && j === 0 ? 0.625 : 1) * s2(lin(0, 0.7, opens(i, j))),
     who: (c, i, j, spot) => { if (i === 1 && j === 0 && back < 1) faded(c, 1 - lin(0.75, 1, back), (q) => ringer(q, t, spot, s2(lin(ring - 0.3, one, t)))); },
   });
   wall.draw(ctx, t);

@@ -107,7 +107,7 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
         flat(ctx, i, j, 0, 0, (c) => {
           const put = (hourName, step, on, alpha) => { if (alpha <= 0) return; const base = c.globalAlpha; c.globalAlpha = base * alpha; c.drawImage(picture(i, j, big, hourName, step, on), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot); c.globalAlpha = base; };
           for (const [name, alpha] of hours) {
-            if (big === 680 && wide > 0 && wide < 1) { // close to us it swings without steps
+            if (big === 680 && (wide * 8) % 1 > 0) { // close to us it swings without steps, and rests in a cached one at 0, 1/8 … 1
               const base = c.globalAlpha;
               c.globalAlpha = base * alpha;
               c.save(); smallDoor(c, 0, 0, 1, { style: styleAt(i, j), light: HOURS[name].light, open: wide, bell: rings, glow: 'gold' }); c.restore();

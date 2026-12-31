@@ -549,7 +549,7 @@ export default () => [
         } else {
           const e = s2(lin(seam, 1, u));
           placed(ctx, pointBetween([960, 560], chest, e), 9 ** (1 - e), chest, after);
-          veil(ctx, '#1f2866', 1 - lin(seam, seam + 0.1, u));
+          veil(ctx, '#1f2866', 1 - lin(seam - 0.02, seam + 0.2, u));
         }
       },
     },

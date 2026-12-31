@@ -442,8 +442,10 @@ function theWindow(ctx, t, { names, glow, frame }) {
 function theTwo(ctx, t, { laid, turn }) {
   const [bx, by, bh] = [700, 962, 900];
   const [mx, my, mh] = [1080, 950, 860];
-  cast(ctx, bx, by, { long: 0.5, skew: -0.12, a: 0.62 }, (c) => chairBack(c, 0, 0, bh, { flat: '#5668bb', wear: cap(undefined, '#5668bb') }));
-  cast(ctx, mx, my, { long: 0.55, skew: 0.3, a: 0.62 }, (c) => personF(c, 0, 0, mh, { back: 1, look: flatLook('#5668bb'), hair: 'short' }));
+  ctx.drawImage(art('s4a shadows of the two', W, H, (q) => {
+    cast(q, bx, by, { long: 0.5, skew: -0.12, a: 0.62 }, (c) => chairBack(c, 0, 0, bh, { flat: '#5668bb', wear: cap(undefined, '#5668bb') }));
+    cast(q, mx, my, { long: 0.55, skew: 0.3, a: 0.62 }, (c) => personF(c, 0, 0, mh, { back: 1, look: flatLook('#5668bb'), hair: 'short' }));
+  }), 0, 0);
   personF(ctx, mx, my, mh, { t, back: 1, away: 1, look: WHO.brian.look, hair: 'short', arms: 'none', turn: turn[1], l: 1, r: 0.5, shade: 0.6 });
   const [coat, lit, dark] = WHO.brian.look.coat;
   const f = mh / 1000;
@@ -1695,26 +1697,28 @@ export const wayAcross = (u) => [mix(560, 1360, u) + 46 * Math.sin(u * TAU), 792
  * walk 0..1 = your way along the road · voice 0..1 = the ring of your voice flies over it · face 0..1 = the screen follows · phone 0..1 = the left hand holds a telephone · shut 0..1 · you 0..1 · hands 0..1 = they come out of the middle to the edges · without = −1 or 1: that hand is not there, 0 = neither
  */
 export function betweenHands(ctx, t, { walk = 0.2, voice = null, face = null, phone: tele = 0, shut = 0, you = 1, shade = you, hands = 1, without = null } = {}) {
-  form(ctx, all(), '#cfe0ff', sh(960, -200, 960, 300, '#a3c0f8', 0.7), orb(960, 330, 900, '#fff4d2', 1));
-  orb(960, 316, 92, '#ffffff', 1)(ctx);
-  // three ranges, the sun behind them
-  const range = (seed, base, high, tone) => { const r = prng(seed); const pts = [[-60, 1140]]; for (let x = -60; x <= 1990; x += 128) pts.push([x + 40 * r(), base - high * (0.25 + 0.75 * r()) * (0.35 + Math.min(1, Math.abs(x - 960) / 620))]); pts.push([1990, 1140]); form(ctx, pts, tone[0], sh(960, base - high * 1.1, 960, base + 20, tone[1], 0.7), sh(960, base + 210, 960, base + 40, tone[2], 0.6)); return pts; };
-  range(12, 560, 260, ['#adc0f5', '#e6eeff', '#cfdcff']);
-  const near = range(17, 640, 270, ['#7f98e2', '#e9efff', '#b9c9fb']);
-  for (let i = 2; i < near.length - 2; i++) { // snow on every peak, down its own two slopes
-    const [before, top, after] = [near[i - 1], near[i], near[i + 1]];
-    if (top[1] > before[1] || top[1] > after[1]) continue;
-    const [l, q] = [pointBetween(top, before, 0.36), pointBetween(top, after, 0.36)];
-    form(ctx, [top, q, pointBetween(l, q, 0.72).map((v, n) => v + 14 * n), pointBetween(l, q, 0.5).map((v, n) => v - 8 * n), pointBetween(l, q, 0.26).map((v, n) => v + 18 * n), l], '#ffffff', sh(top[0] + (top[0] < 960 ? -60 : 60), top[1] + 60, top[0], top[1] + 20, '#b9c9fb', 0.8));
-  }
-  form(ctx, (c) => { c.moveTo(-60, 640); c.bezierCurveTo(400, 560, 700, 640, 960, 610); c.bezierCurveTo(1300, 640, 1500, 560, 1990, 640); c.lineTo(1990, 1140); c.lineTo(-60, 1140); }, '#9fc7b8', sh(960, 560, 960, 800, '#fdf3cf', 0.9), sh(960, 1140, 960, 860, '#4f8f97', 0.85));
-  // a river runs through the middle towards us
-  form(ctx, (c) => { c.moveTo(930, 616); c.bezierCurveTo(1010, 680, 830, 720, 900, 800); c.bezierCurveTo(970, 880, 760, 960, 700, 1140); c.lineTo(1240, 1140); c.bezierCurveTo(1180, 980, 1090, 900, 1040, 800); c.bezierCurveTo(990, 720, 1090, 680, 962, 616); }, '#7fb0ee', sh(960, 610, 960, 900, '#fffbe6', 0.95), sh(960, 1140, 960, 960, '#4a78cf', 0.8));
-  const r = prng(23);
-  for (let i = 0; i < 34; i++) { const [x, y] = [420 + 1080 * r(), 640 + 210 * r()]; if (Math.abs(x - 960) < 120) continue; const h = 26 + (y - 620) * 0.34; asOne(ctx, 0.35, (c) => form(c, [[x - h * 0.2, y], [x + h * 0.2, y], [x + (x - 960) * 0.16, y + h * 0.9]], '#2f6d7c')); fir(ctx, x, y, h, { tone: ['#4f9d8f', '#fff3cc', '#2b6b78'] }); }
-  // the long road, with a bridge
-  const road = Array.from({ length: 40 }, (_, i) => wayAcross(i / 39));
-  form(ctx, [...road.map(([x, y, w]) => [x, y - 13 * w]), ...[...road].reverse().map(([x, y, w]) => [x, y + 13 * w])], '#f3e6d0', sh(960, 540, 960, 800, '#ffffff', 0.7));
+  ctx.drawImage(art('s4a country', W, H, (q) => {
+    form(q, all(), '#cfe0ff', sh(960, -200, 960, 300, '#a3c0f8', 0.7), orb(960, 330, 900, '#fff4d2', 1));
+    orb(960, 316, 92, '#ffffff', 1)(q);
+    // three ranges, the sun behind them
+    const range = (seed, base, high, tone) => { const r = prng(seed); const pts = [[-60, 1140]]; for (let x = -60; x <= 1990; x += 128) pts.push([x + 40 * r(), base - high * (0.25 + 0.75 * r()) * (0.35 + Math.min(1, Math.abs(x - 960) / 620))]); pts.push([1990, 1140]); form(q, pts, tone[0], sh(960, base - high * 1.1, 960, base + 20, tone[1], 0.7), sh(960, base + 210, 960, base + 40, tone[2], 0.6)); return pts; };
+    range(12, 560, 260, ['#adc0f5', '#e6eeff', '#cfdcff']);
+    const near = range(17, 640, 270, ['#7f98e2', '#e9efff', '#b9c9fb']);
+    for (let i = 2; i < near.length - 2; i++) { // snow on every peak, down its own two slopes
+      const [before, top, after] = [near[i - 1], near[i], near[i + 1]];
+      if (top[1] > before[1] || top[1] > after[1]) continue;
+      const [l, m] = [pointBetween(top, before, 0.36), pointBetween(top, after, 0.36)];
+      form(q, [top, m, pointBetween(l, m, 0.72).map((v, n) => v + 14 * n), pointBetween(l, m, 0.5).map((v, n) => v - 8 * n), pointBetween(l, m, 0.26).map((v, n) => v + 18 * n), l], '#ffffff', sh(top[0] + (top[0] < 960 ? -60 : 60), top[1] + 60, top[0], top[1] + 20, '#b9c9fb', 0.8));
+    }
+    form(q, (c) => { c.moveTo(-60, 640); c.bezierCurveTo(400, 560, 700, 640, 960, 610); c.bezierCurveTo(1300, 640, 1500, 560, 1990, 640); c.lineTo(1990, 1140); c.lineTo(-60, 1140); }, '#9fc7b8', sh(960, 560, 960, 800, '#fdf3cf', 0.9), sh(960, 1140, 960, 860, '#4f8f97', 0.85));
+    // a river runs through the middle towards us
+    form(q, (c) => { c.moveTo(930, 616); c.bezierCurveTo(1010, 680, 830, 720, 900, 800); c.bezierCurveTo(970, 880, 760, 960, 700, 1140); c.lineTo(1240, 1140); c.bezierCurveTo(1180, 980, 1090, 900, 1040, 800); c.bezierCurveTo(990, 720, 1090, 680, 962, 616); }, '#7fb0ee', sh(960, 610, 960, 900, '#fffbe6', 0.95), sh(960, 1140, 960, 960, '#4a78cf', 0.8));
+    const r = prng(23);
+    for (let i = 0; i < 34; i++) { const [x, y] = [420 + 1080 * r(), 640 + 210 * r()]; if (Math.abs(x - 960) < 120) continue; const h = 26 + (y - 620) * 0.34; asOne(q, 0.35, (c) => form(c, [[x - h * 0.2, y], [x + h * 0.2, y], [x + (x - 960) * 0.16, y + h * 0.9]], '#2f6d7c')); fir(q, x, y, h, { tone: ['#4f9d8f', '#fff3cc', '#2b6b78'] }); }
+    // the long road, with a bridge
+    const road = Array.from({ length: 40 }, (_, i) => wayAcross(i / 39));
+    form(q, [...road.map(([x, y, w]) => [x, y - 13 * w]), ...[...road].reverse().map(([x, y, w]) => [x, y + 13 * w])], '#f3e6d0', sh(960, 540, 960, 800, '#ffffff', 0.7));
+  }), 0, 0);
   for (const side of [-1, 1]) if (without !== 0 && without !== side) bigHand(ctx, t, side, { hands, phone: tele, shut });
   if (shade > 0) {
     const [x, y, k] = wayAcross(walk);
@@ -1847,7 +1851,7 @@ export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, w
   const wild = wave * Math.sin(17 * t);
   if (part !== 'front') {
     theLand(ctx, t, { wife, names });
-    asOne(ctx, 0.5, (c) => { for (const [x, y, h, who] of crowd) { c.save(); c.translate(x, y); c.transform(1, 0, -0.9, -0.22, 0, 0); personF(c, 0, 0, h, { look: flatLook(shade), hair: who.hair }); c.restore(); } c.save(); c.translate(P0.x, P0.y); c.transform(1, 0, -0.9, -0.22, 0, 0); pole(c, 0, 0, P0.h, { yaw: 60, tint: shade }); c.restore(); });
+    ctx.drawImage(art('s4a shadows at the museum', W, H, (q) => asOne(q, 0.5, (c) => { for (const [x, y, h, who] of crowd) { c.save(); c.translate(x, y); c.transform(1, 0, -0.9, -0.22, 0, 0); personF(c, 0, 0, h, { look: flatLook(shade), hair: who.hair }); c.restore(); } c.save(); c.translate(P0.x, P0.y); c.transform(1, 0, -0.9, -0.22, 0, 0); pole(c, 0, 0, P0.h, { yaw: 60, tint: shade }); c.restore(); })), 0, 0);
     // the thread comes round behind her sister to the little door
     const L = LONG_THREAD;
     if (grown > 0) thread(ctx, L.from, L.to, { ...L.more, t, grown, width: 4, pulse: inside > 0.5 ? (t * 0.55) % 1 : null, glow: 1 });
@@ -1875,17 +1879,19 @@ function theLand(ctx, t, { wife, names }) {
   form(ctx, all(), '#5f8fdc', sh(-100, 1100, 500, 500, '#3a62bd', 0.9), sh(900, 200, 300, 500, '#a9d0fa', 0.8));
   const shore = Array.from({ length: 41 }, (_, i) => coastLine(i / 40));
   for (const [off, a] of [[-74, 0.35], [-46, 0.55], [-22, 0.9]]) form(ctx, [...shore.map(([x, y]) => [x + off + 7 * Math.sin(1.2 * t + y * 0.02), y]), [2000, 1140], [2000, -60]], rgba('#ffffff', a));
-  form(ctx, [...shore, [2000, 1140], [2000, -60]], '#bcd8b4', sh(700, 1000, 1300, 500, '#fff3cf', 0.95), sh(1500, -120, 1200, 420, '#6f9cae', 0.85));
-  form(ctx, [...shore.map(([x, y]) => [x - 4, y]), ...[...shore].reverse().map(([x, y]) => [x + 34, y])], '#fbeccb', sh(500, 900, 900, 300, '#ffffff', 0.7));
-  const r = prng(91);
-  for (let i = 0; i < 40; i++) { // forest in the north, dry hills in the south
-    const u = r();
-    const [cx, cy] = coastLine(u);
-    const x = cx + 90 + r() * 900;
-    if (cy > 480 && x > 900) continue;
-    if (cy < 460) fir(ctx, x, cy + 40, 54, { tone: ['#4c8f8c', '#dff3dc', '#2a5d74'] });
-    else form(ctx, (c) => { c.moveTo(x - 60, cy); c.quadraticCurveTo(x, cy - 58, x + 60, cy); c.closePath(); }, '#d9cf9a', sh(x - 60, cy - 50, x + 10, cy - 10, '#fff6d8', 0.9), sh(x + 60, cy, x + 10, cy - 20, '#9db08a', 0.8));
-  }
+  ctx.drawImage(art('s4a coast land', W, H, (q) => {
+    form(q, [...shore, [2000, 1140], [2000, -60]], '#bcd8b4', sh(700, 1000, 1300, 500, '#fff3cf', 0.95), sh(1500, -120, 1200, 420, '#6f9cae', 0.85));
+    form(q, [...shore.map(([x, y]) => [x - 4, y]), ...[...shore].reverse().map(([x, y]) => [x + 34, y])], '#fbeccb', sh(500, 900, 900, 300, '#ffffff', 0.7));
+    const r = prng(91);
+    for (let i = 0; i < 40; i++) { // forest in the north, dry hills in the south
+      const u = r();
+      const [cx, cy] = coastLine(u);
+      const x = cx + 90 + r() * 900;
+      if (cy > 480 && x > 900) continue;
+      if (cy < 460) fir(q, x, cy + 40, 54, { tone: ['#4c8f8c', '#dff3dc', '#2a5d74'] });
+      else form(q, (c) => { c.moveTo(x - 60, cy); c.quadraticCurveTo(x, cy - 58, x + 60, cy); c.closePath(); }, '#d9cf9a', sh(x - 60, cy - 50, x + 10, cy - 10, '#fff6d8', 0.9), sh(x + 60, cy, x + 10, cy - 20, '#9db08a', 0.8));
+    }
+  }), 0, 0);
   // her room in the north, cut open, under its own rain
   const [px, py, pw, ph] = HER_PANE;
   asOne(ctx, 0.4, (c) => form(c, [[px + pw + 20, py + 10], [px + pw + 96, py + 70], [px + pw + 96, py + ph + 100], [px + 80, py + ph + 100], [px, py + ph + 20]], '#274a8e'));
@@ -1901,14 +1907,15 @@ function theLand(ctx, t, { wife, names }) {
   form(ctx, box(px + pw * 0.62 - 7, py, 14, ph * 0.93), '#eef2ff');
   type(ctx, 'PORTLAND', px + pw / 2, py + ph + 116, { size: 84, font: 'serif', color: '#ffffff', align: 'center', sp: 4, a: names[0] });
   // the museum in the south: broad steps, a tall gate, sun from the left
-  const M = { x: 1500, floor: 872 };
-  asOne(ctx, 0.42, (c) => form(c, [[1990, 300], [2100, 340], [2100, 1100], [1300, 1100], [1300, 1000]], '#3f6a7c'));
-  form(ctx, box(1130, 356, 800, 520), '#f7f1e6', sh(1080, 300, 1500, 640, '#fffef6', 1), sh(1960, 900, 1700, 560, '#b5b3e0', 0.8));
-  form(ctx, [[1096, 362], [1540, 196], [1990, 362]], '#fdfaf2', sh(1080, 260, 1460, 330, '#ffffff', 1), sh(1990, 380, 1640, 300, '#b0b2e2', 0.8));
-  form(ctx, box(1096, 356, 900, 26), '#cfcdea');
-  form(ctx, (c) => { c.moveTo(1420, 876); c.lineTo(1420, 560); c.arc(1540, 560, 120, Math.PI, 0); c.lineTo(1660, 876); c.closePath(); }, '#3f61b8', sh(1660, 880, 1500, 600, '#1f3a86', 0.9), sh(1400, 440, 1500, 620, '#9fc4ff', 0.7)); // the tall gate, blue light in it
-  for (const x of [1170, 1300, 1720, 1850]) form(ctx, box(x, 384, 62, 492), '#ffffff', sh(x + 76, 0, x + 20, 0, '#aeb2e4', 0.95));
-  for (let i = 0; i < 5; i++) form(ctx, box(1100 - i * 44, 876 + i * 30, 900 + i * 44, 32), i % 2 ? '#ece6e4' : '#fbf6ec', sh(1060 - i * 44, 0, 1500, 0, '#ffffff', 0.9), sh(0, 910 + i * 30, 0, 890 + i * 30, '#b5b3dc', 0.5));
+  ctx.drawImage(art('s4a museum', W, H, (q) => {
+    asOne(q, 0.42, (c) => form(c, [[1990, 300], [2100, 340], [2100, 1100], [1300, 1100], [1300, 1000]], '#3f6a7c'));
+    form(q, box(1130, 356, 800, 520), '#f7f1e6', sh(1080, 300, 1500, 640, '#fffef6', 1), sh(1960, 900, 1700, 560, '#b5b3e0', 0.8));
+    form(q, [[1096, 362], [1540, 196], [1990, 362]], '#fdfaf2', sh(1080, 260, 1460, 330, '#ffffff', 1), sh(1990, 380, 1640, 300, '#b0b2e2', 0.8));
+    form(q, box(1096, 356, 900, 26), '#cfcdea');
+    form(q, (c) => { c.moveTo(1420, 876); c.lineTo(1420, 560); c.arc(1540, 560, 120, Math.PI, 0); c.lineTo(1660, 876); c.closePath(); }, '#3f61b8', sh(1660, 880, 1500, 600, '#1f3a86', 0.9), sh(1400, 440, 1500, 620, '#9fc4ff', 0.7)); // the tall gate, blue light in it
+    for (const x of [1170, 1300, 1720, 1850]) form(q, box(x, 384, 62, 492), '#ffffff', sh(x + 76, 0, x + 20, 0, '#aeb2e4', 0.95));
+    for (let i = 0; i < 5; i++) form(q, box(1100 - i * 44, 876 + i * 30, 900 + i * 44, 32), i % 2 ? '#ece6e4' : '#fbf6ec', sh(1060 - i * 44, 0, 1500, 0, '#ffffff', 0.9), sh(0, 910 + i * 30, 0, 890 + i * 30, '#b5b3dc', 0.5));
+  }), 0, 0);
   type(ctx, 'SAN FRANCISCO', 1540, 334, { size: 74, font: 'serif', color: SNOW.ink, align: 'center', sp: 2, a: names[1] });
 }
 
