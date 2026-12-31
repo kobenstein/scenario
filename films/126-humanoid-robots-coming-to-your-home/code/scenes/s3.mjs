@@ -221,7 +221,7 @@ export default () => [
     draw(ctx, t, s) { const [name, who] = [said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')]; atTheFoot(ctx, t, { sway: (0.025 + 0.03 * lin(who - 0.6, who + 0.5, t)) * Math.sin(2.1 * (t - s.a)), name: lin(name - 0.2, name + 0.15, t), near: lin(s.a, s.b, t) }); },
   },
   {
-    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.46, 0.93] })),
+    id: '3.37', out: way(0.55, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.45, 1] })),
     draw(ctx, t, s) {
       const [press, stop, wheels, freezes] = [said(s, '3.37', 'Press'), said(s, '3.37', 'stop'), said(s, '3.37', 'wheels'), said(s, '3.37', 'freezes')];
       const [again, walks, falls, on, patient] = [s.r('3.38'), said(s, '3.38', 'walks'), said(s, '3.38', 'collapses'), s.T.G('on', undefined, said(s, '3.38', 'collapses')), said(s, '3.38', 'patient')];
@@ -251,14 +251,14 @@ export default () => [
   },
   { id: '3.43', out: way(0.3, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [STAND.x, 460, 330], to: [690, 760, 150], open: [0.12, 0.9], mask: (g, o) => g.rect(-40, -40, W + 80, (H + 80) * s2(o)) })), draw(ctx, t, s) { const wait = said(s, '3.43', 'wait'); legsCanWait(ctx, t, { sag: bk(lin(wait - 0.1, wait + 0.35, t), 2), near: lin(s.a, s.b, t) }); } },
   {
-    id: '3.44', out: way(0.3, 1.1, (ctx, u, a, b) => blackIsTheDoor(ctx, u, a, b, [860, 330])),
+    id: '3.44', out: way(0.3, 1.1, (ctx, u, a, b) => blackIsTheDoor(ctx, u, a, b, [880, 470])),
     draw(ctx, t, s) {
       const [controls, hands, full, dark, behind, falls, second, you] = [said(s, '3.44', 'controls'), said(s, '3.45', 'strangers'), said(s, '3.45', 'hands'), said(s, '3.46', 'one'), said(s, '3.46', 'behind'), said(s, '3.47', 'falls'), said(s, '3.47', 'on'), said(s, '3.47', 'you')];
       const away = s.r('3.47');
       fullOfStrangers(ctx, t, {
         near: 0.06 * lin(s.a, hands, t) + 0.94 * s2(lin(hands - 0.75, full - 0.1, t)) + s2(lin(dark - 0.75, behind - 0.15, t)) + 0.05 * lin(behind, away, t),
         steer: xo(lin(s.a + 0.95, controls + 0.1, t)), arms: s2(lin(controls + 0.25, hands - 0.15, t)), hands: lin(hands - 0.3, full - 0.05, t), full: lin(hands + 0.1, full + 0.7, t),
-        legs: { amp: 0.5 * (1 - s2(lin(s.a + 0.2, s.a + 0.9, t))), ph: 0.5 + 0.5 * lin(s.a - 0.5, s.a + 0.9, t) }, leans: s2(lin(dark, away, t)), back: s2(lin(away - 0.1, falls + 0.05, t)), tip: 1.32 * lin(falls - 0.05, you + 0.45, t) ** 1.7,
+        legs: { amp: 0.5 * (1 - s2(lin(s.a + 0.2, s.a + 0.9, t))), ph: 0.5 + 0.5 * lin(s.a - 0.5, s.a + 0.9, t) }, leans: s2(lin(dark, away, t)), back: s2(lin(away - 0.1, falls + 0.05, t)), tip: 1.335 * Math.sin((Math.PI / 2) * lin(falls - 0.05, you + 0.72, t) ** 1.85), // he comes to rest only when the dark has us
       });
     },
   },

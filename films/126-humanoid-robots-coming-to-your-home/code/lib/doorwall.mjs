@@ -118,7 +118,7 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
           const swings = (wide * 8) % 1 > 0;
           const parts = i === 0 && j === 0 ? 8 : { 120: 1, 200: 2 }[big] ?? 4; // yours in finer steps, because it may rest half open, the far ones in fewer: every step is a picture that costs memory
           const step = Math.floor(wide * parts);
-          const swing = [[(step * 8) / parts, 1], [((step + 1) * 8) / parts, wide * parts - step]]; // the next step fades in over the last one, so it moves without a jerk
+          const next = wide * parts - step; // the next step fades in over the last one, so it moves without a jerk
           const base = c.globalAlpha;
           for (const [n, [name, alpha]] of hours.entries()) {
             if (big === 680 && swings) { // close to us it is painted live
@@ -126,7 +126,7 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
               door(c, 0, 0, 1, i, j, name, wide);
               continue;
             }
-            const steps = !swings ? [[wide * 8, 1]] : n ? [[0, 1 - wide], [8, wide]] : swing; // the second hour only needs the door shut and open
+            const steps = !swings ? [[wide * 8, 1]] : [[(step * 8) / parts, n ? 1 - next : 1], [((step + 1) * 8) / parts, next]]; // the second hour lies over the first and must not grow denser than its share
             for (const [eighth, share] of steps) {
               if (share <= 0) continue;
               c.globalAlpha = base * alpha * share;

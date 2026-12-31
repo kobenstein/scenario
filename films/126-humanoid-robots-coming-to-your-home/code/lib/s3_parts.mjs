@@ -709,7 +709,7 @@ export function ringer(ctx, t, { x, y, h }, press) {
 /** The same from far away, where nothing moves any more: one picture, painted at the time `since`. He stands there until his door opens, and its light takes him. gone 0..1 */
 export function ringerInLight(ctx, since, spot, gone) {
   if (gone < 1) faded(ctx, 1 - lin(0.35, 0.95, gone), (c) => c.drawImage(still('ringer far', (q) => ringer(q, since, spot, 1)), 0, 0, W, H));
-  if (gone > 0) halo(ctx, spot.x + 0.06 * spot.h, spot.y - 0.42 * spot.h, 0.72 * spot.h, '#ffe6b0', 0.95 * Math.sin(Math.PI * gone) ** 0.8, { grain: 0.3 });
+  if (gone > 0) halo(ctx, spot.x + 0.06 * spot.h, spot.y - 0.42 * spot.h, 0.66 * spot.h, '#ffc45c', Math.sin(Math.PI * gone) ** 0.8, { grain: 0.5 });
 }
 /** 3.17: you stand in your half open door and wave us in. (x, y, h) = threshold and height of the door */
 export function youInside(ctx, t, { x, y, h }, wave) {
