@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Film 130 · skript/vo-v11.txt (+ clips_cfg.json) -> segments.json (Takes für ElevenLabs v4). Vorlage: Film 117.
+"""Film 130 · skript/vo-v12.txt (+ clips_cfg.json) -> segments.json (Takes für ElevenLabs v4). Vorlage: Film 117.
 Marken im Skript: [CLIP Cn] eigene Zeile (davor steht der Einordnungssatz), [MID-ROLL] eigene Zeile, [LÖSUNG] eigene Zeile vor dem Lösungsteil.
 Jeder Take beginnt mit [calm, conversational] [American accent] (REGELN §14.1). VOICE = nur für die Stimme anders geschrieben."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILM = os.path.normpath(os.path.join(HERE, '..', '..'))
-SRC = os.path.join(FILM, 'skript', 'vo-v11.txt'); OUT = os.path.join(HERE, 'segments.json')
+SRC = os.path.join(FILM, 'skript', 'vo-v12.txt'); OUT = os.path.join(HERE, 'segments.json')
 CFG = json.load(open(os.path.join(HERE, 'clips_cfg.json'))) if os.path.exists(os.path.join(HERE, 'clips_cfg.json')) else {}
-SECS = [('H', 'Last summer, heat killed'), ('1', 'All three had been given the same words.'), ('2', 'A plan can be simple and still be wrong.'),
+SECS = [('H', 'I gave three rival'), ('1', 'All three had been given the same words.'), ('2', 'A plan can be simple and still be wrong.'),
         ('3', "You probably know somebody who wouldn't."), ('4', 'So a plan that needs billions of saints'), ('5', 'In Weirton, West Virginia'),
         ('6', 'The skeptic takes a moment.'), ('7', 'So which of the two worlds'), ('S', 'Next summer, somewhere')]
 TAGS = '[calm, conversational] [American accent] '
@@ -22,6 +22,7 @@ def flush(**kw):
     if not cur: return
     script = '\n\n'.join(cur); v = script
     for a, b in VOICE.items(): v = v.replace(a, b)
+    v = v.replace("\n\nYou've seen why.", "\n\n[American accent] You've seen why.")   # t00: sonst kippt der Akzent im zweiten Absatz
     lead = kw.get('lead'); half = kw.pop('half', False)
     tid = 'L' + lead[1:] if lead else f't{n:02d}{sfx}'
     seg.append({'id': tid, 'sec': sec, 'text': TAGS + v, 'script': script, 'chars': len(script), 'seed': SEED.get(tid, 4301), **({'solution': True} if sol else {}),

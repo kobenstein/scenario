@@ -2,17 +2,17 @@
  {
   "id": "t00",
   "sec": "H",
-  "text": "[calm, conversational] [American accent] Last summer, heat killed an estimated fifty thousand people in Europe's cities. For most of them, researchers say, the reason was climate change.\n\nHeat doesn't look like a disaster. It looks like a bedroom with the curtains closed, and a night that won't cool down.\n\nAnd heat is only the start. With it come failing harvests, dry wells, floods, and millions of people who have to leave home.",
-  "script": "Last summer, heat killed an estimated fifty thousand people in Europe's cities. For most of them, researchers say, the reason was climate change.\n\nHeat doesn't look like a disaster. It looks like a bedroom with the curtains closed, and a night that won't cool down.\n\nAnd heat is only the start. With it come failing harvests, dry wells, floods, and millions of people who have to leave home.",
-  "chars": 391,
-  "seed": 4301
+  "text": "[calm, conversational] [American accent] I gave three rival artificial intelligences an extra trillion dollars a year, on paper, and one job: fix climate change. Claude, Gemini, and GPT Astra, from the makers of ChatGPT.\n\n[American accent] You've seen why. In Los Angeles, fire took more than sixteen thousand buildings, in winter. In Texas, a river rose twenty-six feet in forty-five minutes. And in Europe's cities, heat killed an estimated fifty thousand people last summer. Climate change made all three worse.",
+  "script": "I gave three rival artificial intelligences an extra trillion dollars a year, on paper, and one job: fix climate change. Claude, Gemini, and GPT Astra, from the makers of ChatGPT.\n\nYou've seen why. In Los Angeles, fire took more than sixteen thousand buildings, in winter. In Texas, a river rose twenty-six feet in forty-five minutes. And in Europe's cities, heat killed an estimated fifty thousand people last summer. Climate change made all three worse.",
+  "chars": 455,
+  "seed": 5
  },
  {
   "id": "t01",
   "sec": "H",
-  "text": "[calm, conversational] [American accent] Today, very few people live in places where even the average day is dangerously hot. On today's path, by the end of the century, it could be two billion.\n\nSo I took three rivals, built by companies that compete with each other: Claude, Gemini, and GPT Astra, from the makers of ChatGPT. I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.",
-  "script": "Today, very few people live in places where even the average day is dangerously hot. On today's path, by the end of the century, it could be two billion.\n\nSo I took three rivals, built by companies that compete with each other: Claude, Gemini, and GPT Astra, from the makers of ChatGPT. I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.",
-  "chars": 381,
+  "text": "[calm, conversational] [American accent] But the biggest thing at stake is food. At three degrees of warming, the world could lose so much of it, it'd be like everyone on Earth giving up breakfast. And when the well runs dry and nothing grows, people have to leave. By twenty fifty, that could be two hundred million.\n\nOn this channel, we hand humanity's biggest problems to artificial intelligence, to see if it finds a way out. This may be the biggest one yet.",
+  "script": "But the biggest thing at stake is food. At three degrees of warming, the world could lose so much of it, it'd be like everyone on Earth giving up breakfast. And when the well runs dry and nothing grows, people have to leave. By twenty fifty, that could be two hundred million.\n\nOn this channel, we hand humanity's biggest problems to artificial intelligence, to see if it finds a way out. This may be the biggest one yet.",
+  "chars": 421,
   "seed": 4301
  },
  {
@@ -26,9 +26,9 @@
  {
   "id": "t03",
   "sec": "1",
-  "text": "[calm, conversational] [American accent] All three had been given the same words. \"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"\n\nYou'd probably jump on the first half of that sentence. Claude and Astra begin with the second. They begin with you, on the hottest night of the year.\n\nYour phone buzzes before the heat arrives. It tells you how bad it will get, and where to go. Down the street there's a cool room, open all night.",
-  "script": "All three had been given the same words. \"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"\n\nYou'd probably jump on the first half of that sentence. Claude and Astra begin with the second. They begin with you, on the hottest night of the year.\n\nYour phone buzzes before the heat arrives. It tells you how bad it will get, and where to go. Down the street there's a cool room, open all night.",
-  "chars": 460,
+  "text": "[calm, conversational] [American accent] All three had been given the same words. \"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"\n\nYou'd probably jump on the first half of that sentence. Claude and Astra begin with the second. They begin with you, on the night before a storm.\n\nYour phone buzzes before the water comes. It tells you how high it will get, and where to go. Up on the hill, the school is open all night.",
+  "script": "All three had been given the same words. \"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"\n\nYou'd probably jump on the first half of that sentence. Claude and Astra begin with the second. They begin with you, on the night before a storm.\n\nYour phone buzzes before the water comes. It tells you how high it will get, and where to go. Up on the hill, the school is open all night.",
+  "chars": 448,
   "seed": 4301
  },
  {
@@ -303,7 +303,7 @@
   "lt_name": "KATHARINE HAYHOE",
   "lt_sub": "ORIGINAL FOOTAGE · CLIMATE SCIENTIST · EEI INTERNATIONAL, 2021",
   "url": "https://www.youtube.com/watch?v=21WqBRoIDFA&t=2772s",
-  "wording": "If we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
+  "wording": "Because if we begin the conversation by judging, by guilting, by condemning people, that is not going to change people's minds. It is just going to turn people off.",
   "est_dur": 10.0
  },
  {
@@ -532,7 +532,7 @@
   "lt_name": "SUSAN SOLOMON",
   "lt_sub": "ORIGINAL FOOTAGE · ATMOSPHERIC SCIENTIST · FUTURE OF LIFE INSTITUTE, 2021",
   "url": "https://www.youtube.com/watch?v=7hwh-uDo-6A&t=4405s",
-  "wording": "And the ozone layer is actually finally beginning to heal. So, it's a real testimony to their success.",
+  "wording": "And the ozone layer is actually finally beginning to heal. So it's real testimony to their success.",
   "est_dur": 5.2
  },
  {

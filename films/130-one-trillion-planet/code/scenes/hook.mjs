@@ -1,4 +1,4 @@
-// Film #130, Hook. H.01 bis H.15: Hitze tötet leise, dann wird es größer, dann drei Rivalen, ein Topf und eine Chance von zehn.
+// Film #130, Hook, zweite Fassung (31.12. nach Linos Feedback): zuerst das Experiment mit dem Titelbild, dann Los Angeles, Texas, Hitze im Vorbeigehen, dann Essen und Flucht, dann die drei am Tisch, der Topf und eine Chance von zehn.
 import {
   at, c3i, clamp, form, glide, H, layer, lin, mix, morph, orb, P, q4, resample, rgba, s2, sh, W, xo, scaled, type, widthOf, words, bk, halo, kf, LOOK, mixHex, personF, personS, STRIDE, osc, flatLook, zoomTo,
 } from '../../../../bausatz/index.mjs';
@@ -6,8 +6,12 @@ import { goldTropfen, LETZTER, topf, topfRand, zehnHaehne, zeilen } from '../lib
 import { ARM, arme, figurSchatten, ki, kiArme, KOPF, nameOben, namensschild, zeichnerin } from '../lib/hook_figuren.mjs';
 import { UMSCHLAG, umschlaege, umschlag } from '../lib/naht.mjs';
 import {
-  AEQUATOR, amRad, aufTisch, bettkante, boegen, ECKHAUS, etikett, faltlinie, fries, grund, hallenraum, handspiegel, HEISS, HUND, hund, innerhalb, LEUCHTE, leuchttisch, lichtschrift, NISCHEN, papierboden, papiererde, planlinien, planstriche, rohrZiel, SONNE, SPALT_X, SPIEGEL, spiegelglas, staub, stiche, stossfunken, STREIF, strasse, tisch, tischraum, voll, wanderer, wandschirm, wandschrift, weltall, zimmer, zug, zwischenbild,
+  AEQUATOR, amRad, aufTisch, boegen, etikett, faltlinie, fries, grund, hallenraum, handspiegel, HEISS, innerhalb, LEUCHTE, leuchttisch, lichtschrift, NISCHEN, papierboden, papiererde, planlinien, planstriche, rohrZiel, SONNE, SPALT_X, SPIEGEL, spiegelglas, staub, stiche, stossfunken, tisch, tischraum, voll, wanderer, wandschirm, wandschrift, weltall, zimmer, zug, zwischenbild,
 } from '../lib/hook_teile.mjs';
+import { aufKugel, feuerhang, HERDE, kugelbild, pegelbild, schilder, tellerbild } from '../lib/einstieg_teile.mjs';
+import { flutwisch } from '../lib/s6_teile.mjs';
+import { imBild, portal } from '../lib/s4b_teile.mjs';
+import { schwenk } from '../lib/s5b_teile.mjs';
 
 /** Fahrt innerhalb eines Bildes: 0..1 von a bis b, sanft an beiden Enden */
 const fahrt = (t, a, b) => q4(lin(a, b, t));
@@ -21,29 +25,71 @@ const topfUmriss = (x, y, b) => {
   return [...bogen(-520, 500, 73.5, Math.PI, 0), ...rechts, ...bogen(-26, 426, 80.8, 0, Math.PI), ...rechts.map(([a, c]) => [-a, c]).reverse()].map(([a, c]) => [x + a * k, y + c * k]);
 };
 
+/** Ein altes Bild mit neuen Worten: woerter = { altes Wort: Zeit }. Sagt niemand mehr ein Wort, bekommt es NIE oder LAENGST */
+const [NIE, LAENGST] = [1e6, -1e6];
+const statt = (s, woerter, mehr = {}) => { const hol = (alt) => (w, ...r) => (w in woerter ? woerter[w] : alt(w, ...r)); return { ...s, ...mehr, w: hol(s.w), we: hol(s.we) }; };
+
 export default (T) => {
   const R = zeilen(T);
+  const spanne = (von, bis) => (s) => { const a = s.r(R(von)); return { ...s, a, b: s.e(R(bis)), w: (p) => T.G(p, 0, a - 0.05), we: (p) => T.GE(p, 0, a - 0.05) }; };
 
-  // ── H.01, H.02 ──
-  const zimmerCam = (t, s) => {
-    const nah = fahrt(t, s.r(R('For most of them')) - 0.75, s.w('researchers say') + 0.25);
-    // Atmender Halt davor und danach: ganz leise weiter hinein
-    return { nah, x: mix(-42, 50, nah) + 82 * lin(0, 6, t) * (1 - 0.93 * nah), y: mix(6, -206, nah), z: mix(1.0 + 0.17 * lin(0, 6, t), 2.26, nah) + 0.13 * lin(7, 10.8, t) };
+  // ── H.01 bis H.03 · das Titelbild wird lebendig ──
+  const kugel = spanne('I gave three rival', "You've seen why");
+  const kugelCam = (t, s) => { const n = s.r(R('Claude, Gemini, and')); const w = s.r(R("You've seen why")); return { x: 0, y: glide(t, [[0, 0], [n - 0.5, 14], [n + 0.7, 96], [w + 0.6, 120]]), z: glide(t, [[0, 1.0], [n - 0.5, 1.035], [n + 0.7, 1.07], [w + 0.6, 1.1]]) }; };
+  const kugelBild = (ctx, t, s0, s = kugel(s0)) => {
+    const n = s.r(R('Claude, Gemini, and')); const why = s.r(R("You've seen why"));
+    const an = (w, d = 0.35) => s2(lin(w - 0.12, w - 0.12 + d, t));
+    const rival = s.w('three');
+    kugelbild(ctx, t, kugelCam(t, s), {
+      wach: [0, 1, 2].map((i) => 0.55 + 0.45 * s2(lin(rival - 0.1 + 0.16 * i, rival + 0.35 + 0.16 * i, t))),
+      geld: 1, jahr: an(s.w('a year')), fix: Math.max(an(s.w('fix climate')), 0.0), titel: 1 - s2(lin(n - 0.45, n + 0.05, t)),
+      dreht: t * 0.8 + 3.2 * s2(lin(s.w('one job'), n, t)),
+      namen: ['Claude', 'Gemini', 'GPT'].map((w) => lin(s.w(w) - 0.2, s.w(w) + 0.3, t) * (1 - s2(lin(why - 0.15, why + 0.25, t)))), macher: an(s.w('from the makers')) * (1 - s2(lin(why - 0.15, why + 0.25, t))),
+      glut: [0, 1, 2].map((i) => s2(lin(why - 0.1 + 0.14 * i, why + 0.25 + 0.14 * i, t))), schaut: an(why),
+    });
   };
-  const zimmerBild = (ctx, t, s) => {
+
+  // ── H.04 ──
+  const feuerCam = (t, s) => ({ x: mix(-40, 40, lin(s.a - 0.7, s.b + 0.7, t)), y: 0, z: mix(1.0, 1.07, lin(s.a - 0.7, s.b + 0.7, t)) });
+  const feuerBild = (ctx, t, s) => feuerhang(ctx, t, feuerCam(t, s), { name: s2(lin(s.w('Los Angeles') - 0.1, s.w('Los Angeles') + 0.4, t)), frisst: mix(0.12, 0.92, lin(s.w('fire') - 0.4, s.b + 0.5, t)), zahl: lin(s.w('sixteen') - 0.1, s.we('thousand') + 0.05, t), haus: s2(lin(s.w('buildings') - 0.1, s.w('buildings') + 0.3, t)), winter: s2(lin(s.w('in winter') - 0.1, s.w('in winter') + 0.3, t)) });
+
+  // ── H.05 ──
+  const pegelCam = (t, s) => ({ x: mix(-20, 24, lin(s.a - 0.7, s.b + 0.7, t)), y: 0, z: mix(1.0, 1.05, lin(s.a - 0.7, s.b + 0.7, t)) });
+  const pegelBild = (ctx, t, s) => { const u = lin(s.w('rose') - 0.15, s.we('minutes') + 0.05, t); pegelbild(ctx, t, pegelCam(t, s), { name: s2(lin(s.w('Texas') - 0.1, s.w('Texas') + 0.3, t)), fuss: 1 + 25 * (0.5 * u + 0.5 * s2(u)), zahl: s2(lin(s.w('rose') - 0.05, s.w('rose') + 0.3, t)), uhr: s2(lin(s.w('forty-five') - 0.2, s.w('forty-five') + 0.2, t)), minuten: 45 * (0.5 * u + 0.5 * s2(u)) }); };
+
+  // ── H.08, H.09 ──
+  const essen = spanne('But the biggest thing', 'At three degrees');
+  const tellerCam = (t, s0, s = essen(s0)) => { const f = s.w('breakfast'); const u = s2(lin(f - 1.3, f, t)); return { x: mix(mix(-24, 10, lin(s.a - 0.6, f, t)), -210, u), y: mix(0, 10, u), z: mix(mix(1.0, 1.04, lin(s.a - 0.6, f, t)), 1.17, u) }; };
+  const tellerBild = (ctx, t, s0, _ = 0, s = essen(s0)) => {
+    const drei = s.r(R('At three degrees')); const weg = s.w('giving up'); const f = s.w('breakfast');
+    tellerbild(ctx, t, tellerCam(t, s0), {
+      kommt: [0, 1, 2].map((i) => lin(s.a - 0.1 + 0.16 * i, s.a + 0.5 + 0.16 * i, t)), namen: s2(lin(s.w('food') - 0.2, s.w('food') + 0.3, t)),
+      grad: s2(lin(drei - 0.1, drei + 0.35, t)), leer: lin(weg - 0.55, f - 0.02, t), wort: s2(lin(s.w('everyone') - 0.1, s.w('everyone') + 0.4, t)),
+    });
+  };
+
+  // ── H.06, H.07 ──
+  const zimmerCam = (t, s) => {
+    const z0 = s.r(R('Climate change made all')); const nah = fahrt(t, z0 - 0.6, z0 + 0.7); const a = s.a;
+    // Atmender Halt davor und danach: ganz leise weiter hinein
+    return { nah, x: mix(-42, 50, nah) + 82 * lin(a - 0.6, a + 5.4, t) * (1 - 0.93 * nah), y: mix(6, -206, nah), z: mix(1.0 + 0.17 * lin(a - 0.6, a + 5.4, t), 2.26, nah) + 0.13 * lin(a + 5.4, a + 8.4, t) };
+  };
+  const zimmerSatz = spanne("And in Europe's cities", 'Climate change made all'); // die Kamera rechnet ab dem Satzanfang
+  const zimmerBild = (ctx, t, s0) => {
+    const s = zimmerSatz(s0);
     const [fuenfzig, tausend] = [s.w('fifty'), s.we('thousand')];
     const cam = zimmerCam(t, s);
     const { nah } = cam;
-    const heiss = s2(lin(s.r(R('For most of them')), s.we('climate change'), t));
+    const heiss = s2(lin(s.r(R('Climate change made all')), s.we('worse'), t));
     const [hitze, tot] = [s.w('heat killed'), s.w('killed')];
-    const [klima, wandel] = [s.w('climate'), s.w('change', 0)];
+    const [klima, wandel] = [s.w('Climate change'), s.w('Climate change') + 0.3];
     zimmer(ctx, t, cam, {
       glut: 0.44 + 0.08 * at(t, fuenfzig, 1.2, s2) + 0.36 * heiss,
-      stufen: s2(lin(klima - 0.95, s.we('climate change'), t)),
+      stufen: s2(lin(klima - 0.6, s.we('worse'), t)),
       spalt: 15 + 5 * at(t, fuenfzig, 1.6, s2) + 12 * heiss,
       // „Last summer“ ein Luftzug hebt die rechte Bahn, der Streif wandert vom Knie zur Hüfte · „heat“ das Laken geht zu den Füßen · „killed“ der Arm sinkt, dann ist alles still
-      luft: Math.sin(Math.PI * lin(0.2, 2.5, t) ** 0.72) ** 1.3,
-      wandert: 1 - s2(lin(0.2, 1.45, t)),
+      luft: Math.sin(Math.PI * lin(s.a - 0.4, s.a + 1.9, t) ** 0.72) ** 1.3,
+      wandert: 1 - s2(lin(s.a - 0.4, s.a + 0.85, t)),
       schub: s2(lin(hitze - 0.12, hitze + 0.72, t)),
       sinkt: s2(lin(tot + 0.02, tot + 0.95, t)) + 0.035 * Math.sin(5 * (t - tot - 0.95)) * Math.exp(-2.6 * (t - tot - 0.95)) * (t > tot + 0.95 ? 1 : 0),
       auf: (c, _, nur) => {
@@ -51,40 +97,22 @@ export default (T) => {
         if (da > 0) {
           lichtschrift(c, 'HEAT KILLED AN ESTIMATED', 474, 196, { nur, size: 31, font: 'sans', weight: 600, sp: 5.4, share: lin(s.w('heat killed') - 0.05, s.we('estimated') - 0.1, t), color: P.g1, schein: null, a: da });
           lichtschrift(c, '50,000', 462, 424, { nur, size: 278, share: lin(fuenfzig - 0.08, tausend - 0.1, t), a: da });
-          lichtschrift(c, 'PEOPLE', 474, 506, { nur, size: 31, font: 'sans', weight: 600, sp: 9, share: lin(s.w('people') - 0.08, s.we('people'), t), color: P.g1, schein: null, a: da });
-          lichtschrift(c, 'IN EUROPE’S CITIES', 474 + widthOf(c, 'PEOPLE ', { size: 31, font: 'sans', weight: 600, sp: 9 }), 506, { nur, size: 31, font: 'sans', weight: 600, sp: 9, share: lin(s.w("in Europe's") - 0.04, s.we('cities') - 0.1, t), color: P.g1, schein: null, a: da });
+          lichtschrift(c, 'PEOPLE', 474, 506, { nur, size: 31, font: 'sans', weight: 600, sp: 9, share: lin(s.w('people last') - 0.08, s.we('people'), t), color: P.g1, schein: null, a: da });
+          lichtschrift(c, 'IN EUROPE’S CITIES', 474 + widthOf(c, 'PEOPLE ', { size: 31, font: 'sans', weight: 600, sp: 9 }), 506, { nur, size: 31, font: 'sans', weight: 600, sp: 9, share: lin(s.w('last summer') - 0.04, s.we('last summer') - 0.1, t), color: P.g1, schein: null, a: da });
         }
         const stil = { size: 92, schein: null, color: P.cream };
         lichtschrift(c, 'CLIMATE', 658, 268, { nur, ...stil, share: lin(klima - 0.08, klima + 0.26, t) });
         lichtschrift(c, 'CHANGE', 658, 362, { nur, ...stil, share: lin(wandel - 0.08, wandel + 0.16, t) });
-        if (nur[1] > 650 && nur[0] < 1100) type(c, 'ESTIMATE · EUROPEAN CITIES · SUMMER 2026', 660, 404, { size: 12.6, font: 'sans', weight: 600, sp: 1.9, color: P.g1, a: s2(lin(s.w('researchers') - 0.1, s.w('researchers') + 0.5, t)) });
+        if (nur[1] > 650 && nur[0] < 1100) type(c, 'MADE ALL THREE WORSE', 660, 408, { size: 25, font: 'sans', weight: 700, sp: 3.4, color: P.g1, a: s2(lin(s.w('made all') - 0.05, s.w('made all') + 0.4, t)) });
       },
     });
   };
 
-  // ── H.03 ──
-  const strassenCam = (t, s) => ({ x: mix(-52, 24, lin(s.a - 0.6, s.b + 0.6, t)), y: 4, z: mix(1.0, 1.066, lin(s.a - 0.6, s.b + 0.6, t)) });
-  const strassenBild = (ctx, t, s, ohne) => strasse(ctx, t, strassenCam(t, s), { ohne });
-
-  // ── H.04, H.05 ──
-  const bettBild = (ctx, t, s) => {
-    const warm = s2(lin(s.w("won't cool") - 0.25, s.we('cool down') + 0.1, t));
-    const erde = lin(s.w('heat is only') - 0.1, s.we('only the start') + 0.15, t);
-    const cam = { x: mix(-66, 84, lin(s.a - 0.5, s.b, t)), y: mix(-8, 14, lin(s.a - 0.5, s.b, t)), z: mix(1.03, 1.2, lin(s.a - 0.5, s.b, t)) };
-    const zu = s.w('curtains');
-    bettkante(ctx, t, cam, {
-      warm,
-      erde,
-      dreh: kf(t, [[zu - 0.7, -0.95], [zu + 0.55, 0.92, s2], [zu + 1.5, 1.0, s2], [zu + 3.3, -0.5, s2]]), // auf „curtains closed“ dreht er sich zum Kopf
-      wind: s2(lin(zu + 0.2, zu + 0.6, t)) * (1 - 0.8 * s2(lin(zu + 1.9, zu + 2.7, t))),
-      tropfen: t - s.w('night'),
-    });
-  };
-
-  // ── H.06 ──
-  const friesBlick = (t, s) => glide(t, [[s.a - 0.6, -70], [s.w('harvests') - 0.15, 30], [s.w('wells') + 0.18, 760], [s.w('floods') + 0.28, 1610], [s.w('leave home') - 0.75, 2560], [s.w('leave home') + 0.35, 2800], [s.b + 0.8, 2850]]);
-  const friesBild = (ctx, t, s, da = true, sonne = da) => { // da: false = ohne Leute und ohne Sonne, der Übergang zeichnet sie selbst
-    const [ernte, brunnenW, flut, gehen] = [s.w('harvests'), s.w('wells'), s.w('floods'), s.w('leave home')];
+  // ── H.10, H.11 ──
+  const friesBlick = (t, s0, s = friesSatz(s0)) => glide(t, [[s.a - 0.6, 560], [s.w('well') + 0.1, 640], [s.w('nothing') - 0.1, 520], [s.w('grows') + 0.2, 560], [s.w('people have') + 0.35, 2560], [s.w('leave') + 0.35, 2800], [s.b + 0.8, 2900]]);
+  const friesSatz = spanne('And when the well', 'By twenty fifty, that');
+  const friesBild = (ctx, t, s0, da = true, sonne = da) => { const s = friesSatz(s0); // da: false = ohne Leute und ohne Sonne, der Übergang zeichnet sie selbst
+    const [ernte, brunnenW, flut, gehen] = [s.w('nothing') - 0.45, s.w('well'), NIE, s.w('leave')];
     fries(ctx, t, {
       leute: da,
       sonne,
@@ -99,12 +127,25 @@ export default (T) => {
       pegel: s2(lin(flut - 0.55, flut + 0.5, t)),
       t0: gehen,
     });
+    const zahl = s.w('two hundred'); const jahr = s.w('twenty fifty');
+    if (sonne === true && t > jahr - 0.3) {
+      type(ctx, 'BY 2050', 114, 104, { size: 62, a: s2(lin(jahr - 0.1, jahr + 0.3, t)), sp: 2 });
+      lichtschrift(ctx, '200 MILLION', 108, 250, { size: 168, schein: null, share: lin(zahl - 0.08, s.we('million') - 0.05, t) });
+      type(ctx, 'PEOPLE · WORLD BANK, UPPER ESTIMATE', 116, 300, { size: 24, font: 'sans', weight: 700, sp: 3, color: P.g1, a: s2(lin(s.we('million') - 0.3, s.we('million') + 0.1, t)) });
+    }
   };
 
-  // ── H.07, H.08, H.09 ──
+  // ── H.12, H.13 ──
   const lage = (naeher, tief) => ({ // von schräg oben, bei den drei Rivalen sinkt die Kamera auf Tischhöhe
     cx: 960, cy: mix(mix(492, 480, naeher), 826, tief), rx: mix(mix(826, 912, naeher), 1030, tief), k: mix(mix(0.49, 0.56, naeher), 0.135, tief), fall: mix(230, 330, tief), tief,
   });
+  /** Das alte Tischbild (Glutring, die drei stehen auf) auf den neuen Satz gelegt. Namen fallen weg, die standen schon an der Kugel */
+  const tischSpanne = spanne('On this channel', 'This may be the biggest');
+  const alsTisch = (s0) => {
+    const s = tischSpanne(s0); const [hand, prob, ki0, sehen, letzt] = [s.w('we hand'), s.w('problems'), s.w('to artificial'), s.w('to see'), s.r(R('This may be the biggest'))];
+    const ende = s.we('problems');
+    return statt(s, { places: s.a + 0.1, 'average day': NIE, 'dangerously hot': s.a + 0.2, 'very few': NIE, 'On today': hand - 0.7, "today's path": hand - 0.3, 'end of the century': prob - 0.1, 'two billion': prob + 0.1, 'So I took': ki0 + 0.25, 'three rivals': s.we('artificial') + 0.2, compete: sehen + 0.5, Claude: NIE, Gemini: NIE, GPT: NIE, Astra: NIE, 'from the makers': NIE, makers: NIE, ChatGPT: s.b }, { ende, letzt });
+  };
   const ganzerTisch = (t, s) => lage(lin(s.a + 0.95, s.w('So I took') + 0.3, t) ** 1.25, q4(lin(s.w('So I took') - 0.35, s.w('three rivals') + 0.55, t)));
   /** Erst dicht über Nordafrika, auf „places“ von Mali hinüber zum Sudan, auf „On today's path“ hoch und zurück, bis der ganze Tisch da ist */
   const tischLage = (t, s) => {
@@ -189,14 +230,8 @@ export default (T) => {
     // „two billion“: groß im Ring
     const zahlWeg = 1 - s2(lin(s.w('So I took') - 0.15, s.w('So I took') + 0.35, t));
     if (zahlWeg > 0) {
-      lichtschrift(ctx, 'END OF THE CENTURY', 960 - 214, v.cy - 124, { size: 30, font: 'sans', weight: 600, sp: 7, schein: null, color: P.g1, share: lin(s.w('end of the century') - 0.05, s.we('end of the century') + 0.1, t), a: zahlWeg });
-      const da = bk(lin(zwei - 0.08, zwei + 0.5, t), 1.2);
-      if (da > 0) {
-        const g = 236 * mix(0.86, 1, da) * (1 + 0.02 * lin(zwei, zwei + 2, t));
-        halo(ctx, 960, v.cy + 6, 560, '#070a2a', 0.85 * clamp(da) * zahlWeg, { flat: 0.42 });
-        type(ctx, '2 billion', 960, v.cy + 66, { size: g, align: 'center', color: P.g0, a: clamp(da) * zahlWeg, sp: -2 });
-        type(ctx, 'PEOPLE · ON TODAY’S PATH', 960, v.cy + 124, { size: 28, align: 'center', font: 'sans', weight: 600, sp: 4, color: P.g1, a: s2(lin(zwei + 0.35, zwei + 0.9, t)) * zahlWeg });
-      }
+      lichtschrift(ctx, 'HUMANITY’S', 960 - 172, v.cy - 40, { size: 74, schein: null, color: P.g1, share: lin(s.ende - 0.55, s.ende - 0.1, t), a: zahlWeg });
+      lichtschrift(ctx, 'BIGGEST PROBLEMS', 960 - 278, v.cy + 40, { size: 74, schein: null, share: lin(s.ende - 0.35, s.ende + 0.2, t), a: zahlWeg });
     }
     if (scheiben && weg > 0) rivalenBild(ctx, t, s, v, weg);
     if (menschen && t > s.w('On today')) {
@@ -207,6 +242,11 @@ export default (T) => {
       const h = mix(mix(400, 268, an), 560, v.tief);
       du(ctx, t, { x: mix(mix(-190, 104, an), 158, v.tief), y: mix(mix(1130, 968, an), 1210, v.tief), h, ph: an * 2.1, amp: (1 - steht) * lin(0, 0.05, an), nod: 0.25 + 0.3 * v.tief, boden: (1 - v.tief) * lin(0.1, 0.6, an) });
     }
+  };
+  const tischNeu = (ctx, t, s0, o) => {
+    const s = alsTisch(s0); tischBild(ctx, t, s, o);
+    const w = s.w('finds a way'); const auf = [0, 1, 2].map((i) => bk(lin(w - 0.5 + i * 0.22, w - 0.05 + i * 0.22, t), 1.1));
+    if (!o?.nurRaum) schilder(ctx, auf, bk(lin(s.letzt + 0.15, s.letzt + 0.75, t), 1.15));
   };
   /** Du, von hinten, am Tischrand */
   const du = (ctx, t, { x, y, h, ph = 0, amp = 0, nod = 0.25, schein = 1, boden = 0 }) => {
@@ -270,8 +310,9 @@ export default (T) => {
     type(ctx, 'FROM THE MAKERS OF CHATGPT', alle[2].kx, RIVALE.schild + 22, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(s.w('from the makers') - 0.05, s.w('makers') + 0.35, t)) });
   };
 
-  // ── H.10, H.11 ──
+  // ── H.14 ──
   const TOPF = { breite: 900, y: 806 };
+  const alsTopf = (s0) => { const s = s0; const f = s.r(R('First, each planned')); return statt(s, { trillion: LAENGST, dollars: LAENGST + 1, 'a year': LAENGST + 1, 'on paper': LAENGST, 'the Earth': LAENGST, 'can live': LAENGST + 1, First: f + 0.72, 'each planned': f + 1.02 }, { a: f - 1.2 }); };
   const topfX = (t, s) => mix(545, 690, s2(lin(s.a - 0.5, s.we('a year') + 0.1, t)));
   const topfCam = (t, s) => { // erst der ganze Topf, dann hinüber zu den drei Nischen
     const u = q4(lin(s.w('First') - 0.42, s.w('each planned') + 0.45, t));
@@ -453,110 +494,28 @@ export default (T) => {
   };
 
   return [
+    { id: R('I gave three rival'), draw: kugelBild },
+    { id: R('Claude, Gemini, and'), draw: kugelBild },
+    { id: R("You've seen why"), draw: kugelBild, out: (next, s) => portal({ A: (t) => { const [gx, gy] = aufKugel(...HERDE[0]); const [x, y, z] = imBild(kugelCam(t, s), 1, gx, gy); return [x, y, 96 * z, 54 * z]; }, B: () => [960, 540, 1920, 1080], lead: 0.45, dur: 1.0, rad: 1 }) },
+    { id: R('In Los Angeles, fire'), draw: feuerBild, out: schwenk({ dx: 1, lead: 0.4, dur: 1.0, saum: 420 }) },
+    { id: R('In Texas, a river'), draw: pegelBild, out: flutwisch(0.45, 1.05) },
+    { id: R("And in Europe's cities"), draw: zimmerBild },
+    { id: R('Climate change made all'), draw: zimmerBild, out: schwenk({ dy: 1, lead: 0.5, dur: 1.05, saum: 420 }) },
+    { id: R('But the biggest thing'), draw: tellerBild },
+    { id: R('At three degrees'), draw: tellerBild, out: (next, s) => portal({ A: (t) => { const [x, y, z] = imBild(tellerCam(t, s), 1, 392, 600); return [x, y, 380 * z, 380 * 0.72 * z]; }, B: () => [960, 540, 1920, 1080], lead: 0.3, dur: 1.0, rad: 1 }) },
     {
-      id: R('Last summer, heat killed'),
-      draw: zimmerBild,
-      out: { // Die beiden dunklen Stoffbahnen schrumpfen: die linke zum einzigen Schattenstreif, die rechte zum Eckhaus. Das Licht im Spalt wird der Tag.
-        k: 'fn', lead: 0.3, dur: 0.95,
-        fn(ctx, u, before, after, t, s) {
-          const farbig = s2(lin(0.3, 0.58, u));
-          const blatt = farbig < 1 ? zwischenbild(before) : null; // danach sind die Bahnen einfarbig
-          const cam = zimmerCam(t, s);
-          const spalt = W / 2 + cam.z * (SPALT_X - W / 2 - cam.x); // dort steht der Spalt gerade auf dem Bild
-          const v = q4(u);
-          const k = lin(0.72, 0.98, u);
-          if (u > 0.97) after(ctx);
-          else strassenBild(ctx, t, { a: s.b, b: s.b + 2.41 }, { hund: true });
-          const auf = 1 - s2(lin(0, 0.12, u));
-          const links = resample([[-60, -60], [spalt, -60], [spalt, H + 60], [-60, H + 60]], 160);
-          const rechts = resample([[spalt, -60], [W + 60, -60], [W + 60, H + 60], [spalt, H + 60]], 160);
-          const ziel = (pts) => resample(pts, 160);
-          for (const [von, nach, farbe] of [[links, ziel(STREIF), '#6c5a8a'], [rechts, ziel([ECKHAUS[0], ECKHAUS[1], ECKHAUS[2], ECKHAUS[3]]), '#584a80']]) {
-            ctx.save();
-            ctx.globalAlpha *= 1 - s2(k);
-            innerhalb(ctx, morph(von, nach, v), (c) => {
-              if (blatt) c.drawImage(blatt, 0, 0);
-              form(c, voll, rgba(farbe, farbig));
-            });
-            ctx.restore();
-          }
-          const da = s2(lin(0.58, 0.74, u)); // im Schatten liegt schon der Hund
-          if (da > 0 && u <= 0.97) {
-            ctx.save();
-            ctx.globalAlpha *= da;
-            layer(ctx, strassenCam(t, { a: s.b, b: s.b + 2.41 }), 1, (c) => hund(c, ...HUND, t));
-            ctx.restore();
-          }
-          if (auf > 0) {
-            ctx.save();
-            ctx.globalAlpha *= auf;
-            ctx.drawImage(blatt, 0, 0);
-            ctx.restore();
-          }
-        },
-      },
+      id: R('And when the well'),
+      draw: (ctx, t, s) => friesBild(ctx, t, s),
     },
     {
-      id: R('Heat doesn’t look like'),
-      draw: (ctx, t, s) => strassenBild(ctx, t, s),
-      out: { // Der Schattenstreif öffnet sich: in ihm liegt das dunkle Zimmer. Wo der Hund lag, liegt ein Mensch.
-        k: 'fn', lead: 0.26, dur: 1.0,
-        fn(ctx, u, before, after, t, s) {
-          before(ctx);
-          const v = q4(u);
-          const cam = strassenCam(t, s);
-          const aufBild = ([x, y]) => [W / 2 + cam.z * (x - W / 2 - cam.x), H / 2 + cam.z * (y - H / 2 - cam.y)];
-          const umriss = morph(resample(STREIF.map(aufBild), 160), resample([[-80, -80], [W + 80, -80], [W + 80, H + 80], [-80, H + 80]], 160), v);
-          const naht = mix(-200, W + 500, s2(lin(0.12, 0.72, u))); // von links nach rechts wird aus Schatten und Hund das Zimmer
-          innerhalb(ctx, umriss, (c) => {
-            if (u > 0.02) form(c, voll, rgba('#6c5a8a', lin(0.02, 0.14, u)));
-            layer(c, cam, 1, (q) => hund(q, ...HUND, t));
-            innerhalb(c, [[-100, -100], [naht, -100], [naht - 300, H + 100], [-100, H + 100]], (q) => {
-              const z = mix(0.7, 1, v);
-              scaled(q, mix(860, 900, v) - 900 * z, mix(770, 590, v) - 590 * z, z, after);
-              form(q, voll, null, sh(naht - 140, 540, naht - 520, 440, '#6c5a8a', 1 - lin(0.6, 0.8, u)));
-            });
-          });
-        },
-      },
-    },
-    {
-      id: R('It looks like a bedroom'),
-      draw: bettBild,
-      out: { // Die Trockenerde kippt nach hinten weg und wird zum Acker, aus ihren Rissen wachsen die Halme.
-        k: 'fn', lead: 0.5, dur: 1.1,
-        fn(ctx, u, before, after) {
-          const v = q4(u);
-          const kante = mix(-40, 712, v); // so hoch steht der Horizont der gekippten Erde
-          ctx.save();
-          ctx.translate(0, -(1 - v) * 640);
-          after(ctx);
-          ctx.restore();
-          const deck = 1 - s2(lin(0.68, 1, u));
-          if (deck > 0) {
-            ctx.save();
-            ctx.globalAlpha *= deck;
-            ctx.beginPath();
-            ctx.rect(0, kante, W, H - kante);
-            ctx.clip();
-            ctx.translate(0, Math.max(0, kante));
-            ctx.scale(1, Math.max(0.05, (H - Math.max(0, kante)) / H));
-            before(ctx);
-            form(ctx, voll, rgba('#33203c', 0.85 * s2(lin(0.3, 0.8, u))));
-            ctx.restore();
-          }
-        },
-      },
-    },
-    {
-      id: R('With it come'),
+      id: R('By twenty fifty, that'),
       draw: (ctx, t, s) => friesBild(ctx, t, s),
       out: (next) => ({ // Der Hügel wächst zum Tuch, das ganz nah vor uns liegt. Der Zug zerstreut sich: jeder wird ein Stich der Karte. Die Sonne brennt sich als erster Glutpunkt in den Sudan.
         k: 'fn', lead: 0.45, dur: 1.35,
         fn(ctx, u, before, after, t, s) {
           if (u <= 0) return before(ctx);
           if (u >= 1) return after(ctx);
-          const v = tischLage(t, next.s);
+          const v = tischLage(t, alsTisch(next.s));
           const aufBild = ([x, y]) => [v.cx + x * v.rx, v.cy + y * v.rx * v.k];
           const blick = friesBlick(t, s);
           const zu = q4(lin(0, 0.8, u));
@@ -587,7 +546,7 @@ export default (T) => {
             c.restore();
           });
           // Der Zug: jeder schrumpft zu einem Stich, und ihm nach strömen alle anderen auf das Tuch
-          const leute = zug(t, s.w('leave home'));
+          const leute = zug(t, friesSatz(s).w('leave'));
           const { flaeche } = stiche();
           const weg = 1 - s2(lin(0.88, 1, u));
           ctx.save();
@@ -641,22 +600,27 @@ export default (T) => {
       }),
     },
     {
-      id: R('Today, very few people'),
-      draw: (ctx, t, s) => tischBild(ctx, t, s),
+      id: R('On this channel'),
+      draw: tischNeu,
+    },
+    {
+      id: R('This may be the biggest'),
+      draw: tischNeu,
       out: (next) => ({ // Der Tisch zieht sich zusammen: seine Platte wird die Öffnung des Topfs, die hängende Decke sein goldener Bauch. Die Scheiben rücken nach hinten.
-        k: 'fn', lead: 0.5, dur: 1.35,
-        fn(ctx, u, before, after, t, s) {
+        k: 'fn', lead: 0.98, dur: 1.2,
+        fn(ctx, u, before, after, t, s0) {
+          const [s, ns] = [alsTisch(s0), alsTopf(next.s)];
           if (u <= 0) return before(ctx);
           if (u >= 1) return after(ctx);
           const v = tischLage(t, s);
           const zu = q4(lin(0.02, 0.88, u));
-          const x = topfX(t, next.s);
-          const cam = topfCam(t, next.s);
+          const x = topfX(t, ns);
+          const cam = topfCam(t, ns);
           tischBild(ctx, t, s, { menschen: false, scheiben: false, nurRaum: true });
           const saal = s2(lin(0.1, 0.6, u));
           ctx.save();
           ctx.globalAlpha *= saal;
-          topfBild(ctx, t, next.s, { topfDa: false, scheiben: false, duDa: false, papierDa: q4(lin(0.15, 0.9, u)) });
+          topfBild(ctx, t, ns, { topfDa: false, scheiben: false, duDa: false, papierDa: q4(lin(0.15, 0.9, u)) });
           ctx.restore();
           // die drei gehen hinter dem Tisch hervor nach hinten auf das Papier
           for (const i of [2, 1, 0]) {
@@ -666,7 +630,7 @@ export default (T) => {
             const [zx, zy] = [W / 2 + cam.z * (n.x - W / 2 - cam.x), H / 2 + cam.z * (STAND.y - H / 2 - cam.y)];
             const h = mix(RIVALE.h, STAND.h * cam.z, w);
             const [mx, my] = [mix(m.kx, zx, w), mix(m.y + KOPF * RIVALE.h, zy, w)];
-            const [alt, neu] = [streit(t, s, i), amTopf(t, next.s, i)];
+            const [alt, neu] = [streit(t, s, i), amTopf(t, ns, i)];
             const misch = s2(lin(0, 0.5, u));
             const arm = (seite) => [0, 1].map((k) => [0, 1].map((d) => mix(alt[seite][k][d], neu[seite][k][d], misch))).concat(mix(alt[seite][2], neu[seite][2], misch));
             halo(ctx, mx, my - KOPF * h, 190 * mix(1.6, 1, w), P.c2, 0.32 * w);
@@ -689,11 +653,7 @@ export default (T) => {
             else c.ellipse(jetzt.cx, jetzt.cy + jetzt.fall, jetzt.rx * eng + rest, mix(ry, 0.05 * b, zu) + rest, 0, 0, Math.PI);
           }, (c) => tisch(c, t, { ...jetzt, k: ry / jetzt.rx, raum: false, licht: 0.34, phi: 4, glut: 0.0688 }));
           if (los > 0) for (const m of rivalen(t, s)) halo(ctx, m.x, v.cy + 6, 330, P.c2, 0.5 * los, { flat: v.k * 1.25 });
-          if (los > 0) for (const m of rivalen(t, s)) { // die Schilder klappen um
-            namensschild(ctx, m.wer, m.kx, RIVALE.schild, los, m.wer === 'astra' ? 1 : 0);
-            type(ctx, { claude: 'CLAUDE', gemini: 'GEMINI', astra: 'GPT ASTRA' }[m.wer], m.kx, RIVALE.schild - 22 * los, { size: 60, align: 'center', sp: 3, a: s2(lin(0.5, 1, los)) });
-            if (m.wer === 'astra') type(ctx, 'FROM THE MAKERS OF CHATGPT', m.kx, RIVALE.schild + 22, { size: 26, align: 'center', font: 'sans', weight: 600, sp: 2, color: P.c1, a: s2(lin(0.5, 1, los)) });
-          }
+          if (los > 0) { ctx.save(); ctx.globalAlpha *= los; schilder(ctx, [1, 1, 1], 1); ctx.restore(); }
           ctx.save();
           ctx.globalAlpha *= gold;
           const rund = s2(lin(0.5, 0.74, u));
@@ -720,7 +680,7 @@ export default (T) => {
           if (da > 0) layer(ctx, cam, 1, (c) => {
             c.save();
             c.globalAlpha *= da;
-            topfMitSchrift(c, t, next.s, x);
+            topfMitSchrift(c, t, ns, x);
             c.restore();
           });
           // Du gehst links aus dem Bild und kommst klein hinter dem Topf wieder herein
@@ -729,7 +689,7 @@ export default (T) => {
           layer(ctx, cam, 1, (c) => {
             c.save();
             c.translate(-260 * (1 - q4(lin(0.5, 0.96, u))), 0);
-            schieben(c, t, next.s, x);
+            schieben(c, t, ns, x);
             c.restore();
           });
           const ganz = s2(lin(0.86, 1, u));
@@ -744,8 +704,8 @@ export default (T) => {
       }),
     },
     {
-      id: R('I gave them an extra'),
-      draw: (ctx, t, s) => topfBild(ctx, t, s),
+      id: R('First, each planned'),
+      draw: (ctx, t, s) => topfBild(ctx, t, alsTopf(s)),
       out: { // Die Wandschirme falten das ganze Bild zusammen: es klappt nach links und rechts auf wie ein Zelt, dahinter steht das All.
         k: 'fn', lead: 0.3, dur: 1.0,
         fn(ctx, u, before, after) {
