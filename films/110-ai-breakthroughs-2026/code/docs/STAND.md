@@ -2,7 +2,7 @@
 
 Stand 29.12.2026, 17:15. **Online seit Di 29.12.2026, 17:00 Wien: `C2HUlOHkq6o`.** Kurs-Kommentar um 17:04 gesetzt und angepinnt, Werbung freigegeben, Thumbnail-Test läuft. Die erste Fassung `7GOc4KleYNQ` ist ersetzt und privat, im Titel steht „(OLD VERSION)“. Zeile 90 in der Filmtabelle steht auf „online“. Lehren: `LEHREN.md`.
 
-**Was noch kommt:** Original auf „Jakob - 6A“ (in Drive „1 Film“ liegt es seit 29.12., 3.439.101.402 Bytes, sha256 der Datei im Drive-Ordner am MacBook gleich dem Original) · am 30.12. nach 17:00 die Klickrate lesen.
+**Was noch kommt:** Original auf „Jakob - 6A“ (in Drive „1 Film“ liegt es seit 29.12., 3.439.101.402 Bytes, sha256 der Datei im Drive-Ordner am MacBook gleich dem Original) · Klickrate lesen, sobald das MacBook erreichbar ist (Zahlen bisher: `verpackung/nach-dem-start.md`).
 
 **Weitermachen nach einem Abbruch:** Die Tabelle unten sagt, was steht. Die Notizen der Agenten liegen in `bau-notizen/`, die Berichte der Kritiker in `kritik/`, die Aufträge in `auftraege/`. Ein neuer Agent macht mit denselben Aufträgen dort weiter. Verbrauch: `../../verbrauch.md`.
 
