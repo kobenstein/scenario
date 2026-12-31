@@ -1,0 +1,19 @@
+{"film": 131, "part": "s3", "from": 318.7, "length": 115.2, "seed": 131, "out": 0.4, "about": "Baltimore: chalk, marble steps, a folder, a cord, a report on the mat.",
+ "cues": [
+  {"id": "331.52 drag", "on": "3.04 -0.49", "play": "drag", "with": {"dur": 0.55, "peak": 0.2, "pitch": 72, "grit": 0.6}, "db": -13, "room": "street", "see": "two marble steps rise and sink"},
+  {"id": "334.62 tone", "on": "3.05 -0.23", "play": "tone", "with": {"notes": ["G5", "C5", "E5"], "gap": 0.17, "dur": 0.6, "warm": 0.8}, "db": -13, "pan": [-0.4, 0.4], "see": "speech bubbles from stairs to stairs"},
+  {"id": "340.57 paper", "on": "3.07 -0.34", "play": "paper", "with": {"dur": 0.6, "peak": 0.18, "size": 1.7, "stiff": 0.5}, "db": -9, "pan": [0.6, 0], "see": "the sheet with the plan slides in"},
+  {"id": "344.42 step", "on": "3.07 3.51", "play": "step", "with": {"ground": "stone"}, "db": -13, "pan": [-0.4, -0.2], "room": "street", "hits": [0, 0.21, 0.36, 0.55, 0.74], "scatter": 0.25, "see": "three people walk over the pavement"},
+  {"id": "350.74 step", "on": "3.09 -0.55", "play": "step", "with": {"ground": "stone"}, "db": -12, "pan": [-0.2, 0.1], "room": "street", "hits": [0, 0.16, 0.37], "see": "they stop in front of the stairs"},
+  {"id": "358.12 knock", "on": "3.12 -0.12", "play": "knock", "with": {"material": "board", "pitch": 150, "hard": 0.15, "ring": 0.5}, "db": -16, "see": "a flat hand on marble"},
+  {"id": "359.52 slide", "on": "3.13 -0.18", "play": "slide", "with": {"dur": 0.4, "peak": 0.14, "size": 0.6}, "db": -11, "see": "the folder opens"},
+  {"id": "361.08 knock", "on": "3.14 -0.33", "play": "knock", "with": {"material": "metal", "pitch": "E5", "hard": 0.25, "ring": 0.35, "loose": 0}, "db": -12, "pan": 0.05, "room": "desk", "see": "a golden ring lifts out of the folder"},
+  {"id": "368.98 knock", "on": "3.16 -0.16", "play": "knock", "with": {"material": "metal", "pitch": "D5", "hard": 0.35, "ring": 0.16, "loose": 0}, "db": -13, "pan": 0, "hits": [0, 0.1], "see": "the ring closes and is a frame"},
+  {"id": "377.98 string", "on": "C3 4.74", "play": "string", "with": {"note": "G2", "dur": 0.6, "pull": 0.16, "hard": 0.3}, "db": -11, "see": "the frame falls and is the cord"},
+  {"id": "382.98 drag", "on": "3.18 -0.14", "play": "drag", "with": {"dur": 0.36, "peak": 0.12, "pitch": 90, "grit": 0.5}, "db": -13, "room": "street", "see": "the cord becomes a threshold of marble"},
+  {"id": "401.40 tone", "on": "3.23 0.25", "play": "tone", "with": {"notes": ["B5", "G5", "E5", "D5", "B4", "G4"], "gap": 0.4, "dur": 0.7, "warm": 0.8}, "db": -16, "pan": 0, "room": "street", "see": "light runs down the steps, one note per step"},
+  {"id": "410.00 wave", "on": "3.25 0.07", "play": "wave", "with": {"dur": 1.6, "peak": 0.35, "size": 1.0, "foam": 0.35}, "db": -14, "pan": [0.2, -0.4], "fade": [0.05, 0.5], "see": "the flood draws back"},
+  {"id": "425.95 slide", "on": "3.28 -0.39", "play": "slide", "with": {"dur": 0.55, "peak": 0.2, "size": 1.4}, "db": -11, "pan": [-0.5, 0.5], "hits": [0, 0.07, 0.13], "see": "three slates slide up in their wooden rails"},
+  {"id": "428.56 chalk", "on": "3.29 -0.35", "play": "chalk", "with": {"dur": 2.6, "strokes": 11}, "db": -13, "pan": 0.1, "see": "chalk writes on three slates"},
+  {"id": "432.62 chalk", "on": "3.29 3.71", "play": "chalk", "with": {"dur": 0.28, "strokes": 1}, "db": -13, "pan": [-0.5, 0.5], "hits": [0, 0.1, 0.21], "see": "three pieces of chalk touch the first line"}
+]}

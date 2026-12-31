@@ -41,7 +41,8 @@
    "from about a half mile away",
    "we can zoom in find that",
    "the individual has a tattoo"
-  ]
+  ],
+  "crop": null
  },
  "C2": {
   "speaker": "Keith Ellison",
@@ -76,6 +77,12 @@
    "so they sold them",
    "in the united states because",
    "they could get away with it"
+  ],
+  "crop": [
+   352,
+   6,
+   1276,
+   718
   ]
  },
  "C3": {
@@ -105,7 +112,8 @@
    "accepting help is not",
    "a requirement",
    "but stopping violence is"
-  ]
+  ],
+  "crop": null
  },
  "C4": {
   "speaker": "Rebecca Campbell",
@@ -144,7 +152,8 @@
    "not one agency",
    "one advocate trying to serve",
    "this entire city"
-  ]
+  ],
+  "crop": null
  },
  "C5": {
   "speaker": "David Sargent",
@@ -176,6 +185,7 @@
    "that in situations like this",
    "people have been killed"
   ],
-  "label": "ORIGINAL AUDIO"
+  "label": "ORIGINAL AUDIO",
+  "crop": null
  }
 }

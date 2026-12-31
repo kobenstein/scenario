@@ -22,3 +22,5 @@ Frühere Schritte (KI-Runden mit Claude, Faktenrecherche, Texter bis v6, Kritik 
 | Stimme, neu gesprochen | 7 Aufnahmen | rund 0,30 |
 
 Dazu 20 vidIQ-Credits für vier Mitschriften.
+
+Bild, Animation, Geräusche und Mischung entstanden aus Code, mit Agenten auf Opus 5.6, Denkstufe high. Ihre Tokens sind nicht einzeln erfasst. Der Endrender lief auf 20 kostenlosen GitHub-Rechnern.
