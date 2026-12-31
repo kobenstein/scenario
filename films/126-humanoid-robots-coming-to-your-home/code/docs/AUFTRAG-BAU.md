@@ -2,11 +2,12 @@
 
 Du baust einen Teil des Films „Humanoid Robots Coming to Your Home in 2027“ für den YouTube-Kanal The Good Takeoff. Welcher Teil, steht in deinem Aufruf. Film-Ordner: `/home/user/scenario/films/126-humanoid-robots-coming-to-your-home/code` (hier „code/“).
 
-**Maßstab ist der fertige Hook dieses Films.** Schau ihn dir an, bevor du planst: Bogen `/tmp/claude-0/f126/hookr1/bogen15.jpg`, Video `/tmp/claude-0/f126/hookr1/vorschau.mp4`, Code `scenes/hook.mjs`, `scenes/hook2.mjs`. So hell, so klar, so reich an Tiefe und so ruhig geführt soll dein Teil sein, und in den besten Bildern besser. Make the visuals look better than you first think is enough: jedes Bild soll man als Plakat aufhängen wollen.
+**Maßstab sind die fertigen Teile dieses Films.** Schau sie dir an, bevor du planst: Hook (Bogen `/tmp/claude-0/f126/kritik/hook-r1/nachher-bogen15.jpg`, Video `/tmp/claude-0/f126/kritik/hook-r1/nachher.mp4`, Code `scenes/hook.mjs`, `scenes/hook2.mjs`), dazu die Bögen `/tmp/claude-0/f126/s1a/bogen.jpg`, `/tmp/claude-0/f126/s1b/bogen.jpg`, `/tmp/claude-0/f126/s2a/bogen.jpg`. So hell, so klar, so reich an Tiefe und so ruhig geführt soll dein Teil sein, und in den besten Bildern besser. Ein Bild, das dort schon vorkommt, zeigst du nur wieder, wenn der Brief es verlangt.
+Was der Kritiker am Hook am härtesten bemängelt hat: Bilder ohne **ein** klares Licht (er überall gleich hell, kein Schlagschatten, ein graublauer Schleier), Dinge, die wie Aufkleber auf der Wand kleben, und der wichtigste Gegenstand zu klein im Bild. Also in jedem Bild zuerst: Wo steht die eine Lichtquelle, und wohin fallen die Schatten? Make the visuals look better than you first think is enough: jedes Bild soll man als Plakat aufhängen wollen.
 
 ## Lesen, in dieser Reihenfolge
 1. `docs/BAUBRIEF.md` ganz. Er ist bindend und nennt alles Weitere: Skills, Bausatz, Prüfpunkte, Referenzbilder, Motivliste.
-2. `docs/MOTION.md`, dein Teil von `docs/shots.md`, `docs/FIGUREN.md` ganz (Abschnitt D sind die Fallen aus dem Bau des Hooks), die Bögen `docs/robot.jpg`, `docs/hands.jpg`, `docs/home.jpg`.
+2. `docs/MOTION.md`, dein Teil von `docs/shots.md`, `docs/FIGUREN.md` ganz (Abschnitte D und E sind die Fallen aus Bau und Kritik des Hooks), die Bögen `docs/robot.jpg`, `docs/hands.jpg`, `docs/home.jpg`.
 3. `../skript/faktencheck.md`, soweit es deine Zeilen betrifft. Deine Sätze mit Zeiten stehen in `data/rows.json`.
 
 ## Was der Auftraggeber zum Stil gesagt hat
@@ -22,7 +23,7 @@ Du baust einen Teil des Films „Humanoid Robots Coming to Your Home in 2027“ 
 - Die Nähte zu den Nachbarteilen stehen in `docs/MOTION.md`, Tabellen „Werbepausen“ und „Nähte“. Halte die Pixel genau ein.
 
 ## Rechner
-- Vier Kerne und 15 GB Speicher für alle. Jeden Lauf über mehr als ein paar Einzelbilder (`render.mjs` mit `--from/--to`, `pruefen.mjs`) durch die Schleuse schicken und mit `--jobs 1`: `bash /home/user/f126/slot.sh node --expose-gc ../../../bausatz/render.mjs …`. Sie wartet, bis ein Platz frei ist.
+- Vier Kerne und 15 GB Speicher für alle. Jeden Lauf über mehr als ein paar Einzelbilder (`render.mjs` mit `--from/--to`, `pruefen.mjs`) durch die Schleuse schicken und mit `--jobs 1`: `bash /home/user/f126/slot.sh node --expose-gc ../../../bausatz/render.mjs …`. Sie wartet, bis ein Platz frei ist, und beendet einen Lauf, der über 5 GB wächst (Code 77): Dann in kürzere Stücke teilen.
 - `CHUNKS=<teil>` setzen, dann wird nur deine Datei geladen. `export CLIP_FRAMES=/home/user/f126/clipframes`.
 - Kein Befehl länger als acht Minuten: Vorschau in Stücken von 20 bis 30 s rendern und mit ffmpeg verbinden, `pruefen.mjs` in Stücken von 5 bis 11 s (`--from/--to`), sonst läuft der Speicher voll.
 - Arbeitsdateien nach `/tmp/claude-0/f126/<teil>/`. Nichts ins Netz, nichts unter `/mnt/project-files` schreiben, kein git, keine weiteren Agenten.
