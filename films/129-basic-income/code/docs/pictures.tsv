@@ -330,39 +330,39 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 5.110	E	Zettel mit Nadel: WAITLIST · PINNED COMMENT	B	The waitlist is in the pinned comment.
 5.111	E	⇐ die Nadel wird die Abrissbirne am Seil: CAN YOU STILL BREAK IT?	N	Can you still break the plan?
 5.112	S	Du nickst und ziehst den Helm auf	B	Sure.
-5.113	E	Drei Gewichte hängen über dem Boden	B	I took Claude's, and threw everything at it at once.
+5.113	E	Die Abrissbirne ist selbst das erste von drei Gewichten	B	I took Claude's, and threw everything at it at once.
 5.114	E	Sie fallen auf ihr Wort: HALF THE WAGES GONE · PROFITS SLIP AWAY · A TENTH LESS IS MADE	B*	Half the wages gone, some of the profits slip away after all, and the country produces a tenth less.
 5.115	E	⇐ der Boden zieht sich zusammen wie nasses Leder: $2,300 → ABOUT $1,300	N*	Then your twenty-three hundred shrinks to about thirteen hundred.
-5.116	E	⇐ ein leeres Lagerregal, darauf das Zitat Wort für Wort: “No tax rate replaces goods that were never made” · CLAUDE	N	"No tax rate replaces goods that were never made," says Claude, and I can't argue with that.
-5.117	E	⇐ das Regal wird die Treppe: Auch wenn der Boden hält, stehen einige tiefer als heute	N	And even when it holds, some people lose.
+5.116	E	⇐ Die Worte stehen wie Kisten auf den Brettern eines leeren Lagerregals, daneben Claude, du zuckst mit den Schultern	N	"No tax rate replaces goods that were never made," says Claude, and I can't argue with that.
+5.117	E	⇐ Sockel auf dem goldenen Boden sinken, gestrichelt die Höhe von heute	N	And even when it holds, some people lose.
 5.118	E	Das Paar mit den Aktentaschen	B	That couple with the good salaries does.
 5.119	E	Eine alte Frau mit Sparbuch, ein Mann mit PRIVATE PENSION	B	If you're old and live mostly on savings, or on a private pension, you can, too.
 5.120	S	Sie stampfen auf, der Boden dröhnt	B	They're allowed to be angry about that.
 5.121	E	Eine Aktentasche fällt auf, ein Sparbuch wird leer: Der Boden ist auch unter ihnen	B*	But if the good job goes, or the savings run out, the money is there for them, too.
 6.01	W	⇐ LEITBILD bei Sonnenaufgang: Du legst Klemmbrett und Stift auf den Boden und setzt dich daneben	N	And somewhere in there I noticed that I wanted this to exist.
 6.02	E	Man sieht Flicken, Nägel und eine schiefe Diele	B	It isn't perfect.
-6.03	E	Über der dunklen Hälfte des Landes fallen trotzdem die Umschläge	B*	But half the paychecks were gone, and the money still came.
+6.03	E	Landkarte von oben als ein durchgehendes Bild bis 6.06, die Hälfte der Lichter geht aus	B*	But half the paychecks were gone, and the money still came.
 6.04	S	Du drehst die Stoppuhr um, mit dem Glas nach unten	B	So for a minute, I stopped checking and just let it run.
 6.05	W	⇐ aus den Umschlägen wird ein Frühlingswind, der über die ganze Landkarte läuft und in jede Straße Farbe bringt	N*	What could happen, if that money really came?
 6.06	E	In jedem Haus klappt der Briefschlitz im selben Takt	B	Every month, to everyone?
 6.07	S	FEUERWERK, schnelle gemalte Bilder, jedes gleitet ins nächste: ein Chef hält seinen Leuten die Tür auf, verbeugt sich	N	Bosses have to be nice.
 6.08	S	Ein Obstkorb mit Schleife wird zurückgeschoben	B	Really nice, a fruit basket won't do it.
-6.09	S	⇐ der Korb wird der Kopf eines brüllenden Schattens über einem Schreibtisch	N	Rotten boss?
+6.09	S	⇐ Der Schatten des Chefs brüllt als Wolfskopf an der Wand	N	Rotten boss?
 6.10	S	Eine Hand winkt, die Tür schwingt	B*	Bye.
 6.11	S	⇐ dieselbe Tür von außen: Sein Kram steht in Mülltüten davor, obenauf eine Spielkonsole	N	Same for the boyfriend you only kept for the rent.
-6.12	E	⇐ die Tüte wird ein Putzeimer: Der Lohn auf dem Eimer steigt, oder eine Cyan-Scheibe nimmt die Bürste	N	Scrubbing toilets pays better, or a machine does it.
-6.13	E	⇐ die Bürste wischt eine Woche an die Wand: M T W T, das F wischt sie weg	N	Four-day week?
+6.12	E	⇐ Ein Müllsack wird der Eimer PAY, Gold quillt heraus, die Cyan-Scheibe übernimmt die Bürste	N	Scrubbing toilets pays better, or a machine does it.
+6.13	E	⇐ M T W T als Wandschrift, das F ist ein festes Brett, du hängst es ab und trägst es fort	N	Four-day week?
 6.14	S	Du nimmst das F unter den Arm und gehst	B	Just take it.
 6.15	S	⇐ das F kippt und ist ein Bett: Schlaf	N*	Sleep!
-6.16	E	Zahlen steigen wie Schafe aus dem Kissen und fliegen davon	B	No more math in bed.
+6.16	E	Rechenzeichen springen als Schafe aus dem Kissen zum Fenster hinaus	B	No more math in bed.
 6.17	S	⇐ die Decke wird ein Zelt im Wohnzimmer, zwei Kinder und du	N	Time for the kids.
 6.18	S	⇐ Schulaula: zwölf Blockflöten, eine quietscht, du sitzt bis zum Schluss	N	The entire recorder concert.
 6.19	S	⇐ die Flöte wird die Fernbedienung deines Vaters, er hält sie verkehrt herum	N	Time for your father and his remote control.
 6.20	S	Du wäschst ihm am Waschbecken die Haare, der Schaum leuchtet; auf der Matte landet der Umschlag	B*	And if he needs help washing his hair, you do it, and the money still comes.
 6.21	S	⇐ der Schaum ist Bierschaum: vier Freunde	N	Oh, and friends!
-6.22	E	Am Rand eine Chatliste aus lauter “soon”, zwei Jahre lang, sie fällt vom Tisch	B	Actually seeing them, after two years of texting "soon."
+6.22	E	Tisch von oben, das Handy mit lauter „soon“ rutscht über die Kante	B	Actually seeing them, after two years of texting "soon."
 6.23	S	⇐ Firmenparkplatz: Die Maschine wird geliefert, das Auto des Chefs glänzt ohne Kratzer	N	A company buys a machine, and nobody keys the boss's car.
-6.24	E	Die Ladenkasse klingelt, davor eine Schlange von Kunden	B	The customers still have money, which is handy.
+6.24	E	Die Maschine sitzt hinter der Kasse, eine Münze springt heraus und wird der Mond über der Bar	B	The customers still have money, which is handy.
 6.25	S	⇐ dunkle Kleinstadtstraße, ein Leuchtschild BAR stottert und bleibt an	N	The little town gets its bar back.
 6.26	S	Kontrabass durch die Tür, er passt nicht	B	Then a band.
 6.27	S	⇐ Hörsaal: du mit fünfzig, Rucksack	N	Back to school at fifty.
@@ -373,16 +373,16 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 6.32	S	Du isst Taco mit der letzten Flasche	B	You still eat.
 6.33	E	⇐ Neugeborenenstation: jedes Bettchen steht auf einem kleinen Stück goldenen Bodens, RENT PAID	N*	Every kid starts out with the rent paid.
 6.34	E	Hinter der Scheibe rollen Schalter, Formular und Wartezimmerstühle aus dem Bild	B	No office, no form, no waiting room.
-6.35	S	⇐ ein Labor bei Nacht über zehn Jahreszeiten im Fenster: Eine Forscherin an derselben Bank, für ein Fläschchen mit einem einzigen Namen	N	Somebody finally spends ten years on a disease that's too rare to make anyone a dime.
+6.35	S	⇐ Ein Fläschchen mit dem Schild RARE im Labor	N	Somebody finally spends ten years on a disease that's too rare to make anyone a dime.
 6.36	S	⇐ Fluss im Morgenlicht: Leute ziehen Einkaufswagen heraus, tropfend, in einer Reihe	N	The shopping carts come out of the river.
-6.37	S	⇐ eine Leinwand am Ufer: dasselbe Pferd, hundertmal, es wird besser	N	Somebody paints the same horse for four years.
-6.38	S	⇐ Restaurant, Kerzenlicht: Deine Schwester beugt sich vor	N	You take your sister out to dinner, and she asks what's wrong.
-6.39	S	⇐ die Tafel wird länger, Thanksgiving, alle Generationen, der Kuchen kommt herein wie ein Mond	N*	Thanksgiving makes it all the way to the pie without politics.
+6.37	S	⇐ Vier Leinwände mit Pferden, das echte Pferd steht gelangweilt Modell	N	Somebody paints the same horse for four years.
+6.38	S	⇐ Zwei am Tisch unter Tischlampe und Lichterkette	N	You take your sister out to dinner, and she asks what's wrong.
+6.39	S	⇐ Eine Gabel zersticht die Sprechblase mit dem Rednerpult	N*	Thanksgiving makes it all the way to the pie without politics.
 6.40	S	⇐ die Kleinstadt: zweite Band gegenüber, beide spielen gegeneinander, Fenster gehen zu	N	The little town gets a second band, sadly.
-6.41	E	⇐ die Straße von oben: Eine Cyan-Scheibe lernt etwas Neues, von ihr laufen goldene Streifen in jedes Haus, alle treten heraus, Kronkorken fliegen	N*	And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.
+6.41	E	⇐ Die Straße feiert, die Maschine bekommt für die neue Arbeit eine Kochmütze	N*	And when a machine learns a new job, everybody gets a cut, so the whole street opens a beer.
 6.42	S	Einer der Leute hält inne: du, mit der Flasche in der Luft	B	And right about there, I heard myself.
 6.43	E	⇐ das Straßenfest wird ein Entwurf auf Papier, die Farbe weicht: A LAW NOBODY HAS PASSED	N	A whole street, drinking to a law that nobody has passed.
-6.44	E	⇐ das Blatt hat eine Rückseite, dort steht noch eine Frage	N	There's one question I haven't told you about yet.
+6.44	E	⇐ Rückseite des Blatts mit einem großen Fragezeichen, das in 6.46 ans Ende der Frage rückt	N	There's one question I haven't told you about yet.
 6.45	E	Drei Kabinen, drei Zettel liegen schon verdeckt bereit	B	I'd asked all three of them.
 6.46	E	Die Frage groß auf der Rückseite: WILL AMERICA REALLY DO IT BY 2030?, der erste Zettel hebt sich an einer Ecke	N* MR	Will America really do it by twenty thirty?
 7.01	E	Harter Schnitt: hundert Losröhrchen in einem Holzbrett, zwei davon leuchten: CLAUDE · 2 %	N*	Claude says the chance is two percent.
@@ -430,31 +430,31 @@ H.27	S	⇐ der Schieber des Schalters ist die Klappe einer Filmkamera im Profil;
 S.01	S	⇐ der Boden bekommt Morgenlicht, du stehst allein darauf	N	Okay.
 S.02	E	Er ist da	B	Say it's there.
 S.03	S	⇐ dein Wohnzimmer: an der Tür hängt die alte Zugangskarte, auf dem Tisch RENT · PAID	N	The job is gone, and the rent is paid.
-S.04	S	Du sitzt auf der Bettkante, beide Hände auf den Knien, der Tag ist weit	B*	What do you do on the day after that?
+S.04	S	Du sitzt auf der Bettkante, das Fensterlicht wandert über die Wand	B*	What do you do on the day after that?
 S.05	S	⇐ die Bettkante wird die Kante des Plakats in Genf, sie wird aufgerollt, darunter liegt ein altes Notizbuch	N	One man took that question seriously long before anybody printed it on a poster.
 S.06	E	⇐ das Notizbuch schlägt einen Seminarraum auf: ein Mann (Petrol) von hinten, FRITHJOF BERGMANN · PHILOSOPHER · UNIVERSITY OF MICHIGAN	N	His name was Frithjof Bergmann, and he taught philosophy at the University of Michigan.
 S.07	E	⇐ seine Tafel wird ein Werkstor: FLINT, MICHIGAN · 1980s · GENERAL MOTORS; eine Montagelinie im Schnitt, Greifarme übernehmen Platz um Platz	N*	In the nineteen eighties, General Motors wanted machines to take over much of the work in its plants in Flint.
-S.08	E	Schichtende: Von zwei Reihen Spinden wird eine geleert	B	Normally that means half the people go home.
-S.09	E	Bergmann hängt die Mäntel wieder auf	B*	Bergmann said, keep all of them.
-S.10	E	⇐ die Mäntel werden ein Jahr als Rad aus zwölf Speichen: sechs davon 6 MONTHS · THE PLANT	N*	For six months of the year, they work in the plant.
-S.11	E	Die anderen sechs öffnen sich als Garten: “really, really want” · BERGMANN	B*	In the other six, they find out what they, in his words, "really, really want."
+S.08	E	Garderobe unter der Montagelinie: Jeder zweite Mantel geht mit seinem Menschen nach Hause	B	Normally that means half the people go home.
+S.09	E	Bergmann hängt die Mäntel einen nach dem anderen zurück an die Haken	B*	Bergmann said, keep all of them.
+S.10	E	⇐ Das Jahr als Band aus zwölf Platten, JAN bis JUN in der Werkhalle: 6 MONTHS, THE PLANT	N*	For six months of the year, they work in the plant.
+S.11	E	Das Band läuft aus dem Werk in eine Wiese: malen, Fernrohr, dasitzen; am Himmel “REALLY, REALLY WANT.” BERGMANN	B*	In the other six, they find out what they, in his words, "really, really want."
 S.12	E	⇐ REALLY, und noch einmal REALLY, zwei Türen hintereinander: Hinter der ersten eine Bühnenkulisse	N	He said "really" twice.
 S.13	S	In der Kulisse eine Party, Sektglas, jemand sagt TRAVEL MORE; die zweite Tür ist zu	B	If you only say it once, I think you get the answer people give at parties.
-S.14	E	⇐ das Werkstor bleibt geschlossen, der Entwurf klemmt im Zaun	N	The plants never did it.
+S.14	E	⇐ Ein Tor mit Kette, der Entwurf (6 MONTHS / 6 MONTHS) klemmt im Zaun	N	The plants never did it.
 S.15	S	Bergmann sitzt daneben auf zwei umgedrehten Kisten und fragt	B	Bergmann asked people in Flint anyway.
 S.16	S	Männer und Frauen schauen auf ihre Hände, leere Sprechblasen	B*	Many of them had no idea.
 S.17	S	Eine ganze Reihe solcher Kisten verschwindet im Dunst, nie benutzt	B	Well, who'd ever asked them?
 S.18	S	⇐ eine leere Blase füllt sich mit warmem Licht	N	But with some help, they found things.
-S.19	S	Ein Rollladen in Flint geht hoch, noch einer	B	Some opened small businesses.
+S.19	S	Die Blase wird ein Ladenschild ohne Namen, drei Rollläden gehen hoch	B	Some opened small businesses.
 S.20	S	⇐ der Rollladen wird ein Hobelspan, der sich von einem Brett rollt, so groß wie eine Welle; die Tischlerin (Kupferbraun) dahinter	N*	One woman he worked with found out that she liked working with wood, and became a carpenter.
-S.21	S	⇐ das Brett ist ein Yogaboden: zehn Leute in Latzhosen im herabschauenden Hund	N	And a man from the assembly line opened a yoga studio.
+S.21	S	⇐ Der Flug geht durch die Rolle des Hobelspans, vorn rollt sich eine Matte aus; zehn Leute in Latzhosen im herabschauenden Hund	N	And a man from the assembly line opened a yoga studio.
 S.22	S	Draußen vor dem Fenster die Schornsteine von Flint	B*	In Flint, Michigan.
-S.23	E	⇐ das Fenster ist ein Punkt auf der Landkarte	N	That was one town.
+S.23	E	⇐ Nächtliches Land von oben, das Fenster schrumpft auf ein Licht: FLINT	N	That was one town.
 S.24	E	Alle Punkte werden cyan umrandet; am Rand eine leere Kiste	B*	This time, the machines could be coming to all of them, and Bergmann isn't around to ask.
-S.25	S	Auf der Kiste liegt das Notizbuch: FRITHJOF BERGMANN 1930–2021	B	He died in twenty twenty-one.
+S.25	S	Notizbuch FRITHJOF BERGMANN auf der Kiste, darauf 2021	B	He died in twenty twenty-one.
 S.26	S	⇐ die Landkarte wird deine Windschutzscheibe: du am Steuer eines Lkw	N	You drive a truck, for example.
 S.27	S	⇐ derselbe Hof von außen am Morgen: Der Lkw rollt ohne dich los	N*	One morning, the truck leaves without you.
-S.28	S	Er setzt in einem Zug zurück, millimetergenau, du klatschst fast	B	It backs out of the yard on its own, a little better than you do it.
+S.28	S	Der Lkw frontal, rückwärts genau durch das enge Hoftor	B	It backs out of the yard on its own, a little better than you do it.
 S.29	E	Der Umschlag liegt schon im Kasten am Hoftor	B	Your money comes anyway.
 S.30	S	⇐ dein Zimmer mittags, Vorhang halb zu, deine Stiefel stehen auf einem Kissen	N	So you sleep.
 S.31	S	⇐ eine lange Fahrt durch das aufgeklappte Haus, drei Beats: Wasserhahn, Gartentor, dann alles andere; hinter dir wird jedes Ding heil	N	Then you fix the faucet, and the gate, and everything else in the house that's been broken for years.
@@ -462,10 +462,10 @@ S.32	S	Am Ende der Fahrt der Flur: du, der Schraubenzieher, alles gerade	B*	At s
 S.33	S	⇐ der Flur wird länger und länger, du kleiner	N*	That scares me more than the taxes do.
 S.34	S	⇐ am hinteren Ende die Laderampe von früher: ein Telefonhörer, aus dem Zacken kommen	N	When you didn't show up at the loading dock, somebody called and yelled at you.
 S.35	S	Der Hörer hängt still am Kabel	B	Now nobody yells.
-S.36	E	⇐ das Klemmbrett bekommt eine letzte Zeile, mit der Hand: SOMEONE WHO ASKS	N	So whatever Bergmann was doing in Flint, I'd want that in the plan.
+S.36	E	⇐ Letzte Zeile der Rechnung in Handschrift: someone who asks	N	So whatever Bergmann was doing in Flint, I'd want that in the plan.
 S.37	S	⇐ zurück im Flur: Jemand (Petrol-Grau) stellt zwei Kisten hin und setzt sich	N*	Somebody who finds you in that hallway, and has time, and asks.
 S.38	S	Du setzt dich, der Schraubenzieher liegt auf dem Boden	B	My guess is, you'd come up with something.
-S.39	S	⇐ aus dem Licht unter der Haustür werden die zwei Fenster von 1:07 AM	N	I had to think of those two strangers at one in the morning, fighting about a shower door.
+S.39	S	⇐ Aus zwei vollen Sprechblasen werden die zwei Fenster um 1 AM	N	I had to think of those two strangers at one in the morning, fighting about a shower door.
 S.40	E	Neben jedem Fenster ein leeres Lohntütchen	B	Nobody paid them for that.
 S.41	S	Ein Tropfen fällt von einer Duschtür, beide zeigen darauf	B*	It just drove them nuts that the thing leaks.
 S.42	S	⇐ der Tropfen wird die Glaskuppel einer Werkhalle voller Leute, alle beugen sich über etwas	N	Now imagine a company full of those two.
