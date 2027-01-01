@@ -23,7 +23,7 @@ World Economic Forum, Future of Jobs Report 2027 (Anfang Dezember 2026, über 1.
 | AI Literacy: The No. 1 Skill of 2027 (Jakobs Worte) | 36 | 1 | THE NEW READING |
 | The AI Skill Employers Now Want Most | 36 | 2 | CATCH ITS MISTAKE |
 
-Aussortiert: The No. 1 Skill of 2027 (KI fehlt) · The No. 1 AI Skill of 2027 Isn't Prompting (42) · The AI Skill That Decides Who Gets Hired (nicht belegbar) · The No. 1 Skill of 2027 Takes 7 Hours to Learn (Zahl ungeprüft) · AI Is Creating a New Kind of Illiteracy · Most People Can't Read AI.
+Aussortiert: The No. 1 Skill of 2027 (KI fehlt) · The No. 1 AI Skill of 2027 Isn't Prompting (42) · The AI Skill That Decides Who Gets Hired (nicht belegbar) · The No. 1 Skill of 2027 Takes 7 Hours to Learn (Zahl ungeprüft) · AI Is Creating a New Kind of Illiteracy · Most People Can't Read AI. Learn It in 2027 · AI Skills: The One Employers Want Most (fast gleich wie 3) · The One AI Skill That Beats Prompting (kein Jahr, kein Beleg) · You Can't Read AI Yet (Vorwurf).
 
 ## Suche (vidIQ, 1.1.2027, Suchen im Monat)
 ai skills 2,35 Mio (+33 %) · skills to learn in 2027 232.000 (+72 %, kaum USA) · ai literacy 96.000 (+39 %, 44 % Indien) · future of work 128.000. Haupt-Suchbegriff: **ai skills**, dazu ai literacy.
