@@ -107,9 +107,9 @@ const barsToScale = {
 
 // ── 1.06: what no machine does ──
 function warm(ctx, t, s) {
-  const [dish, anyone, robot, felt] = [said(s, '1.06', 'dishwasher'), said(s, '1.06', 'anyone'), said(s, '1.06', 'customer'), said(s, '1.06', 'felt')];
+  const [dish, anyone, feel, robot, felt] = ['dishwasher', 'anyone', 'feel', 'customer', 'felt'].map((word) => said(s, '1.06', word));
   heatPicture(ctx, t, {
-    machine: s2(lin(dish - 0.1, dish + 0.9, t)), place: lin(robot - 0.5, robot + 0.4, t), felt: s2(lin(felt - 0.25, felt + 1.15, t)),
+    machine: s2(lin(dish - 0.1, dish + 0.9, t)), place: lin(robot - 0.5, robot + 0.4, t), felt: s2(lin(feel, felt - 0.08, t)), // from her chest outwards, on "felt" she is warm all over and stays so for a second
     ...((p) => ({ pan: p[0], zoom: p[1] }))(glide(t, [[s.a - 0.5, [-515, 1.3]], [anyone, [-490, 1.32]], [robot + 0.15, [350, 1.03]], [felt, [350, 1.05]], [s.b + 0.5, [330, 1.09]]])), // the second pair only comes into the picture with the pan
   });
 }

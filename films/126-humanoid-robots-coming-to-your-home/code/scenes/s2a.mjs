@@ -7,7 +7,7 @@ import { page } from '../lib/home_stage.mjs';
 import { joins } from '../lib/joins.mjs';
 import { WHO } from '../lib/look.mjs';
 import {
-  AT_CLICK, BATH_FIELD, bathTowel, bellHands, bellsOnHand, besideTheWindow, BLOOM, ceilingFan, CHALK_FIELD, DIAL, drawingTable, duskOutside, emptyHand, eveningGlass, facade, glowDot, hand, hatOnYou, hourOfMango, HOUSE, houseWall, HUB, knobAt, LAST_WINDOW, leaflet, mangoBoard, matchHouse, mirroredGiant, nearFlame, NIGHT_LIGHT, ROW_LIGHT,
+  afterglow, AT_CLICK, BATH_FIELD, bathTowel, lightHands, lightUnderSkin, besideTheWindow, BLOOM, ceilingFan, CHALK_FIELD, DIAL, drawingTable, duskOutside, emptyHand, eveningGlass, facade, glowDot, hand, hatOnYou, hourOfMango, HOUSE, houseWall, HUB, knobAt, LAST_WINDOW, leaflet, mangoBoard, matchHouse, mirroredGiant, nearFlame, NIGHT_LIGHT, ROW_LIGHT,
   BOARD, ON_FUR, ONE_SLICE, onGlass, ownHands, paperHat, papers, paperWall, patAndDial, pulledTowel, REC, ringSpot, sharpEyes, slice, steady, STICKS, striker, strokingHand, TABLE_TOWEL, TERRY, TESTED, testNote, throughFan, tipSmoke, towardsHisHand, towelClass, twoRows, warmRings, watchedBy, watching, wristLights, YOURS,
 } from '../lib/s2a_parts.mjs';
 
@@ -19,8 +19,8 @@ const PALM_STRIP = [[800, 580], [1118, 487], [1128, 561], [826, 653]];
 const ROUGH_SIDE = [[820, 640], [1290, 636], [1264, 796], [782, 820]];
 const STRIKES = 0.74; // seconds after "numb" until the first match is struck
 const STRIKE_FROM = { x: STICKS[0] - 118, y: 382, roll: -34 }; // the hand of a row before it strikes
-const FAN = { first: 0.1, every: 0.62 }; // 2.04: seconds until its first blade is over her, and from blade to blade
-const FAN_PACE = FAN.every / ((2 * Math.PI) / 3); // seconds for one radian
+const FAN_PACE = 0.62 / ((2 * Math.PI) / 3); // 2.04: seconds the ceiling fan needs for one radian
+const FAN = { first: 0.1, every: FAN_PACE * Math.PI }; // seconds until its first blade is over her, and from blade to blade. It has two: so the number and she are free from "ninety" on for more than half a second
 /** The direction of its first blade. start = when 2.04 starts */
 const fanTurn = (t, start) => (t - start - FAN.first) / FAN_PACE + AT_CLICK;
 
@@ -95,14 +95,13 @@ function goneOut(ctx, t, s) {
   sharpEyes(ctx, t, { rise: lin(start - 0.25, start + 0.45, t), hand5: lin(start - 0.2, start + 0.42, t), out: sinceOut(t, s) });
 }
 const LAG = 0.42; // 2.27: seconds until his hand does what yours has done
-/** 2.27: since when the moving hand rings, for each place on it: twice while it waves, once when the finger goes up, once when it opens, each time in a wave from the fingertips down */
+/** 2.27: the light in the moving hand, for each place on it. A wave runs from the fingertips down twice while it waves, once when the finger goes up, once when it opens */
 function shaking(t, s) {
   const start = s.r('2.27');
   const moved = [start, start + 0.62, said(s, '2.27', 'does') + 0.07, s.r('2.28') - 0.17];
   return (x, y) => {
     const late = 0.0005 * y + 0.0002 * x;
-    const last = moved.findLast((moment) => t - moment >= late);
-    return last === undefined ? -1 : t - last - late;
+    return { lit: 1, wave: Math.max(...moved.map((moment) => 0.8 * afterglow(t - moment - late))) };
   };
 }
 /** 2.27: the hand waves on "can copy", and on "does" one finger goes up and stays up. It opens again when it leaves for the cat */
@@ -117,7 +116,7 @@ function ringing(ctx, t, s, yours = true, his = 1) {
   const [packed, thousands, no, comes] = [said(s, '2.26', 'packed'), said(s, '2.26', 'thousands'), said(s, '2.26', 'no'), said(s, '2.26', 'comes')];
   const moves = (at) => lastMove(s, at);
   const start = s.r('2.27');
-  bellHands(ctx, t, {
+  lightHands(ctx, t, {
     strokes: [t - packed - 0.1, t - comes + 0.1], his: his * lin(no - 0.35, no + 0.45, t), say: lin(thousands, thousands + 0.6, t) * (1 - lin(no - 0.5, no - 0.15, t)),
     yours, poses: [moves(t), moves(t - LAG)], shaken: t < start ? null : shaking(t, s),
   });
@@ -265,7 +264,7 @@ export default (T) => [
   {
     id: '2.04',
     draw(ctx, t, s) {
-      throughFan(ctx, t, { clicks: [0, 1, 2, 3].map((i) => s.a + FAN.first + FAN.every * i), turn: fanTurn(t, s.a), pace: FAN_PACE, say: 1 });
+      throughFan(ctx, t, { clicks: [0, 1, 2].map((i) => s.a + FAN.first + FAN.every * i), turn: fanTurn(t, s.a), pace: FAN_PACE, say: 1 });
     },
     out: { // it gets dark, only the light of the recording stays. It becomes many, and each one lights up the pupil on whose wrist it lands
       k: 'fn', lead: 0.36, dur: 1.15,
@@ -600,7 +599,7 @@ export default (T) => [
     draw(ctx, t, s) {
       goneOut(ctx, t, s);
     },
-    out: { // the smoke clears. It is your hand, and something shiny sits on the fingertips
+    out: { // the smoke clears. It is your hand, warm and smooth
       k: 'fn', lead: 0.5, dur: 1.3,
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0.12, 0.8, u));
@@ -621,7 +620,7 @@ export default (T) => [
       },
     },
   },
-  // ── 2.26, 2.27 · your hand rings, his does not ──
+  // ── 2.26, 2.27 · your hand is full of light, his has five points ──
   {
     id: '2.26',
     draw(ctx, t, s) {
@@ -648,7 +647,7 @@ export default (T) => [
           l: mix(0.05, on.l, go), r: mix(1, on.r, go), top: mix(0.45, on.top, go), shade: mix(0.9, on.shade, go),
         };
         hand(ctx, ...at, options);
-        faded(ctx, 1 - lin(0.12, 0.34, u), (c) => bellsOnHand(c, ...at, options, shaking(t, s)));
+        faded(ctx, 1 - lin(0.12, 0.5, u), (c) => lightUnderSkin(c, ...at, options, t, shaking(t, s)));
       },
     },
   },

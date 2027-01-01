@@ -6,7 +6,7 @@ import { armRing, seeHand } from '../../../../bausatz/hands-parts.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
 import { headF } from '../../../../bausatz/person-parts.mjs';
 import { ARM, giant, GIANT_STRIDE, giantAt, pilot, pole, thread, threadAt } from './robot.mjs';
-import { betweenViews, HENRY, henryLamp, henryRoom, lampCamera } from './henry.mjs';
+import { betweenViews, HENRY, henryRoom, lampCamera } from './henry.mjs';
 import { doorOn } from './robot_door.mjs';
 import { tones } from './robot_skin.mjs';
 import { asPicture, faded, framed, onItsPage, veil, within } from './s2b_parts.mjs';
@@ -18,6 +18,7 @@ import { rain } from './s3_parts.mjs';
 import { WHO } from './look.mjs';
 import { bath, chainLinks, dog, doorAbove, frontDoor, hall } from './home.mjs';
 import { crest, HOME, peak, ridge, sign as trailSign, slope } from './ridge.mjs';
+import { himselfClose, lampOnThem, moonOutside, roomSinks, sheHolds } from './s5a_hug_parts.mjs';
 import { brush, bucket } from './things.mjs';
 import { messyBed } from './hook_bed.mjs';
 import { cleaner } from './hook_parts.mjs';
@@ -34,7 +35,6 @@ const atRest = (ctx, name, rests, draw, density = 1) => {
 };
 const none = (value) => Math.abs(value) < 1e-6;
 const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-const INK = '#070a22';
 const AMBER = '#ffb84d';
 
 /** Lets a transition end in exactly the new picture: over its last frames the real one comes through, line on line */
@@ -66,54 +66,11 @@ function atAngle(ctx, sheet, [x0, k0], [x1, k1], { mid = 540, top = 0, foot = H,
   }
 }
 
-// ═════════════════════════ 5.01 to 5.04 · it was the lamp at his bed ═════════════════════════
-/** The lamp of the clip, a wide lens so that the room goes on past the edges, and the camera from which the cave and he are seen */
+// ═════════════════════════ 5.01 to 5.04 · she holds him, and the cave at his bed ═════════════════════════
+/** The whole room with his lamp in the middle, a wide lens so that it goes on past the edges, and the camera from which the cave and he are seen */
 const LAMP = [930, 425, 60];
 const AT_LAMP = lampCamera(LAMP, { h: 0.92, f: 800, d: 3, yh: 560, x: 0 });
 const AT_CAVE = { x: -0.62, h: 0.86, d: 2.95, yh: 590, f: 1080 };
-/** The robot round the light, as high as the picture: his shins are already below its edge. The light burns where his chest door would be */
-const HOLLOW = { x: 1001, y: 1236, h: 1240 };
-/** Each piece: what of him it is, the point it turns about when it lets go, px per second to the side, turn per second */
-const PIECES = [[['head'], [1000, 130], -240, -1.5], [['right'], [1290, 440], 210, 0.8], [['left'], [700, 440], -190, -0.9], [['torso'], [980, 480], 50, 0.34], [['legs'], [980, 900], -30, -0.16]];
-const TALL = [60, H + 260]; // room above and below the picture, so that no piece is cut off when it tumbles
-const piece = (only) => still(`shell ${only}`, (c) => {
-  c.translate(0, TALL[0]);
-  giant(c, HOLLOW.x, HOLLOW.y, HOLLOW.h, { yaw: -12, l: 0.55, r: 0.55, shade: 0.7, only, light: '#ffcf86', t: 0, close: true });
-  if (only[0] !== 'left') return;
-  c.globalCompositeOperation = 'destination-out'; // the shadow of this arm on his chest does not fall with it
-  form(c, [[762, 406], [792, 406], [792, 482], [750, 482]], '#000000');
-}, W, TALL[1]);
-const GRAVITY = 3300; // px per second², a little lighter than in life: one sees what falls
-/** A piece of the shell lets go and drops out of the picture. u = seconds since then */
-function drops(ctx, [only, [px, py], aside, spin], u) {
-  const fall = u > 0 ? 0.5 * GRAVITY * u * u : 0;
-  if (py + fall > H + 560) return;
-  ctx.save();
-  if (u > 0) { ctx.translate(px + aside * u, py + fall); ctx.rotate(spin * u * lin(0, 0.25, u)); ctx.translate(-px, -py); }
-  ctx.drawImage(piece(only), 0, -TALL[0], W, TALL[1]);
-  ctx.restore();
-}
-/** The empty shell in the dark. seen 0..1 = how far the light reaches, off = seconds since each piece let go, near 0..1 = he comes closer round the light */
-function hollow(ctx, seen, off, near) {
-  if (seen <= 0 || off.every((u) => u >= 1)) return;
-  onItsPage(ctx, (c) => {
-    const k = 1 + 0.05 * near;
-    c.translate(960 * (1 - k), 446 * (1 - k));
-    c.scale(k, k);
-    for (const i of [4, 3, 0, 1, 2]) drops(c, PIECES[i], off[i]);
-    c.globalCompositeOperation = 'source-atop';
-    const g = c.createRadialGradient(960, 446, 40, 960, 446, 900);
-    [[0, 1 - 0.98 * seen], [0.25, 1 - 0.8 * seen], [0.6, 1 - 0.46 * seen], [1, 1 - 0.2 * seen]].forEach(([at, a]) => g.addColorStop(at, rgba(INK, a)));
-    c.fillStyle = g;
-    c.fillRect(-60, -60, W + 120, H + 120);
-    halo(c, 960, 446, 560, '#ffb24d', 0.62 * seen, { op: 'source-atop', grain: 0.7 }); // he is lit from where his heart would be
-    c.globalCompositeOperation = 'source-atop';
-    if (seen >= 0.5) return;
-    c.globalCompositeOperation = 'destination-in'; // he comes out of the dark in one piece
-    c.fillStyle = rgba('#000000', 2 * seen);
-    c.fillRect(-60, -60, W + 120, H + 120);
-  });
-}
 
 const CLOTHS = { grey: ['#6d80b8', '#d3def6', '#313f7c'], lilac: ['#8f7fc6', '#e2d3f6', '#463a7e'], cream: ['#cfc3d2', '#fff4e2', '#7a6c9c'], navy: ['#34479c', '#8ea6ea', '#182058'] };
 /**
@@ -163,6 +120,8 @@ const himOnScreen = (on) => (c, { w, h }) => {
   c.stroke();
 };
 
+const nobodyOnScreen = (c, { w, h }) => form(c, rect(-w / 2, -h / 2, w / 2, h / 2), '#141a40', sh(-0.5 * w, -0.5 * h, 0, 0, '#5a6298', 0.5));
+
 /** Her soft toys and her ball in front of the cave, seen from behind: they sit there and watch. door, k = the entrance and its px per cm */
 function herGuests(ctx, door, k, t, warm) {
   const shadow = (x, y, r) => { // away from the lamp at the bed, and once the cave is lit away from that
@@ -196,58 +155,72 @@ function lampOnTheWalls(ctx, S) {
   wall(warmField('back wall', [0.66, '#cf8f68', 0.5]), 1, [[curtain, skirting, back], [curtain, ceiling, back], [right, ceiling, back], [right, skirting, back]], behind, wide, high);
   wall(warmField('side wall', [0.8, '#9a6470', 0.34]), 0.62, [[right, 0, back], [right, ceiling, back], [right, ceiling, near], [right, 0, near]], [mix(corner, nearest[0], 0.3), nearest[1]], 3.4 * (nearest[0] - corner), 1.2 * high);
 }
-/** As long as it is dark nobody can tell what burns there: only a round light. The shade of the lamp shows when the room does */
-function roundLight(ctx, x, y, r, a) {
-  if (a <= 0) return;
-  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-  [[0, '#fff6dc', 1], [0.5, '#ffe9b0', 1], [0.82, '#ffd27a', 0.9], [1, '#ffc864', 0]].forEach(([at, colour, share]) => g.addColorStop(at, rgba(colour, share * a)));
-  ctx.fillStyle = g;
-  ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
-}
-/** The pole waits on the other side of his lamp and ends in the cave: [X, Z] in the room */
+/** The camera while she holds him, `near` 0..1 = how much closer it has come. So low that the night sky stands behind them */
+const AT_THEM = (near) => { const k = mix(1000, 1120, near); return { x: mix(1.25, 1.215, near), h: 0.78, f: 1500, d: 1500 / k - HENRY.lamp.Z, yh: 540 + mix(0.505, 0.515, near) * k }; };
+/** The pole: behind his bed, half in the dark, while she holds him; then on the other side of his lamp; and at last in the cave. [X, Z] in the room */
+const BEHIND = [1.9, 1.5];
 const WAITS = [2.72, 0.8];
 const IN_CAVE = [-2.155, 1.1];
+/** She kneels so far from the foot end of his bed, m in the room, and runs along here */
+const KNEELS = { X: HENRY.bed.x + 1.5, Z: 0.95 };
 /**
- * 5.01 to 5.04, one room. seen 0..1 = the light reaches the shell of a robot, near 0..1 = he comes closer · off = seconds since each of its five pieces let go · room 0..1 = the room comes out of the dark
- * way 0..1 = the camera goes to the cave · open = the curtain, wakes 0..1 = his face comes up on the pole beside the lamp, roll 0..1 = it rolls in, warm = light in the cave
+ * 5.01 to 5.04, one room, one camera. near 0..1 = it comes closer to the two of them, back 0..1 = it goes back into the whole room, way 0..1 = and on to the cave
+ * hug = { hold, off, shut, smile, blown, down, aside } for sheHolds(), him = { held, shut, smile } for himselfClose(), leaves 0..1 = the pole rolls out of their picture
+ * run = null while she is on the bed, then { way 0..1 to the cave, ph, amp, turned 0..1, holds 0..1 = her hand goes to the curtain }
+ * open = the curtain, wakes 0..1 = his face comes up on the pole beside the lamp, roll 0..1 = it rolls in, warm = light in the cave
  */
-export function bedside(ctx, t, { seen = 0, near = 0, off = [-1, -1, -1, -1, -1], room = 0, way = 0, open = 0, wakes = 0, roll = 0, warm = 0 } = {}) {
-  const cam = betweenViews(AT_LAMP, AT_CAVE, way);
-  const place = henryRoom({ view: cam, hour: 0.32, nod: 0.5 * way, neat: true });
-  const { cave: spot, lamp, hand } = place.at;
+export function bedside(ctx, t, { near = 0, back = 1, hug = null, him = null, leaves = 1, run = null, way = 0, open = 0, wakes = 0, roll = 0, warm = 0 } = {}) {
+  const cam = betweenViews(AT_THEM(near), betweenViews(AT_LAMP, AT_CAVE, way), back);
+  const close = 1 - s2(lin(0.84, 0.93, back)); // from far away he is the figure of henry.mjs again
+  const night = 1 - s2(lin(0, 0.8, back));
+  const place = henryRoom({ view: cam, hour: 0.32, nod: 0.5 * way, neat: true, evenMoon: back < 1, himself: him && himselfClose(t, { near: close, nod: 0.5 * way, ...him }) });
+  const { cave: spot, hand, lamp, head } = place.at;
   const k = spot.k / 100;
   const door = { x: (spot.x0 + spot.x1) / 2, y: spot.y };
-  if (room > 0) {
-    place.back(ctx, t);
-    lampOnTheWalls(ctx, place.S);
-    place.bed(ctx, t);
-    // the pole, then the girl in front of it at the curtain
-    const [X, Z] = [mix(WAITS[0], IN_CAVE[0], roll), mix(WAITS[1], IN_CAVE[1], s2(lin(0.86, 1, roll)))];
-    const cm = place.S.k(Z) / 100;
-    const tall = 142 * cm;
-    const at = { x: place.S.X(X, Z), y: place.S.Y(0, Z) - roll * cm };
-    const rolling = Math.sin(Math.PI * clamp(roll));
-    const passed = s2(lin(2.5, 1.6, X)) * (1 - lin(0.9, 1, roll)); // the lamp shines on it from the left, then from behind, in the cave from the left again
-    const machine = (c) => pole(c, at.x, at.y, tall, { yaw: -78, lift: 0.42, out: 0.12, grip: 0.2, roll: at.x - place.S.X(IN_CAVE[0], Z), lean: 0.05 * rolling, light: 0.9 * wakes, lamp: AMBER, look: 62, nod: mix(-1, 0.1, wakes), screen: himOnScreen(wakes), shine: mix(0.15, 0.8, wakes), ground: 0.8, tone: { l: mix(1, 0.35, passed), r: mix(0.3, 1, passed) }, tag: null });
-    const inIt = at.x - door.x < 7 * k;
-    scaled(ctx, door.x, door.y, k, (c) => cave(c, { warm, open, t, inside: inIt ? (q) => { q.save(); q.scale(1 / k, 1 / k); q.translate(-door.x, -door.y); machine(q); q.restore(); } : null }));
-    scaled(ctx, door.x, door.y, k, (c) => cave(c, { warm, open, t, part: 'front' }));
-    girl(ctx, door.x - 58 * k, door.y + 9 * k, 84 * k, { pose: 'stand', yaw: 25, reach: [door.x - 33 * k, door.y - 60 * k], hood: 0, t, l: 0.4, r: 0.6 + 0.4 * warm, shade: 0.55 });
-    if (!inIt) machine(ctx);
-    herGuests(ctx, door, k, t, warm);
-    const screen = [at.x + cm, at.y - 0.93 * tall];
-    thread(ctx, [hand.x, hand.y], screen, { t, sway: 6, slack: 0.1, glow: 1, width: 2.4, pulse: (t * 0.8) % 1, grown: s2(lin(hand.x + 55 * k, hand.x - 25 * k, at.x)) }); // it picks his thread up as it passes his hand
+  place.back(ctx, t);
+  lampOnTheWalls(ctx, place.S);
+  roomSinks(ctx, place.at, night);
+  moonOutside(ctx, place.S);
+
+  // the pole, at first behind the bed
+  const [X, Z] = roll > 0 ? [mix(WAITS[0], IN_CAVE[0], roll), mix(WAITS[1], IN_CAVE[1], s2(lin(0.86, 1, roll)))] : [mix(BEHIND[0], WAITS[0], leaves), mix(BEHIND[1], WAITS[1], leaves)];
+  const cm = place.S.k(Z) / 100;
+  const tall = 142 * cm;
+  const at = { x: place.S.X(X, Z), y: place.S.Y(0, Z) - roll * cm };
+  const rolling = Math.sin(Math.PI * clamp(roll));
+  const passed = s2(lin(2.5, 1.6, X)) * (1 - lin(0.9, 1, roll)) * (1 - s2(lin(0.8, 0, leaves))); // the lamp shines on it from the left, then from behind, in the cave from the left again
+  const behind = Z > HENRY.bed.Z;
+  const machine = (c) => pole(c, at.x, at.y, tall, { yaw: -78, lift: 0.42, out: 0.12, grip: 0.2, roll: at.x - place.S.X(IN_CAVE[0], Z), lean: 0.05 * rolling, light: 0.9 * wakes, lamp: AMBER, look: 62, nod: mix(-1, 0.1, wakes), screen: behind ? nobodyOnScreen : himOnScreen(wakes), shine: mix(0.15, 0.8, wakes), ground: 0.8, tone: { l: mix(1, 0.35, passed), r: mix(0.3, 1, passed) }, tag: null });
+  if (behind) inTheShade(ctx, 0.3 * night, machine);
+
+  place.bed(ctx, t);
+  if (hug) scaled(ctx, place.S.X(HENRY.bed.x, HENRY.bed.Z), place.S.Y(0, HENRY.bed.Z), place.S.k(HENRY.bed.Z) / 100, (c) => sheHolds(c, t, hug));
+  lampOnThem(ctx, { lamp, head }, night);
+
+  const inIt = at.x - door.x < 7 * k;
+  scaled(ctx, door.x, door.y, k, (c) => cave(c, { warm, open, t, inside: inIt ? (q) => { q.save(); q.scale(1 / k, 1 / k); q.translate(-door.x, -door.y); machine(q); q.restore(); } : null }));
+  scaled(ctx, door.x, door.y, k, (c) => cave(c, { warm, open, t, part: 'front' }));
+  if (run) { // along his bed to the curtain. There she turns round to us and takes hold of it
+    const kr = mix(place.S.k(KNEELS.Z) / 100, k, run.way);
+    const [x, y] = [mix(place.S.X(KNEELS.X, KNEELS.Z), door.x - 58 * k, run.way), mix(place.S.Y(0, KNEELS.Z), door.y + 9 * k, run.way)];
+    form(ctx, (c) => c.ellipse(x - 5 * kr, y, 22 * kr, 3.2 * kr, 0, 0, 7), null, orb(x - 5 * kr, y, 22 * kr, '#05071f', 0.8 * (1 - run.holds)));
+    const reach = run.holds > 0 ? [mix(x + 14 * k, door.x - 33 * k, run.holds), mix(y - 26 * k, door.y - 60 * k, run.holds)] : null;
+    girl(ctx, x, y, 84 * kr, { pose: 'stand', yaw: mix(-88, 25, run.turned), ph: run.ph, amp: run.amp, lean: 26 * clamp(run.amp), reach, hood: 0, t, l: mix(0.5, 0.4, run.way), r: 0.6 + 0.4 * warm, shade: 0.55, leaves: true });
   }
-  if (room < 1) {
-    ctx.save();
-    ctx.globalAlpha *= 1 - s2(lin(0.3, 1, room)); // the lamp in the dark goes over into the one of the room
-    place.dark(ctx, 1 - room, t);
-    halo(ctx, lamp.x + lamp.w / 2, 430, 1250, '#3f3c9a', 0.17, { grain: 0.7 }); // the dark round the one light is not empty
-    hollow(ctx, seen, off, near);
-    henryLamp(ctx, lamp.x + lamp.w / 2, place.S.Y(0, 1.2), place.S.k(1.2) / 100, { table: false, base: room, hour: 0.32, t });
-    roundLight(ctx, lamp.x + lamp.w / 2, lamp.y + lamp.h / 2, 0.75 * lamp.w, 1 - s2(lin(0.06, 0.5, room)));
-    ctx.restore();
-  }
+  if (!inIt && !behind) machine(ctx);
+  herGuests(ctx, door, k, t, warm);
+  const screen = [at.x + cm, at.y - 0.93 * tall];
+  thread(ctx, [hand.x, hand.y], screen, { t, sway: 6, slack: 0.1, glow: 1, width: 2.4, pulse: (t * 0.8) % 1, grown: roll > 0 ? s2(lin(hand.x + 55 * k, hand.x - 25 * k, at.x)) : 0 }); // it picks his thread up as it passes his hand
+}
+/** A figure that stands where the lamp does not reach */
+function inTheShade(ctx, share, draw) {
+  if (share <= 0) return draw(ctx);
+  onItsPage(ctx, (c) => {
+    draw(c);
+    c.globalCompositeOperation = 'source-atop';
+    c.fillStyle = rgba('#1b1f66', share);
+    c.fillRect(-60, -60, W + 120, H + 120);
+  });
 }
 
 /** 5.04 → 5.05: we ride into the warm mouth of the cave, and in its light hang the pictures of the stairs */

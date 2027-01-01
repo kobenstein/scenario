@@ -402,7 +402,7 @@ export default (T) => [
         const away = q4(lin(0.34, 0.98, u));
         if (u < 0.44) theHelper(ctx, t, s, { shirtThere: u < 0.1 });
         else bathroomTop(ctx, t, { ...s, a: s.r('1.63'), b: s.r('1.64') }, { curtain: 0 });
-        const held = shirtNow(t, lin(s.r('1.62'), s.r('1.63'), t));
+        const held = shirtNow(t, lin(s.r('1.62'), s.r('1.63'), t), shaken(t, s));
         const from = [held.x - 0.76 * held.w, held.x + 0.76 * held.w, held.y - 0.1 * held.w, held.y + 1.5 * held.w];
         const [x0, x1, y0, y1] = from.map((v, i) => mix(v, [-60, RAIL[1], -60, 1160][i], grow));
         const colours = ['#9a86b4', '#f3ead8', '#fffdf2'].map((colour, i) => mixHex(colour, CURTAIN[i], s2(lin(0.12, 0.6, u))));
@@ -533,9 +533,9 @@ function matCam(t, s) {
   return glide(t, [
     [first - 0.5, [262, 728, 2.28]],
     [came - 0.15, [262, 726, 2.4]],
-    [face + 0.15, [216, 985, 0.91]],
-    [name + 0.5, [226, 980, 0.92]],
-    [sentence - 0.2, [1690, 800, 1.4]],
+    [face + 0.02, [172, 1700, 1.5]], // up to the two, so near that their faces and their names can be read
+    [name + 0.3, [180, 1706, 1.52]], // and back early enough that the striped mat does not rush past
+    [sentence, [1690, 800, 1.4]],
     [next - 0.05, [1775, 800, 1.5]],
     [next + 1.15, [2370, 800, 1.13]],
     [few, [2650, 800, 1.13]],
@@ -560,11 +560,12 @@ function yearsOf(t, s) {
 function shoes(ctx, t, s, edge = null) {
   const [first, plumber, sitter, came, one] = ['1.44', '1.45', '1.46', '1.47', '1.48'].map((row) => s.r(row));
   const sentence = s.T.G('sentence', undefined, one);
+  const [face, name] = ['face', 'name'].map((word) => s.T.G(word, undefined, came));
   const swings = lin(sentence, sentence + 0.7, t); // the label on its string goes a little too far and back
   const cam = matCam(t, s);
   doormat(ctx, t, {
     cam, edge, shoes: [lin(first + 0.34, first + 0.94, t), lin(first + 0.95, first + 1.55, t)],
-    tools: [lin(plumber - 0.08, plumber + 0.4, t), lin(sitter - 0.08, sitter + 0.4, t)], there: lin(came - 0.1, came + 0.4, t), tag: s2(lin(sentence - 0.38, sentence + 0.08, t)) + 0.11 * (1 - swings) * Math.sin(2 * Math.PI * swings),
+    tools: [lin(plumber - 0.08, plumber + 0.4, t), lin(sitter - 0.08, sitter + 0.4, t)], there: lin(came - 0.1, came + 0.4, t), looks: s2(lin(face - 0.3, face + 0.08, t)), called: [lin(name - 0.08, name + 0.3, t), lin(name + 0.08, name + 0.46, t)], tag: s2(lin(sentence - 0.38, sentence + 0.08, t)) + 0.11 * (1 - swings) * Math.sin(2 * Math.PI * swings),
   });
 }
 
@@ -723,14 +724,15 @@ function theVacuum(ctx, t, s, options) {
   underTheSofa(ctx, t, { open: lid(t, s), since: t - from - 0.2, hums: 1 - lin(from - 0.2, from, t), near: lin(s.r('1.61'), s.r('1.62'), t), ...options });
   sign(ctx, 1440, 1010, '0 PEOPLE', { size: 76, share: lin(nobody - 0.55, nobody, t), high: 190, turn: -0.02 + 0.02 * Math.sin(1.3 * (t - nobody)) });
 }
-/** 1.62. A person comes down the slope, on „now“ he leans in, on „then“ he is out again, on „person takes over“ he is in and stays */
+/** 1.62. A man comes along the ridge, on „now“ he and the robot look at each other, on „person takes over“ he lays his hands on its hands and they go on together */
+const shaken = (t, s) => lin(s.T.G('takes', undefined, s.r('1.62')) + 0.06, s.r('1.63') - 0.78, t);
 function theHelper(ctx, t, s, options) {
   const row = s.r('1.62');
   const word = (w) => s.T.G(w, undefined, row + 0.2);
-  const [now, then, person, end] = [word('now'), word('then'), word('person'), s.r('1.63')];
-  const somebody = s2(lin(now - 0.3, now + 0.12, t)) * (1 - s2(lin(then - 0.06, then + 0.22, t))) + s2(lin(person + 0.08, person + 0.5, t));
+  const [now, then, person, takes, end] = [word('now'), word('then'), word('person'), word('takes'), s.r('1.63')];
   onTheSlope(ctx, t, {
-    come: s2(lin(row - 0.25, now - 0.38, t)), somebody, arms: s2(lin(row + 0.62, row + 1.25, t)), near: lin(row, end, t),
+    come: s2(lin(row - 0.1, now - 0.25, t)), glance: s2(lin(now - 0.3, now + 0.1, t)) * (1 - s2(lin(person - 0.3, person + 0.1, t))), takes: s2(lin(person - 0.3, takes, t)), shake: shaken(t, s),
+    arms: s2(lin(row + 0.62, row + 1.25, t)), near: lin(row, end, t),
     sign: (c) => sign(c, 520, 1140, 'NOW AND THEN', { size: 62, share: lin(now - 0.1, now + 0.45, t), high: 320, turn: 0.015 }), ...options,
   });
 }

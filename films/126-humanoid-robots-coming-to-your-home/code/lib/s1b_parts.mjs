@@ -4,7 +4,7 @@
 //   4 · the giant made of glass (1.50, 1.51)     5 · the laundry robot (1.52 to 1.56, 1.62)        6 · the notepad (1.57)
 //   7 · sofa, bathroom, tub (1.61 to 1.64)       8 · threads and hands (1.65 to 1.68)
 import { art, bk, blob, castShadow, circlePts, clamp, dress, flatLook, form, H, halo, handShape, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, plate, prng, rgba, s2, scaled, scrawl, sh, soft, spline, stage, trace, type, W, widthOf, withUnit } from '../../../../bausatz/index.mjs';
-import { joint } from '../../../../bausatz/person-parts.mjs';
+import { headF, joint } from '../../../../bausatz/person-parts.mjs';
 import { aim, hand, mixPose, POSE as HAND } from './hands.mjs';
 import { phone } from './hands_props.mjs';
 import * as home from './home.mjs';
@@ -607,6 +607,158 @@ function radio(c, t, push) {
     slab(c, 118 + i * 50, 160, 142 + i * 50, 214, 6, ['#8d98d4', '#2b2c70', '#fff6d8']);
   }
 }
+// ── people in clothes: bare skin is only face, neck and hands, everything else is cloth with a collar, cuffs and buttons ──
+/** A round pen through the points, in a soft curve. corners = it turns hard at every point */
+const line = (c, points, width, colour, corners = false) => {
+  c.strokeStyle = colour;
+  c.lineWidth = width;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(...points[0]);
+  const last = points.length - 1;
+  for (let i = 1; i <= last; i++) {
+    const [[x, y], next] = [points[i], points[i + 1]];
+    if (corners || last === 1) c.lineTo(x, y);
+    else if (i < last) c.quadraticCurveTo(x, y, ...(i + 1 === last ? next : [(x + next[0]) / 2, (y + next[1]) / 2]));
+  }
+  c.stroke();
+};
+/** The man behind the mirror, Moscow 1959: dark suit, white collar, narrow tie, heavy headphones and a neat parting. For pilot(…, SUIT) */
+const SUIT = {
+  glasses: 0, hair: 'short',
+  wear: { jumper: '#30366c', trousers: '#2a2f60', glove: '#eab487', cuff: '#fdf3de', skin: '#eab487', skinShade: '#95503f', shade: '#141339', lit: '#ffd9a0', hair: '#4a2c30' },
+  outfit: {
+    cuff: 0.07,
+    torso(c, { patch, on, sees }) {
+      if (sees(0, 20)) {
+        form(c, patch([[-34, -850], [34, -850], [5, -664], [-5, -664]]), '#fdf3de', sh(...on(30, -760), ...on(-22, -760), '#a58fb4', 0.75));
+        form(c, patch([[-9, -816], [9, -816], [6, -792], [-6, -792]]), '#8c2f49');
+        form(c, patch([[-5, -794], [5, -794], [9, -690], [0, -668], [-9, -690]]), '#8c2f49', sh(...on(10, -740), ...on(-4, -740), '#3f1236', 0.8));
+      }
+      for (const side of [-1, 1]) { // the lapels with their notch
+        if (!sees(side * 26, 26)) continue;
+        form(c, patch([[side * 30, -850], [side * 62, -822], [side * 58, -776], [side * 44, -764], [side * 54, -750], [side * 4, -646], [side * 2, -668]]), '#434b88', sh(...on(side * 2, -690), ...on(side * 50, -770), '#1b1a48', 0.6));
+        line(c, [[side * 62, -822], [side * 58, -776], [side * 44, -764], [side * 54, -750], [side * 4, -646]].map((spot) => on(...spot)), 2.6, '#151440', true);
+      }
+      if (sees(6, 4)) {
+        line(c, Array.from({ length: 9 }, (_, i) => on(4 + 2 * (i / 8), mix(-650, -455, i / 8))), 2.8, '#151440');
+        for (const y of [-632, -572]) form(c, circlePts(...on(-3, y), 5.5, 16), '#151440', sh(0, on(0, y)[1] - 6, 0, on(0, y)[1] + 4, '#c9b6d8', 0.7));
+      }
+      if (sees(-44, 10)) form(c, patch([[-58, -752], [-36, -752], [-38, -768], [-46, -762], [-54, -774]]), '#fdf3de'); // handkerchief
+      for (const side of [-1, 1]) if (sees(side * 52, 20)) line(c, [[side * 34, -522], [side * 70, -526]].map((spot) => on(...spot)), 4, '#151440');
+      if (sees(180, 4)) line(c, Array.from({ length: 9 }, (_, i) => on(180, mix(-820, -455, i / 8))), 2.8, rgba('#151440', 0.8)); // seam down his back
+      for (const side of [-1, 1]) if (sees(side * 118, 10)) line(c, Array.from({ length: 9 }, (_, i) => on(side * mix(104, 122, i / 8), mix(-700, -455, i / 8))), 2.4, rgba('#151440', 0.65));
+    },
+    collar(c, { round, patch, sees, on }) {
+      form(c, round(-868, -840, 5, 7), '#fdf3de', sh(...on(70, -850), ...on(0, -850), '#a58fb4', 0.7));
+      form(c, round(-847, -828, 9, 6), '#434b88', sh(0, on(0, -824)[1], 0, on(0, -850)[1], '#1b1a48', 0.6));
+      if (sees(0, 26)) for (const side of [-1, 1]) form(c, patch([[side * 2, -848], [side * 46, -862], [side * 44, -832], [side * 15, -806]], 6), '#fffaf0', sh(...on(side * 20, -806), ...on(side * 20, -850), '#a58fb4', 0.6));
+      if (sees(0, 20)) form(c, patch([[-9, -832], [9, -832], [6, -808], [-6, -808]], 8), '#a63a55', sh(...on(9, -820, 8), ...on(-5, -820, 8), '#3f1236', 0.7));
+    },
+    head(c, k) { parting(c, k); headphones(c, k); },
+  },
+};
+/** Combed hair with a neat parting at his left: it is swept from there over the forehead and shines. Seen from the side his nose stands out */
+function parting(c, { on, sees, front, patch }) {
+  const across = Math.abs(front) > 40 ? s2(lin(56, 80, Math.abs(front))) : 0;
+  if (across > 0.5 && Math.abs(front) < 110) form(c, [on(0, -18, -1), on(0, -4, 3), on(0, 12, 11 * across), on(0, 20, 9 * across), on(0, 26, 0), on(Math.sign(-front) * 14, 10, -2)], '#eab487', sh(...on(0, 30, 6), ...on(0, 6, 6), '#95503f', 0.6));
+  if (!sees(-34, 4)) return;
+  const sweep = [[-34, -66], [-20, -50], [8, -38], [40, -32], [66, -14], [80, -30], [70, -64], [0, -79]];
+  form(c, patch(sweep, 2.5), '#4a2c30', sh(...on(-30, -70), ...on(26, -44), '#d99a72', 0.8));
+  form(c, patch([[-34, -66], [-40, -48], [-62, -26], [-76, -14], [-84, -40], [-60, -72], [-34, -78]], 2), '#4a2c30', sh(...on(-80, -44), ...on(-42, -52), '#d99a72', 0.7));
+  line(c, [[-37, -50], [-34, -66], [-22, -78]].map(([degrees, y]) => on(degrees, y, 2.5)), 3.2, '#f0b88c');
+}
+/** Heavy headphones of the time: a steel band over the crown and a black cup with a brass ring on each ear */
+function headphones(c, { on, sees, front }) {
+  for (const side of [-1, 1]) {
+    const turned = Math.cos(((front + side * 90) * Math.PI) / 180); // 1 = the cup looks at us, 0 = we see its edge
+    if (turned < -0.3) continue;
+    const band = [[side * 90, -18], [side * 90, -40], [side * 90, -60], [side * 88, -74], [side * 60, -79], [0, -80]].map(([degrees, y]) => on(degrees, y, 7));
+    line(c, band, 11, '#1c1a44');
+    line(c, band.map(([x, y]) => [x - 2, y - 2]), 3.4, '#e5b98a');
+  }
+  for (const side of [-1, 1]) {
+    const turned = Math.cos(((front + side * 90) * Math.PI) / 180);
+    if (turned < -0.3) continue;
+    const [x, y] = on(side * 90, 2, 8);
+    const wide = 13 + 20 * Math.max(0, turned);
+    const out = Math.sign(x - on(0, 2, 0)[0] || side);
+    form(c, (q) => q.ellipse(x, y, wide, 34, 0, 0, 7), '#232150', sh(x - wide - 2, y - 20, x + 0.3 * wide, y, '#c79a86', 0.8), sh(x + wide, y + 20, x - 0.2 * wide, y, '#0d0b2c', 0.8));
+    if (turned > 0.3) {
+      form(c, (q) => q.ellipse(x - out, y, 0.66 * wide, 23, 0, 0, 7), P.g3, sh(x - wide, y - 20, x + 4, y, P.g0, 0.9), sh(x + wide, y + 20, x, y, P.g4, 0.8));
+      form(c, (q) => q.ellipse(x - out, y, 0.48 * wide, 17, 0, 0, 7), '#1c1a44', sh(x - wide, y - 16, x, y, '#6c6aa8', 0.7));
+    }
+  }
+}
+
+/** The man who takes over in 1.62: blue dungarees over a light shirt, a cap, rolled sleeves. For pilot(…, OVERALLS) */
+const DENIM = ['#2f62b4', '#16286e', '#8fbcf0'];
+const OVERALLS = {
+  glasses: 0, hair: 'short',
+  wear: { jumper: '#f6e7cb', trousers: DENIM[0], shoe: '#5a2f3a', glove: '#e9ac7c', cuff: '#fffaf0', skin: '#e9ac7c', skinShade: '#a0553f', shade: '#54467f', lit: '#fff1cf', hair: '#5b2f2a' },
+  outfit: {
+    cuff: 0.3,
+    torso(c, { round, patch, on, sees, front }) {
+      const cloth = [sh(...on(70 - front, -600), ...on(-10 - front, -600), DENIM[1], 0.85), sh(...on(-88 - front, -600), ...on(-50 - front, -600), DENIM[2], 0.75)];
+      for (const side of [-1, 1]) { // the straps, in front to the bib and crossed at his back
+        if (sees(side * 34, 30)) form(c, patch([[side * 26, -716], [side * 40, -716], [side * 50, -790], [side * 62, -850], [side * 40, -850], [side * 32, -790]], 2), DENIM[0], ...cloth);
+        if (sees(180 - side * 20, 40)) form(c, patch([[180 + side * 24, -600], [180 + side * 8, -600], [180 - side * 34, -850], [180 - side * 54, -850]], 2), DENIM[0], ...cloth);
+      }
+      form(c, round(-606, -440, 2), DENIM[0], ...cloth);
+      form(c, patch([[-46, -728], [46, -728], [52, -650], [84, -604], [84, -560], [-84, -560], [-84, -604], [-52, -650]], 2), DENIM[0], ...cloth);
+      const seam = (points) => line(c, points.map(([degrees, y]) => on(degrees, y, 2)), 2.6, rgba('#f2c078', 0.85));
+      if (sees(0, 50)) {
+        seam([[-44, -719], [-22, -719], [0, -719], [22, -719], [44, -719]]);
+        form(c, patch([[-24, -692], [24, -692], [24, -640], [0, -628], [-24, -640]], 3), mixHex(DENIM[0], DENIM[1], 0.25), sh(0, on(0, -692)[1], 0, on(0, -660)[1], DENIM[2], 0.5));
+        seam([[-24, -684], [0, -684], [24, -684]]);
+      }
+      for (const side of [-1, 1]) {
+        if (sees(side * 33, 8)) form(c, circlePts(...on(side * 33, -716, 3), 7.5, 18), '#ffcf70', sh(...on(side * 33 + 8, -708, 3), ...on(side * 33, -718, 3), '#9a5526', 0.8));
+        if (sees(side * 96, 6)) seam([[side * 88, -600], [side * 94, -560], [side * 96, -500], [side * 96, -456]]);
+      }
+    },
+    collar(c, { round, patch, sees, on }) {
+      form(c, round(-856, -834, 4, 7), '#fffaf0', sh(...on(70, -850), ...on(0, -850), '#b79fb4', 0.7));
+      if (sees(0, 30)) for (const side of [-1, 1]) form(c, patch([[side * 2, -842], [side * 50, -854], [side * 54, -826], [side * 20, -800]], 6), '#fffaf0', sh(...on(side * 24, -798), ...on(side * 24, -842), '#b79fb4', 0.65));
+    },
+    head(c, k) { features(c, k); cap(c, k); },
+  },
+};
+/** A small friendly face on a head of pilot(), from the front to the profile: eyes, brows, nose, smile, ear. smile 0..1, lids 0..1 = shut */
+function features(c, { on, sees, front, patch }, { skin = '#e9ac7c', dark = '#a0553f', brow = '#4a2528', smile = 0.8 } = {}) {
+  const out = Math.sign(front) || 1; // the side of his face that is farther from us
+  const across = s2(lin(20, 75, Math.abs(front)));
+  for (const side of [-1, 1]) if (sees(side * 92, 4)) form(c, (q) => blob(q, [[-10, -12], [3, -16], [9, -6], [4, 8], [-3, 16], [-9, 8]].map(([dx, y]) => on(side * (94 + dx), y + 4, 4))), skin, sh(...on(side * 84, 4, 4), ...on(side * 104, 4, 4), dark, 0.7));
+  form(c, [on(0, -12, 0), on(0, 0, 6 + 4 * across), on(0, 11, 11 + 6 * across), on(0, 18, 8 + 5 * across), on(0, 22, 1), on(-out * 15, 17, 1), on(-out * 13, 4, 1)], skin, sh(...on(0, 24, 4), ...on(0, 4, 4), dark, 0.75));
+  for (const side of [-1, 1]) {
+    if (!sees(side * 24, -6)) continue;
+    const [x, y] = on(side * 25, -3, 1);
+    const wide = Math.max(0.35, Math.cos(((front + side * 25) * Math.PI) / 180));
+    form(c, (q) => q.ellipse(x, y, 5.4 * wide, 7.4, 0, 0, 7), '#2b1830');
+    form(c, circlePts(x - 1.5, y - 2.6, 1.9, 10), '#fff6e2');
+    line(c, [[side * 13, -19], [side * 25, -24], [side * 38, -18]].map((spot) => on(...spot, 2)), 4.4, brow);
+  }
+  const mouth = [-26, -15, 0, 15, 26].filter((degrees) => sees(degrees, -2)).map((degrees) => on(degrees, 40 - 7 * smile * (Math.abs(degrees) / 26) ** 2, 1.5));
+  if (mouth.length > 2) line(c, mouth, 4, '#7e2f3a');
+  for (const side of [-1, 1]) if (sees(side * 42, -8)) halo(c, ...on(side * 42, 20, 0), 17, '#e8693f', 0.42, { op: 'source-over', grain: 0.3 });
+}
+/** Everyday clothes for the small ones, for pilot(…): a light shirt under his jacket, blue trousers */
+const PLAIN = { jumper: '#f3e6d0', trousers: '#36407e', shoe: '#2b2050', glove: '#e0a27a', cuff: '#fffaf0', skin: '#e0a27a', skinShade: '#95503f', shade: '#5b4a86', lit: '#fff1cf', hair: '#5a2f24' };
+/** His cap: a soft crown, a band and the peak over his eyes */
+function cap(c, { on, patch, round, sees, front }) {
+  const [x, y] = on(0, -60, 0);
+  const middle = [(on(-90 - front, -40)[0] + on(90 - front, -40)[0]) / 2, y];
+  const rim = Array.from({ length: 19 }, (_, i) => on(10 * i - 90 - front, -33 + 5 * Math.cos(((10 * i - 90 - front) * Math.PI) / 180), 5));
+  const top = [[82, -58], [64, -88], [26, -104], [-22, -102], [-60, -84], [-80, -56]].map(([dx, high]) => [middle[0] + 0.92 * dx, y + high + 58 - 4]);
+  form(c, (q) => blob(q, [...rim.map(([px, py], i) => (i === 0 || i === 18 ? [px, py, 1] : [px, py])), ...top]), DENIM[0], sh(middle[0] + 80, y, middle[0] - 20, y - 20, DENIM[1], 0.9), sh(middle[0] - 84, y - 30, middle[0] - 20, y, DENIM[2], 0.8));
+  form(c, [...rim, ...Array.from({ length: 19 }, (_, i) => on(90 - 10 * i - front, -44 + 5 * Math.cos(((90 - 10 * i - front) * Math.PI) / 180), 5))], DENIM[1]);
+  if (!sees(0, -40)) return;
+  const edge = [-58, -40, -20, 0, 20, 40, 58];
+  const peak = [...edge.map((degrees) => on(degrees, -31, 5)), ...edge.slice().reverse().map((degrees) => on(degrees, -23, 5 + 34 * Math.cos((degrees * Math.PI) / 125)))];
+  form(c, (q) => blob(q, peak), DENIM[1], sh(0, y + 4, 0, y + 34, DENIM[2], 0.55));
+}
+
 /** 1.38: he sits in the dark behind the glass and drives her by radio. wave 0..1 = the signal is on its way · u, way = where the machine is · rect = where the glass is (for the flight) */
 export function chamber(ctx, t, { u, way, wave = 1, push = 0, glass = 0 }) {
   cover(ctx, WINDOW, (c) => theShow(c, t, { u, way, glass }));
@@ -635,9 +787,11 @@ export function chamber(ctx, t, { u, way, wave = 1, push = 0, glass = 0 }) {
   form(ctx, limb([[1030, 760], [1020, 560], mast], [9, 6, 4]), '#aab0dc', sh(1010, 0, 1034, 0, '#fff0c0', 0.9));
   form(ctx, circlePts(...mast, 13, 24), P.g0);
   halo(ctx, ...mast, 90, P.g2, 0.5 + 0.4 * Math.sin(5 * t));
-  pilot(ctx, 1500, 1330, 1130, { pose: 'steer', yaw: -128, glasses: false, glow: 0.3, t });
-  const knob = [1246 + 10 * push, 594];
+  const knob = [1246 + 10 * push, 590];
   form(ctx, limb([[1262, 740], [1256, 660], knob], [9, 7, 6]), '#c3c8ec', sh(1240, 0, 1268, 0, '#fff0c0', 0.9));
+  // his right hand holds the stick under its knob and goes with it, the other one turns a dial
+  const stick = { on: [(knob[0] + 12 - 1500) / 1.13, (knob[1] + 34 - 1330) / 1.13, 120], fingers: [0.5, 0.05, 1], palm: [0.9, 0.5, -0.2], elbow: [-0.6, 1, -0.3], hand: 'grip' };
+  pilot(ctx, 1500, 1330, 1130, { pose: 'steer', yaw: -62, turn: -0.42 + 0.07 * Math.sin(0.55 * t), left: stick, glow: 0, t, ...SUIT });
   form(ctx, circlePts(...knob, 17, 24), P.g2, sh(knob[0] + 18, knob[1] + 14, knob[0] - 4, knob[1] - 6, '#8a4a3a', 0.8));
   scaled(ctx, DESK.x, DESK.y, 1, (c) => radio(c, t, push));
 }
@@ -657,7 +811,7 @@ export function inTheMirror(ctx, t, { u, way, ghost = 0, fog = 0, gold = 1, shee
       if (ghost > 0) {
         const [picture, q] = page('s1b ghost');
         halo(q, 1150, 420, 420, P.amber, 0.7, { grain: 0.2 });
-        pilot(q, 1150, 1130, 960, { pose: 'hush', yaw: 0, glasses: false, glow: 1, t });
+        pilot(q, 1150, 1130, 960, { pose: 'hush', yaw: 0, glow: 0, t, ...SUIT });
         c.save();
         c.globalAlpha *= 0.94 * ghost;
         c.drawImage(picture, 0, 0);
@@ -1092,30 +1246,46 @@ function pictureBook(c, x, y, high = 0) {
     for (const s of [-1, 1]) form(q, circlePts(4 + s * 10, -65, 3, 10), INK);
   });
 }
-const JOE = dress(['#3a6ea5', '#ffe6b4', '#173058'], 'light', { hair: '#6b4a34' });
-const ANNA = dress(['#a5527e', '#ffe2b0', '#4c1f4c'], 'brown', { hair: '#2a1830' });
-const badge = (c, x, y, text, w) => {
-  form(c, (q) => q.roundRect(x - w / 2, y - 34, w, 58, 8), '#fff6df', sh(0, y + 28, 0, y - 8, '#c9a0a0', 0.6));
-  type(c, text, x, y + 12, { size: 44, font: 'sans', weight: 700, sp: 2, color: INK, align: 'center' });
-};
+const JOE = dress(['#5c8f6c', '#e8ffc6', '#1f4750'], 'light', { hair: '#6b4a34', skin: ['#dc9c76', '#ffd9ae', '#9a5546'] });
+const ANNA = dress(['#a5527e', '#ffe2b0', '#4c1f4c'], 'brown', { hair: '#2a1830', skin: ['#8f5a3e', '#eeb07a', '#4f2f2b'] });
+/** said 0..1 = the name is called: the badge jumps a little and a light runs over it */
+const badge = (c, x, y, text, w, said = 0) => scaled(c, x, y, 1 + 0.2 * Math.sin(Math.PI * clamp(said)), (q) => {
+  form(q, (k) => k.roundRect(-w / 2 + 3, -30, w, 62, 8), rgba('#1b1a48', 0.45));
+  form(q, (k) => k.roundRect(-w / 2, -36, w, 62, 8), '#fff6df', sh(0, 30, 0, -8, '#c9a0a0', 0.55), said > 0 && said < 1 && ((k) => { const at = mix(-w, w, said); const shine = k.createLinearGradient(at - 34, 0, at + 34, 12); for (const [stop, share] of [[0, 0], [0.5, 1], [1, 0]]) shine.addColorStop(stop, rgba('#ffcf70', share)); k.fillStyle = shine; k.fillRect(-w, -40, 2 * w, 80); }));
+  type(q, text, 0, 12, { size: 50, font: 'sans', weight: 700, sp: 2, color: INK, align: 'center' });
+}, 0);
+/** 1 = the eyes are shut: a blink every three seconds or so */
+const blink = (t, seed) => { const u = ((t / 3.1 + seed) % 1) * 3.1; return u < 0.16 ? Math.sin((Math.PI * u) / 0.16) : 0; };
 /** Where the trousers of the two end when they stand in their shoes, from right to left: [x, y, half their width] */
 const IN_SHOES = [[417, -76, 32], [331, -59, 32], [13, -123, 37], [-81, -106, 37]];
-/** The two who came with a face and a name. there 0..1 = they drop into their shoes */
-function visitors(ctx, t, there) {
+/** The two who came with a face and a name. there 0..1 = they drop into their shoes · looks 0..1 = they lift their eyes to us and smile · called = [0..1, 0..1] their names, one after the other */
+function visitors(ctx, t, there, looks = 1, called = [0, 0]) {
   if (there <= 0) return;
   const high = 1100 * (1 - s2(there));
   const [sheet, c] = page('s1b visitors', ctx.canvas.width, ctx.canvas.height); // painted first and cut once: a clip inside a clip can fail for a frame
   c.setTransform(ctx.getTransform());
+  const headOf = (look, hair, [turn, nod], from, looking) => ({
+    turn: mix(from[0], turn, looks), nod: mix(from[1], nod, looks) + 0.02 * Math.sin(1.3 * t + turn),
+    head: (q, { turn: a, nod: b }) => {
+      headF(q, { ...look, skin: calm(look.skin) }, hair, a, b, { l: 0.8, r: 0.6 });
+      face(q, { turn: 0.5 * a, nod: b, skin: look.skin, smile: mix(0.15, 0.85, looks), lids: Math.max(0.45 * (1 - looks), blink(t, looking.seed)), ...looking });
+    },
+  });
   scaled(c, -34, -high, 1, (q) => {
-    personF(q, 0, 0, 1010, { t, look: JOE, hair: 'short', short: 1, arms: 'down', turn: 0.2, nod: 0.1, l: 0.8, r: 0.6, shade: 0.35 });
-    // bib of his overalls
-    form(q, (k) => blob(k, [[-72, -706, 1], [72, -706, 1], [82, -470, 1], [-82, -470, 1]]), '#22386f', sh(0, -460, 0, -640, '#101c48', 0.8), sh(-86, 0, -30, 0, '#ffe6b4', 0.5));
-    for (const s of [-1, 1]) form(q, limb([[s * 62, -700], [s * 74, -770], [s * 64, -812]], [12, 12, 11]), '#22386f');
-    badge(q, 0, -630, 'JOE', 122);
+    personF(q, 0, 0, 1010, { t, look: JOE, hair: 'short', short: 1, arms: 'down', l: 0.8, r: 0.6, shade: 0.35, ...headOf(JOE, 'short', [0.08, 0.05], [0.42, -0.5], { brow: '#4a2f24', seed: 0.75 }) });
+    // his overalls: the bib with its pocket, the straps on brass buttons
+    const denim = [sh(0, -440, 0, -680, '#101c48', 0.75), sh(-92, 0, -30, 0, '#9fc0f0', 0.5), sh(96, 0, 40, 0, '#101c48', 0.6)];
+    for (const s of [-1, 1]) form(q, (k) => blob(k, limb([[s * 62, -690], [s * 84, -752], [s * 101, -808]], [14, 14, 13])), '#2b4a92', sh(s * 84 + 18, 0, s * 84 - 8, 0, '#101c48', 0.7));
+    form(q, (k) => blob(k, [[-80, -716, 1], [80, -716, 1], [88, -600], [124, -548], [128, -452, 1], [-128, -452, 1], [-124, -548], [-88, -600]]), '#2b4a92', ...denim);
+    line(q, [[-76, -706], [0, -707], [76, -706]], 2.4, rgba('#ffd9a0', 0.8));
+    form(q, (k) => k.roundRect(-50, -574, 100, 88, [4, 4, 16, 16]), '#274385', sh(0, -574, 0, -530, '#9fc0f0', 0.5));
+    line(q, [[-46, -564], [0, -565], [46, -564]], 2.4, rgba('#ffd9a0', 0.8));
+    for (const s of [-1, 1]) form(q, circlePts(s * 62, -692, 10, 20), '#ffcf70', sh(s * 62 + 9, -684, s * 62 - 2, -696, '#8a4f3e', 0.8));
+    badge(q, 0, -638, 'JOE', 136, called[0]);
   });
   scaled(c, 374, -high * 1.1, 1, (q) => {
-    personF(q, 0, 0, 940, { t: t + 2, look: ANNA, hair: 'curl', arms: 'pocket', turn: -0.3, nod: 0.1, l: 0.9, r: 0.5, shade: 0.35 });
-    badge(q, 0, -596, 'ANNA', 158);
+    personF(q, 0, 0, 940, { t: t + 2, look: ANNA, hair: 'curl', arms: 'pocket', l: 0.9, r: 0.5, shade: 0.35, ...headOf(ANNA, 'curl', [-0.1, 0.05], [-0.42, -0.45], { brow: '#1f1222', lashes: 1, lips: '#b04055', seed: 1.7 }) });
+    badge(q, 0, -610, 'ANNA', 176, called[1]);
   });
   ctx.save();
   ctx.beginPath();
@@ -1183,10 +1353,10 @@ function street(c, X, Y, k, t) {
   for (const [x0, x1] of [[-330, 118], [304, 800]]) for (const y of [-196, -124]) form(c, box(X(x0), Y(y), X(x1), Y(y + 13)), '#b57f7c', sh(0, Y(y - 2), 0, Y(y + 8), '#fff3d0', 0.8));
 }
 /**
- * 1.44 to 1.51. edge = px where the mat ends that is rolling out, null = all of it · shoes = [0..1, 0..1] · tools = [0..1, 0..1] with their words · there = the visitors · tag 0..1 = the label on his sock has turned round, null = no label
+ * 1.44 to 1.51. edge = px where the mat ends that is rolling out, null = all of it · shoes = [0..1, 0..1] · tools = [0..1, 0..1] with their words · there = the visitors, looks and called as in visitors() · tag 0..1 = the label on his sock has turned round, null = no label
  * Years later: day 0..1 = no night at the far end of the mat · wall(X, Y, k) = what stands at the wall there · him(x, y, h) draws the second robot
  */
-export function doormat(ctx, t, { cam, edge = null, shoes = [1, 1], tools = [1, 1], there = 0, tag = null, day = 0, wall = null, him = null }) {
+export function doormat(ctx, t, { cam, edge = null, shoes = [1, 1], tools = [1, 1], there = 0, looks = 1, called = [0, 0], tag = null, day = 0, wall = null, him = null }) {
   const [mx, floor, k] = cam;
   const X = (x) => 960 + (x - mx) * k;
   const Y = (y) => floor + y * k;
@@ -1235,7 +1405,7 @@ export function doormat(ctx, t, { cam, edge = null, shoes = [1, 1], tools = [1, 
     const stepped = s2(lin(0.6, 0.95, there));
     if (shoes[0] > 0) pair(c, 'boot', -20, shoes[0], 13 * stepped);
     if (shoes[1] > 0) pair(c, 'sneaker', 400, shoes[1], 9 * stepped);
-    visitors(c, t, there);
+    visitors(c, t, there, looks, called);
     if (tools[0] > 0) wrench(c, 178, 6, TOOL_FALL * (1 - Math.min(1, tools[0] * 1.6)) ** 2);
     if (tools[1] > 0) pictureBook(c, 570, 2, TOOL_FALL * (1 - Math.min(1, tools[1] * 1.6)) ** 2);
   });
@@ -1447,7 +1617,7 @@ function filling(ctx, t, [x, y, h], { mended = 0, level = 0, think = 0, door = 0
       form(q, limb([[0.32 * w, -0.86 * high], [0.32 * w, -0.8 * high]], [2, 2]), '#8a5522');
       if (climb !== null) return;
       const px = mix(-0.05, 0.02, jacket) * w;
-      pilot(q, px, -2, tall * (high / (1.73 * dw)), { pose: { mix: ['stand', 'wave', Math.sin(Math.PI * clamp(jacket))] }, yaw: 25, glasses: false, glow: 0.2, t });
+      pilot(q, px, -2, tall * (high / (1.73 * dw)), { pose: { mix: ['stand', 'wave', Math.sin(Math.PI * clamp(jacket))] }, yaw: 25, glasses: false, glow: 0.2, wear: PLAIN, t });
       const size = (tall * high) / (1.73 * dw); // off the hook and over his shoulders
       const put = s2(lin(0.35, 0.95, jacket));
       const lift = 0.1 * Math.sin(Math.PI * put);
@@ -1457,7 +1627,7 @@ function filling(ctx, t, [x, y, h], { mended = 0, level = 0, think = 0, door = 0
     rungs(c, 0, sill, (y + (42 * h) / 838 - spots.chest.y) / (h / 838), WIDE, down);
     if (climb === null) return;
     const py = sill + 6 + 2 * RUNG * tall * climb + 0.32 * tall * clamp(climb * 2) + slide;
-    pilot(c, 0, py, tall, { pose: 'climb', yaw: 180, ph: -climb, glasses: false, glow: 0.35, t });
+    pilot(c, 0, py, tall, { pose: 'climb', yaw: 180, ph: -climb, glasses: false, glow: 0.35, wear: PLAIN, t });
     jacketOn(c, 0, py, tall, [[-0.19, -0.79], [0.19, -0.79]]);
   });
 }
@@ -1869,19 +2039,247 @@ export function minutes(ctx, t, { built = 1, lit = 0, label = [0, 0], walk = 0, 
 
 // ── 1.55, 1.56 · with one foot out of the door, and behind it the hall ──
 export const CHEST_DOOR = [742, 118, 1118, 838]; // the opening in px
-const folders = () => memo('s1b folders', () => Array.from({ length: 25 }, (_, i) => freezeSprite(i / 48)));
-/** Somebody of the hall in one moment of the fold, 150 × 190, standing at a bench */
-function freezeSprite(u) {
-  return art(`s1b folder ${u.toFixed(3)}`, 300, 380, (c) => withUnit(2, () => {
-    c.scale(2, 2);
-    const fold = 0.5 - 0.5 * Math.cos(2 * Math.PI * u);
-    const reach = mix(150, 40, fold);
-    const arm = { at: [reach, -560 - 90 * Math.sin(Math.PI * fold), 200], fingers: [-0.2, 0.4, 1], palm: [-0.3, 1, 0], elbow: [1, 0.8, -0.2], hand: 'rest' };
-    pilot(c, 75, 186, 176, { pose: { left: arm, right: arm, nod: 0.35, bow: 0.1 }, yaw: 0, glasses: false, glow: 0, hair: 'short' });
-    const w = mix(58, 24, fold);
-    form(c, (q) => blob(q, [[75 - w, 96, 1], [75 + w, 96, 1], [75 + w * 0.92, 112 + 10 * (1 - fold), 1], [75 - w * 0.92, 112 + 10 * (1 - fold), 1]]), '#f7f0e2', sh(0, 122, 0, 98, '#a78fc0', 0.7));
-    form(c, box(4, 114, 146, 126), '#d99a5c', sh(0, 128, 0, 116, '#7a3d4c', 0.8));
-  }));
+// ── people with faces and clothes of their own, from the front: the teachers of 1.56, and the face is also for Joe and Anna (1.47) ──
+const SKIN = {
+  rose: ['#dc9c76', '#ffd9ae', '#9a5546'], sand: ['#c9885c', '#ffd09a', '#7f4636'], olive: ['#ab7149', '#f2bd84', '#69402f'], clay: ['#8f5a3e', '#eeb07a', '#4f2f2b'], umber: ['#6a4230', '#dd9c6c', '#38222a'],
+};
+/**
+ * A friendly face on a head of headF(), in its units: origin in the middle of the head, chin at 60.
+ * turn, nod as for the head · smile 0..1 · lids 0..1 = the eyes are down on what the hands do (1 = closed) · glance −1..1 = where the eyes look · brow = colour · beard, glasses = colours or null · fine = every detail, for heads over 80 px
+ */
+function face(c, { turn = 0, nod = 0, skin = SKIN.rose, brow = '#3a2430', smile = 0.6, lids = 0, glance = 0, beard = null, glasses = null, lashes = 0, lips = null, blush = 0.5, fine = true }) {
+  const [, lit, dark] = skin;
+  const at = (x, y) => { // on the curved front of the head
+    const round = Math.asin(clamp(x / 50, -0.98, 0.98)) + 1.45 * turn;
+    return [50 * Math.sin(round), y - 9 * nod * Math.cos(round)];
+  };
+  const near = (x) => Math.max(0.25, Math.cos(Math.asin(clamp(x / 50, -0.98, 0.98)) + 1.45 * turn));
+  const ink = '#2a1730';
+  if (beard) form(c, (q) => blob(q, [at(-43, 8), at(-40, 32), at(-27, 54), at(0, 63), at(27, 54), at(40, 32), at(43, 8), at(33, 20), at(16, 24), at(0, 23), at(-16, 24), at(-33, 20)]), beard, sh(at(-46, 0)[0], 20, at(-14, 0)[0], 26, lit, 0.28));
+  if (blush) for (const side of [-1, 1]) { const [x, y] = at(side * 27, 18); orb(x, y, 15, '#e0685c', 0.42 * blush * near(side * 27))(c); }
+  // the nose: its shaded side, and under it a short shadow
+  const [nx, ny] = at(0, 16);
+  const way = turn > 0.03 ? -1 : 1;
+  form(c, (q) => blob(q, [[at(2 * way, -6)[0], at(0, -6)[1], 1], [nx + 9 * way, ny + 1], [nx + 5 * way, ny + 7], [nx - 5 * way, ny + 6], [nx - 1 * way, ny + 1]]), rgba(dark, 0.55));
+  form(c, (q) => q.ellipse(nx - 2 * way, ny + 1, 4.6, 4, 0, 0, 7), rgba(lit, 0.75));
+  for (const side of [-1, 1]) {
+    const [x, y] = at(side * 19, -1);
+    const wide = near(side * 19);
+    const raise = 2.5 * smile;
+    line(c, [at(side * 30, -15 - raise), at(side * 21, -20 - raise), at(side * 10, -17.5 - raise)], 4.2, brow);
+    if (lids > 0.5) { // looking down: the lid and its lashes
+      line(c, [at(side * 27, 0), at(side * 23, 3.6), at(side * 17, 4.2), at(side * 11.5, 1)], 3.4, ink);
+      continue;
+    }
+    if (fine) form(c, (q) => q.ellipse(x, y, 9 * wide, 7.2 * (1 - 0.6 * lids), 0, 0, 7), '#fff6e8', sh(0, y - 9, 0, y, '#b58a94', 0.55));
+    form(c, (q) => q.ellipse(x + 2.6 * glance, y + 0.3, (fine ? 5.2 : 4.4) * wide, (fine ? 6 : 5.6) * (1 - 0.6 * lids), 0, 0, 7), ink);
+    if (fine) form(c, (q) => q.ellipse(x + 2.6 * glance - 1.6, y - 2.2, 1.7, 1.7, 0, 0, 7), '#fffdf2');
+    line(c, [at(side * 29, 0.5), at(side * 25, -5.4 + 5 * lids), at(side * 18, -7.6 + 6 * lids), at(side * 10.5, -2)], 2.6 + 1.2 * lashes, ink);
+    if (lashes) line(c, [at(side * 28, -1), at(side * 33, -5)], 2.4, ink);
+  }
+  if (glasses) {
+    for (const side of [-1, 1]) {
+      const [x, y] = at(side * 19, 0);
+      c.strokeStyle = glasses;
+      c.lineWidth = 3;
+      c.beginPath();
+      c.ellipse(x, y, 14.5 * near(side * 19), 13, 0, 0, 7);
+      c.stroke();
+      line(c, [at(side * 34, -2), at(side * 46, -5)], 3, glasses);
+    }
+    line(c, [at(-5, -2), at(0, -4), at(5, -2)], 3, glasses);
+  }
+  // the mouth: a soft bow, open a little when the smile is wide
+  const wide = 11 + 6 * smile;
+  const corner = 33 - 2.5 * smile;
+  const open = Math.max(0, smile - 0.55) * 13;
+  if (open > 0) form(c, (q) => blob(q, [[...at(-wide, corner), 1], at(-wide / 2, corner + 4), at(0, corner + 5.5), at(wide / 2, corner + 4), [...at(wide, corner), 1], at(wide / 2, corner + 5 + 1.6 * open), at(0, corner + 7 + 2 * open), at(-wide / 2, corner + 5 + 1.6 * open)]), '#fff6ea', fine ? null : sh(0, corner + 9 + 2 * open, 0, corner + 5 + open, '#b2485c', 0.9));
+  if (open > 0 && fine) line(c, [-0.66, -0.35, 0, 0.35, 0.66].map((u) => at(u * wide, corner + 7.6 + 2 * open - 4.4 * u * u)), 2.6, lips ?? mixHex(dark, '#a04a50', 0.5));
+  line(c, [-1, -0.6, 0, 0.6, 1].map((u) => at(u * wide, corner + (6.5 * smile + 0.5) * (1 - u * u))), 3, lips ?? mixHex(dark, '#7a2440', 0.45));
+  if (lips && open > 0) line(c, [-0.7, 0, 0.7].map((u) => at(u * wide, corner + 7 + 2.2 * open - 3 * u * u)), 3, lips);
+}
+
+/**
+ * Who teaches in the hall. top = what they wear, cloth = [base, lit, shadow], trim = its second colour. Muted tones, nobody in the amber of the one at the controls and nobody in your yellow.
+ * wide, tall = how they are built. The first five stand in the front row
+ */
+const TEACHERS = [
+  { top: 'shirt', cloth: ['#2f7f86', '#bdf0e0', '#15404f'], trim: '#f4ead2', skin: 'clay', hair: 'short', shock: '#1c1222', wide: 1.06, tall: 1.03, beard: '#22141f', legs: '#3b3557' },
+  { top: 'cardigan', cloth: ['#b4523b', '#ffc79a', '#5c2236'], trim: '#f1e3c8', skin: 'rose', hair: 'bob', shock: '#7c4526', wide: 0.9, tall: 0.95, lashes: 1, lips: '#b23f52', legs: '#2c3a66' },
+  { top: 'stripes', cloth: ['#efe2c6', '#fffaf0', '#a58a9a'], trim: '#35518f', skin: 'sand', hair: 'short', shock: '#8c8698', wide: 1.16, tall: 0.99, glasses: '#3a2440', legs: '#5a4636' },
+  { top: 'turtle', cloth: ['#774278', '#f3b9d2', '#35184a'], trim: '#8e5690', skin: 'umber', hair: 'curl', shock: '#17101c', wide: 0.94, tall: 0.98, lashes: 1, lips: '#8c2f45', legs: '#30405e' },
+  { top: 'hood', cloth: ['#75833f', '#e6e8a2', '#353f2c'], trim: '#e9dcc0', skin: 'rose', hair: 'short', shock: '#c0843f', wide: 1, tall: 1.05, legs: '#2f3560' },
+  { top: 'vneck', cloth: ['#cf9431', '#ffe3a0', '#74441f'], trim: '#f6efe0', skin: 'umber', hair: 'short', shock: '#17101c', wide: 1.1, tall: 1.02, legs: '#3a2d4c' },
+  { top: 'crew', cloth: ['#6f88b0', '#dbe9ff', '#33406e'], trim: '#5a7099', skin: 'rose', hair: 'bun', shock: '#4a2a22', wide: 0.9, tall: 0.96, lashes: 1, legs: '#57384f' },
+  { top: 'checks', cloth: ['#a53d3c', '#ffb78e', '#4f182c'], trim: '#f0dcc0', skin: 'sand', hair: 'short', shock: '#2c1a20', wide: 1.12, tall: 1, beard: '#3a2224', legs: '#2c3a66' },
+  { top: 'dots', cloth: ['#1f4f63', '#a7dbe0', '#0e2538'], trim: '#f4e6c8', skin: 'olive', hair: 'bob', shock: '#1d1420', wide: 0.96, tall: 0.94, lashes: 1, lips: '#a83a4c', legs: '#6a4a3a' },
+  { top: 'turtle', cloth: ['#e7d9bd', '#fffaf0', '#9a7f92'], trim: '#d8c6a6', skin: 'clay', hair: 'bun', shock: '#1a1119', wide: 0.9, tall: 1, lashes: 1, legs: '#7a3f3c' },
+  { top: 'shirt', cloth: ['#c9788a', '#ffd9d6', '#6a2f55'], trim: '#fff2e0', skin: 'rose', hair: 'short', shock: '#d8d2dc', wide: 1.08, tall: 0.97, glasses: '#4a3048', legs: '#3a4468' },
+  { top: 'vest', cloth: ['#4a5a3c', '#cfdca0', '#22301f'], trim: '#e6d6b8', skin: 'olive', hair: 'short', shock: '#241620', wide: 1.02, tall: 1.04, legs: '#4a3a30' },
+  { top: 'crew', cloth: ['#9a4a2a', '#ffc08a', '#4c1f22'], trim: '#7f3a22', skin: 'umber', hair: 'bun', shock: '#150e16', wide: 0.98, tall: 0.97, lashes: 1, legs: '#39476c' },
+  { top: 'cardigan', cloth: ['#3f4f88', '#cdd8ff', '#1a2350'], trim: '#f2dcae', skin: 'sand', hair: 'curl', shock: '#5b3422', wide: 1.04, tall: 0.96, legs: '#6e4a52' },
+  { top: 'hood', cloth: ['#8f83a8', '#efe4ff', '#473a66'], trim: '#fff0d8', skin: 'clay', hair: 'short', shock: '#1c1220', wide: 0.96, tall: 1.06, legs: '#2f3560' },
+  { top: 'stripes', cloth: ['#3f8f7c', '#c4f2da', '#17443f'], trim: '#f3e6c6', skin: 'rose', hair: 'bob', shock: '#b5652e', wide: 0.92, tall: 0.93, lashes: 1, lips: '#b9485a', legs: '#4a3a66' },
+].map((who) => ({ ...who, cloth: [mixHex(who.cloth[0], '#8a727c', 0.2), ...who.cloth.slice(1)] }));
+/** Skin for a head that we see from near: less shadow on the forehead, else its grain looks like dirt */
+const calm = ([base, lit, dark]) => [base, lit, mixHex(base, dark, 0.42)];
+const BENCH = -505; // the back edge of the top of their bench, in thousandths of a teacher
+/** Legs, body, head of one teacher, feet at (0, 0), 1000 high. The arms come later: they lie on the bench. fine = every detail */
+function teacher(c, who, { t = 0, look = 0, lids = 1, smile = 0.5, nod = -0.45, fine = true } = {}) {
+  const { top, cloth: [base, lit, dark], trim, wide, tall } = who;
+  const skin = SKIN[who.skin];
+  const X = (x) => x * wide;
+  const Y = (y) => y * tall;
+  for (const side of [-1, 1]) {
+    form(c, limb([[side * X(44), -470], [side * X(47), -250], [side * 46, -40]], [X(52), 42, 31]), who.legs, sh(side * 46 - 50, 0, side * 46 - 14, 0, '#ffcf96', 0.45), sh(0, -400, 0, -180, '#1a1030', 0.85));
+    form(c, (q) => blob(q, [[side * 46 - 24, -46], [side * 46 + 24, -46], [side * 52 + 34, -8], [side * 52 + 26, 6, 1], [side * 52 - 30, 6, 1], [side * 52 - 34, -10]]), '#1f1530', sh(side * 52 - 36, 0, side * 52 - 12, 0, '#d79a6c', 0.5));
+  }
+  // the body, wider in the shoulders than in the waist, with the hem of a jumper
+  const body = [[X(-40), Y(-852)], [X(-78), Y(-826)], [X(-112), Y(-792)], [X(-120), Y(-730)], [X(-108), Y(-640)], [X(-102), Y(-560)], [X(-106), -450], [X(106), -450], [X(102), Y(-560)], [X(108), Y(-640)], [X(120), Y(-730)], [X(112), Y(-792)], [X(78), Y(-826)], [X(40), Y(-852)]];
+  form(c, (q) => blob(q, body), base, (q) => {
+    if (top === 'stripes') for (let y = -792; y < -450; y += 44) form(q, (k) => { k.moveTo(-170, Y(y)); k.quadraticCurveTo(0, Y(y) + 16, 170, Y(y)); k.lineTo(170, Y(y) + 20); k.quadraticCurveTo(0, Y(y) + 36, -170, Y(y) + 20); k.closePath(); }, trim);
+    if (top === 'checks') {
+      for (let x = -150; x < 160; x += 50) form(q, box(x, -900, x + 20, -440), rgba(dark, 0.45));
+      for (let y = -880; y < -440; y += 50) form(q, box(-170, y, 170, y + 20), rgba(dark, 0.45));
+      for (let x = -115; x < 160; x += 50) form(q, box(x - 2, -900, x + 2, -440), rgba(trim, 0.7));
+    }
+    if (top === 'dots') for (let r = 0; r < 9; r++) for (let i = -3; i <= 3; i++) form(q, circlePts(i * 40 + (r % 2) * 20, Y(-820) + r * 42, 7, 10), trim);
+    if (top === 'cardigan' || top === 'vest') form(q, (k) => blob(k, [[X(-40), Y(-870), 1], [X(40), Y(-870), 1], [X(8), Y(-640)], [X(9), -430, 1], [X(-9), -430, 1], [X(-8), Y(-640)]]), trim, sh(X(34), 0, X(-16), 0, '#a07a8a', 0.7));
+    if (top === 'vneck') form(q, (k) => blob(k, [[X(-44), Y(-870), 1], [X(44), Y(-870), 1], [0, Y(-720), 1]]), trim, sh(X(34), 0, X(-16), 0, '#a07a8a', 0.7));
+  }, orb(0, Y(-600), 190, dark, 0.35), sh(0, -440, 0, Y(-640), dark, 0.6), sh(X(-124), 0, X(-76), 0, lit, 0.95), sh(X(124), 0, X(84), 0, lit, 0.5));
+  if (fine) { // what makes it cloth: buttons, pocket, folds from the armpits, ribs
+    const crease = (points) => line(c, points.map(([x, y]) => [X(x), Y(y)]), 3.4, rgba(dark, 0.55));
+    for (const side of [-1, 1]) { crease([[side * 92, -742], [side * 66, -716], [side * 52, -704]]); crease([[side * 98, -610], [side * 74, -592], [side * 60, -590]]); }
+    if (['shirt', 'checks'].includes(top)) {
+      line(c, [[X(7), Y(-800)], [X(7), -450]], 3.4, rgba(dark, 0.7));
+      for (const y of [-770, -712, -654, -596, -538]) form(c, circlePts(-X(2), Y(y), 5, 12), top === 'checks' ? trim : '#fff6e2');
+      form(c, (q) => blob(q, [[X(34), Y(-742), 1], [X(78), Y(-744), 1], [X(76), Y(-690), 1], [X(56), Y(-680), 1], [X(35), Y(-690), 1]]), base, sh(0, Y(-676), 0, Y(-716), dark, 0.55));
+      line(c, [[X(34), Y(-728)], [X(78), Y(-730)]], 3, rgba(dark, 0.7));
+    }
+    if (top === 'cardigan' || top === 'vest') for (const y of [-650, -596, -542]) form(c, circlePts(X(18), Y(y), 6.5, 12), '#3a2440', sh(0, Y(y) - 7, 0, Y(y), lit, 0.7));
+    if (top === 'hood') {
+      form(c, (q) => blob(q, [[X(-66), -452, 1], [X(-52), Y(-560), 1], [X(52), Y(-560), 1], [X(66), -452, 1]]), base, sh(0, -450, 0, Y(-570), dark, 0.6));
+      line(c, [[X(-66), -452], [X(-52), Y(-560)], [X(52), Y(-560)], [X(66), -452]], 3.4, rgba(dark, 0.6), true);
+    }
+  }
+  form(c, limb([[0, Y(-826)], [0, Y(-880)]], [X(31), 30]), mixHex(skin[0], skin[2], 0.5), sh(0, Y(-862), 0, Y(-826), skin[2], 0.8));
+  const headY = Y(-842) - 78;
+  c.save();
+  c.translate(4 * look, headY);
+  headF(c, { coat: [base, '#ffdca4', dark], skin: calm(skin), hair: who.shock, jaw: wide > 1 ? 1.05 : 0.95 }, who.hair, 0.5 * look, nod, { l: 0.9, r: 0.5 });
+  face(c, { turn: 0.5 * look, nod, skin, brow: mixHex(who.shock, '#2a1730', 0.35), smile, lids, glance: look, beard: who.beard, glasses: who.glasses, lashes: who.lashes, lips: who.lips, fine });
+  c.restore();
+  // the collar lies in front of the neck
+  if (top === 'turtle') form(c, (q) => blob(q, [[X(-40), Y(-872)], [0, Y(-862)], [X(40), Y(-872)], [X(50), Y(-826)], [0, Y(-808)], [X(-50), Y(-826)]]), trim, sh(0, Y(-806), 0, Y(-850), dark, 0.6), sh(X(-52), 0, X(-20), 0, lit, 0.8));
+  else if (['shirt', 'checks', 'cardigan', 'vneck', 'vest'].includes(top)) {
+    const tone = top === 'shirt' || top === 'checks' ? base : trim;
+    for (const side of [-1, 1]) form(c, [[side * X(4), Y(-826)], [side * X(40), Y(-874)], [side * X(56), Y(-838)], [side * X(28), Y(-792)]], tone, sh(0, Y(-790), 0, Y(-850), tone === trim ? '#a07a8a' : dark, 0.7), sh(side * X(60), 0, side * X(36), 0, tone === trim ? '#fffdf2' : lit, 0.6));
+  } else if (top === 'hood') {
+    form(c, (q) => blob(q, [[X(-46), Y(-880)], [X(-84), Y(-846)], [X(-66), Y(-806)], [X(-8), Y(-776)], [0, Y(-800)], [X(8), Y(-776)], [X(66), Y(-806)], [X(84), Y(-846)], [X(46), Y(-880)], [X(34), Y(-846)], [0, Y(-818)], [X(-34), Y(-846)]]), base, sh(0, Y(-780), 0, Y(-850), dark, 0.6), sh(X(-88), 0, X(-46), 0, lit, 0.9), sh(X(88), 0, X(56), 0, lit, 0.5));
+    for (const side of [-1, 1]) line(c, [[side * X(18), Y(-800)], [side * X(21), Y(-740)], [side * X(19), Y(-700)]], 5, trim);
+  } else {
+    form(c, (q) => { q.moveTo(X(-44), Y(-864)); q.quadraticCurveTo(0, Y(-802), X(44), Y(-864)); q.lineTo(X(60), Y(-846)); q.quadraticCurveTo(0, Y(-746), X(-60), Y(-846)); q.closePath(); }, top === 'stripes' ? trim : mixHex(base, dark, 0.35), sh(X(-60), 0, X(-26), 0, lit, 0.7));
+  }
+}
+/** The bench with the shirt on it, u 0..1 = how far it is folded: first the sleeves, then the hem goes up to the collar. half = half its width */
+function folding(c, u, { half = 300, fine = true } = {}) {
+  form(c, [[-half + 18, BENCH], [half - 18, BENCH], [half, BENCH + 92], [-half, BENCH + 92]], '#dba063', sh(0, BENCH - 4, 0, BENCH + 60, '#ffe0a6', 0.9), sh(half, 0, 0.3 * half, 0, '#9a5a4a', 0.5));
+  form(c, box(-half, BENCH + 92, half, BENCH + 122), '#b87444', sh(0, BENCH + 126, 0, BENCH + 96, '#5c2c42', 0.85));
+  for (const side of [-1, 1]) form(c, box(side * (half - 44) - 13, BENCH + 122, side * (half - 44) + 13, 0), '#8a5040', sh(0, BENCH + 130, 0, BENCH + 320, '#3c1c38', 0.9), sh(side * (half - 44) - 14, 0, side * (half - 44), 0, '#ffc98e', 0.6));
+  const at = (x, v) => [x * (1 + 0.07 * v), BENCH + 6 + 80 * v];
+  const soft = (v) => mix(v, s2(v), 0.35); // the beat is eased already: eased twice, the hands would jerk in the middle
+  const [sleeves, up] = [soft(lin(0, 0.52, u)), soft(lin(0.48, 1, u))];
+  const [white, shade, bright] = ['#f8f0e0', '#a98fbb', '#fffef6'];
+  form(c, [at(-96, 1), at(mix(-216, -96, sleeves), 0.9), at(-100, 1.12), at(104, 1.12), at(mix(222, 104, sleeves), 0.9)], rgba('#6a3048', 0.3)); // the shadow it throws on the wood
+  const sleeve = (side) => {
+    const reach = mix(214, 24, sleeves);
+    const lift = 46 * Math.sin(Math.PI * sleeves);
+    const [sx, sy] = at(side * 78, 0.16);
+    const [cx, cy] = at(side * reach, mix(0.72, 0.5, sleeves));
+    form(c, limb([[sx, sy + 6], [(sx + cx) / 2, (sy + cy) / 2 - 0.7 * lift + 4], [cx, cy - lift]], [17, 17, 14]), white, sh(0, cy - lift + 18, 0, cy - lift - 10, shade, 0.65));
+    if (fine) line(c, [[cx - side * 11 - 2, cy - lift - 12], [cx - side * 9, cy - lift + 12]], 3, rgba(shade, 0.9));
+  };
+  if (sleeves < 0.55) { sleeve(-1); sleeve(1); }
+  const hem = mix(1, 0.96, up);
+  form(c, [at(-84, 0.04), at(-34, 0), at(34, 0), at(84, 0.04), at(94, hem), at(-94, hem)], white, sh(0, at(0, 1)[1] + 4, 0, at(0, 0.2)[1], shade, 0.55), sh(at(-96, 0)[0], 0, at(-50, 0)[0], 0, bright, 0.9));
+  if (sleeves >= 0.55) { sleeve(-1); sleeve(1); }
+  if (fine) {
+    line(c, [at(0, 0.14), at(0, hem)], 2.6, rgba(shade, 0.9));
+    for (const v of [0.3, 0.52, 0.74, 0.92]) if (v < hem) form(c, circlePts(...at(5, v), 3, 8), '#6b4a86');
+  }
+  if (up > 0) { // the lower half turns over and lies on the upper one
+    const edge = mix(1, 0.3, up);
+    const high = 64 * Math.sin(Math.PI * up);
+    const [fold, top] = [0.66, edge];
+    form(c, [[at(-96, fold)[0], at(0, Math.max(fold, top))[1] + 2], [at(96, fold)[0], at(0, Math.max(fold, top))[1] + 2], [at(94, top)[0], at(0, top)[1] - high], [at(-94, top)[0], at(0, top)[1] - high]], bright, sh(0, at(0, 1)[1], 0, at(0, top)[1] - high, shade, 0.6));
+  }
+  if (up < 0.9) for (const side of [-1, 1]) form(c, [at(side * 3, 0.14), at(side * 30, -0.06), at(side * 36, 0.14), at(side * 20, 0.34)], bright, sh(0, at(0, 0.36)[1], 0, at(0, 0)[1], shade, 0.7)); // its collar
+  // where the two hands are
+  const [hx, hy] = sleeves < 1 ? at(mix(206, 40, sleeves), mix(0.72, 0.5, sleeves)) : at(mix(40, 84, s2(lin(0, 0.3, up))), mix(0.5, mix(1, 0.3, up), s2(lin(0, 0.3, up))));
+  return [hx, hy - (sleeves < 1 ? 46 * Math.sin(Math.PI * sleeves) : 64 * Math.sin(Math.PI * lin(0.15, 1, up))) - 12];
+}
+/** Both arms of a teacher from the shoulders to the shirt: sleeves with cuffs, bare hands */
+function teachersArms(c, who, [hx, hy], { fine = true } = {}) {
+  const { top, cloth: [base, lit, dark], trim, wide, tall } = who;
+  const look = { skin: SKIN[who.skin], coat: who.cloth };
+  for (const side of [-1, 1]) {
+    const shoulder = [side * 90 * wide, -750 * tall];
+    const hand = [side * hx, hy];
+    const elbow = joint(shoulder, hand, 168, 160, side);
+    const way = Math.atan2(hand[1] - elbow[1], hand[0] - elbow[0]);
+    const wrist = [hand[0] - 30 * Math.cos(way), hand[1] - 30 * Math.sin(way)];
+    handShape(c, look, hand[0], hand[1], way, -1, 0.95, side);
+    const arm = limb([shoulder, elbow, wrist], [42, 37, 25]);
+    const cloth = top === 'vest' ? [trim, '#fffaf0', '#8a6f82'] : [base, lit, dark];
+    form(c, arm, cloth[0], (q) => {
+      if (top === 'stripes') for (let k = 0.08; k < 2; k += 0.2) { const [a, b, v] = k < 1 ? [shoulder, elbow, k] : [elbow, wrist, k - 1]; const [x, y] = [mix(a[0], b[0], v), mix(a[1], b[1], v)]; const turn = Math.atan2(b[1] - a[1], b[0] - a[0]); q.save(); q.translate(x, y); q.rotate(turn); form(q, box(-7, -60, 7, 60), trim); q.restore(); }
+      if (top === 'checks') for (let k = 0.05; k < 2; k += 0.26) { const [a, b, v] = k < 1 ? [shoulder, elbow, k] : [elbow, wrist, k - 1]; q.save(); q.translate(mix(a[0], b[0], v), mix(a[1], b[1], v)); q.rotate(Math.atan2(b[1] - a[1], b[0] - a[0])); form(q, box(-8, -60, 8, 60), rgba(dark, 0.45)); q.restore(); }
+      if (top === 'dots') for (const k of [0.25, 0.6, 1.05, 1.45]) { const [a, b, v] = k < 1 ? [shoulder, elbow, k] : [elbow, wrist, k - 1]; form(q, circlePts(mix(a[0], b[0], v) + 10, mix(a[1], b[1], v), 7, 10), trim); form(q, circlePts(mix(a[0], b[0], v) - 16, mix(a[1], b[1], v) + 16, 7, 10), trim); }
+    }, sh(side * (Math.abs(elbow[0]) + 42), 0, side * (Math.abs(elbow[0]) + 4), 0, cloth[1], side < 0 ? 0.95 : 0.55), sh(side * (Math.abs(shoulder[0]) - 50), 0, side * (Math.abs(shoulder[0]) - 12), 0, cloth[2], 0.4)); // light from outside, the armpit in the shade
+    const [nx, ny] = [-side * Math.sin(way), side * Math.cos(way)]; // the underside of the forearm lies in the shade
+    form(c, limb([elbow, wrist], [37, 25]), null, sh(elbow[0] + 38 * nx, elbow[1] + 38 * ny, elbow[0] - 16 * nx, elbow[1] - 16 * ny, cloth[2], 0.6));
+    const band = { shirt: base, checks: base, cardigan: trim, vest: trim }[top] ?? mixHex(base, dark, 0.3); // the cuff
+    c.save();
+    c.translate(...wrist);
+    c.rotate(way);
+    form(c, (q) => q.roundRect(-14, -27, 26, 54, 8), band, sh(0, 28, 0, -10, dark, 0.6), sh(0, -30, 0, -8, lit, 0.7));
+    if (fine) line(c, [[-10, -25], [-10, 25]], 2.4, rgba(dark, 0.6));
+    c.restore();
+  }
+}
+/** One of the far rows in one moment of the fold, ready to be drawn many times. size = px per thousandth */
+const farTeacher = (i, step, size) => art(`s1b teacher ${i} ${step} ${size}`, 720 * size, 1120 * size, (c) => withUnit(size, () => {
+  c.scale(size, size);
+  c.translate(360, 1090);
+  const who = TEACHERS[i];
+  const fine = size > 0.2;
+  teacher(c, who, { look: ((i * 7) % 5) / 8 - 0.25, lids: fine ? 1 : 0, fine });
+  teachersArms(c, who, folding(c, step / 24, { fine }), { fine });
+}));
+const nearTeacher = (i, size) => art(`s1b near teacher ${i} ${size}`, 720 * size, 1120 * size, (c) => withUnit(size, () => { c.scale(size, size); c.translate(360, 1090); teacher(c, TEACHERS[i], { look: ((i * 7) % 5) / 8 - 0.25 }); }));
+/** Who stands at place i of a row, −30 to 30: dealt out so that nobody sees himself again close by */
+const seats = () => memo('s1b seats', () => {
+  const dice = prng(126);
+  const rows = [];
+  for (let row = 0; row < 39; row++) {
+    rows.push([]);
+    for (let i = 0; i <= 60; i++) {
+      if (row === 0) { rows[0].push(i >= 28 && i <= 32 ? i - 28 : 5 + (i % 11)); continue; }
+      const near = [1, 2, 3].map((back) => rows[row][i - back]);
+      for (const [back, reach] of [[1, 2], [2, 2], [3, 1]]) for (let side = -reach; side <= reach; side++) near.push(rows[row - back]?.[i + side]);
+      const free = TEACHERS.map((_, who) => who).filter((who) => !near.includes(who));
+      const choice = free.length ? free : TEACHERS.map((_, who) => who);
+      rows[row].push(choice[Math.floor(dice() * choice.length)]);
+    }
+  }
+  return rows;
+});
+const whoStands = (row, i) => seats()[row][clamp(i + 30, 0, 60)];
+/** The five in the front row: what their eyes do at t. sees 0..1 = looks up from the shirt, look −1..1 = where to */
+function frontRow(i, t) {
+  const beat = t * 0.62 + 0.21 * i;
+  const up = s2(lin(0.1, 0.24, beat % 2.6)) * (1 - s2(lin(0.86, 1, beat % 2.6)));
+  return { sees: up, look: mix([0.18, -0.1, 0.05, 0.12, -0.2][i + 2], [0.35, 0.3, 0, -0.3, -0.35][i + 2], up) };
 }
 /** The hall of those who teach: row behind row, all fold the same shirt in time. It fills 1920 × 1080. text = [0..1, 0..1] */
 export function teachingHall(ctx, t, { text = [0, 0], near = 0 }) {
@@ -1895,19 +2293,32 @@ export function teachingHall(ctx, t, { text = [0, 0], near = 0 }) {
       for (let j = -4; j <= 4; j++) form(c, (q) => q.ellipse(960 + j * 420 * k, y + 14 * k, 60 * k, 9 * k, 0, 0, 7), '#fff6d2');
     }
   }), 0, 0);
-  const sprites = folders();
   const phase = ((t * 0.62) % 1 + 1) % 1;
-  const sprite = sprites[Math.round(24 * (1 - Math.abs(1 - 2 * phase)))];
-  for (let row = 25; row >= 0; row--) { // 26 rows, more than 1,000 people
-    const k = (1.75 / (1 + row * 0.3)) * (1 + 0.09 * near);
-    const y = horizon + 14 + (H + 120 - horizon) * k * 0.6;
-    const step = 172 * k;
-    const count = Math.ceil(W / step / 2) + 1;
+  const exact = 1 - Math.abs(1 - 2 * phase); // all in the same beat
+  const u = 0.5 - 0.5 * Math.cos(Math.PI * exact);
+  const step = Math.round(24 * u);
+  for (let row = 38; row >= 0; row--) { // 39 rows, more than 1,000 people
+    const k = (1.6 / (1 + row * 0.3)) * (1 + 0.09 * near);
+    const size = 0.3 * k; // px per thousandth of a teacher
+    const y = horizon + 14 + 492 * k;
+    const wide = 860 * size;
+    const count = Math.ceil(W / wide / 2) + 1;
     for (let i = -count; i <= count; i++) {
-      const x = 960 + (i + (row % 2) * 0.5) * step;
-      ctx.drawImage(sprite, x - 75 * k * 1.1, y - 186 * k * 1.1, 150 * k * 1.1, 190 * k * 1.1);
+      const x = 960 + (i + (row % 2) * 0.5) * wide;
+      if (x < -0.6 * wide || x > W + 0.6 * wide) continue;
+      if (row === 0) { // the front row: you see every collar and every face, and now and then somebody looks up
+        const who = TEACHERS[i + 2];
+        const up = frontRow(i, t);
+        scaled(ctx, x, y, size, (c) => { teacher(c, who, { t, look: up.look, lids: 1 - up.sees, nod: mix(-0.5, 0.05, up.sees), smile: mix(0.45, 0.85, up.sees) }); teachersArms(c, who, folding(c, u)); });
+        continue;
+      }
+      const who = whoStands(row, i);
+      if (row < 3) {
+        ctx.drawImage(nearTeacher(who, 0.42), x - 360 * size, y - 1090 * size, 720 * size, 1120 * size);
+        scaled(ctx, x, y, size, (c) => teachersArms(c, TEACHERS[who], folding(c, u)));
+      } else ctx.drawImage(farTeacher(who, step, row < 9 ? 0.26 : 0.13), x - 360 * size, y - 1090 * size, 720 * size, 1120 * size);
     }
-    if (row > 2 && row % 3 === 0) form(ctx, box(0, horizon - 40, W, y + 10), rgba('#ffd48a', 0.09));
+    if (row > 2 && row % 3 === 0) form(ctx, box(0, horizon - 40, W, y + 10), rgba('#ffd9a0', 0.085)); // the air between the rows
   }
   if (text[0] > 0) { // a banner across the hall
     const drop = 1 - s2(text[0]);
@@ -1946,13 +2357,16 @@ export function outTheDoor(ctx, t, { cam = [0, 0, 1], come = 1, out = 0, open = 
   });
   if (inside && shown > 0) {
     const [cx, cy, z] = cam;
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(cx + x0 * z, cy + y0 * z, (x1 - x0) * z, (y1 - y0) * z);
-    ctx.clip();
-    ctx.globalAlpha *= shown;
-    inside(ctx);
-    ctx.restore();
+    const [picture, c] = page('s1b behind the door'); // finished on a page of its own: a clip round so many clips fails for single frames, and it fades in as one picture
+    inside(c);
+    const [left, top] = [Math.max(0, cx + x0 * z), Math.max(0, cy + y0 * z)];
+    const [wide, high] = [Math.min(W, cx + x1 * z) - left, Math.min(H, cy + y1 * z) - top];
+    if (wide > 0 && high > 0) {
+      ctx.save();
+      ctx.globalAlpha *= shown;
+      ctx.drawImage(picture, left, top, wide, high, left, top, wide, high);
+      ctx.restore();
+    }
   }
   scaled(ctx, ...cam, (q) => {
     // light falls out over the shell and the sill
@@ -2444,18 +2858,22 @@ function tubFromAbove(ctx, t, { hover = 1, dare = 0, dots = 0, grab = 0, near = 
 }
 
 /** 1.62. Where the column stands on the slope, x in px of the ridge, and how the camera looks at it */
-const LEDGE = { x: 1330, h: 500, cam: { x: 170, y: -290, z: 1.5 }, tilt: 1 };
+const LEDGE = { x: 1690, h: 500, cam: { x: 690, y: -437, z: 1.65 }, tilt: 1 };
 const LEDGE_PUSH = 0.055; // so much closer comes the camera in 1.62
 const onLedge = ([x, y]) => [W / 2 + (x - LEDGE.cam.x - W / 2) * LEDGE.cam.z, H / 2 + (y - LEDGE.cam.y - H / 2) * LEDGE.cam.z];
 const ledgeFoot = () => ridgeAt(LEDGE.x, LEDGE).y + 10;
 /** The sleeve over it as [middle x, top, bottom, width] in px of the picture: it hides all of the robot as long as its arms hang down */
 export const COLUMN = (() => { const [x, y] = onLedge([LEDGE.x, ledgeFoot()]); const h = LEDGE.h * LEDGE.cam.z; return { x, top: y - 0.98 * h, bottom: y + 0.012 * h, w: 0.38 * h }; })();
+/** Where the shirt hangs: middle of its collar in units of helper(), and its width. shake 0..1 = the man gives it a shake */
+const LINEN = { x: 246, y: -606, w: 262, apart: 101 };
+const heldUp = (t, arms, shake) => 7 * Math.sin(1.6 * t) * arms - 30 * Math.sin(Math.PI * shake);
+const swaying = (t, shake) => 12 * Math.sin(1.6 * t - 0.6) + 20 * Math.sin(2 * Math.PI * shake);
 /** The shirt on its arms as onTheSlope() draws it at t, px of the picture: middle of the collar, width and sway of shirt() */
-export function shirtNow(t, near) {
+export function shirtNow(t, near, shake = 0) {
   const z = LEDGE.cam.z * (1 + LEDGE_PUSH * near);
   const h = LEDGE.h * z;
   const [x, y] = [W / 2 + (LEDGE.x - LEDGE.cam.x - W / 2) * z, H / 2 + (ledgeFoot() - LEDGE.cam.y - H / 2) * z];
-  return { x: x - 0.4 * h, y: y - (0.735 - 0.008 * Math.sin(1.6 * t)) * h, w: 0.3 * h, sway: 12 * Math.sin(1.6 * t - 0.6) };
+  return { x: x + (LINEN.x * h) / 1000, y: y + ((LINEN.y + heldUp(t, 1, shake)) * h) / 1000, w: (LINEN.w * h) / 1000, sway: swaying(t, shake) };
 }
 /** Half the width of shirt() at each height, in its units */
 const SHIRT_ROWS = [[-11, 32], [-4, 51], [2, 73], [14, 106], [30, 114], [50, 124], [90, 139], [140, 135], [197, 130], [200, 96], [230, 97], [268, 100], [278, 82], [286, 58]];
@@ -2493,37 +2911,40 @@ export function shirtSpreads(ctx, u, { x, y, w, sway }, [x0, x1, y0, y1], hang) 
   c.fill();
   ctx.drawImage(map, 0, 0, W, H);
 }
-/** His arms while he is in there: forward from his chest, as in ARM */
-const REACH_IN = { fingers: [-0.3, -0.3, 1], palm: [-0.4, 0.8, 0.2], elbow: [1, 0.9, -0.2], hand: 'rest' };
 /**
- * 1.62. come 0..1 = a person comes down the slope from the right and stops behind the robot · somebody 0..1 = he leans in: the hatch is open and we see him through it, his light is in its eyes
- * arms 0..1 = its arms go up and unfold the shirt · machine false = the slope without it · shirtThere = it holds the shirt · sign(c) in px of the picture
+ * 1.62. come 0..1 = a man comes along the ridge from the right and stops beside the robot · takes 0..1 = he turns to the shirt and lays his hands on its hands, from then on his light is in its eyes
+ * arms 0..1 = its arms go up and unfold the shirt · shake 0..1 = the two of them give it one shake · machine false = the slope without it · shirtThere = it holds the shirt · sign(c) in px of the picture
  */
-export function onTheSlope(ctx, t, { come = 1, somebody = 0, arms = 1, machine = true, shirtThere = true, sign = null, near = 0 }) {
+export function onTheSlope(ctx, t, { come = 1, takes = 0, arms = 1, shake = 0, glance = 0, machine = true, shirtThere = true, sign = null, near = 0 }) {
   const y = ledgeFoot();
   ridge(ctx, t, { ...LEDGE, cam: { ...LEDGE.cam, z: LEDGE.cam.z * (1 + LEDGE_PUSH * near) }, hikers: false, over: (c) => {
-    const [start, stop, tall] = [1830, LEDGE.x + 98, 300];
-    const x = mix(mix(start, stop, come), LEDGE.x + 58, somebody);
-    const stands = s2(lin(0.86, 1, come));
-    const foot = Math.min(y + 2, ridgeAt(x, LEDGE).y + 8);
-    const he = { pose: come < 1 ? { mix: ['walk', 'stand', stands] } : { mix: ['stand', 'lean', somebody] }, yaw: mix(-86, -70, stands), ph: (start - x) / (PILOT_STRIDE * tall), glasses: 0, t, glow: 0 };
-    if (somebody > 0) { // his hands are in there with him, busy
-      he.left = { mix: [null, { ...REACH_IN, at: [58, -890 + 22 * Math.sin(5.2 * t), 118] }, somebody] };
-      he.right = { mix: [null, { ...REACH_IN, at: [66, -820 + 22 * Math.sin(5.2 * t + 2.4), 140] }, somebody] };
+    // the ridge ends where the picture of 1.59 does, here it goes on down behind that
+    const on = [[2040, 381], [2092, 402], [2150, 448], [2230, 470], [2300, 530], [2420, 560]];
+    form(c, [...on, [2420, H + 60], [2040, H + 60]], '#5a3a78', sh(0, 900, 0, 420, '#24164e', 0.9), sh(0, 370, 0, 640, '#ffc987', 0.35));
+    form(c, [[2092, 402], [2150, 448], [2176, 640], [2130, 700]], rgba('#24164e', 0.34), sh(2092, 402, 2200, 560, '#24164e', 0.3));
+    form(c, [[2230, 470], [2150, 448], [2176, 640], [2260, 700]], rgba('#ffc987', 0.1), sh(2230, 460, 2160, 640, '#ffc987', 0.5));
+    line(c, [[2039, 383], ...on.slice(1).map(([x0, y0]) => [x0, y0 + 2])], 7, '#ffc987', true);
+    const lift = heldUp(t, arms, shake);
+    const hands = [[-150, -230, LINEN.x - LINEN.apart], [150, -230, LINEN.x + LINEN.apart]].map(([x0, y0, x1]) => [mix(x0, x1, arms), mix(y0, LINEN.y, arms) + lift]);
+    if (machine) {
+      const unfolded = s2(lin(0.3, 1, arms));
+      helper(c, LEDGE.x, y, LEDGE.h, {
+        t, look: mix(0.55 * arms, 1, glance), lamp: s2(lin(0.8, 1, takes)), l: 1, r: 0.8, shade: 0.5, hands,
+        before: shirtThere && unfolded > 0 ? (q) => shirt(q, (hands[0][0] + hands[1][0]) / 2, hands[0][1], LINEN.w * unfolded, { sway: swaying(t, shake) }) : null,
+      });
     }
-    if (come > 0) pilot(c, x, foot, tall, he);
-    if (!machine) return;
-    const lift = 8 * Math.sin(1.6 * t) * arms;
-    const hands = [[-150, -230, -520, -735], [150, -230, -280, -735]].map(([x0, y0, x1, y1]) => [mix(x0, x1, arms), mix(y0, y1, arms) + lift]);
-    const unfolded = s2(lin(0.3, 1, arms));
-    helper(c, LEDGE.x, y, LEDGE.h, {
-      t, look: mix(-0.8 * arms, 0.6, somebody), lamp: somebody, door: 0.85 * somebody, l: 1, r: 0.8, shade: 0.5, hands,
-      inside: (q, { h }) => { // through the hatch we see the same person behind it, in the same place
-        form(q, box(-60, -h, 60, 0), '#8a4636', orb(16, -96, 120, '#ffb45e', 0.9));
-        const size = LEDGE.h / 1000;
-        pilot(q, (x - LEDGE.x) / size, (foot - y) / size + 415, tall / size, he);
-      },
-      before: shirtThere && unfolded > 0 ? (q) => shirt(q, (hands[0][0] + hands[1][0]) / 2, hands[0][1], 300 * unfolded, { sway: 12 * Math.sin(1.6 * t - 0.6) }) : null,
+    if (come <= 0) return;
+    const [start, stop, tall] = [2330, 1922, 430];
+    const x = mix(start, stop, come) - 20 * takes;
+    const stands = s2(lin(0.84, 1, come));
+    const ground = (at) => { const i = on.findLastIndex(([from]) => from <= at); return i < 0 ? ridgeAt(at, LEDGE).y : mix(on[i][1], on[i + 1][1], (at - on[i][0]) / (on[i + 1][0] - on[i][0])); };
+    const foot = mix(ground(x) + 9, y + 2, s2(lin(0.5, 1, come)));
+    const size = LEDGE.h / tall;
+    /** One of its hands, in his measures: that is where his own go */
+    const onto = ([hx, hy], z) => ({ on: [((LEDGE.x - x) * 1000) / tall + hx * size, ((y - foot) * 1000) / tall + (hy - 10) * size, z], palm: [-0.2, 1, -0.3], elbow: [0.7, 1, -0.2], fingers: [0, 0.3, 1], hand: 'rest' });
+    pilot(c, x, foot, tall, {
+      pose: { mix: ['walk', 'stand', stands] }, yaw: mix(mix(-82, -58, stands), -50, takes), turn: -0.1 * takes - 0.25 * glance, nod: 0.06 + 0.16 * takes, bow: 0.1 * takes, ph: (start - x) / (PILOT_STRIDE * tall), t, glow: 0, ...OVERALLS,
+      left: { mix: [null, onto(hands[0], 240), takes] }, right: { mix: [null, onto(hands[1], 190), takes] },
     });
   } });
   sign?.(ctx);
@@ -2841,7 +3262,7 @@ function sitter(ctx, t, [x, y, h], lit) {
   halo(ctx, x, y - 140, 300, '#ffc060', 0.6 * lit, { grain: 0.2 });
   if (lit > 0) {
     slab(ctx, ...seat, 10, ['#7a4a8c', '#2c1a55', '#ffcf94'], { rim: [0.4, 1, 1] });
-    pilot(ctx, x, y, h, { ...SITTING(t), glow: 0.8 * lit });
+    pilot(ctx, x, y, h, { ...SITTING(t), glow: 0.8 * lit, wash: 0.35, wear: { ...PLAIN, jumper: '#a9473f', trousers: '#2f3a70', shade: '#4a1c3a' } });
   }
   if (lit >= 1) return;
   const [map, c] = page('s1b sitter');

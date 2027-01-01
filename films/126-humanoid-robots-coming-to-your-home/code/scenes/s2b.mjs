@@ -2,8 +2,8 @@
 import { bk, clamp, rgba, even, form, scaled, halo, lin, osc, mix, mixHex, ring, s2, sh, xo, H, W } from '../../../../bausatz/index.mjs';
 import { brush, brushHead } from '../lib/things.mjs';
 import {
-  atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, spongeInHand, WIPES, paintDoor, roommate, doorQuad, SPONGE,
-  twoBaths, dashedGuest, HAND_BAR, HER_DOOR, lastBow, coneDown, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
+  atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, spongeInHand, WIPES, paintDoor, roommate, onTheRoad, roundHim, dashedHim, doorQuad, SPONGE,
+  twoBaths, HAND_BAR, HER_DOOR, lastBow, coneDown, likeAJewel, lookingUp, OUTLINE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
   winterStreet, overTheCarpet, pillar, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed, cornered,
   BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper,
   asPicture, foldingSign, INCLUDED, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, rolledTray, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW, windowSeen,
@@ -68,8 +68,8 @@ function poster(ctx, t, s, more = {}) {
 
 /** 2.38: letter by letter, and one rail stays empty */
 function noDate(ctx, t, s, more = {}) {
-  const [it, announced, but] = [s.r('2.38'), said(s, '2.38', 'announced'), said(s, '2.38', 'but')]; // the last line hangs by the word "date", so that one sees the empty rail while the voice says "for your home"
-  marquee(ctx, t, { rows: [1, xo(lin(announced - 0.35, announced + 0.65, t)), xo(lin(but - 0.1, but + 0.55, t))], cam: [osc(t, 6, 1), 0, mix(1, 1.05, s2(lin(it, s.r('2.39'), t)))], ...more });
+  const [it, announced, but] = [s.r('2.38'), said(s, '2.38', 'announced'), said(s, '2.38', 'but')]; // the last line hangs by the word "but", and then the rest of its rail is the brightest thing in the street
+  marquee(ctx, t, { rows: [1, xo(lin(announced - 0.35, announced + 0.65, t)), xo(lin(but - 0.62, but + 0.02, t))], empty: s2(lin(but, but + 0.4, t)), cam: [osc(t, 6, 1), 0, mix(1, 1.05, s2(lin(it, s.r('2.39'), t)))], ...more });
 }
 
 /** 2.39, 2.40: the arm is for sale. A vacuum rolls under it, it is snipped off, turns over and clicks in, and now it picks up socks */
@@ -110,16 +110,33 @@ function sameBath(ctx, t, s, more = {}) {
   twoBaths(ctx, t, { gone: lin(faster - 0.5, faster + 1.15, t), shut: shutting(t, s), same: lin(falls, falls + 0.42, t), swing: 0.13 * Math.exp(-2.1 * since) * Math.sin(7.5 * since), ...more });
 }
 
-/** 2.46 to 2.49: one thing happens on every sentence */
+/** 2.46: the thumbnail. On "is supposed" he is the kit that all the others were, and on "in one piece" he shuts, joint by joint */
 function twoSuitcases(ctx, t, s, more = {}) {
-  const [dollars, one, met, turing, nobody, is] = [said(s, '2.46', 'dollars'), said(s, '2.46', 'one'), s.r('2.47'), s.r('2.48'), said(s, '2.49', 'nobody'), said(s, '2.49', 'is')];
-  const out = lin(is - 0.25, is, t);
+  const [dollars, supposed, inn, one, piece] = ['dollars', 'supposed', 'in', 'one', 'piece'].map((word) => said(s, '2.46', word));
+  const shuts = { legs: inn + 0.02, left: one + 0.02, right: one + 0.2, head: piece + 0.14 };
+  const open = (i) => bk(lin(supposed - 0.5 + 0.05 * i, supposed - 0.02 + 0.05 * i, t), 1.2);
+  const apart = Object.fromEntries(Object.entries(shuts).map(([name, at], i) => [name, t < at ? open(i) * (1 - lin(at - 0.13, at, t) ** 2) + 0.14 * Math.sin(Math.PI * lin(at - 0.26, at - 0.1, t)) : 0]));
   roommate(ctx, t, {
-    tag: s2(lin(dollars - 0.1, dollars + 0.5, t)), sweep: lin(one - 0.2, one + 1.1, t) * 1.4 - 0.2, turn: mix(-0.4, -1.15, s2(lin(met - 0.05, met + 0.6, t))) + 0.35 * s2(lin(turing, turing + 0.6, t)), wave: s2(lin(met + 0.55, met + 0.95, t)) * (1 - s2(lin(turing + 0.5, turing + 0.9, t))),
-    name: lin(turing - 0.1, turing + 0.3, t), line: t < turing + 0.2 ? null : { grown: s2(lin(turing + 0.2, turing + 0.95, t)), fallen: lin(nobody, nobody + 0.55, t) }, eyes: 1 - out, cyan: lin(is + 0.15, is + 0.5, t), words: lin(is + 0.1, is + 0.45, t),
-    cam: [0, 0, 1 + 0.025 * s2(lin(s.r('2.46') + 0.5, s.r('2.50'), t))], ...more,
+    tag: s2(lin(dollars - 0.1, dollars + 0.5, t)), sweep: lin(piece + 0.12, piece + 0.5, t) * 1.4 - 0.2, turn: -0.4, apart: Object.values(apart).some((value) => value > 0) ? apart : null,
+    clicks: Object.fromEntries(Object.entries(shuts).map(([name, at]) => [name, lin(at, at + 0.38, t)])), ...more,
   });
 }
+
+/** 2.47 to 2.49: beside him on the road. His face, then along the thread to the name on it, then down in the snow: it lets go of him, and he takes one step alone */
+function aloneOnTheRoad(ctx, t, s, more = {}) {
+  const [turing, now, nobody, is] = [s.r('2.48'), s.r('2.49'), said(s, '2.49', 'nobody'), said(s, '2.49', 'is')];
+  const at = is + 0.06; // the step: forward, too far forward, caught
+  const go = s2(lin(at, at + 0.62, t));
+  const stumble = Math.sin(Math.PI * lin(at + 0.3, at + 1.02, t));
+  const arms = s2(lin(at + 0.16, at + 0.5, t)) * (1 - 0.72 * s2(lin(at + 0.7, at + 1.1, t)));
+  const out = lin(nobody, nobody + 0.25, t);
+  return onTheRoad(ctx, t, {
+    pan: s2(lin(turing - 0.32, turing + 0.46, t)), down: s2(lin(now - 0.38, now + 0.5, t)), fallen: lin(nobody, nobody + 0.62, t), grown: s2(lin(s.r('2.47') + 0.45, s.r('2.47') + 1.0, t)), turn: t > now ? null : mix(-0.4, -1.5, headTurns(t, s)),
+    eyes: 1 - out, cyan: lin(nobody + 0.4, nobody + 0.7, t), words: lin(nobody + 0.34, nobody + 0.66, t),
+    step: { x: 132 * go, ph: 0.5 * go, amp: s2(lin(at - 0.02, at + 0.14, t)), tip: 0.19 * stumble - 0.05 * Math.sin(Math.PI * lin(at + 0.85, at + 1.15, t)), nod: -0.35 * stumble, arms, bags: 0.16 * Math.sin(9 * (t - at)) * arms }, ...more,
+  });
+}
+const headTurns = (t, s) => s2(lin(s.r('2.47') + 0.14, s.r('2.47') + 0.66, t)); // his head comes round to us on the sound of it, 423.88
 
 /** 2.50, 2.51: the street from above. The first ones, and everyone else */
 function street(ctx, t, s, more = {}) {
@@ -338,7 +355,7 @@ export default (T) => [
   { // 2.38: announced
     id: '2.38', draw: noDate,
     out: { // the empty rail comes nearer until it is the bar that part 2 hangs on
-      k: 'fn', lead: 0.45, dur: 1.05,
+      k: 'fn', lead: 0.2, dur: 0.95,
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0, 0.62, u));
         const zoom = Math.exp(mix(0, Math.log(9), go));
@@ -433,16 +450,27 @@ export default (T) => [
       },
     },
   },
-  { // 2.46 to 2.49: thumbnail C
+  { // 2.46: thumbnail C
     id: '2.46', draw: twoSuitcases,
+    out: { // in to him and round him, until he looks at us
+      k: 'fn', lead: 0.3, dur: 0.95,
+      fn(ctx, u, before, after, t, s) {
+        if (u <= 0) return before(ctx);
+        if (u >= 1) return after(ctx);
+        roundHim(ctx, t, u, { turn: mix(-0.4, -1.5, headTurns(t, s)), grown: s2(lin(s.r('2.47') + 0.45, s.r('2.47') + 1.0, t)), street: (c) => twoSuitcases(c, t, s, { him: false, shadows: true, raw: true }) });
+      },
+    },
+  },
+  { // 2.47 to 2.49: on the road
+    id: '2.47', draw: aloneOnTheRoad,
     out: { // he is only an outline. The camera rises over your roof until the street lies below
       k: 'fn', lead: 0.45, dur: 1.3,
       fn(ctx, u, before, after, t, s) {
-        const line = mix(H + 20, ROOMMATE.y - ROOMMATE.h - 60, s2(lin(0, 0.3, u)));
+        const line = mix(H + 20, 40, s2(lin(0, 0.3, u)));
         const old = (c) => {
           if (u <= 0) return before(c);
-          framed(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => twoSuitcases(q, t, s));
-          framed(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { twoSuitcases(q, t, s, { him: false }); dashedGuest(q, ROOMMATE.x, ROOMMATE.y, ROOMMATE.h, { colour: '#fff3d0', wide: 9, march: t }); });
+          framed(c, [[-20, -20], [W + 20, -20], [W + 20, line], [-20, line]], (q) => aloneOnTheRoad(q, t, s));
+          framed(c, [[-20, line], [W + 20, line], [W + 20, H + 20], [-20, H + 20]], (q) => { dashedHim(q, aloneOnTheRoad(q, t, s, { him: false }), { march: t }); });
         };
         tipOver(ctx, lin(0.24, 1, u), old, after);
       },

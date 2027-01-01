@@ -8,7 +8,7 @@ import { sponge } from './hands_props.mjs';
 import * as home from './home.mjs';
 import * as flat from './flat.mjs';
 import { WHO } from './look.mjs';
-import { ARM, chestDoor, giant, giantAt, GIANT_STRIDE, giantHead, POSE as HIS, thread } from './robot.mjs';
+import { ARM, chestDoor, giant, giantAt, GIANT_STRIDE, giantHead, POSE as HIS } from './robot.mjs';
 import { brush, brushHead, bucket, sock } from './things.mjs';
 import { foam, garland, nameTag, step16 } from './s1a_parts.mjs';
 import { coastSponge, FOUR, part, raised, rod, sprue, sprueAt } from './sprue.mjs';
@@ -729,7 +729,7 @@ const marqueeStreet = () => still('marquee street', (c) => {
   for (const [x, y, h, w] of [[1760, 830, 420, 200]]) { form(c, (q) => q.rect(x, y - h, w, h), '#0c1246', sh(x, 0, x + 90, 0, '#2c3890', 0.8)); for (let i = 0; i < 8; i++) if (random() < 0.5) form(c, (q) => q.rect(x + 30 + (i % 3) * 48, y - h + 50 + Math.floor(i / 3) * 90, 22, 36), '#eeb964'); }
 });
 /** rows = [0..1, 0..1, 0..1] how far each line is pushed onto its rail · walk = how far whoever waits under it still has to go to his place, in pixels, settled 0..1 = he stands and taps his foot */
-export function marquee(ctx, t, { rows = [1, 1, 1], walk = 0, settled = 1, cam = [0, 0, 1] } = {}) {
+export function marquee(ctx, t, { rows = [1, 1, 1], empty = 0, walk = 0, settled = 1, cam = [0, 0, 1] } = {}) {
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     q.drawImage(marqueeStreet(), 0, 0);
     const [a, b, d, e] = faceQuad();
@@ -748,8 +748,19 @@ export function marquee(ctx, t, { rows = [1, 1, 1], walk = 0, settled = 1, cam =
     const [face, f] = memo('s2b marquee face', () => canvas(SIGN.w, SIGN.h)); // board and letters first lie flat on one page, then they are slanted together in fine strips: wide ones put steps into the letters
     f.reset();
     f.drawImage(signBoard(), 0, 0);
+    if (empty > 0) { // the board goes dim but for the place where the date would hang
+      form(f, (c) => c.rect(0, 0, SIGN.w, 389), rgba('#4a2c6a', 0.5 * empty));
+      form(f, (c) => c.rect(0, 389, 868, 171), rgba('#4a2c6a', 0.22 * empty));
+      const [x0, x1, y0, y1] = [884, 1474, 404, 524];
+      form(f, (c) => c.rect(868, 389, SIGN.w - 868, 147), rgba('#fffef6', empty), sh(SIGN.w + 200, 0, 1300, 0, rgba('#ffe9b0', 1), 0.5 * empty));
+      f.save();
+      f.globalAlpha = empty; f.strokeStyle = '#c0743a'; f.lineWidth = 7; f.lineCap = 'round'; f.setLineDash([22, 20]);
+      f.beginPath(); f.roundRect(x0 + 10, y0 + 2, x1 - x0 - 20, y1 - y0 - 6, 10); f.stroke();
+      f.restore();
+    }
     ROWS.forEach((row, i) => { if (rows[i] > 0) f.drawImage(signRow(...row), (1 - rows[i]) * SIGN.w, 0); });
     slanted(q, face, FACE.left, FACE.right, { strips: 600 });
+    if (empty > 0) { const [gx, gy] = faceAt(0.79, 0.82); halo(q, gx, gy, 430, '#fff0c0', (0.5 + 0.08 * Math.sin(5 * t)) * empty, { flat: 0.45, grain: 0.35 }); }
     for (let i = 0; i <= 26; i++) { const [x, y] = faceAt(i / 26, 0); twinkle(q, x, y - 14, mix(62, 36, i / 26), chase(t, i, 4)); }
     // somebody waits under it
     const tap = Math.max(0, Math.sin(t * 8)) * (Math.sin(t * 1.3) > -0.75 ? 1 : 0);
@@ -771,28 +782,76 @@ export function pillar(ctx, x, half) {
 // ── 2.39 and 2.40: the arm over the carpet ──
 /** The sprue bar over the carpet: middle, thickness */
 export const BAR_AT = { y: 84, thick: 96 };
-const PILE = ['#243a9e', '#3a56c4', '#5876dc', '#7f98ee'];
-const TIPS = 40; // room above the rows for the tallest blades, else the page cuts their tips off flat
-const pile = (row) => still(`carpet ${row}`, (c) => { // blades of wool, thick as grass, the sun comes flat from the right
-  c.translate(0, TIPS);
-  const random = prng(60 + row);
-  const [step, tall, wide] = [[13, 74, 11], [19, 118, 16], [27, 170, 24], [40, 250, 36]][row];
-  for (let layer = 0; layer < 3; layer++) {
-    form(c, (q) => {
-      for (let x = -40; x < 2140; x += step * (0.7 + 0.6 * random())) {
-        const h = tall * (0.7 + 0.5 * random()) * (1 - 0.12 * layer);
-        const lean = (random() - 0.4) * wide * 2.4;
-        const y = 300;
-        q.moveTo(x - wide / 2, y + 90);
-        q.quadraticCurveTo(x - wide * 0.6 + lean * 0.3, y - h * 0.5, x + lean - wide * 0.24, y - h);
-        q.quadraticCurveTo(x + lean, y - h - wide * 0.5, x + lean + wide * 0.24, y - h);
-        q.quadraticCurveTo(x + wide * 0.7 + lean * 0.3, y - h * 0.5, x + wide / 2, y + 90);
-        q.closePath();
-      }
-    }, mixHex(PILE[row], '#16226e', 0.42 - 0.2 * layer), sh(0, 300 - tall * 1.3, 0, 300 - tall * 0.42, layer === 2 ? '#ffd79a' : '#a9a0e0', 0.85), sh(0, 380, 0, 300 - tall * 0.3, '#111a5c', 0.9));
+/** The floor of the living room, lens just above it: boards, and on them a woven rug. Metres, Z = 0 at the lower edge of the picture */
+const BOARDS = stage({ x: 0, h: 0.35, d: 1, yh: 470, f: 1771 });
+const RUG = { left: -0.63, far: 1.06, border: 0.15 };
+const onFloor = (y) => (0.35 * 1771) / (y - 470) - 1; // Z of a line on the screen
+const YARN = { field: '#3e55bd', deep: '#26389c', cream: '#f4dfc6', rose: '#d08a98', plum: '#8a6ab4' };
+/** The pattern of the rug: a border with a cream line and little rhombs in it, rows of large rhombs in the field */
+function yarnAt(X, Z) {
+  const edge = Math.min(X - RUG.left, RUG.far - Z);
+  if (edge < 0.018) return YARN.plum;
+  if (edge < RUG.border) {
+    if (edge < 0.034 || edge > RUG.border - 0.018) return YARN.cream;
+    const along = X - RUG.left < RUG.far - Z ? Z : X;
+    const rhomb = Math.abs((((along + 5) / 0.11) % 1) - 0.5) * 0.11 + Math.abs(edge - 0.083);
+    return rhomb < 0.03 ? YARN.rose : rhomb < 0.043 ? YARN.cream : YARN.deep;
   }
-  form(c, (q) => q.rect(-40, 330, 2180, 300), mixHex(PILE[row], '#111a5c', 0.72));
-}, 2100, 560 + TIPS);
+  const [across, away] = [0.36, 0.3];
+  const row = Math.floor((Z + 5) / away);
+  const d = Math.abs((((X + 5 + (row % 2) * across * 0.5) / across) % 1) - 0.5) * 2 + Math.abs((((Z + 5) / away) % 1) - 0.5) * 2;
+  return d < 0.24 ? YARN.cream : d < 0.52 ? YARN.rose : d < 0.66 ? YARN.deep : d < 0.78 ? YARN.cream : YARN.field;
+}
+const LOOP = 0.0165;
+/** Loops of wool, one beside the other, row behind row from Z0 (far) to Z1 (near) and from X0 to X1. Each has the colour of the pattern at its place */
+function loops(c, X0, X1, Z0, Z1) {
+  for (let j = Math.floor(Z0 / 0.0155); j >= Math.ceil(Z1 / 0.0155); j--) {
+    const Z = j * 0.0155;
+    const k = BOARDS.k(Z);
+    const y = BOARDS.Y(0, Z);
+    const [w, h] = [LOOP * k * 0.62, LOOP * k * 0.5];
+    for (let i = Math.ceil(Math.max(X0, RUG.left) / LOOP); i * LOOP <= X1; i++) {
+      const X = (i + (j % 2 ? 0.5 : 0)) * LOOP;
+      const chance = Math.abs(Math.sin(i * 12.9898 + j * 78.233) * 43758.5453) % 1;
+      const x = BOARDS.X(X, Z) + w * 0.3 * (chance - 0.5);
+      if (x < -40 || x > W + 40) continue;
+      const wool = yarnAt(X, Z);
+      const high = h * (0.95 + 0.35 * chance);
+      c.fillStyle = mixHex(wool, '#1a1f66', 0.42);
+      c.beginPath(); c.ellipse(x - w * 0.12, y + h * 0.15, w, high, 0, 0, 7); c.fill();
+      c.fillStyle = mixHex(wool, chance > 0.5 ? '#ffe2b0' : wool, 0.1 + 0.12 * chance);
+      c.beginPath(); c.ellipse(x + w * 0.06, y - h * 0.16, w * 0.8, high * 0.76, 0, 0, 7); c.fill();
+      c.strokeStyle = mixHex(wool, '#fff0cc', 0.55); // the sun on its right shoulder
+      c.lineWidth = Math.max(1, 0.11 * w);
+      c.beginPath(); c.ellipse(x + w * 0.06, y - h * 0.16, w * 0.62, high * 0.6, 0, -1.9, -0.1); c.stroke();
+    }
+  }
+}
+const rugFloor = () => still('rug on boards', (c) => {
+  form(c, (q) => q.rect(-20, 686, W + 40, 420), '#a86f74', orb(1660, 760, 900, '#ffd79a', 0.95), sh(-60, 0, 620, 0, '#5a3f7e', 0.85), sh(0, 682, 0, 720, '#6d4a80', 0.6));
+  const random = prng(238);
+  for (const [i, y] of [706, 733, 768, 814, 876, 960].entries()) { // boards
+    form(c, (q) => q.rect(-20, y, W + 40, 1.6 + 0.9 * i), rgba('#4a2f60', 0.75));
+    form(c, (q) => q.rect(-20, y + 1.6 + 0.9 * i, W + 40, 1.4 + 0.5 * i), rgba('#ffe6bc', 0.35));
+    for (let n = 0; n < 3; n++) { const X = -1.6 + 3.2 * random(); const [za, zb] = [onFloor(y), onFloor([706, 733, 768, 814, 876, 960, 1085][i + 1])]; form(c, limb([BOARDS.pt(X, 0, za), BOARDS.pt(X, 0, zb)], [1.2 + 0.4 * i, 1.4 + 0.5 * i], 4), rgba('#4a2f60', 0.7)); }
+  }
+  // its fringe: knots at the short edge, threads that lie on the boards
+  const [far, near] = [RUG.far, -0.02];
+  for (let Z = far - 0.012; Z > near; Z -= 0.058) {
+    const k = BOARDS.k(Z);
+    const [x, y] = BOARDS.pt(RUG.left, 0.004, Z);
+    const [long, way] = [(0.1 + 0.02 * random()) * k, 0.03 * (random() - 0.4) * k];
+    form(c, limb([[x + 4, y + 0.006 * k], [x - long * 0.5, y + 0.01 * k + way * 0.2], [x - long, y + 0.008 * k + way * 0.45]], [0.003 * k, 0.0034 * k, 0.002 * k], 10), rgba('#3a2560', 0.5));
+    for (const off of [-0.0022, 0.0026]) form(c, limb([[x + 4, y + off * k], [x - long * 0.5, y + off * k + way * 0.2 - 0.002 * k], [x - long * 0.96, y + 1.6 * off * k + way * 0.45]], [0.0022 * k, 0.0023 * k, 0.0014 * k], 10), '#f4dfc6', sh(x - long, y + 0.012 * k, x - long * 0.5, y - 0.004 * k, '#b58aa6', 0.6));
+    form(c, (q) => q.arc(x - 0.006 * k, y, 0.0085 * k, 0, 7), '#fff0d6', sh(x - 0.016 * k, y + 0.01 * k, x, y, '#b58aa6', 0.8));
+  }
+  // the rug: its thickness first, a dark seam on the boards
+  const quad = [BOARDS.pt(RUG.left, 0, far), BOARDS.pt(2.2, 0, far), BOARDS.pt(2.2, 0, near - 0.06), BOARDS.pt(RUG.left, 0, near - 0.06)];
+  form(c, quad.map(([x, y], i) => [x - (i === 0 || i === 3 ? 5 : 0), y - (i < 2 ? 9 : -4)]), '#4a3a8e');
+  loops(c, RUG.left, 1.8, far - 0.006, near - 0.05);
+  const light = (q) => trace(q, quad.map(([x, y], i) => [x - 12, y - (i < 2 ? 12 : 0)]));
+  form(c, light, null, orb(1700, 860, 980, '#ffdf9e', 0.5), sh(-100, 0, 700, 0, '#1b2272', 0.55), sh(0, 1100, 0, 990, '#1b2272', 0.5));
+});
 const sunnyRoom = () => still('sunny room', (c) => {
   c.drawImage(plate(W, H, (x, y) => 0.5 + 0.55 * Math.exp(-(((x - 1560) / 700) ** 2) - ((y - 420) / 460) ** 2) - 0.28 * lin(700, 0, x), [[0, '#7a5a9c'], [0.35, '#b57fa4'], [0.62, '#eab184'], [0.85, '#ffd996'], [1, '#fff4cc']], { grain: 0.3, seed: 71 }), 0, 0);
   // the window throws its panes on the wall, far behind the carpet stand your sofa and a chair
@@ -858,6 +917,15 @@ const turnsOver = (w, x, y) => {
   return { ...HANGS, s: round(HANGS.s), e: round(HANGS.e), w: round(HANGS.w), roll: HANGS.roll - 360 + 180 * s2(w) };
 };
 const armBetween = (a, b, u) => ({ s: pointBetween(a.s, b.s, u), e: pointBetween(a.e, b.e, u), w: pointBetween(a.w, b.w, u), roll: mix(a.roll, b.roll, u), size: mix(a.size, b.size, u), r: mix(a.r, b.r, u) });
+/** The sock: high 0 = it lies on the rug, its top where the hand pinches it · 1 = it hangs from the hand */
+function foundSock(q, [wrist, size, roll, elbow], high, t) {
+  const pinch = handAt(...wrist, size, { kind: 'robot', side: 'right', pose: POSE.pinch, yaw: 98, roll, elbow });
+  const tip = [(pinch.index[0] + pinch.thumb[0]) / 2, (pinch.index[1] + pinch.thumb[1]) / 2];
+  const hangs = s2(lin(0.05, 0.75, high));
+  const sock2 = (c, flat = null) => { c.translate(6, -6); c.scale(1, mix(0.62, 1, hangs)); c.rotate(mix(1.42, 0, hangs) + 0.1 * Math.sin(5 * t - 0.6) * hangs); c.translate(0, 132); sock(c, 0, 0, 300, { foot: mix(60, 28, high), sway: 14 * Math.sin(5 * t) * hangs, l: 0.3, r: 1, shade: 0.7, fat: 0.55, ...(flat ? { flat } : {}) }); };
+  if (hangs < 1) form(q, (c) => c.ellipse(tip[0] - 150, tip[1] + 22, 150, 20, 0, 0, 7), rgba('#141a5c', 0.45 * (1 - hangs)));
+  scaled(q, tip[0], tip[1], 1, (c) => sock2(c));
+}
 /**
  * cut = seconds since the snips closed (< 0 not yet, they come) · unsold 0..1 = the sign falls out of its hand
  * comes 0..1 = the vacuum rolls under it · falls 0..1 = it turns over and lands on the vacuum · click = seconds since its shoulder clicked in (< 0 not yet)
@@ -866,9 +934,7 @@ const armBetween = (a, b, u) => ({ s: pointBetween(a.s, b.s, u), e: pointBetween
 export function overTheCarpet(ctx, t, { cut = -9, unsold = 0, comes = 0, falls = 0, click = -1, goes = 0, dive = 0, up = 0, bar = true, cam = [0, 0, 1] } = {}) {
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     q.drawImage(sunnyRoom(), 0, 0);
-    const row = (i, y, speed) => q.drawImage(pile(i), -90 + 9 * Math.sin(t * speed + i), y - 300 - TIPS, 2100, 560 + TIPS);
-    row(0, 850, 0.7);
-    row(1, 905, 0.8);
+    q.drawImage(rugFloor(), 0, 0);
     if (bar) hangingBar(q, cut);
     // where the vacuum is
     const x = mix(mix(2380, 960, s2(comes)), 880, s2(goes));
@@ -880,25 +946,23 @@ export function overTheCarpet(ctx, t, { cut = -9, unsold = 0, comes = 0, falls =
     const lag = Math.sin(Math.PI * goes) * (1 - s2(dive));
     let joints = click < 0 ? turnsOver(falls, x, y) : armBetween(turnsOver(1, x, y), onVacuum(x, y, { down, high, lag, t }), bk(lin(0, 0.36, click), 1));
     if (click < 0 && swing) { const about = ([px, py]) => { const [dx, dy] = [px - 960, py - 74]; return [960 + dx * Math.cos(swing) - dy * Math.sin(swing), 74 + dx * Math.sin(swing) + dy * Math.cos(swing)]; }; joints = { ...joints, s: about(joints.s), e: about(joints.e), w: about(joints.w), roll: joints.roll + (swing * 180) / Math.PI }; }
+    // the sun comes from the right, so what stands here throws its shadow to the left
+    if (comes > 0) { form(q, (c) => c.ellipse(x - 110, y + 2, 400, 40, 0, 0, 7), rgba('#141a5c', 0.5)); form(q, (c) => c.ellipse(x - 12, y - 2, 362, 22, 0, 0, 7), rgba('#0c1040', 0.7)); }
+    const holdsSock = high > 0 || dive >= 1;
+    const reach = onVacuum(880, 893 + 5 * Math.sin(880 / 42), { down: 1, t: 0 }); // the sock lies where the hand will come down
+    if (!holdsSock) foundSock(q, [reach.w, reach.size, reach.roll, reach.e], 0, t);
     upperArm(q, joints.s, joints.e, joints.r);
     if (comes > 0) vacuum(q, x, y + 10, 720, { t, on: click < 0 ? 0 : s2(lin(0.02, 0.2, click)) });
-    if (unsold < 1) { const [gx, gy] = [joints.w[0] - 6, joints.w[1] + 110]; saleSign(q, falls > 0 ? 950 : gx, (falls > 0 ? 630 : gy) + 460 * unsold * unsold, 480, -swing * 1.4 + 0.02 - 0.34 * unsold); }
-    const finds = high > 0 || dive >= 1;
-    const holds = finds ? 1 : click < 0 ? 1 - s2(lin(0, 0.45, unsold)) : 0.6 * down;
+    if (unsold < 1) { const [gx, gy] = [joints.w[0] - 6, joints.w[1] + 110]; saleSign(q, falls > 0 ? 950 : gx, (falls > 0 ? 630 : gy) + 540 * unsold * unsold, 480, -swing * 1.4 + 0.02 - 0.34 * unsold); }
+    const holds = holdsSock ? 1 : click < 0 ? 1 - s2(lin(0, 0.45, unsold)) : 0.6 * down;
     const o = { kind: 'robot', side: 'right', pose: mixPose(click < 0 ? POSE.open : POSE.rest, POSE.pinch, holds), yaw: 98, roll: joints.roll, elbow: joints.e, l: 0.25, r: 1, shade: 0.7 };
-    if (finds) {
-      const pinch = handAt(...joints.w, joints.size, o);
-      const tip = [(pinch.index[0] + pinch.thumb[0]) / 2, (pinch.index[1] + pinch.thumb[1]) / 2];
-      scaled(q, tip[0] + 6, tip[1] - 6, 1, (c) => { c.translate(0, 132); sock(c, 0, 0, 300, { foot: mix(60, 28, high), sway: 14 * Math.sin(5 * t), l: 0.3, r: 1, shade: 0.7, fat: 0.55 }); }, 0.1 * Math.sin(5 * t - 0.6));
-    }
+    if (holdsSock) foundSock(q, [joints.w, joints.size, joints.roll, joints.e], high, t);
     hand(q, ...joints.w, joints.size, o);
-    if (click >= 0 && click < 0.5) halo(q, x, y - 150, 330, '#8fe6ff', 0.8 * Math.exp(-6 * click), { grain: 0.3 });
+    if (click >= 0 && click < 0.5) halo(q, x, y - 150, 330, '#8fe6ff', 0.8 * lin(-0.02, 0.06, click) * Math.exp(-6 * click), { grain: 0.3 });
     if (cut > -0.75 && cut < 0.9) { // the snips come from the right, whoever holds them stands outside
       const near = s2(lin(-0.75, -0.14, cut)) * (1 - s2(lin(0.24, 0.9, cut)));
       snips(q, 1000 + 1150 * (1 - near), 186 + 60 * (1 - near), 900, 1 - lin(0, 0.08, cut), 0.1);
     }
-    row(2, 1020, 0.95);
-    row(3, 1120, 1.1);
     halo(q, 1700, 420, 760, '#ffe2a4', 0.3, { grain: 0.35 });
   });
   finish(ctx, t, 0.24);
@@ -1279,15 +1343,14 @@ const aroundYou = () => still('around you', (c) => {
   form(c, [[1120, 834], [1500, 834], [1840, 1100], [300, 1100]], '#8c6a5a', orb(1309, 800, 560, '#ffdf94', 1), sh(0, 1110, 0, 900, '#2a2a6c', 0.85));
   form(c, (q) => q.rect(-20, 830, W + 40, 5), '#4a5cc0');
 });
-/** One brown suitcase that hangs from a hand at (x, y), w wide. tag = what hangs on its handle: turned 0..1 shows its front · sticker(ctx, w, h) = what is stuck on its side, origin in its middle · body: false = only the tag, it hangs outside his fist */
-function luggage(ctx, x, y, w, { tag = null, sticker = null, lit = 0, sway = 0, body = true } = {}) {
+/** One brown suitcase that hangs from a hand at (x, y), w wide. tag = what hangs on its handle: turned 0..1 shows its front · body: false = only the tag, it hangs outside his fist */
+function luggage(ctx, x, y, w, { tag = null, lit = 0, sway = 0, body = true } = {}) {
   scaled(ctx, x, y, w / 200, (c) => {
     if (body) {
       c.strokeStyle = '#d79f38'; c.lineWidth = 9; c.beginPath(); c.roundRect(-30, -2, 60, 44, 16); c.stroke();
       form(c, (q) => q.roundRect(-100, 34, 200, 236, 20), '#7b4a32', sh(-100, 270, 10, 120, '#33172a', 0.9), sh(104, 60, 20, 150, '#f0b878', 0.55 + 0.45 * lit), sh(0, 30, 0, 74, '#c98a56', 0.7));
       for (const u of [-50, 50]) { form(c, (q) => q.rect(u - 11, 34, 22, 236), '#4a2a28', sh(u + 11, 0, u - 6, 0, '#c98a56', 0.7)); form(c, (q) => q.roundRect(u - 15, 92, 30, 24, 5), '#f0c060', sh(u - 15, 92, u, 104, '#fff3c0', 0.9)); }
       for (const [cx, cy] of [[-88, 46], [88, 46], [-88, 258], [88, 258]]) form(c, (q) => q.arc(cx, cy, 15, 0, 7), '#d79f38', orb(cx - 4, cy - 5, 11, '#ffe9a8', 0.9));
-      if (sticker) { c.save(); c.translate(0, 160); sticker(c); c.restore(); }
     }
     if (tag) {
       const face = Math.cos(Math.PI * (1 - tag.turned));
@@ -1311,26 +1374,74 @@ const welcome = (ctx, x, y, w, t) => scaled(ctx, x, y, w / 600, (c) => {
   type(c, 'WELCOME,', 0, 53, { size: 54, font: 'sans', weight: 800, sp: 4, color: '#2b1c5a', align: 'center' });
   type(c, 'ROOMMATE', 0, 113, { size: 60, font: 'sans', weight: 800, sp: 5, color: '#1f45a8', align: 'center' });
 }, 0.02 * Math.sin(t * 1.4));
-const LIT_PAGE = { w: 720, h: 1000, x: 360, y: 940 };
+const LIT_PAGE = { w: 860, h: 1040, x: 430, y: 980 };
 const litPage = () => memo('s2b lit page', () => canvas(LIT_PAGE.w, LIT_PAGE.h));
-/** The giant with your open door on his right: gold on that side, night on the other, as on the thumbnail */
-function inDoorLight(pose) {
+/** His joints, in the order in which they close: what moves, and by how much while he is still a kit, px */
+const JOINTS = { legs: [0, 46], left: [84, 10], right: [-84, 10], head: [0, -30] }; // from behind his left arm is on the right
+const apartOf = (apart, name) => JOINTS[name].map((value) => value * (apart?.[name] ?? 0));
+/** The giant with your open door on his right: gold on that side, night on the other, as on the thumbnail. apart = { legs, left, right, head } 0..1 = this part is not on him yet */
+function inDoorLight(pose, apart = null) {
   const [page, c] = litPage();
   c.reset();
-  giant(c, LIT_PAGE.x, LIT_PAGE.y, ROOMMATE.h, pose);
+  if (!apart) giant(c, LIT_PAGE.x, LIT_PAGE.y, ROOMMATE.h, pose);
+  else {
+    const at = giantAt(LIT_PAGE.x, LIT_PAGE.y, ROOMMATE.h, pose);
+    for (const name of ['legs', 'torso', 'left', 'right', 'head'].filter((one) => !pose.only || pose.only.includes(one))) {
+      const [dx, dy] = name === 'torso' ? [0, 0] : apartOf(apart, name);
+      if (name === 'torso') { // the sockets, dark and round: here something belongs
+        for (const side of ['left', 'right']) if (apart[side] > 0.02) socket(c, at.hands[side].shoulder, [34, 50], [side === 'left' ? -24 : 24, 0], apartOf(apart, side));
+        if (apart.head > 0.02) socket(c, [at.head.x, at.head.y + at.head.r * 1.16], [52, 20], [0, 0], [0, -30 * apart.head]);
+        if (apart.legs > 0.02) for (const dx of [-76, 76]) socket(c, [at.waist[0] + dx, at.waist[1] + 62], [52, 26], [0, 0], [0, 40 * apart.legs]);
+      }
+      c.save();
+      c.translate(dx, dy);
+      giant(c, LIT_PAGE.x, LIT_PAGE.y, ROOMMATE.h, { ...pose, only: [name] });
+      c.restore();
+    }
+  }
   c.globalCompositeOperation = 'source-atop';
-  const wash = c.createLinearGradient(110, 0, 610, 0);
+  const wash = c.createLinearGradient(180, 0, 680, 0);
   [rgba('#152a94', 0.78), rgba('#2f4fc0', 0.42), rgba('#ffdf9a', 0), rgba('#ffd27a', 0.55)].forEach((colour, i) => wash.addColorStop(i / 3, colour));
   c.fillStyle = wash;
   c.fillRect(0, 0, LIT_PAGE.w, LIT_PAGE.h);
   return page;
 }
+/** A socket in his trunk, and the dashed line of a building kit that leads from it to the part */
+const socket = (c, [x, y], [rx, ry], [ox, oy], [dx, dy]) => {
+  form(c, (q) => q.ellipse(x + ox, y + oy, rx, ry, 0, 0, 7), '#0b1140');
+  c.save();
+  c.strokeStyle = '#fff3c4'; c.lineWidth = 5; c.lineCap = 'round'; c.setLineDash([9, 13]);
+  c.beginPath(); c.moveTo(x + ox, y + oy); c.lineTo(x + 1.3 * dx, y + 1.3 * dy); c.stroke();
+  c.restore();
+};
+/** The seam of a joint as it shuts: a strip of light round it. u = 0..1 from the click until it has gone */
+function seamLight(ctx, at, name, u) {
+  if (u <= 0 || u >= 1) return;
+  const a = lin(0, 0.06, u) * (1 - s2(lin(0.3, 1, u)));
+  const wide = mix(0.86, 1.08, 1 - (1 - u) ** 3);
+  const [hx, hy] = [at.head.x, at.head.y + at.head.r * 1.02];
+  const side = (one) => { const [x, y] = at.hands[one].shoulder; const way = x < at.waist[0] ? 1 : -1; return [x + way * 34, y, way]; };
+  const arcs = name === 'head' ? [[hx, hy, 84, 26, 0.12, Math.PI - 0.12]] : name === 'legs' ? [[at.waist[0], at.waist[1] + 14, 134, 54, 0.12, Math.PI - 0.12]] : [[...side(name).slice(0, 2), 30, 66, side(name)[2] > 0 ? -1.45 : Math.PI - 1.45, side(name)[2] > 0 ? 1.45 : Math.PI + 1.45]];
+  for (const [x, y, rx, ry, from, to] of arcs) {
+    halo(ctx, x, y, 190 * wide, '#ffe6a0', 0.5 * a, { grain: 0.5 });
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.lineCap = 'round';
+    for (const [width, colour] of [[26, rgba('#ffdf8a', 0.35)], [13, '#ffeebb'], [6, '#ffffff']]) { ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.beginPath(); ctx.ellipse(x, y, rx * wide, ry * wide, 0, from, to); ctx.stroke(); }
+    ctx.restore();
+    for (let i = 0; i < 9; i++) { // a few sparks
+      const way = (i / 9) * 2 * Math.PI + 0.4;
+      const far = mix(46, 92 + 34 * ((i * 7) % 5) / 5, 1 - (1 - u) ** 2);
+      form(ctx, (q) => q.arc(x + far * Math.cos(way) * 1.2, y + far * Math.sin(way), 5.5 * (1 - u), 0, 7), '#fff3c4');
+    }
+  }
+}
 const roommatePose = ({ t, turn = 0, eyes = 1, cyan = 0 }) => ({ t, yaw: 180, turn, nod: -0.02, left: ARM.carry, right: ARM.carry, l: 0.35, r: 1, light: '#ffe6b0', shade: 0.55, chest: null, ground: 0, sway: 0.25 * Math.sin(t * 0.9), eyes: eyes > 0 ? eyes : 0, think: cyan });
 /**
  * tag 0..1 = the price tag turns round · sweep 0..1 = a light runs up him, from the socks to the head · turn 0..1 = he looks over to you, wave 0..1 = you raise your hand
- * name 0..1 = the name tag is stuck on the other suitcase · thread = { grown 0..1, fallen 0..1 } the thread from his back into the night, null = none · eyes 0..1 amber, cyan 0..1 · words 0..1 · him = false
+ * eyes 0..1 amber, cyan 0..1 · him = false
  */
-export function roommate(ctx, t, { tag = 0, sweep = -1, turn = -0.4, wave = 0, name = 0, line = null, eyes = 1, cyan = 0, words: said = 0, him = true, you = true, sign = 1, cam = [0, 0, 1], open = 1 } = {}) {
+export function roommate(ctx, t, { tag = 0, sweep = -1, turn = -0.4, wave = 0, eyes = 1, cyan = 0, apart = null, clicks = null, raw = false, him = true, shadows = him, you = true, sign = 1, cam = [0, 0, 1], open = 1 } = {}) {
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     const D = home.homeStreet({ ...STREET, open });
     D.back(q, t);
@@ -1338,7 +1449,7 @@ export function roommate(ctx, t, { tag = 0, sweep = -1, turn = -0.4, wave = 0, n
     const { x, y, h } = ROOMMATE;
     const pose = roommatePose({ t, turn, eyes: cyan > 0 ? 0 : eyes, cyan });
     halo(q, 1309, 640, 460, '#ffcf70', 0.42 * open, { grain: 0.4 });
-    if (him) for (const [x0, x1, x2, x3] of [[x - 128, x - 24, x - 330, x - 560], [x + 26, x + 132, x - 40, x - 250]]) { // the light comes from the door, so his legs throw two long shadows towards us
+    if (shadows) for (const [x0, x1, x2, x3] of [[x - 128, x - 24, x - 330, x - 560], [x + 26, x + 132, x - 40, x - 250]]) { // the light comes from the door, so his legs throw two long shadows towards us
       form(q, [[x0, y - 14], [x1, y - 14], [x2, H + 30], [x3, H + 30]], rgba('#070b30', 0.86));
     }
     if (you) {
@@ -1348,28 +1459,22 @@ export function roommate(ctx, t, { tag = 0, sweep = -1, turn = -0.4, wave = 0, n
       for (const side of [1, -1]) greetingArm(q, px, py, ph, side, side < 0 ? wave : 0, t);
     }
     if (sign > 0) welcome(q, 1318, 396, 290, t);
-    if (line?.fallen > 0.72) faded(q, lin(0.72, 1, line.fallen), (c) => fallenThread(c));
     if (him) {
       const at = giantAt(x, y, h, pose);
       const swing = 0.03 * Math.sin(t * 1.6);
-      const hands = [at.hands.left, at.hands.right].map(({ grip }) => grip).sort((a, b) => a[0] - b[0]);
-      if (line && line.fallen < 1) faded(q, 1 - lin(0.72, 1, line.fallen), (c) => threadHome(c, t, at, line));
-      q.drawImage(inDoorLight(pose), x - LIT_PAGE.x, y - LIT_PAGE.y);
-      luggage(q, hands[0][0], hands[0][1] + 4, 132, { sway: swing, sticker: name > 0 ? (c) => { const u = bk(clamp(name), 1.3); nameTag(c, 0, -10, 178 * mix(1.7, 1, u), { name: 'TURING', hello: '', tilt: -0.09, flat: u, lift: 1 - u, l: 0.5, r: 1 }); } : null });
+      const hands = ['left', 'right'].map((side) => at.hands[side].grip.map((value, i) => value + apartOf(apart, side)[i])).sort((a, b) => a[0] - b[0]);
+      q.drawImage(inDoorLight(pose, apart), x - LIT_PAGE.x, y - LIT_PAGE.y);
+      luggage(q, hands[0][0], hands[0][1] + 4, 132, { sway: swing });
       luggage(q, hands[1][0], hands[1][1] + 4, 132, { sway: -swing, lit: 1 });
-      const fists = inDoorLight({ ...pose, only: ['left', 'right'] }); // his fingers close round the two grips
+      const fists = inDoorLight({ ...pose, only: ['left', 'right'] }, apart && { ...apart, legs: 0, head: 0 }); // his fingers close round the two grips
       within(q, (c) => { for (const [hx, hy] of hands) c.rect(hx - 50, hy - 24, 100, 70); }, (c) => c.drawImage(fists, x - LIT_PAGE.x, y - LIT_PAGE.y));
+      if (clicks) for (const [name, u] of Object.entries(clicks)) seamLight(q, at, name, u);
       if (sweep > -0.2 && sweep < 1.2) runningLight(q, t, pose, sweep);
       luggage(q, hands[1][0], hands[1][1] + 4, 132, { sway: -swing, body: false, tag: { turned: Math.max(0, tag), t } });
     }
   });
+  if (raw) return;
   finish(ctx, t, 0.3);
-  if (said > 0) placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => { // on top of the dark corner, else it looks dull there
-    const style = { size: 74, font: 'sans', weight: 800, sp: 2, color: '#e4f3ff', a: clamp(said) };
-    type(q, 'NOBODY', 120, 142, style);
-    type(q, 'STEERING', 120, 219, style);
-    type(q, 'SAYS THE COMPANY', 121, 270, { size: 32, font: 'sans', weight: 700, sp: 2, color: '#8fe6ff', a: clamp(said) });
-  });
 }
 /** One of your arms, up 0..1 = from hanging to a wave. It turns round the shoulder and the elbow, side −1 = at the left in the picture */
 function greetingArm(ctx, x, y, h, side, up, t) {
@@ -1381,23 +1486,6 @@ function greetingArm(ctx, x, y, h, side, up, t) {
     form(c, limb([[98, -768], elbow, wrist].map(([px, py]) => [side * px, py]), [47, 45, 31]), look.coat[0], sh(side * 40, -640, side * 160, -640, look.coat[2], 0.5));
     handShape(c, look, side * (wrist[0] + 26 * Math.sin(fore)), wrist[1] + 26 * Math.cos(fore), Math.atan2(Math.cos(fore), side * Math.sin(fore)), side, 1, side);
   });
-}
-function threadHome(ctx, t, at, { grown = 1, fallen: down = 0 }) {
-  const from = [at.back.x, at.back.y];
-  const to = [-80, 700 + 130 * down];
-  thread(ctx, [mix(from[0], from[0] - 60, down), mix(from[1], 900, down * down)], [to[0], mix(to[1], 940, down)], { slack: 0.16 * (1 - down) + 0.02, sway: 14 * (1 - down), pulse: down > 0 ? null : (t * 0.8) % 1.4, glow: 1 - 0.8 * down, grown, width: 7, t });
-}
-function fallenThread(ctx) {
-  ctx.save();
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 7;
-  ctx.strokeStyle = '#8f5a3a';
-  ctx.beginPath();
-  ctx.moveTo(-40, 968);
-  ctx.bezierCurveTo(120, 930, 180, 1010, 330, 966);
-  ctx.bezierCurveTo(440, 936, 500, 1000, 640, 960);
-  ctx.stroke();
-  ctx.restore();
 }
 const [lightPage, lightCtx] = canvas();
 /** A band of light that runs up him once: legs, arms, hands, head */
@@ -1418,6 +1506,274 @@ function runningLight(ctx, t, pose, u) {
   ctx.restore();
 }
 
+// ── 2.47 to 2.49: beside him, on the road he came from ───────────────────────────────────────────
+// One winter street, seen from the verge. The camera stands close to his head, slides along the thread, then goes back and down. World px = screen px at the start, 200 px further left
+const ROAD = { w: 4200, top: -640, h: 1880, x: -160, vx: 700, vy: 600 };
+const VERGE = stage({ x: 0, h: 1.5, d: 2, yh: ROAD.vy, f: 1100, cx: ROAD.vx });
+const NIGHT = ['#3450b2', '#5f7fdc', '#1c2f86'];
+/** A house at the road: gable to us, one long wall to the road. side −1 left, 1 right; the lit windows are warm */
+function roadHouse(q, side, Z, { inner = 5.6, wide = 6.4, deep = 7, wall = 3.2, top = 7.6, seed = 0 }) {
+  const S = VERGE;
+  const X = (u) => side * (inner + u);
+  const far = lin(4, 60, Z);
+  const tone = (near, away) => mixHex(near, away, far);
+  const face = tone('#1a2670', '#2f4bb0');
+  const eave = [S.pt(X(-0.5), wall - 0.35, Z - 0.3), S.pt(X(-0.5), wall - 0.35, Z + deep)];
+  const ridge = [S.pt(X(wide / 2), top, Z - 0.3), S.pt(X(wide / 2), top, Z + deep)];
+  form(q, [S.pt(X(0), 0, Z), S.pt(X(0), 0, Z + deep), S.pt(X(0), wall, Z + deep), S.pt(X(0), wall, Z)], tone('#26378f', '#3854ba'), sh(...S.pt(X(0), 0, Z), ...S.pt(X(0), wall, Z), tone('#4b68cc', '#4b68cc'), 0.5));
+  form(q, [eave[0], eave[1], ridge[1], ridge[0]], tone('#8fa6ef', '#6f8ce2'), sh(...eave[0], ...ridge[0], tone('#dfe7ff', '#a9bdf6'), 0.8), sh(...ridge[1], ...eave[0], tone('#4058b4', '#4058b4'), 0.5)); // snow on the roof
+  form(q, [S.pt(X(0), 0, Z), S.pt(X(wide), 0, Z), S.pt(X(wide), wall, Z), S.pt(X(wide / 2), top - 0.5, Z), S.pt(X(0), wall, Z)], face, sh(...S.pt(X(wide / 2), 0, Z), ...S.pt(X(wide / 2), top, Z), tone('#0c1448', '#2f4bb0'), 0.6));
+  const slab = (from, to) => form(q, [S.pt(...from, Z - 0.3), S.pt(...to, Z - 0.3), S.pt(to[0], to[1] + 0.5, Z - 0.3), S.pt(from[0], from[1] + 0.5, Z - 0.3)], tone('#7f98ea', '#8ba6f0'), sh(...S.pt(...from, Z), ...S.pt(from[0], from[1] + 0.6, Z), '#eef3ff', 0.85));
+  slab([X(-0.6), wall - 0.5], [X(wide / 2), top - 0.3]);
+  slab([X(wide + 0.6), wall - 0.5], [X(wide / 2), top - 0.3]);
+  const pane = (u, y, w, h, lit) => {
+    const [x0, y0] = S.pt(X(u), y + h, Z); const [x1, y1] = S.pt(X(u + w), y, Z);
+    if (lit) halo(q, (x0 + x1) / 2, (y0 + y1) / 2, Math.abs(x1 - x0) * 1.7, '#ffcf70', 0.5, { grain: 0.5 });
+    form(q, box4(x0, y0, x1, y1), lit ? '#ffd978' : tone('#101a5a', '#22368f'), ...(lit ? [sh(0, y1, 0, y0, '#fff3c4', 0.8)] : []));
+    q.fillStyle = tone('#141e60', '#263b98'); const bar = 0.05 * S.k(Z);
+    q.fillRect((x0 + x1) / 2 - bar / 2, y0, bar, y1 - y0); q.fillRect(Math.min(x0, x1), (y0 + y1) / 2 - bar / 2, Math.abs(x1 - x0), bar);
+  };
+  pane(wide * 0.16, 1, 1.3, 1.5, seed % 3 !== 1);
+  pane(wide * 0.62, 1, 1.3, 1.5, seed % 3 === 1);
+  pane(wide * 0.4, 3.9, 1.3, 1.4, false);
+}
+const box4 = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const HOME = { X: 9.5, door: [2.72, 3.56], near: 0.9, far: 7.4 };
+/** A spot on the wall of your house that looks at the road: z metres away, y metres up */
+const onHome = (z, y) => VERGE.pt(HOME.X, y, z);
+/** The whole street as a still: sky, two rows of houses, the road, your house at the right with its door open. Origin at ROAD.x, ROAD.top */
+const roadAtNight = () => still('road at night', (q) => {
+  q.translate(-ROAD.x, -ROAD.top);
+  const S = VERGE;
+  const [x0, x1, y0, y1] = [ROAD.x, ROAD.x + ROAD.w, ROAD.top, ROAD.top + ROAD.h];
+  q.drawImage(plate(ROAD.w / 2, 1260 / 2, (x, y) => 0.06 + 0.94 * Math.exp(-(((x * 2 + x0 - ROAD.vx) / 1500) ** 2)) * lin(0, 620, y) ** 2.1, [[0, '#080d38'], [0.3, '#0f1c66'], [0.6, '#1c37a4'], [0.85, '#3459cc'], [1, '#6f8fea']], { grain: 0.3, seed: 207 }), x0, y0, ROAD.w, 1260);
+  const random = prng(91);
+  for (let i = 0; i < 170; i++) { const [x, y, r] = [x0 + ROAD.w * random(), y0 + 1150 * random() ** 1.3, 1.3 + 2.6 * random() ** 3]; form(q, (c) => c.arc(x, y, r, 0, 7), rgba('#ffffff', 0.35 + 0.6 * random())); }
+  for (let i = 0; i < 26; i++) { const [x, w, h] = [ROAD.vx - 560 + i * 44, 50, 26 + 70 * random()]; form(q, (c) => c.rect(x, ROAD.vy - h, w, h + 12), mixHex('#2a45ac', '#3d5cc6', random())); } // the town, far away
+  // snow on both sides, the swept road in the middle
+  form(q, box4(x0, ROAD.vy, x1, y1), NIGHT[0], sh(0, ROAD.vy - 10, 0, ROAD.vy + 170, '#86a2f2', 0.85), sh(0, y1, 0, ROAD.vy + 260, '#22389a', 0.8));
+  const strip = (a, b, colour, ...light) => form(q, [S.pt(a, 0, 400), S.pt(b, 0, 400), S.pt(b, 0, -1.2), S.pt(a, 0, -1.2)], colour, ...light);
+  strip(-2.7, 2.7, '#26399a', sh(ROAD.vx, y1, ROAD.vx, ROAD.vy, '#4a68cf', 0.8));
+  for (const [a, b] of [[-1.35, -0.85], [0.85, 1.35]]) strip(a, b, '#1b2a7c', sh(ROAD.vx, y1, ROAD.vx, ROAD.vy, '#3d59c0', 0.9)); // ruts
+  for (const side of [-1, 1]) form(q, [S.pt(side * 2.7, 0, 400), S.pt(side * 3.5, 0, 400), S.pt(side * 3.5, 0.02, -1.2), S.pt(side * 3.1, 0.4, -1.2), S.pt(side * 2.7, 0, -1.2)], '#9db4f6', sh(0, ROAD.vy, 0, y1, '#c9d7ff', 0.5)); // the ridge the plough leaves
+  for (const [i, Z] of [88, 66, 50, 38, 28, 19.5, 11.5, 4.6].entries()) {
+    roadHouse(q, -1, Z, { inner: 5.4 + (i % 3) * 0.5, seed: i, top: 7.2 + (i % 2) });
+    if (Z > 9) roadHouse(q, 1, Z, { inner: 6 + (i % 2) * 0.6, seed: i + 1, top: 7.6 - (i % 2) * 0.6 });
+    lamp(q, i % 2 ? 1 : -1, Z - 1);
+  }
+  // your house: the wall with the door looks at the road
+  const wall = [onHome(HOME.far, 0), onHome(HOME.near, 0), onHome(HOME.near, 3.3), onHome(HOME.far, 3.3)];
+  const [mx, my] = onHome((HOME.door[0] + HOME.door[1]) / 2, 1.1);
+  form(q, wall, '#3b3a7c', orb(mx, my, 620, '#ffcf7c', 0.75), sh(wall[1][0], 0, mx + 300, 0, '#1a1f5c', 0.9), sh(wall[0][0] - 20, 0, wall[0][0] + 190, 0, '#232a74', 0.9));
+  q.strokeStyle = rgba('#1c1f5e', 0.4); // boards
+  for (let y = 0.3; y < 3.3; y += 0.3) { q.lineWidth = 2.4; q.beginPath(); q.moveTo(...onHome(HOME.far, y)); q.lineTo(...onHome(HOME.near, y)); q.stroke(); }
+  const peak = 8.6; // the steep roof with snow on it
+  const roof = [VERGE.pt(HOME.X - 0.7, 3, HOME.near - 0.2), VERGE.pt(HOME.X - 0.7, 3, HOME.far + 0.3), VERGE.pt(HOME.X + 3.4, peak, HOME.far + 0.3), VERGE.pt(HOME.X + 3.4, peak, HOME.near - 0.2)];
+  form(q, roof, '#8299ec', sh(...roof[1], ...roof[2], '#dfe7ff', 0.7), sh(roof[1][0] + 1500, 0, roof[1][0] + 200, 0, '#3a50b0', 0.8));
+  form(q, [roof[0], roof[1], [roof[1][0], roof[1][1] + 26], [roof[0][0], roof[0][1] + 66]], '#e6ecff', sh(0, roof[1][1] - 20, 0, roof[1][1] + 60, '#8fa6ef', 0.7));
+  for (const z of [6.9, 6.1, 5.2]) { const [x, y] = onHome(z, 3); form(q, [[x - 5, y - 4], [x + 5, y - 4], [x + 1, y + 30 + 14 * (z % 1)]], '#eef3ff'); } // icicles
+  const pane = (za, zb, ya, yb, colour, ...light) => form(q, [onHome(za, ya), onHome(zb, ya), onHome(zb, yb), onHome(za, yb)], colour, ...light);
+  halo(q, mx, my, 560, '#ffcf70', 0.55, { grain: 0.5 });
+  pane(5.9, 4.9, 1.1, 2.3, '#7f98ea'); pane(5.8, 5, 1.2, 2.2, '#ffdc80', sh(0, onHome(5, 1.2)[1], 0, onHome(5, 2.2)[1], '#fff3c4', 0.7));
+  pane(HOME.door[1] + 0.14, HOME.door[0] - 0.12, 0, 2.34, '#8fa6ef', sh(0, onHome(3, 2.4)[1], 0, onHome(3, 1.9)[1], '#eef3ff', 0.7));
+  pane(HOME.door[1], HOME.door[0], 0, 2.2, '#ffdf86', sh(0, onHome(3, 0)[1], 0, onHome(3, 1.6)[1], '#fff6d2', 0.8), sh(onHome(HOME.door[0], 0)[0] + 20, 0, mx, 0, '#f0b04e', 0.6));
+  // its light on the snow
+  const beam = [onHome(HOME.door[1], 0), onHome(HOME.door[0], 0), VERGE.pt(3.1, 0, 0.1), VERGE.pt(3.1, 0, 5.6)];
+  form(q, beam, null, orb(mx - 60, onHome(3.1, 0)[1] + 40, 1180, '#ffe09a', 1), orb(mx, onHome(3.1, 0)[1], 420, '#fff2c8', 0.8));
+  // a mound of snow here and there, footprints towards the door
+  for (const [x, y, w, h] of [[-120, 1010, 560, 130], [1500, 1150, 760, 120], [2560, 1180, 900, 140]]) form(q, (c) => { c.moveTo(x - w / 2, y + 160); c.bezierCurveTo(x - w * 0.3, y - h * 0.4, x - w * 0.1, y - h * 0.5, x, y - h * 0.5); c.bezierCurveTo(x + w * 0.2, y - h * 0.5, x + w * 0.3, y - h * 0.1, x + w / 2, y + 160); }, '#3e59bd', sh(x, y - h * 0.6, x, y + 60, '#a9bdf8', 0.85));
+  { // the sign over the door, and the leaf that stands open against the wall
+    const [[ax, ay], [bx, by], [cx, cy]] = [onHome(4.1, 3.0), onHome(2.2, 3.0), onHome(4.1, 2.42)];
+    q.save();
+    q.transform((bx - ax) / 600, (by - ay) / 600, 0, (cy - ay) / 128, ax, ay);
+    form(q, (c) => c.roundRect(0, 0, 600, 128, 18), '#fff3d2', sh(0, 128, 200, 0, '#e8a860', 0.8), sh(600, 0, 360, 40, '#ffffff', 0.9));
+    type(q, 'WELCOME,', 300, 53, { size: 54, font: 'sans', weight: 800, sp: 4, color: '#2b1c5a', align: 'center' });
+    type(q, 'ROOMMATE', 300, 113, { size: 60, font: 'sans', weight: 800, sp: 5, color: '#1f45a8', align: 'center' });
+    q.restore();
+    const leaf = [onHome(2.72, 0), onHome(1.9, 0), onHome(1.9, 2.2), onHome(2.72, 2.2)];
+    form(q, leaf, '#22409f', sh(leaf[0][0], 0, leaf[1][0], 0, '#5f8af0', 0.7), sh(0, leaf[1][1], 0, leaf[1][1] - 300, '#122463', 0.7));
+  }
+}, ROAD.w, ROAD.h);
+/** Where everything is in the three looks. vp = where the road ends on the screen, zoom = of the street · him = between his feet and his height · tag = middle of the name tag and its width */
+const LOOKS = {
+  head: { vp: [-560, 600], zoom: 1, him: [1010, 1880, 1700], tag: [-420, 560, 640], yaw: 112, turn: -1.5 },
+  line: { vp: [330, 560], zoom: 1, him: [1850, 1850, 1700], tag: [850, 640, 640], yaw: 112, turn: -1.5 },
+  low: { vp: [374, 700], zoom: 0.62, him: [800, 905, 800], tag: [500, 560, 290], yaw: 70, turn: -0.2 },
+};
+/** Between two looks. He comes nearer along a straight line: where he stands follows his size */
+const lookBetween = (a, b, u) => { const look = lookAt(a, b, u); const v = (look.him[2] - a.him[2]) / (b.him[2] - a.him[2] || 1); return a.him[2] === b.him[2] ? look : { ...look, him: [mix(a.him[0], b.him[0], v), mix(a.him[1], b.him[1], v), look.him[2]] }; };
+const lookAt = (a, b, u) => ({ vp: pointBetween(a.vp, b.vp, u), zoom: Math.exp(mix(Math.log(a.zoom), Math.log(b.zoom), u)), him: [mix(a.him[0], b.him[0], u), mix(a.him[1], b.him[1], u), Math.exp(mix(Math.log(a.him[2]), Math.log(b.him[2]), u))], tag: a.tag.map((value, i) => mix(value, b.tag[i], u)), yaw: mix(a.yaw, b.yaw, u), turn: mix(a.turn, b.turn, u) });
+const asOnePage = (ctx, alpha, draw) => faded(ctx, alpha, (q) => aPage(q, (page, c) => { c.setTransform(q.getTransform()); draw(c); q.save(); q.resetTransform(); q.drawImage(page, 0, 0); q.restore(); }));
+/** He as he stands on the road, his two suitcases and the price on one of them. Night from the left, your door from the right */
+function himOnTheRoad(ctx, [x, y, h], pose, t, { price = false, sway = 0 } = {}) {
+  const at = giantAt(x, y, h, pose);
+  const k = h / ROOMMATE.h;
+  const grips = ['left', 'right'].map((side) => at.hands[side].grip);
+  const lit = (options) => onItsPage(ctx, (c) => {
+    giant(c, x, y, h, { ...pose, ...options });
+    c.globalCompositeOperation = 'source-atop';
+    const wash = c.createLinearGradient(x - 250 * k, 0, x + 250 * k, 0);
+    [rgba('#152a94', 0.78), rgba('#2f4fc0', 0.42), rgba('#ffdf9a', 0), rgba('#ffd27a', 0.55)].forEach((colour, i) => wash.addColorStop(i / 3, colour));
+    c.fillStyle = wash;
+    c.fillRect(-60, -60, W + 120, H + 120);
+    if (!options.only) return;
+    c.globalCompositeOperation = 'destination-in'; // only the hand itself, without the soft shadow it throws on him
+    onItsPage(c, (q) => giant(q, x, y, h, { ...pose, ...options, mode: 'flat', tint: '#000000', eyes: 0, think: 0 }));
+  });
+  const swing = 0.03 * Math.sin(t * 1.6) + sway;
+  const bag = ([gx, gy], way, more) => luggage(ctx, gx, gy + 4 * k, 132 * k, { sway: way * swing, ...more });
+  const fist = (side) => within(ctx, (c) => { const [gx, gy] = at.hands[side].grip; c.rect(gx - 50 * k, gy - 26 * k, 100 * k, 72 * k); }, () => lit({ only: [side] }));
+  if (pose.yaw < 150) { bag(grips[1], -1); lit({}); bag(grips[0], 1, { lit: mix(0.4, 1, lin(112, 150, pose.yaw)), tag: price && pose.yaw > 125 ? { turned: 1, t } : null }); fist('left'); } // he is turned to the side: one suitcase is behind him
+  else { const way = 1 - 2 * s2(lin(150, 178, pose.yaw)); lit({}); bag(grips[0], way, { lit: 1, tag: price ? { turned: 1, t } : null }); bag(grips[1], -way); fist('left'); fist('right'); }
+  return at;
+}
+/**
+ * 2.47 to 2.49, all in one street: pan 0..1 = from his head along the thread to the name tag · down 0..1 = back and down to the snow
+ * fallen 0..1 = the thread has let go of him and lies · step = { x, ph, amp, tip, arms } his first own step · eyes, cyan, words 0..1 · him = null: without
+ */
+export function onTheRoad(ctx, t, { look = null, pan = 0, down = 0, fallen = 0, step = {}, eyes = 1, cyan = 0, words: said = 0, him = true, grown = 1, turn = null, yaw = null, back = true, line = true, price = false, front = null, dark = 0.1 } = {}) {
+  const L = look ?? (down > 0 ? lookBetween(LOOKS.line, LOOKS.low, down) : lookBetween(LOOKS.head, LOOKS.line, pan));
+  if (typeof back === 'function') back(ctx, L);
+  else if (back) placed(ctx, L.vp, L.zoom, [ROAD.vx, ROAD.vy], (c) => c.drawImage(roadAtNight(), ROAD.x, ROAD.top, ROAD.w, ROAD.h));
+  const [x, y, h] = [L.him[0] + (step.x ?? 0), L.him[1], L.him[2]];
+  const carry = (side) => (step.arms ? { mix: [ARM.carry, { at: [330, -560 - 60 * side, 40], fingers: [0.4, 1, 0.1], palm: [-1, 0.3, 0.1], elbow: [0.8, 0.4, -1], hand: 'fist' }, step.arms] } : ARM.carry);
+  const back180 = lin(112, 180, yaw ?? L.yaw); // 1 = he stands exactly as in front of the house in 2.46
+  const pose = { t, yaw: yaw ?? L.yaw, turn: turn ?? L.turn, nod: mix(0.02, -0.02, back180) + (step.nod ?? 0), left: carry(0), right: carry(1), l: 0.3 + 0.05 * back180, r: 1, light: '#ffe6b0', shade: 0.5 + 0.05 * back180, ground: 0, sway: step.ph ? 0 : 0.25 * Math.sin(t * 0.9), eyes, think: cyan, ph: step.ph ?? 0, amp: step.amp ?? 0, tip: step.tip ?? 0, crouch: step.crouch ?? 0, lean: step.lean ?? 0 };
+  const at = giantAt(x, y, h, pose);
+  if (him && y < 1100 && pose.yaw < 179) asOnePage(ctx, 0.62 * s2(lin(179, 168, pose.yaw)), (c) => { // the door throws his shadow far along the snow
+    c.translate(x, y - 6); c.transform(1, 0, 1.05, -0.13, 0, 0);
+    giant(c, 0, 0, h, { ...pose, mode: 'flat', tint: '#16236e', eyes: 0, think: 0 });
+  });
+  const still = step.x ? giantAt(L.him[0], y, h, { ...pose, ph: 0, amp: 0, tip: 0 }) : at; // what has fallen does not walk with him
+  const amber = () => { if (line) threadAndTag(ctx, t, { from: [still.back.x, still.back.y], look: L, fallen, grown, floor: L.him[1] }); };
+  const behind = pose.yaw < 92; // now his back is round the corner, and so is the thread
+  if (behind) amber();
+  if (him) himOnTheRoad(ctx, [x, y, h], pose, t, { sway: step.bags ?? 0, price });
+  if (!behind) amber();
+  if (front) front(ctx, at);
+  finish(ctx, t, dark);
+  if (said > 0) {
+    const style = { size: 92, font: 'sans', weight: 800, sp: 2, color: '#eaf4ff', a: clamp(said) };
+    type(ctx, 'NOBODY', 110, 166, style);
+    type(ctx, 'STEERING', 110, 262, style);
+    type(ctx, 'SAYS THE COMPANY', 112, 322, { size: 38, font: 'sans', weight: 700, sp: 2, color: '#8fe6ff', a: clamp(said) });
+  }
+  return { at, pose, him: [x, y, h] };
+}
+/** The amber thread from his back to the end of the road, and on it, large, the name of the one who steered. fallen 0..1 = both lie in the snow */
+function threadAndTag(ctx, t, { from, look: { vp, tag: [tx, ty, w] }, fallen, grown = 1, floor }) {
+  const sway = (1 - fallen) * Math.sin(1.7 * t);
+  const clip = (side) => [tx + side * 0.34 * w, ty - 0.42 * w + 6 * sway * side];
+  const n = 72;
+  const hang = (a, b, u, deep) => [mix(a[0], b[0], u), mix(a[1], b[1], u) + 4 * u * (1 - u) * deep];
+  const lies = [[from[0] - 90, floor - 6], [mix(from[0], vp[0], 0.2), floor - 30], [mix(from[0], vp[0], 0.42), floor - 88], [mix(from[0], vp[0], 0.62), floor - 100], [mix(from[0], vp[0], 0.8), floor - 120], [vp[0] + 30, vp[1] + 50], vp];
+  const onSnow = (u) => { const f = u * (lies.length - 1); const i = Math.min(lies.length - 2, Math.floor(f)); const s = s2(f - i); return [mix(lies[i][0], lies[i + 1][0], f - i), mix(lies[i][1], lies[i + 1][1], s)]; };
+  const points = Array.from({ length: n + 1 }, (_, i) => {
+    const u = i / n;
+    const up = u < 0.4 ? hang(from, clip(1), u / 0.4, 0.1 * w) : u < 0.55 ? hang(clip(1), clip(-1), (u - 0.4) / 0.15, 0.05 * w) : hang(clip(-1), vp, 1 - (1 - (u - 0.55) / 0.45) ** 1.6, 0.16 * w);
+    if (fallen <= 0) return [...up, u];
+    const late = 0.45 * u;
+    const f = lin(late, late + 0.55, fallen) ** 2;
+    const low = onSnow(u);
+    return [mix(up[0], low[0], f), mix(up[1], low[1], f), u];
+  }).filter(([, , u]) => u <= grown);
+  const thick = (u) => mix(0.021 * Math.max(w, 330), 1.6, lin(0.42, 1, u) ** 0.6);
+  const glow = mix(1, 0.15, fallen);
+  ctx.save();
+  ctx.lineCap = 'round';
+  for (const [wide, colour, a] of [[6, '#ffb648', 0.05 * glow], [4.4, '#ffb648', 0.06 * glow], [3, '#ffb648', 0.09 * glow], [1.9, '#ffb648', 0.16 * glow], [1, mixHex('#8f5a3a', '#ffb648', glow), 1], [0.4, '#fff0c4', 0.8 * glow]]) for (let i = 1; i < points.length; i++) {
+    ctx.strokeStyle = colour;
+    ctx.globalAlpha = a;
+    ctx.lineWidth = wide * thick(points[i][2]);
+    if (a < 1 && wide > 1) ctx.lineCap = 'butt'; else ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(points[i - 1][0], points[i - 1][1]); ctx.lineTo(points[i][0], points[i][1]); ctx.stroke();
+  }
+  ctx.restore();
+  if (fallen < 0.1 && grown >= 1) for (const off of [0, 0.5]) { // somebody at the other end is steering: lights run along it, towards him
+    const u = 1 - ((0.55 * t + off) % 1);
+    const [bx, by] = points[Math.round(u * n)];
+    const big = 1.5 * thick(u) * lin(0, 0.06, u) * lin(1, 0.94, u) * (1 - fallen * 10);
+    if (big > 0.4) { halo(ctx, bx, by, 7 * big, '#ffb648', 0.8, { grain: 0.5 }); form(ctx, (c) => c.arc(bx, by, big, 0, 7), '#fff3c4'); }
+  }
+  if (grown < 0.6) return;
+  const drop = lin(0.12, 0.72, fallen) ** 2;
+  const [cx, cy] = [mix(tx, tx - 30, drop), mix(ty, floor - 100, drop)];
+  const tilt = 0.035 * sway + 0.5 * Math.sin(Math.PI * Math.min(1, drop)) - 0.12 * drop;
+  if (drop < 1) for (const side of [-1, 1]) { // two little rings hold it
+    ctx.strokeStyle = '#f0c060'; ctx.lineWidth = 0.014 * w;
+    ctx.beginPath(); ctx.ellipse(cx + side * 0.34 * w, cy - 0.335 * w * (1 - 0.6 * drop), 0.022 * w, 0.075 * w, 0, 0, 7); ctx.stroke();
+  }
+  nameTag(ctx, cx, cy, w, { name: 'TURING', tilt, flat: mix(1, 0.46, s2(drop)), lift: 0, l: 0.4, r: 1 });
+}
+const HIS_BACK = { ...LOOKS.head, vp: [-1350, 600], him: [ROOMMATE.x, ROOMMATE.y, ROOMMATE.h], yaw: 180 };
+/** 2.46 into 2.47: the camera goes in to him and round him at the same time. A fir passes behind him, and on its other side lies the road he came by. u 0..1, turn = his head, street(ctx) = the picture with your house, without him */
+export function roundHim(ctx, t, u, { turn = -0.4, street, grown = 0 }) {
+  const go = s2(u);
+  const L = lookBetween(HIS_BACK, LOOKS.head, go);
+  const tree = mix(-620, W + 640, s2(lin(0.06, 0.86, u)));
+  onTheRoad(ctx, t, {
+    look: L, turn, grown, line: grown > 0, price: true, dark: mix(0.3, 0.1, go),
+    back: (c) => {
+      const near = L.him[2] / ROOMMATE.h;
+      placed(c, [L.him[0], L.him[1]], near * (1 + 0.09 * (near - 1)), [ROOMMATE.x, ROOMMATE.y], street);
+      if (tree > -600) framed(c, [[-60, -60], [tree, -60], [tree, H + 60], [-60, H + 60]], (q) => placed(q, L.vp, 1, [ROAD.vx, ROAD.vy], (z) => z.drawImage(roadAtNight(), ROAD.x, ROAD.top, ROAD.w, ROAD.h)));
+      if (tree > -600 && tree < W + 620) c.drawImage(bigFir(), tree - 620, -560, 1240, 1760);
+    },
+  });
+}
+/** A fir close by, higher than the picture, with snow on its branches */
+const bigFir = () => still('big fir', (q) => {
+  const r = prng(17);
+  form(q, (c) => c.rect(588, 300, 64, 1460), '#0b1244');
+  for (let i = 9; i >= 0; i--) {
+    const [y, half] = [150 + i * 165, 130 + i * 50];
+    const branch = [[620, y - 250]];
+    for (let j = 0; j <= 8; j++) { const v = -1 + j / 4; branch.push([620 - v * half + 20 * (r() - 0.5), y + (j % 2 ? 46 : 96) - 50 * Math.abs(v) + 24 * r()]); }
+    form(q, branch, '#16236e', sh(620 - half, y, 620 + half * 0.4, y, '#3a55b8', 0.55), sh(620 + half, 0, 620 + half * 0.3, 0, '#c98f5a', 0.5), sh(0, y + 90, 0, y - 60, '#0a113f', 0.8));
+    for (const side of [-1, 1]) form(q, (c) => { c.moveTo(620, y - 236); c.quadraticCurveTo(620 + side * half * 0.5, y - 60, 620 + side * half * 0.97, y + 24); c.quadraticCurveTo(620 + side * half * 0.5, y - 20, 620 + side * 12, y - 110); c.closePath(); }, '#a9bdf8', sh(620 + side * half, y + 20, 620, y - 60, '#e6edff', 0.7));
+  }
+}, 1240, 1760);
+/** The line round him and his suitcases, traced from his own shape: he is only an outline now. Same arguments as he stands in onTheRoad() */
+export function dashedHim(ctx, { him: [x, y, h], pose, at }, { colour = '#fff3d0', wide = 9, march = 0 } = {}) {
+  const line = memo(`s2b dashed him ${Math.round(x)} ${Math.round(y)} ${Math.round(h)} ${pose.ph}`, () => {
+    const [w, tall, scale] = [480, 270, 0.25];
+    const [, c] = canvas(w, tall);
+    c.scale(scale, scale);
+    giant(c, x, y, h, { ...pose, mode: 'flat', tint: '#000000', eyes: 0, think: 0 });
+    for (const side of ['left', 'right']) { const [gx, gy] = at.hands[side].grip; const k = (132 * h) / ROOMMATE.h / 200; c.beginPath(); c.roundRect(gx - 104 * k, gy + 30 * k, 208 * k, 246 * k, 20 * k); c.rect(gx - 32 * k, gy - 6 * k, 64 * k, 44 * k); c.fillStyle = '#000'; c.fill(); }
+    const { data } = c.getImageData(0, 0, w, tall);
+    const inside = (px, py) => px >= 0 && py >= 0 && px < w && py < tall && data[4 * (py * w + px) + 3] > 127;
+    let start = null;
+    for (let py = 0; py < tall && !start; py++) for (let px = 0; px < w; px++) if (inside(px, py)) { start = [px, py]; break; }
+    const around = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+    const found = []; // once round the edge, always with the outside at the left hand
+    let [px, py, from] = [...start, 6];
+    for (let i = 0; i < 6000; i++) {
+      found.push([px, py]);
+      let next = null;
+      for (let j = 0; j < 8; j++) { const d = (from + j) % 8; if (inside(px + around[d][0], py + around[d][1])) { next = d; break; } }
+      if (next === null) break;
+      px += around[next][0]; py += around[next][1]; from = (next + 6) % 8;
+      if (px === start[0] && py === start[1]) break;
+    }
+    const count = found.length;
+    return found.map((_, i) => { let [sx, sy] = [0, 0]; for (let j = -4; j <= 4; j++) { const q = found[(i + j + count) % count]; sx += q[0]; sy += q[1]; } return [(sx / 9 + 0.5) / scale, (sy / 9 + 0.5) / scale]; }).filter((_, i) => i % 2 === 0);
+  });
+  ctx.save();
+  ctx.lineWidth = wide; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = colour;
+  ctx.setLineDash([39, 26]); ctx.lineDashOffset = -march * 53;
+  ctx.beginPath(); trace(ctx, line); ctx.stroke();
+  ctx.restore();
+}
+/** A street lamp with its round light on the snow */
+function lamp(q, side, Z) {
+  const S = VERGE; const k = S.k(Z);
+  const [x, y] = S.pt(side * 3.9, 0, Z); const [hx, hy] = S.pt(side * 3.3, 4.6, Z);
+  form(q, (c) => c.ellipse(hx, y + 0.1 * k, 2.1 * k, 0.5 * k, 0, 0, 7), null, orb(hx, y + 0.1 * k, 2 * k, '#dfe9ff', 0.6));
+  form(q, limb([[x, y], [x, hy + 0.3 * k], [x - side * 0.1 * k, hy], [hx, hy]], [0.07 * k, 0.05 * k, 0.05 * k, 0.04 * k]), '#16205f', sh(x + side * 0.1 * k, 0, x, 0, '#5f7fdc', 0.6));
+  halo(q, hx, hy + 0.1 * k, 1.1 * k, '#dfe9ff', 0.8, { grain: 0.5 });
+  form(q, (c) => c.ellipse(hx, hy + 0.06 * k, 0.24 * k, 0.1 * k, 0, 0, 7), '#ffffff');
+}
 // ── his outline alone, dashed: he is not there yet ──
 const HALF = [[60, -985], [104, -948], [122, -940], [122, -862], [100, -858], [84, -830], [52, -812], [150, -792], [205, -802], [262, -800], [284, -740], [272, -690], [310, -600], [330, -555], [345, -470], [330, -395], [300, -362], [284, -400], [262, -460], [256, -540], [224, -620], [190, -684], [180, -560], [166, -480], [150, -420], [164, -380], [158, -280], [148, -200], [150, -70], [172, -20], [150, 0], [84, 4], [48, -12], [46, -70], [40, -200], [30, -300], [10, -362]];
 export const OUTLINE = [[0, -1000], ...HALF, ...HALF.slice().reverse().map(([x, y]) => [-x, y])];

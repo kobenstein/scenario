@@ -16,6 +16,9 @@ import { LITTLE, little, littleAt, twoEyes } from './tokyo.mjs';
 const RAD = Math.PI / 180;
 const flatten = (colours, flat) => (flat ? colours.map(() => flat) : colours);
 const EAR = ['#fbdcc4', '#fff6e4', '#c58aa8'];
+/** What she wears when it is time to go (5.01 to 5.04): the purple cloth of the clip round her shoulders, a small satchel on her back. Base, lit, dark */
+export const CLOAK = ['#6f2a80', '#c474cc', '#36114e'];
+export const SATCHEL = ['#2f8f8a', '#a6e6cc', '#124a58'];
 /** An ear of the towel, its foot at (x, y) */
 function hoodEar(c, x, y, size, lean, flat, light) {
   const [base, lit, dark] = flatten(CHILD_TOWEL, flat);
@@ -38,9 +41,9 @@ const GIRL = {
  * reach [x, y] in px of the picture: where her hands go ('push': both, 'stand' and 'hold': the one on that side). A number 0..1 for 'push' = how far her arms are stretched out
  * lean  units her upper body goes further forward, only from the side
  * hood  0..1: the towel with the ears. 0 = none, on the way it slides up over her head. nod, turn −1..1 her head · ph, amp = she walks (one cycle = .32 h)
- * l, r 0..1 light from the left and right, shade 0..1, flat = a colour, only her silhouette
+ * l, r 0..1 light from the left and right, shade 0..1, flat = a colour, only her silhouette · leaves = true: with cloth and satchel, see CLOAK
  */
-export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood = 1, t = 0, l = 0.8, r = 0.3, shade = 0.6, flat = null, nod = 0, turn = 0, lean = 0, ph = 0, amp = 0, turning = false } = {}) {
+export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood = 1, t = 0, l = 0.8, r = 0.3, shade = 0.6, flat = null, nod = 0, turn = 0, lean = 0, ph = 0, amp = 0, turning = false, leaves = false } = {}) {
   const way = GIRL[pose];
   if (!way) throw new Error(`the girl has no pose '${pose}', only ${Object.keys(GIRL).join(', ')}`);
   const facing = ((((yaw + 180) % 360) + 360) % 360) - 180;
@@ -58,7 +61,7 @@ export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood
     const down = way.drop + bob;
     const step = amp * Math.sin(2 * Math.PI * ph);
     const headTurn = clamp(turn + (side || back ? 0 : facing / 60), -1, 1);
-    const parts = { c, colours, lit, li, ri, shade, t, flat, down, step, amp, headTurn, nod, goal, reach, pose, forward: lean, hood: clamp(hood), sits: way.sits, spin: turning && !side ? facing / 45 : 0, legsOut: turning ? Math.sin(Math.abs(facing) * RAD) / Math.sin(80 * RAD) : 1, turning };
+    const parts = { c, colours, lit, li, ri, shade, t, flat, down, step, amp, headTurn, nod, goal, reach, pose, forward: lean, hood: clamp(hood), sits: way.sits, spin: turning && !side ? facing / 45 : 0, legsOut: turning ? Math.sin(Math.abs(facing) * RAD) / Math.sin(80 * RAD) : 1, turning, leaves };
     if (side) return void fromSide(parts);
     if (!turning) return void fromFront(parts, back);
     if (way.sits) legsRound(parts, facing * RAD, false);
@@ -152,6 +155,7 @@ function fromFront(g, back) {
     form(c, (q) => blob(q, shape), behind ? flat ?? mixHex(cloth, clothDark, 0.55) : cloth, ...(behind ? [] : lit(sh(-300, 0, -60, 0, clothLit, li), sh(300, 0, 90, 0, clothLit, ri), sh(20, top + long + 80, 0, top + 0.3 * long, clothDark, shade))));
     if (!behind && !flat) for (const u of [-0.7, -0.15, 0.4, 0.8]) form(c, limb([[u * 130, top + 20], [u * 190, top + 0.5 * long], [u * 230 + swing, top + long]], [1, 6, 12], 12), rgba(clothDark, 0.42));
   };
+  if (g.leaves) cloakBehind(g, [[-118, top + 10], [0, top - 20], [118, top + 10], [196, top + 250], [212 + 6 * Math.sin(1.6 * t), top + 400], [0, top + 420], [-212 + 6 * Math.sin(1.6 * t), top + 400], [-196, top + 250]]);
   if (!back) { cape(true); c.save(); c.translate(22 * spin, top - 160 - 10 * nod); headOf(g, false, 'behind'); c.restore(); }
   neck(g, [0, top + 40], [12 * headTurn, top - 70 - 10 * nod]);
   // dress
@@ -186,8 +190,10 @@ function fromFront(g, back) {
     c.save(); c.translate(0, top - 160 - 10 * nod); c.rotate(0.06 * headTurn); headOf(g, true, 'behind'); headOf(g, true, 'front'); c.restore();
     return;
   }
+  if (g.leaves) for (const s of [-1, 1]) form(c, limb([[s * 62, top + 6], [s * 78, top + 90], [s * 104, top + 190]], [15, 17, 14], 14), SATCHEL[0], ...lit(sh(s * 78 - 24, 0, s * 78 + 4, 0, SATCHEL[1], 0.8 * li), sh(0, top + 220, 0, top + 110, SATCHEL[2], 0.7)));
   arm(-1);
   arm(1);
+  if (g.leaves) cloakKnot(g, 0, top + 14);
   c.save();
   c.translate(12 * headTurn + 22 * spin, top - 160 - 10 * nod);
   c.rotate(0.05 * headTurn);
@@ -236,6 +242,18 @@ function fromSide(g) {
   leg(false);
   neck(g, [lean + 10, top + 40], [head[0] - 2, head[1] + 90]);
   form(c, (q) => blob(q, dress), coat, ...lit(sh(-190, 0, -20, 0, coatLit, li), sh(190, 0, 90, 0, coatLit, ri), sh(60, hem + 60, 10, top + 160, coatDark, 0.35 + 0.55 * shade), sh(0, top - 40, 0, top + 60, coatDark, 0.5)));
+  if (g.leaves) { // the cloth flies out behind her when she runs, the satchel hops on her back
+    const fly = 0.5 * clamp(amp / 1.6);
+    const flap = (late, far) => far * fly * 62 * Math.sin(2 * Math.PI * (g.ph ?? 0) * 2 + late);
+    const at = (u, v, late) => [lean - 20 - u * mix(0.62, 1.15, 2 * fly), top + 10 + v * mix(1, 0.42, 2 * fly) + flap(late, u / 300)];
+    cloakBehind(g, [[lean + 20, top - 6], [lean + 30, top + 40], at(40, 190, 0), at(70, 380, 0.4), at(200, 420, 0.9), at(330, 400, 1.5), at(280, 230, 1.9), at(150, 90, 2.4)]);
+    c.save();
+    c.translate(lean - 92, top + 158 + 9 * Math.sin(4 * Math.PI * (g.ph ?? 0) + 0.8) * amp);
+    c.rotate(0.06 * amp);
+    form(c, (q) => blob(q, [[-52, -128], [30, -134], [66, -90], [72, 60], [40, 122], [-50, 118], [-98, 74], [-104, -50]]), SATCHEL[0], ...lit(sh(-150, -60, -30, -20, SATCHEL[1], li), sh(120, -60, 50, -20, SATCHEL[1], 0.6 * ri), sh(0, 190, -10, 20, SATCHEL[2], 0.5 + 0.4 * shade)));
+    form(c, (q) => blob(q, [[-98, 22], [-20, 8], [56, 24], [50, 92], [-44, 98], [-90, 66]]), flat ?? mixHex(SATCHEL[0], SATCHEL[1], 0.22), ...lit(sh(0, 140, -10, 50, SATCHEL[2], 0.6)));
+    c.restore();
+  }
   // head: hair, face with a small nose, fringe
   const [hx, hy] = head;
   c.save();
@@ -259,8 +277,11 @@ function fromSide(g) {
       c.stroke();
     }
   }
+  if (g.leaves) { form(c, limb([[lean - 30, top + 20], [lean + 34, top + 70], [lean + 20, top + 170], [lean - 40, top + 250]], [14, 17, 16, 12], 16), SATCHEL[0], ...lit(sh(lean + 70, top + 60, lean + 16, top + 100, SATCHEL[1], 0.8 * ri))); cloakKnot(g, lean + 14, top + 12); }
   arm(false);
 }
+const cloakBehind = ({ c, lit, li, ri, shade, flat }, shape) => form(c, (q) => blob(q, shape), flat ?? CLOAK[0], ...lit(sh(-330, 0, -60, 0, CLOAK[1], 0.75 * li), sh(300, 0, 80, 0, CLOAK[1], 0.6 * ri), sh(0, 60, 0, -360, CLOAK[2], 0.3 + 0.5 * shade)));
+const cloakKnot = ({ c, lit, li, ri, flat }, x, y) => form(c, (q) => blob(q, [[x - 104, y - 24], [x, y - 6], [x + 104, y - 24], [x + 96, y + 22], [x + 22, y + 46], [x - 22, y + 46], [x - 96, y + 22]]), flat ?? CLOAK[0], ...lit(sh(x - 130, y, x - 20, y, CLOAK[1], 0.9 * li), sh(x + 130, y, x + 20, y, CLOAK[1], 0.9 * ri), sh(x, y + 70, x, y + 10, CLOAK[2], 0.8)));
 
 /** 'hide': the whole towel over her, as childHood() draws it, and in the opening her face in the shadow */
 function underTowel(ctx, x, y, h, { t, l, r, shade, flat, colours, back }) {
@@ -498,15 +519,6 @@ export function clipInField(ctx, [x, y, width], share, a, shot, clip) {
   if (share > 0) placed(ctx, at, (size * W) / width, [x, y], shot);
   faded(ctx, a, (c) => placed(c, at, size, [0, 0], (q) => within(q, (e) => e.roundRect(0, 0, W, H, (12 * share) / size), clip)));
 }
-/** Out of a clip for the shot that follows it, as its `fromClip`: the picture becomes smaller, even in scale, until it is as large as the light in the field [x, y, width], and goes out in it */
-export const intoTheLight = (field) => ({
-  k: 'fn', lead: 0.12, dur: 1.02,
-  fn(ctx, u, clip, after) {
-    const size = (field[2] / W) ** s2(lin(0, 0.94, u));
-    after(ctx);
-    clipInField(ctx, field, (1 - size) / (1 - field[2] / W), 1 - lin(0.8, 0.98, u), () => {}, (c) => { clip(c); c.fillStyle = rgba('#ffcf86', 0.9 * s2(lin(0.45, 0.9, u))); c.fillRect(0, 0, W, H); });
-  },
-});
 /** Printed like the rest of the ticket: a fish out of the aquarium leaps once over its wave, from the left to the right */
 function fishLeaps(c, u) {
   const [x, y] = [mix(-205, 165, u), 196 - 4 * u * (1 - u) * 214];

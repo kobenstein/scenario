@@ -2,7 +2,7 @@
 import { bk, lin, mix, s2, xo } from '../../../../bausatz/index.mjs';
 import { endlessWall } from '../lib/doorwall.mjs';
 import {
-  aroundTheCloth, atTheFoot, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, firstCloth, fullOfStrangers, gaze, gravity, heHangs, heShrinks, hisVacuum, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, nightFalls, oneDoor, onVault, outlineGrows, outOfHisChest, placed, pushPuppets, quietVacuum, READ_THIS, ringer, ringerInLight, roundTheEdge, sameCeiling, sameVacuum, sandwichMan, sendAway, shadowClimbs, SHAPES, SLOT, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, toHisDoor, underSofa, upAfterYou, vault, whyOpen, youHang, youInside,
+  aroundTheCloth, atTheFoot, overHisBed, backstage, besideHim, between, blackIsTheDoor, boardFalls, chainDoor, chestLook, dispenser, DROP, firstCloth, fullOfStrangers, gaze, gravity, heHangs, heShrinks, hisVacuum, homeInChest, into, KNOB, lampToMoon, legsCanWait, lightsOpen, LOW_SUN, nightFalls, oneDoor, onVault, outlineGrows, outOfHisChest, placed, pushPuppets, quietVacuum, READ_THIS, ringer, ringerInLight, roundTheEdge, sameCeiling, sameVacuum, sandwichMan, sendAway, shadowClimbs, SHAPES, SLOT, starAt, starsBurst, stateLine, steering, strangers, subscribe, throughTheWood, toHisDoor, underSofa, upAfterYou, vault, whyOpen, youHang, youInside,
 } from '../lib/s3_parts.mjs';
 
 const TAU = 2 * Math.PI;
@@ -87,11 +87,12 @@ function drives(t, s) {
   return { rounds, close: lin(from, sud, t) * (1 - s2(others)), push: [busy * Math.cos(a), busy * 0.8 * Math.cos(2 * a)], twitch: busy, others, count: lin(seven - 0.15, seven + 0.6, t) };
 }
 
-/** 3.36: he sways at the end of the bed, and on "underneath" he leans out over us and we lie in his visor */
+/** 3.36: he keeps his balance at the end of the bed, and on "underneath" he tips far out over Henry and just catches himself */
 function overTheBed(t, s) {
-  const [a, name, who] = [s.r('3.36'), said(s, '3.36', 'Evans'), said(s, '3.36', 'underneath')];
-  const over = s2(lin(who - 0.95, who + 0.2, t));
-  return { sway: (0.034 + 0.02 * over) * Math.sin(2.7 * (t - a) + 0.5), over, seen: s2(lin(who - 0.5, who, t)), name: lin(name - 0.2, name + 0.15, t), near: lin(a, s.r('3.37'), t), up: 0.8 + 0.2 * over };
+  const [a, worries, under] = [s.r('3.36'), said(s, '3.36', 'worries'), said(s, '3.36', 'underneath')];
+  const over = s2(lin(under - 0.3, under + 0.16, t)) * (1 - s2(lin(under + 0.3, under + 0.86, t)));
+  const more = s2(lin(worries, under, t)) * (1 - 0.7 * s2(lin(under + 0.5, under + 1, t)));
+  return { sway: (0.55 + 0.45 * more) * Math.sin(3.1 * (t - a) + 0.4) * (1 - 0.6 * over), over, arms: 0.3 * more + 0.7 * s2(lin(under - 0.2, under + 0.12, t)) * (1 - s2(lin(under + 0.5, under + 1, t))), near: lin(a, s.r('3.37'), t) };
 }
 
 /** 3.37, 3.38: the one on wheels rolls to and fro until the thumb pushes, then it stands. The other one falls into itself */
@@ -279,7 +280,7 @@ export default () => [
   },
   {
     id: '3.36', out: way(0.45, 1.25, (ctx, u, a, b, t, s) => heShrinks(ctx, u, a, b, t, { bed: overTheBed(t, s), puppets: twoPuppets(t, s) })),
-    draw(ctx, t, s) { atTheFoot(ctx, t, overTheBed(t, s)); },
+    draw(ctx, t, s) { overHisBed(ctx, t, overTheBed(t, s)); },
   },
   {
     id: '3.37', out: way(0.6, 0.95, (ctx, u, a, b) => into(ctx, u, a, b, { from: [850, 800, 125], to: [960, 800, 940], shape: SHAPES.blanket, open: [0.45, 1] })),

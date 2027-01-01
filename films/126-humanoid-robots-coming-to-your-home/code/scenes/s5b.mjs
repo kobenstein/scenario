@@ -95,12 +95,15 @@ function openForWhom(ctx, t, s) {
   whoForDoor(ctx, t, { near: run(t, s.r('5.42') - 0.25, who + 0.35), through: run(t, mother - 0.35, mother + 0.55), hand: run(t, s.r('5.41') - 0.1, door + 0.05), rim: 1, out });
 }
 
-/** 5.44: the mountains are in your phone, and it is a shut door */
-function shutDoor(ctx, t, s) {
-  const [how, leaves] = [said(s, '5.44', 'ask'), s.r('5.45')];
+/** 5.44: the mountains are on your phone, and out of the lit window there comes your mother. She asks, lays her hand on the glass, and your thumb goes to it */
+function phoneCall(ctx, t, s, more = {}) {
+  const [how, are, leaves] = [said(s, '5.44', 'ask'), said(s, '5.44', 'are'), s.r('5.45') - 0.4];
+  const touch = how + 0.34;
   onThePhone(ctx, t, {
-    back: run(t, s.a - 0.35, s.a + 0.75), rays: run(t, s.a + 0.35, s.a + 0.85), tips: (i) => lin(how + 0.1 + 0.07 * i, how + 0.4 + 0.07 * i, t), picture: (c) => mountains(c, t, 9),
-    say: (c) => type(c, 'HOW ARE YOU?', 960, 873, { size: 100, align: 'center', color: '#2a1a5c', a: run(t, how - 0.15, how + 0.15) * (1 - run(t, leaves - 0.2, leaves + 0.02)) }), // gone before the way out takes it through the subtitles
+    back: run(t, s.a - 0.35, s.a + 0.65), call: run(t, s.a + 0.2, s.a + 0.78), talk: run(t, how, how + 0.1) * (1 - run(t, are + 0.15, are + 0.3)) * (0.5 + 0.5 * Math.sin(17 * (t - how))),
+    hers: run(t, how - 0.42, how + 0.06), yours: run(t, touch - 0.36, touch) * (1 - run(t, leaves, leaves + 0.3)), met: t - touch,
+    ask: [how - 0.14, how + 0.12].map((from) => run(t, from, from + 0.2) * (1 - run(t, leaves - 0.06, leaves + 0.14))),
+    picture: (c) => mountains(c, t, 9), kitchen: (c, only) => secondPair(c, t, s, { only }), ...more,
   });
 }
 
@@ -146,28 +149,30 @@ const PATS = 0.28; // seconds after "me" at which her hand begins to fall: the f
 function voiceAtTheDoor(t, s) {
   const [bell, ring, ask, your] = ['bell', 'ring', 'ask', 'your'].map((word) => said(s, '5.52', word));
   const [voice, will, its, me] = ['voice', 'will', "It's", 'me'].map((word) => said(s, '5.53', word));
+  const [channel, question] = [s.r('5.54'), said(s, '5.54', 'question')];
   const off = s.r('5.53') - 0.3;
   return {
     early: 0.8 * run(t, bell, your + 0.35), rings: [t - bell, t - ring], comes: 1 - (1 - lin(s.r('5.52') + 0.3, s.r('5.52') + 1.6, t)) ** 1.5, touch: run(t, s.r('5.52') + 1.45, s.r('5.52') + 1.95), words: [run(t, ask - 0.12, ask + 0.14), run(t, your - 0.1, your + 0.18)].map((a) => a * (1 - run(t, off + 0.28, off + 0.52))),
     chain: mix(1, 0.35, run(t, off - 0.15, off + 0.15)) * (1 - run(t, off + 0.15, off + 0.4)), swing: Math.exp(-2 * Math.max(0, t - off - 0.4)) * Math.sin(8 * (t - off - 0.4)) * lin(off + 0.4, off + 0.5, t), handle: run(t, off + 0.2, off + 0.4) * (1 - run(t, off + 0.6, off + 0.8)),
     lock: [run(t, off - 0.72, off - 0.2) * (1 - run(t, off + 0.56, off + 1.02)), run(t, off + 0.11, off + 0.27), run(t, off + 0.2, off + 0.4)],
     open: run(t, off + 0.42, voice + 0.95) ** 1.3, step: run(t, off + 0.3, voice + 0.9), him: run(t, voice + 0.55, will + 0.1), eyes: run(t, voice + 0.55, voice + 0.85),
-    near: run(t, voice + 0.2, will + 0.95) + 0.025 * lin(will + 0.8, s.r('5.54') + 1, t), ajar: bk(run(t, will - 0.2, will + 0.6), 0.5), coat: run(t, will, will + 0.7), voice: [run(t, its - 0.08, its + 0.12), run(t, me - 0.06, me + 0.16)].map((a) => a * (1 - run(t, s.r('5.54') + 0.1, s.r('5.54') + 0.42))), pats: t - me - PATS,
+    near: run(t, voice + 0.2, will + 0.95) + 0.025 * lin(will + 0.8, channel + 1, t) + 0.2 * run(t, me + 1.1, channel + 1.3), ajar: bk(run(t, will - 0.2, will + 0.6), 0.5), coat: run(t, will, will + 0.7), voice: [run(t, its - 0.08, its + 0.12), run(t, me - 0.06, me + 0.16)].map((a) => a * (1 - run(t, channel + 0.1, channel + 0.42))), pats: t - me - PATS,
+    gives: run(t, me + 1.36, me + 2.0), takes: run(t, channel + 0.12, question - 0.02), tug: bk(run(t, question + 0.02, question + 0.5), 0.5), // one end of the towel is for you
   };
 }
 const atYourDoor = (ctx, t, s) => itsMe(ctx, t, voiceAtTheDoor(t, s));
 
-/** 5.54, 5.55: how far the camera has gone back from your door, 0..1 */
-const goesBack = (t, s) => run(t, s.r('5.54') + 0.35, said(s, '5.55', 'who') + 0.9);
-/** 5.54 to 5.56, one camera: your door is one of many, bell after bell, and then door after door */
+/** 5.55: how far the camera has gone back from your door, 0..1 */
+const goesBack = (t, s) => run(t, s.r('5.55') - 0.35, said(s, '5.55', 'who') + 1.55);
+/** 5.55, 5.56, one camera: your door is one of many, bell after bell, and then door after door */
 function forEverybody(ctx, t, s, more = {}) {
   const [who, answer, everybody] = [said(s, '5.55', 'who'), said(s, '5.56', 'answer'), said(s, '5.56', 'everybody')];
-  const rang = (i, j) => who - 0.35 + 1.75 * outwards(i, j) ** 0.8;
+  const rang = (i, j) => who + 0.3 + 1.4 * outwards(i, j) ** 0.8;
   const letIn = (i, j) => answer + 0.2 + 0.95 * outwards(i, j);
   everybodysDoor(ctx, t, {
     far: goesBack(t, s), gold: run(t, answer, everybody + 0.6),
     bell: (i, j) => (i || j ? lin(rang(i, j) - 0.04, rang(i, j) + 0.12, t) : 0), rung: (i, j) => ((i || j) && t > rang(i, j) && t - rang(i, j) < 1.5 ? t - rang(i, j) : -1),
-    you: run(t, said(s, '5.54', 'question') + 0.08, said(s, '5.54', 'question') + 0.68), // your hand goes up on that word
+    you: run(t, who + 0.35, who + 0.95), // you come out as she goes in, and your hand goes up
     open: (i, j) => (i || j ? run(t, letIn(i, j), letIn(i, j) + 0.7) : 0.875), went: (i, j) => lin(letIn(i, j) + 0.3, letIn(i, j) + 1.05, t), ...more,
   });
 }
@@ -186,13 +191,14 @@ function together(ctx, t, s, more = {}) {
 }
 /** 5.59 to 5.61 and the end: you draw in his chest, turn the sheet, pin the note; and the little door is yours */
 const HOME_FROM = 1.7; // seconds after the start of 5.61 at which the little door starts to grow: when the voice ends, you are home
+const LAST_PAT = 15; // seconds after the start of 5.61 at which the first of the two last pats touches the towel
 const atDesk = (t, s) => 0.8 + 0.36 * lin(s.r('5.59') + 0.4, s.r('5.61') + HOME_FROM + 1.2, t); // the camera never quite stops
 function theEnd(ctx, t, s) {
   const [share, wait] = [said(s, '5.60', 'share'), said(s, '5.61', 'waitlist')];
   const near = atDesk(t, s);
   doorIsHome(ctx, lin(s.r('5.61') + HOME_FROM, s.r('5.61') + HOME_FROM + 1.2, t), (c) => howItIsMade(c, t, {
     near, turned: lin(share - 0.55, share + 0.2, t) * (1 - lin(wait - 0.6, wait - 0.06, t)), pinned: lin(wait - 0.12, wait + 0.68, t), // first the sheet is down, then the note falls
-  }), (c) => homeAtLast(c, t), near);
+  }), (c) => homeAtLast(c, t, t - s.r('5.61') - LAST_PAT), near);
 }
 
 export default () => [
@@ -205,14 +211,14 @@ export default () => [
   { id: '5.38', draw: atNoon, out: way(0.36, 1.25, (ctx, u, before, after, t, s) => leftOutside(ctx, u, before, after, t, { noon: (c) => atNoon(c, t, s, { without: true }), kerb: (c, only) => onTheKerb(c, t, s, { only }), him: himAt(t, s), walks: hisWalk(t, s), ...kerbAt(t, s) })) },
   { id: '5.40', draw: onTheKerb, out: way(0.35, 1.0, doorOverThere) },
   { id: '5.41', draw: openForWhom, out: way(0.35, 0.4, (ctx, u, before, after) => (u > 0 ? after : before)(ctx)) },
-  { id: '5.44', draw: shutDoor, out: way(0.4, 1.1, (ctx, u, before, after, t, s) => screenIsWindow(ctx, u, before, after, (c, only) => secondPair(c, t, s, { only }))) },
+  { id: '5.44', draw: phoneCall, out: way(0.4, 1.1, (ctx, u, before, after, t, s) => screenIsWindow(ctx, u, before, after, { call: (more) => phoneCall(ctx, t, s, more), kitchen: (c, only) => secondPair(c, t, s, { only }) })) },
   { id: '5.45', draw: secondPair, out: way(0, 1.3, (ctx, u, before, after) => throughField(ctx, lin(0.24, 1, u), before, after, { from: [760, 918, 620], to: [960, 930, 620] })) },
   { id: '5.47', draw: yourFather, out: way(0.35, 1.15, (ctx, u, before, after, t, s) => (u > 0 && u < 1 ? party(ctx, t, s, { come: u, was: aboutTheShelf(t, s) }) : (u > 0 ? after : before)(ctx))) },
   { id: '5.48', draw: party, out: way(0.55, 1.35, (ctx, u, before, after, t, s) => windowsAreBells(ctx, u, before, after, (near, up) => party(ctx, t, s, { near, up }))) },
   { id: '5.49', draw: whoRings, out: way(0.35, 1.0, (ctx, u, before, after, t, s) => wearsIt(ctx, u, before, after, t, takesHold(t, s))) },
   { id: '5.50', draw: whatItLetsIn, out: way(0.22, 0.95, doorIsYours) },
-  { id: '5.52', draw: atYourDoor, out: way(0.06, 1.5, (ctx, u, before, after, t, s) => oneOfManyDoors(ctx, u, before, after, { wall: (c, cam) => forEverybody(c, t, s, { cam }), cam: wallFrom(goesBack(t, s)), he: (c) => heAlone(c, t, voiceAtTheDoor(t, s)), she: (c) => sheAlone(c, t, voiceAtTheDoor(t, s)), near: voiceAtTheDoor(t, s).near })) },
-  { id: '5.54', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
+  { id: '5.52', draw: atYourDoor, out: way(0.6, 1.4, (ctx, u, before, after, t, s) => oneOfManyDoors(ctx, u, before, after, { wall: (c, cam) => forEverybody(c, t, s, { cam }), cam: wallFrom(goesBack(t, s)), he: (c) => heAlone(c, t, voiceAtTheDoor(t, s)), she: (c) => sheAlone(c, t, voiceAtTheDoor(t, s)), near: voiceAtTheDoor(t, s).near })) },
+  { id: '5.55', draw: forEverybody, out: way(0.1, 0.95, closeToBell) },
   { id: '5.57', draw: together, out: way(0.12, 1.45, (ctx, u, before, after, t, s) => outOfTheDome(ctx, u, (c, over) => together(c, t, s, { over, come: [0, 1].map((n) => 1 - s2(lin(0.02 + 0.05 * n, 0.45 + 0.05 * n, u))) }), before, after)) },
   { id: '5.59', draw: theEnd },
 ];

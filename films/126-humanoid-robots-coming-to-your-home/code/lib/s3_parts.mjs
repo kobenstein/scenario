@@ -1964,6 +1964,38 @@ export function atTheFoot(ctx, t, { sway = 0, over = 0, seen = 0, name = 0, shad
     });
   });
 }
+// 3.36 from the side of the bed: Henry on his pillow, and over him, from the end of the bed, somebody three times as high who has to keep his balance on two legs
+const SIDE_ON = (near) => ({ x: mix(0.0, 0.05, near), h: 0.92, d: mix(3.1, 2.98, near), yh: 646, f: 1540 });
+const BY_THE_BED = { X: -1.2, Z: 1.75, h: 2.86 }; // metres: where his feet are, how high he is
+const WAVER = { left: { at: [420, -600, -70], fingers: [0.9, 0.2, -0.2], palm: [0, 1, 0.3], elbow: [0.3, 0.6, -1], hand: 'open' }, right: { at: [330, -800, 330], fingers: [0.3, -0.35, 1], palm: [0, 0.9, 0.5], elbow: [1, 0.8, 0], hand: 'open' } };
+/** sway −1..1 = how he swings on his feet · over 0..1 = he tips far out over the bed · arms 0..1 = they row for balance */
+const overHim = ({ sway = 0, over = 0, arms = 0 }, t) => ({ yaw: 68, tip: 0.07 + 0.055 * sway + 0.34 * over, bow: 0.14 + 0.12 * over, nod: -0.12 - 0.1 * over, tilt: 0.12 * sway, left: { mix: [null, WAVER.left, arms] }, right: { mix: [null, WAVER.right, arms] }, l: 0.22, r: 1, shade: 0.66, light: '#ffcf86', t });
+const spotByTheBed = (room) => { const { x, y, k } = room.at.floor(BY_THE_BED.X, BY_THE_BED.Z); return [x, y, BY_THE_BED.h * k]; };
+/** him(q) paints him instead, for the way into 3.37, and falls 1..0 takes his shadow off the blanket */
+export function overHisBed(ctx, t, { sway = 0, over = 0, arms = 0, near = 0, him = null, falls = 1 } = {}) {
+  const room = henryRoom({ view: SIDE_ON(near), hour: 0.1, nod: 0.25 + 0.75 * over, neat: true, evenMoon: true }); // he looks up at him
+  const [x, y, h] = spotByTheBed(room);
+  const pose = overHim({ sway, over, arms }, t);
+  room.back(ctx, t);
+  if (him) him(ctx);
+  else giant(ctx, x, y, h, pose);
+  room.bed(ctx, t);
+  const { k } = room.at.blanket; // px per metre at the bed
+  const at = (cx, cy) => [room.at.foot.x + ((cx - BED_FOOT[0]) * k) / 100, room.at.foot.y + ((cy - BED_FOOT[1]) * k) / 100];
+  if (falls > 0) framed(ctx, (q) => blob(q, [[158, -104], [142, -104], [124, -97], [100, -92], [72, -95], [46, -87], [28, -91], [14, -103], [4, -97], [-4, -74], [-5, -44], [-3, -27, 1], [24, -31], [48, -26], [80, -32], [112, -27], [140, -33], [159, -31, 1], [165, -60], [167, -84]].map(([cx, cy, sharp]) => [...at(cx, cy), ...(sharp ? [sharp] : [])])), (c) => faded(c, 0.55 * falls, (q) => { // the moon stands behind him in the window: what falls on the blanket is he
+    onItsPage(q, (z) => { z.translate(x - 34, y + 10); z.transform(1.05, 0, -0.06, 0.47, 0, 0); giant(z, 0, 0, h, { ...pose, mode: 'flat', tint: '#0b123f' }); });
+  }));
+  // his name, on the rail of his bed
+  const [px, py] = at(167, -50.5);
+  placed(ctx, [px, py], k / 348, [0, 0], (q) => {
+    form(q, (g) => g.roundRect(-164, -26, 336, 84, 9), rgba('#060825', 0.5));
+    form(q, (g) => g.roundRect(-170, -34, 340, 84, 9), '#4a4480', sh(190, 50, -40, -20, '#ffc98a', 0.95));
+    form(q, (g) => g.roundRect(-161, -25, 322, 66, 5), '#c6bfe2', sh(186, 40, -90, -20, '#fff0d4', 0.95));
+    for (const dx of [-148, 148]) form(q, circlePts(dx, 8, 5.5, 14), '#8a6a5c', sh(dx + 6, 2, dx - 2, 8, '#fff0c4', 0.9)); // two screws
+    type(q, 'HENRY EVANS', 0, 21, { size: 38, font: 'sans', weight: 800, sp: 1, align: 'center', color: '#141c50' });
+  });
+}
+const BED_FOOT = [0, -80];
 /** 3.40: which of the four lamps hangs there, turned = seconds since it came round, words 0..1 */
 export function sameCeiling(ctx, t, { which, turned = 9, words = 0, near = 0 }) {
   henryCeiling(ctx, t, {
@@ -2776,13 +2808,15 @@ export function shadowClimbs(ctx, u, before, after) {
   if (u >= 1) return after(ctx);
   before(ctx);
   const up = s2(lin(0, 0.72, u));
-  const crest = Array.from({ length: 121 }, (_, i) => { const x = (i * (W + 200)) / 120 - 100; const hill = Math.exp(-(((x - 700) / 210) ** 2)) + Math.exp(-(((x - 1210) / 210) ** 2)); return [x, mix(1180, -420, up) - 330 * hill * Math.sin(Math.PI * Math.min(1, up * 1.1)) ** 0.7 + 60 * Math.abs((x - 960) / 960) ** 2]; });
+  const big = Math.sin(Math.PI * Math.min(1, up * 1.1)) ** 0.7; // his head and his shoulders, as a shadow throws them
+  const round = (x, half, high) => high * Math.sqrt(Math.max(0, 1 - (x / half) ** 2));
+  const crest = Array.from({ length: 161 }, (_, i) => { const x = (i * (W + 200)) / 160 - 100; const d = x - 900; const shape = Math.max(round(d, 620, 300), 236 + 0 * d - 400 * lin(90, 130, Math.abs(d)), Math.abs(d) < 190 ? 420 + round(d, 190, 190) - 210 * (1 - Math.sqrt(Math.max(0, 1 - (d / 190) ** 2))) : 0); return [x, mix(1180, -700, up) - shape * big]; });
   const path = [...crest, [W + 100, H + 60], [-100, H + 60]];
   form(ctx, path.map(([x, y]) => [x, y - 26]), rgba('#04071f', 0.45));
   framed(ctx, path, (c) => {
     after(c);
-    const deep = 1 - s2(lin(0.34, 1, u)); // the small lamp is the first thing that burns through the shadow
-    const g = c.createRadialGradient(1690, 480, 60, 1690, 480, 1500);
+    const deep = 1 - s2(lin(0.3, 0.9, u)); // the small lamp is the first thing that burns through the shadow
+    const g = c.createRadialGradient(1700, 600, 60, 1700, 600, 1700);
     [[0, 0.1], [0.2, 0.6], [0.5, 0.95], [1, 1]].forEach(([at, a]) => g.addColorStop(at, rgba('#060825', a * deep)));
     c.fillStyle = g;
     c.fillRect(0, 0, W, H);
@@ -2790,7 +2824,7 @@ export function shadowClimbs(ctx, u, before, after) {
 }
 /**
  * 3.36 → 3.37: the bed sinks out of the picture and he stays. He grows small and turns, the shelf comes down and puts a base under his feet, and from the soles up he is a toy of wood.
- * bed, puppets = the options of atTheFoot() and pushPuppets() at this moment
+ * bed, puppets = the options of overHisBed() and pushPuppets() at this moment
  */
 export function heShrinks(ctx, u, before, after, t, { bed, puppets }) {
   if (u <= 0) return before(ctx);
@@ -2798,20 +2832,20 @@ export function heShrinks(ctx, u, before, after, t, { bed, puppets }) {
   const e = s2(lin(0, 0.76, u));
   const wood = lin(0.74, 0.98, u);
   const [pan, near] = [H * e, puppets.zoom];
-  const [z, level] = fromThePillow(bed.near, bed.up);
+  const stands = spotByTheBed(henryRoom({ view: SIDE_ON(bed.near), hour: 0.1, neat: true, evenMoon: true }));
   const own = ctx.getTransform();
   const him = (c) => { // always in the frame, never in one of the two pictures
-    const from = [960 + (OVER_US.x - 960) * z, 540 + (OVER_US.y - level) * z, OVER_US.h * z];
+    const from = stands;
     const to = [960 + (LEGGED.x + 4 - puppets.cam) * near, 540 + (SHELF - 122 - 540) * near, 636 * near];
     const small = (from[2] / to[2]) ** -e; // even in scale
     const way = (1 - small) / (1 - to[2] / from[2]);
-    const pose = overUs(bed.sway * (1 - e), bed.over * (1 - e), t);
+    const pose = overHim({ sway: bed.sway * (1 - e), over: bed.over * (1 - e), arms: bed.arms * (1 - e) }, t);
     const calm = (a, b2) => mix(a, b2, e);
     c.save();
     c.setTransform(own);
     giant(c, mix(from[0], to[0], way), mix(from[1], to[1], way) - 26 * Math.sin(Math.PI * lin(0.62, 0.86, u)), from[2] * small, {
-      ...pose, yaw: calm(pose.yaw, 62), bow: calm(pose.bow, 0), nod: calm(pose.nod, 0), eye: calm(pose.eye, 430), far: calm(pose.far, 3400), l: calm(0.1, 0.25), shade: calm(0.95, 0.55), light: mixHex('#ffcf86', '#ffe9c4', e),
-      left: { mix: [pose.left, null, e] }, right: { mix: [pose.right, null, e] }, reflect: usInTheVisor(bed.seen * (1 - lin(0, 0.3, u)), t),
+      ...pose, yaw: calm(pose.yaw, 62), bow: calm(pose.bow, 0), tip: calm(pose.tip, 0), tilt: calm(pose.tilt, 0), nod: calm(pose.nod, 0), l: calm(pose.l, 0.25), shade: calm(pose.shade, 0.55), light: mixHex('#ffcf86', '#ffe9c4', e),
+      left: pose.left, right: pose.right,
     });
     c.restore();
   };
@@ -2825,7 +2859,7 @@ export function heShrinks(ctx, u, before, after, t, { bed, puppets }) {
   if (pan < H - 1) {
     ctx.save();
     ctx.translate(0, pan);
-    atTheFoot(ctx, t, { ...bed, him: (q) => { corner(q, 0); him(q); } });
+    overHisBed(ctx, t, { ...bed, falls: 1 - lin(0, 0.3, u), him: (q) => { corner(q, 0); him(q); } });
     ctx.restore();
   }
   const shelf = (c, path) => framed(c, path, (q) => { q.translate(0, pan - H); pushPuppets(q, t, { ...puppets, legged: false }); q.translate(0, H - pan); if (pan < H - 1) corner(q, pan); him(q); });

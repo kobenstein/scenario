@@ -6,7 +6,7 @@ import { mixPose, pat, POSE, turnTo } from './hands.mjs';
 import * as hands from './hands.mjs';
 import { darkness } from './hook2_parts.mjs';
 import { fan, flower, tripod, wallpaper } from './flat.mjs';
-import { bell, cat, lightRing } from './home.mjs';
+import { cat, lightRing } from './home.mjs';
 import { page } from './home_stage.mjs';
 import { giant, giantHead } from './robot.mjs';
 import { FOLD, foldAndPat, patTowel } from './hands_fold.mjs';
@@ -287,7 +287,7 @@ const SPOTS = [[0, 0], [1, 0], [-1, 0], [0, 1], [1, 1], [-1, 1], [2, 0], [-2, 0]
 export const HUB = [1840, -240];
 export const AT_CLICK = 2.55; // the direction of the blade on a click
 /** The fan between us and her. turn = the direction of one of its blades */
-export const ceilingFan = (ctx, turn) => fan(ctx, ...HUB, 2300, turn, { squash: 1, colours: ['#150f3a', '#2a1f58', '#6a55a8'] });
+export const ceilingFan = (ctx, turn) => fan(ctx, ...HUB, 2300, turn, { squash: 1, blades: 2, colours: ['#150f3a', '#2a1f58', '#6a55a8'] });
 /**
  * clicks = seconds at which a blade passes, every time more folded towels lie round her · say 0..1 = the line on the floor
  * pace = seconds a blade needs for one radian. With it every towel, she and the lamp change just while the blade hides them, and nothing pops up in plain sight
@@ -315,7 +315,7 @@ export function throughFan(ctx, t, { clicks, say = 1, turn = 0, pace = 0 }) {
   for (const [i, [i1, j1]] of SPOTS.entries()) {
     if (i1 < -1 && say) continue; // the type stays free
     const [x, y] = [cx + i1 * 262, cy + 130 + (j1 - 0.35) * 206 + (j1 < 0 ? -96 : 0)];
-    if ((i1 === 0 && j1 <= 0) || i >= 6 * passedOver(x, y)) continue;
+    if ((i1 === 0 && j1 <= 0) || i >= [0, 6, 14, 19][passedOver(x, y)]) continue;
     ctx.drawImage(one, x - 130, y - 100, 260, 200);
   }
   const click = clicks[passedOver(cx, cy) - 1];
@@ -323,7 +323,7 @@ export function throughFan(ctx, t, { clicks, say = 1, turn = 0, pace = 0 }) {
   form(ctx, (c) => c.ellipse(cx + 40, cy - 70, 250, 160, 0.3, 0, 7), null, orb(cx + 40, cy - 60, 250, '#241748', 0.7));
   ctx.drawImage(one, cx - 160, cy + 10, 320, 246);
   scaled(ctx, cx, cy - 130, 0.62, (c) => fromAbove(c, WHO.engineer, 1 - s2(lin(0.05, 0.4, since))));
-  const dot = passedOver(...REC) % 2;
+  const dot = passedOver(...REC) > 0;
   form(ctx, (c) => c.arc(...REC, 24, 0, 7), dot ? P.amber : '#5a3a4c');
   if (dot) halo(ctx, ...REC, 110, P.amber, 0.8, { grain: 0.2 });
   ceilingFan(ctx, turn);
@@ -828,7 +828,7 @@ const overFloor = (near) => {
 export const BATH_FIELD = [560, 318, 800];
 export const CHILD_AT = { x: 960, y: 590, w: 830 };
 const OLDER = ['#c6b4e2', '#fff0e0', '#6c5a9e'];
-/** over, up = the two folds, near = the camera, flat 0..1 = the folded towel turns from the floor towards us, hood 0..1 = then it is the child towel and its ears come up */
+/** over, up = the two folds, near = the camera, flat 0..1 = the folded towel turns from the floor towards us, hood 0..1 = then it is the child's towel and its bear hood comes up */
 export function bathTowel(ctx, t, { over = 0, up = 0, near = 0, flat = 0, hood = 0 } = {}) {
   const S = overFloor(near);
   ctx.drawImage(art('s2a warm floor', W, H, (c) => c.drawImage(plate(W, H, (x, y) => 0.95 - Math.hypot((x - 700) / 1300, (y - 380) / 900), [[0, '#2a1c54'], [0.35, '#5f4080'], [0.7, '#b8746e'], [1, '#ffce86']], { grain: 0.34, seed: 51 }), 0, 0)), 0, 0);
@@ -837,14 +837,105 @@ export function bathTowel(ctx, t, { over = 0, up = 0, near = 0, flat = 0, hood =
   for (let i = -5; i <= 5; i++) form(ctx, [S.pt(i * 0.36 - 0.006, 0, -1), S.pt(i * 0.36 + 0.006, 0, -1), S.pt(i * 0.36 + 0.006, 0, 2.6), S.pt(i * 0.36 - 0.006, 0, 2.6)], '#3a2260');
   for (let i = -3; i <= 7; i++) form(ctx, [S.pt(-3, 0, i * 0.36), S.pt(3, 0, i * 0.36), S.pt(3, 0, i * 0.36 + 0.012), S.pt(-3, 0, i * 0.36 + 0.012)], '#3a2260');
   ctx.restore();
-  if (hood > 0) childTowel(ctx, CHILD_AT.x, CHILD_AT.y, CHILD_AT.w * mix(1.02, 1, hood), { hood });
+  if (hood > 0) bearTowel(ctx, CHILD_AT.x, CHILD_AT.y, CHILD_AT.w * mix(1.02, 1, hood), { hood });
   else if (flat > 0) turning(ctx, S, flat);
   else folded(ctx, S, over, up);
 }
 /** The outline of childTowel() in shares of its width and height, and the same points on a rectangle with sharp corners */
 const SOFT_SHEET = even([[0.05, 0], [0.5, -0.0121], [0.95, 0], [1, 0.0758], [1.006, 0.5], [1, 0.9242], [0.95, 1], [0.5, 1.0121], [0.05, 1], [0, 0.9242], [-0.006, 0.5], [0, 0.0758]], 240);
 const SHARP_SHEET = SOFT_SHEET.map((point) => { const far = 2 * Math.max(...point.map((v) => Math.abs(v - 0.5))); return point.map((v) => 0.5 + (v - 0.5) / far); });
-/** From the last picture of folded() to the first one of childTowel(): the same cloth, its corners go from the floor's perspective to its flat outline */
+/** The loops of terry cloth, 1100 × 760 units round the middle, drawn once: small bows of thread, light and dark */
+const loops = (key, lit, dark) => art(`s2a loops ${key}`, 1100, 760, (c) => {
+  const random = prng(211);
+  c.lineCap = 'round';
+  c.lineWidth = 2.6;
+  for (let row = 0; row < 48; row++) for (let i = 0; i < 64; i++) {
+    const [x, y] = [(i + 0.5 * (row % 2) + 0.5 * random()) * 17.4, (row + 0.5 * random()) * 16];
+    const r = 4 + 2.6 * random();
+    c.strokeStyle = random() < 0.6 ? rgba(lit, 0.25 + 0.4 * random()) : rgba(dark, 0.14 + 0.24 * random());
+    c.beginPath();
+    c.arc(x, y, r, Math.PI * (0.95 + 0.2 * random()), Math.PI * (1.95 + 0.2 * random()));
+    c.stroke();
+  }
+}, 1);
+/** Makes the edge of an outline soft and woolly, as terry is cut. much in units */
+const woolly = (points, much) => points.map(([x, y], i) => {
+  const [[ax, ay], [bx, by]] = [points.at(i - 1), points[(i + 1) % points.length]];
+  const long = Math.hypot(bx - ax, by - ay) || 1;
+  const out = much * (0.6 * Math.sin(2.1 * i) + 0.4 * Math.sin(3.7 * i + 1));
+  return [x + ((by - ay) / long) * out, y - ((bx - ax) / long) * out];
+});
+/**
+ * The hooded towel of a child as it lies folded in front of you (2.11): a soft pile of terry with a woven stripe, and over its front the round hood of a bear with ears, muzzle and two sleepy eyes of thread.
+ * x, y = the middle of the pile, w = its width · hood 0..1 = the hood comes up (a little over 1 = it springs). With hood 0 it is the last picture of turning()
+ */
+export function bearTowel(ctx, x, y, w, { hood = 1 } = {}) {
+  const [base, lit, dark] = CHILD_TOWEL;
+  const on = clamp(hood);
+  scaled(ctx, x, y, w / 1000, (c) => {
+    const pile = (drop, side) => even(SOFT_SHEET.filter((_, i) => i % 20 === 0).map(([u, v]) => { // it sinks a little in the middle, and its corners are round
+      const [px, py] = [(u - 0.5) * 1000, (v - 0.5) * 660];
+      const corner = Math.max(0, Math.hypot(px / 500, py / 330) - 1.12);
+      return [px * (1 - 0.16 * on * corner) * side, py * (1 - 0.14 * on * corner) + drop + 10 * on * Math.sin(Math.PI * u) * (v < 0.5 ? 1 : 0.6)];
+    }), 210);
+    const cloth = (q, points) => blob(q, points);
+    const pattern = (key, a, b) => (q) => { q.globalAlpha *= on; q.drawImage(loops(key, a, b), -550, -380, 1100, 760); };
+    form(c, (q) => cloth(q, pile(0, 1).map(([px, py]) => [px + 28, py + 34 + 44 * on])), rgba('#2a1746', 0.6));
+    for (const [drop, side, tone] of [[46, 0.985, 0.4], [23, 1.004, 0.18]]) { // the layers of the pile, the lowest first
+      if (on < 0.02) continue;
+      form(c, (q) => cloth(q, woolly(pile(drop * on, side), 3 * on)), mixHex(base, dark, tone), sh(-520, 0, 60, 0, lit, 0.55), sh(0, 330 + drop, 0, 300 + drop - 26, dark, 0.75), pattern('pile', lit, dark));
+    }
+    const top = woolly(pile(0, 1), 3 * on);
+    form(c, (q) => cloth(q, top), base, sh(-550, -330, 100, 0, lit, 0.9), sh(550, 330, 0, 50, dark, 0.65), pattern('pile', lit, dark), on > 0.02 && ((q) => {
+      // the woven stripe with its two thin ones, and folds that run down from the hood
+      for (const [v, high] of [[196, 9], [217, 34], [263, 9]]) {
+        const wide = 540 * s2(on);
+        const bow = (px) => 12 * Math.cos((px / 500) * 1.5) - 8;
+        const edge = Array.from({ length: 31 }, (_, i) => mix(-wide, wide, i / 30));
+        form(q, [...edge.map((px) => [px, v + bow(px)]), ...edge.reverse().map((px) => [px, v + high + bow(px)])], '#fff1df', sh(520, 0, 80, 0, '#c58aa8', 0.6));
+      }
+      for (const [from, to, wide, deep] of [[-205, -330, 34, 0.5], [-90, -128, 22, 0.35], [110, 160, 24, 0.42], [230, 372, 36, 0.6]]) form(q, (k) => blob(k, limb([[from, -110], [mix(from, to, 0.55), 110], [to, 330]], [wide * 0.3, wide, wide * 0.7], 8)), null, sh(mix(from, to, 0.5) + 1.3 * wide, 0, mix(from, to, 0.5) - wide, 0, dark, deep * on));
+    }));
+    if (on < 0.95) { // the stitched hem goes under the nap
+      c.save();
+      c.strokeStyle = rgba('#fff6e4', 0.85);
+      c.lineWidth = 7 * (1 - on / 0.95);
+      c.setLineDash([26, 16]);
+      c.strokeRect(-465, -295, 930, 590);
+      c.restore();
+    }
+    if (hood <= 0) return;
+    // the hood: the head of a bear, it rises from behind the upper edge and its front lies over the pile
+    c.translate(0, -318);
+    c.scale(mix(0.7, 1, hood), hood);
+    const head = woolly(even(Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * 2 * Math.PI; return [292 * Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.86, (Math.sin(a) < 0 ? 226 : 250) * Math.sign(Math.sin(a)) * Math.abs(Math.sin(a)) ** 0.92]; }), 150), 3.4);
+    for (const s of [-1, 1]) {
+      const ring = (r) => woolly(even(Array.from({ length: 24 }, (_, i) => [s * 214 + r * Math.cos((i / 24) * 2 * Math.PI), -176 + r * Math.sin((i / 24) * 2 * Math.PI)]), Math.round(0.72 * r)), 3);
+      form(c, (q) => cloth(q, ring(92)), base, sh(s * 214 - 110, -270, s * 214 + 20, -170, lit, 0.9), sh(s * 214 + 110, -90, s * 214 - 10, -180, dark, 0.7));
+      form(c, (q) => cloth(q, ring(52)), EAR[0], sh(0, -116, 0, -196, EAR[2], 0.75), sh(s * 214 - 56, -230, s * 214 + 10, -170, EAR[1], 0.8));
+    }
+    form(c, (q) => cloth(q, head.map(([px, py]) => [px + 10, py + 26])), rgba('#6a3f78', 0.5)); // its shade on the pile
+    form(c, (q) => cloth(q, head), '#fff1df', sh(0, 262, 0, 190, '#c58aa8', 0.75), sh(-300, 0, -120, 0, '#fffaf0', 0.8)); // the cream binding along its edge, seen below
+    form(c, (q) => cloth(q, head.map(([px, py]) => [px * 0.985, py - (py > 0 ? 24 * (py / 250) : 0)])), base, sh(-320, -230, 60, 20, lit, 0.95), sh(330, 250, 20, 20, dark, 0.62), pattern('hood', lit, dark));
+    // muzzle, nose and sleepy eyes, sewn on
+    form(c, (q) => q.ellipse(0, 92, 112, 82, 0, 0, 7), EAR[0], sh(-120, 20, 10, 90, EAR[1], 0.9), sh(110, 190, 0, 90, EAR[2], 0.6));
+    form(c, (q) => blob(q, [[-34, 42], [0, 34], [34, 42], [24, 66], [0, 80], [-24, 66]]), '#6a3a5c', sh(-30, 36, 6, 60, '#c58aa8', 0.7));
+    c.strokeStyle = '#6a3a5c';
+    c.lineCap = 'round';
+    c.lineWidth = 9;
+    c.beginPath();
+    c.moveTo(0, 80);
+    c.lineTo(0, 104);
+    c.moveTo(-36, 108);
+    c.quadraticCurveTo(-14, 130, 0, 104);
+    c.quadraticCurveTo(14, 130, 36, 108);
+    for (const s of [-1, 1]) { c.moveTo(s * 162, -22); c.quadraticCurveTo(s * 128, 14, s * 92, -18); }
+    c.stroke();
+    for (const s of [-1, 1]) form(c, (q) => q.ellipse(s * 178, 60, 42, 30, 0, 0, 7), null, orb(s * 178, 60, 44, '#f2857c', 0.55));
+  });
+}
+
+/** From the last picture of folded() to the first one of bearTowel(): the same cloth, its corners go from the floor's perspective to its flat outline */
 function turning(ctx, S, flat) {
   const { at } = clothOn(S, { half: 0.8, z0: 0.06, z1: 0.94, over: 1, up: 1, curl: 0.5 });
   const [base, lit, dark] = CHILD_TOWEL;
@@ -882,7 +973,7 @@ function folded(ctx, S, over, up) {
     }
   };
   paintCloth(ctx, cloth, up > 0 ? { back: OLDER, face: CHILD_TOWEL, through: dots } : { back: OLDER, print: bands, through: over > 0.45 ? dots : null });
-  if (up > 0.5) { // the last side is the child's: the same stitched hem as on childTowel()
+  if (up > 0.5) { // the last side is the child's: the same stitched hem as in turning()
     const [a, b, c, d] = [[0.04, 0.03], [0.96, 0.03], [0.96, 0.47], [0.04, 0.47]];
     ctx.save();
     ctx.globalAlpha *= lin(0.5, 0.62, up);
@@ -1995,7 +2086,7 @@ export function sharpEyes(ctx, t, { hand5 = 0, out = -1, rise = 0, up = 0, dark 
   tipSmoke(ctx, hx, hy, 520, options, out);
 }
 
-// ── 2.26, 2.27: your hand is full of bells, his has five ──
+// ── 2.26, 2.27: your hand is full of light under its skin, his has five points ──
 const FINGERS = TIPS;
 /** Where a place of the hand is right now, as long as its fingers are straight: [x, y, r, name]. A place = [finger, along 0..1 from the knuckle to the tip, across −1..1] or ['palm', u 0..1 from the knuckles to the wrist, v 0..1 from the forefinger to the little one] */
 function placeAt([name, u, v], at, size) {
@@ -2013,8 +2104,12 @@ function placeAt([name, u, v], at, size) {
   return [a[0] + dx * u - (dy / long) * v * wide, a[1] + dy * u + (dx / long) * v * wide, (0.0195 - 0.0055 * u) * size, name];
 }
 const fingerLengths = (at, size) => Object.fromEntries(FINGERS.map((name) => [name, Math.hypot(at[name][0] - at.knuckles[name][0], at[name][1] - at.knuckles[name][1]) / size]));
-/** The places of all bells: as many as fit on the open hand side by side. packed.long = how long its fingers are */
+/**
+ * The places of the dust of light under the skin: fine and close at the fingertips, thinner towards the wrist. Each [finger or 'palm', u, v, { size, bright, beat, phase }]. packed.long = how long its fingers are
+ * packed.deep = a few places of a wide soft glow, the light that the dust throws into the flesh round it
+ */
 let packed = null;
+const DUST = 3200;
 function places() {
   if (packed) return packed;
   const random = prng(77);
@@ -2022,17 +2117,24 @@ function places() {
   const options = { side: 'right', pose: POSE.open, yaw, roll, elbow: [330, 1900] };
   const open = handAt(hx, hy, size, options);
   const on = onTheHand(handPath(hx, hy, size, options));
-  const taken = [];
-  packed = Object.assign([], { long: fingerLengths(open, size) });
-  for (let tries = 0; tries < 16000; tries++) {
-    const name = FINGERS[Math.floor(8 * random())] ?? 'palm';
-    const place = name === 'palm' ? [name, random(), 1.3 * random() - 0.15] : [name, 0.1 + 0.96 * random(), 2 * random() - 1];
-    const spot = placeAt(place, open, size);
-    const [x, y, r] = spot;
-    if (taken.some(([px, py, pr]) => Math.hypot(px - x, py - y) < 1.25 * (r + pr)) || !on(spot)) continue;
-    taken.push(spot);
-    packed.push(place);
-  }
+  const made = Object.assign([], { long: fingerLengths(open, size), deep: [] });
+  const scatter = (list, most, near, grain, apart) => {
+    const taken = [];
+    for (let tries = 0; tries < 90000 && list.length < most; tries++) {
+      const name = FINGERS[Math.floor(7.2 * random())] ?? 'palm';
+      const [u, v] = name === 'palm' ? [1.14 * random() - 0.14, 1.4 * random() - 0.2] : [0.02 + 1.06 * random(), 2.1 * random() - 1.05];
+      const dense = name === 'palm' ? 0.5 * (1 - 0.9 * s2(lin(0.4, 1, u))) : 0.22 + 0.78 * s2(lin(0.5, 0.95, u));
+      const [px, py] = placeAt([name, u, v], open, size);
+      const space = apart / Math.sqrt(0.25 + 0.75 * dense); // closer together at the fingertips, and nowhere in lumps
+      if (random() > dense || taken.some(([x, y]) => Math.abs(px - x) < space && Math.hypot(px - x, py - y) < space) || !on([px, py, near])) continue;
+      taken.push([px, py]);
+      const rare = random();
+      list.push([name, u, v, { size: grain * (0.5 + 1.1 * random() ** 2.4 + (rare > 0.97 ? 1.3 : 0)), bright: (0.16 + 0.84 * random() ** 2.2) * (name === 'palm' ? 1 - s2(lin(0.62, 1, u)) : 1), beat: 0.7 + 1.9 * random(), phase: 7 * random() }]);
+    }
+  };
+  scatter(made, DUST, 2.5, 0.0122, 4.5);
+  scatter(made.deep, 120, 6, 0.17, 30);
+  packed = made;
   return packed;
 }
 /** Tells whether a spot [x, y, r] lies on the hand with this outline */
@@ -2074,44 +2176,52 @@ function goingAlong(x, y, size, at, { pose, side, yaw, pitch, roll }) {
     return [px, py, r * bone.soft * free(px, py, bz + 0.5 * br, r), name];
   };
 }
-/** Where they are on this hand right now: [x, y, r, name], only those that lie on the hand and are in sight. Arguments as for hand() */
-const placesOn = (x, y, size, options) => {
+/** One grain of light: a bright heart that melts into the skin, without any edge. deep = the wide glow */
+const mote = (deep) => art(`s2a mote ${deep ? 'deep' : 'fine'}`, 64, 64, (c) => {
+  const soft = c.createRadialGradient(32, 32, 0, 32, 32, 32);
+  for (const [at, colour, alpha] of deep ? [[0, '#ff9c48', 0.6], [0.35, '#ff8838', 0.34], [0.7, '#f2702c', 0.09], [1, '#f2702c', 0]] : [[0, '#fffbe6', 1], [0.12, '#fff0bc', 0.92], [0.3, '#ffcb70', 0.4], [0.6, '#ff9c48', 0.1], [1, '#ff9c48', 0]]) soft.addColorStop(at, rgba(colour, alpha));
+  c.fillStyle = soft;
+  c.fillRect(0, 0, 64, 64);
+});
+/** How bright a place still is, `age` seconds after a wave of light has come by: it swells quickly and sinks slowly */
+export const afterglow = (age) => (age <= 0 ? 0 : s2(clamp(age / 0.16)) * Math.exp(-1.5 * Math.max(0, age - 0.16)));
+/**
+ * The dust of light under the skin of a hand, x, y, size, options as for hand(). It lies in the skin: it is added to the colour of the skin and ends at the outline of the hand
+ * light(x, y) = { lit 0..1 = the dust there is awake, wave 0..1 = the light that runs through there just now } · calm 0..1 = how far the flesh has gone darker round it
+ */
+export function lightUnderSkin(ctx, x, y, size, options, t, light, calm = 1) {
   const at = handAt(x, y, size, options);
   const now = goingAlong(x, y, size, at, options);
-  return places().map((place) => now(place, placeAt(place, at, size))).filter(onTheHand(handPath(x, y, size, options)));
-};
-const smallBell = (on) => art(`s2a small bell ${on}`, 72, 72, (c) => bell(c, 36, 37, 30, { light: -0.7, brass: on ? [P.g3, P.g1, '#fffbe0'] : [P.g4, P.g2, P.g0] }));
-/**
- * Bells on a hand, struck by something. since(x, y, name) = seconds since a bell there was struck, negative = not yet. Struck bells shine and send out small rings, loud 0..1 = how bright and wide these are
- */
-function bellsOn(ctx, spots, since, loud = 1) {
-  const waves = new Map();
-  for (const [x, y, r, name] of spots) {
-    const age = since(x, y, name);
-    const on = age < 0 ? 0 : clamp(age * 12) * (1 - lin(0.28, 0.62, age));
-    const d = 2.4 * r * (1 + 0.18 * on);
-    ctx.drawImage(smallBell(false), x - d / 2, y - d / 2, d, d);
-    if (on > 0) {
-      ctx.save();
-      ctx.globalAlpha *= on;
-      ctx.drawImage(smallBell(true), x - d / 2, y - d / 2, d, d);
-      ctx.restore();
+  form(ctx, handPath(x, y, size, options), null, (c) => {
+    const alpha = c.globalAlpha;
+    c.globalAlpha = alpha * 0.34 * calm; // the flesh round the light lies a little darker, then it glows from within
+    const [[hx, hy], [wx, wy]] = [at.palm, at.wrist];
+    const veil = c.createLinearGradient(hx, hy, wx, wy); // not on the sleeve
+    veil.addColorStop(0, rgba('#5a2530', 1));
+    veil.addColorStop(0.8, rgba('#5a2530', 0));
+    c.fillStyle = veil;
+    c.fillRect(0, 0, W, H);
+    c.globalCompositeOperation = 'lighter';
+    for (const [list, deep] of [[places().deep, true], [places(), false]]) {
+      const picture = mote(deep);
+      for (const place of list) {
+        const look = place[3];
+        const spot = placeAt(place, at, size);
+        const [px, py, r] = now(place, spot);
+        const seen = clamp(r / spot[2]);
+        if (seen <= 0.02) continue;
+        const { lit, wave } = light(px, py);
+        if (lit <= 0 && wave <= 0) continue;
+        const shimmer = 0.66 + 0.34 * Math.sin(look.beat * t + look.phase);
+        const much = deep ? 0.17 * lit + 0.36 * wave : look.bright * shimmer * 0.95 * lit + (0.2 + 0.6 * look.bright) * wave;
+        const d = look.size * size * (deep ? 1 : 1 + 0.55 * wave);
+        c.globalAlpha = alpha * Math.min(1, much) * seen;
+        c.drawImage(picture, px - d / 2, py - d / 2, d, d);
+      }
     }
-    if (age < 0 || age > 0.85 || !loud) continue;
-    const step = Math.floor(age * 14);
-    if (!waves.has(step)) waves.set(step, []);
-    waves.get(step).push([x, y, r * (1.25 + 3.6 * loud * age), age]);
-  }
-  for (const [step, list] of waves) {
-    ctx.save();
-    ctx.globalAlpha *= 0.6 * loud * (1 - step / 12) ** 1.3;
-    ctx.strokeStyle = step < 5 ? P.g0 : P.g2;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (const [x, y, r] of list) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); }
-    ctx.stroke();
-    ctx.restore();
-  }
+    c.globalAlpha = alpha;
+    c.globalCompositeOperation = 'source-over';
+  });
 }
 /** A feather, x, y = its tip, roll = where its quill points (degrees, 0 = up) */
 function feather(ctx, x, y, k, roll, sway) {
@@ -2129,16 +2239,21 @@ function feather(ctx, x, y, k, roll, sway) {
   ctx.restore();
 }
 export const YOURS = { x: 600, y: 660, size: 800, roll: 14, yaw: 6 };
+/** Here the feather leaves your hand, px */
+const LEAVES = [640, 940];
 const HIS = { x: 1490, y: 770, size: 580, roll: -8, yaw: 6 };
-/** Bells all over a hand, x, y, size, options as for hand(), since as in bellsOn() */
-export const bellsOnHand = (ctx, x, y, size, options, since = () => -1) => bellsOn(ctx, placesOn(x, y, size, options), since);
-/** Your hand with its bells and the feather, arguments as in bellHands() */
-function yourBells(ctx, t, move, strokes, shaken) {
+/** Your hand with the light in it and the feather, arguments as in lightHands() */
+function yourLights(ctx, t, move, strokes, shaken) {
   const { pose = POSE.open, roll = 0, yaw = 0 } = move;
   const o = { look: WHO.you.look, side: 'right', pose, yaw: YOURS.yaw + yaw, roll: YOURS.roll + roll, elbow: [330, 1900], l: 0.05, r: 1, top: 0.45, shade: 0.9 };
   const [x, y] = [YOURS.x, YOURS.y + 5 * Math.sin(1.2 * t)];
   hand(ctx, x, y, YOURS.size, o);
-  bellsOnHand(ctx, x, y, YOURS.size, o, shaken ?? ((px, py) => strokes[0] - (1.5 * (py - 150)) / 880));
+  // the feather wakes the dust where it goes, and where it leaves the hand a second wave runs from there back up to the fingertips
+  const stroked = (px, py) => {
+    const since = strokes[0] - (1.5 * (py - 150)) / 880;
+    return { lit: s2(lin(0, 0.5, since)), wave: Math.max(afterglow(since), 0.85 * afterglow(strokes[0] - 1.42 - Math.hypot(px - LEAVES[0], py - LEAVES[1]) / 1050)) };
+  };
+  if (shaken || strokes[0] > 0) lightUnderSkin(ctx, x, y, YOURS.size, o, t, shaken ?? stroked, shaken ? 1 : s2(lin(0, 0.9, strokes[0])));
   const line = (sec) => mix(150, 1030, clamp(sec / 1.5)); // the feather runs down the hand
   const [first, second] = strokes;
   if (first > -0.7 && second < 1.6) {
@@ -2166,22 +2281,34 @@ const eveningAtHome = () => soft('s2a evening at home', W + 240, H + 240, (c) =>
   form(c, (q) => q.ellipse(1418, 116, 440, 226, 0, 0, 7), '#ffe0a0', orb(1418, 150, 400, '#fff0c8', 0.9), sh(0, 350, 0, 230, '#f2b566', 0.7)); // the paper lamp
 }, 24, 3);
 /**
- * strokes = [seconds since the feather set out over your hand, … over his] · his 0..1 = his hand has risen · pose = [yours, his], each { pose, roll, yaw } · ring(x, y) = seconds since your bells were moved, null = only the feather rings
+ * strokes = [seconds since the feather set out over your hand, … over his] · his 0..1 = his hand has risen · poses = [yours, his], each { pose, roll, yaw } · shaken(x, y) = the light in your hand as in lightUnderSkin() while it moves, null = only the feather wakes it
  * say 0..1 = the words · yours: false leaves your hand out
  */
-export function bellHands(ctx, t, { strokes = [-1, -1], his = 0, poses = [{}, {}], shaken = null, say = 0, yours = true } = {}) {
+export function lightHands(ctx, t, { strokes = [-1, -1], his = 0, poses = [{}, {}], shaken = null, say = 0, yours = true } = {}) {
   ctx.drawImage(eveningAtHome(), -120, -120, W + 240, H + 240);
-  if (his > 0) {
+  if (his > 0) { // it stands in half the light: dark, with one point in every fingertip
     const { pose = POSE.open, roll = 0, yaw = 0 } = poses[1];
-    const o = { kind: 'robot', side: 'left', pose, yaw: HIS.yaw + yaw, roll: HIS.roll + roll, pitch: -3, elbow: [HIS.x + 130, 1900], l: 0.75, r: 0.2, top: 0.4, shade: 0.9 };
+    const o = { kind: 'robot', side: 'left', pose, yaw: HIS.yaw + yaw, roll: HIS.roll + roll, pitch: -3, elbow: [HIS.x + 130, 1900], l: 0.5, r: 0.12, top: 0.25, shade: 1 };
     const y = HIS.y + 900 * (1 - bk(clamp(his), 0.7)) + 4 * Math.sin(1.1 * t);
+    halo(ctx, HIS.x + 20, 760, 620, '#151245', 0.62 * s2(clamp(his)), { grain: 0, op: 'source-over', flat: 1.2 });
     hand(ctx, HIS.x, y, HIS.size, o);
-    form(ctx, handPath(HIS.x, y, HIS.size, o), null, (c) => { c.globalAlpha *= 0.34; c.fillStyle = '#15174c'; c.fillRect(0, 0, W, H); });
+    form(ctx, handPath(HIS.x, y, HIS.size, o), null, (c) => { c.globalAlpha *= 0.58; c.fillStyle = '#100f3c'; c.fillRect(0, 0, W, H); });
     const at = handAt(HIS.x, y, HIS.size, o);
-    const tips = FINGERS.map((name) => [at[name][0], at[name][1] + 4, 21, name]).filter(([, , , name]) => at[name][2] > -40);
-    bellsOn(ctx, tips, (x) => (strokes[1] < 0 ? -1 : strokes[1] - (HIS.x + 210 - x) / 900), 0); // five short glints, no ringing
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const alpha = ctx.globalAlpha * s2(lin(0.5, 1, his));
+    for (const name of FINGERS) {
+      if (at[name][2] <= -40) continue; // folded away
+      const [px, py] = [at[name][0], at[name][1] + 6];
+      const wave = strokes[1] < 0 ? 0 : afterglow(strokes[1] - (HIS.x + 210 - px) / 900);
+      for (const [deep, d, much] of [[true, 120, 0.5 + 0.5 * wave], [false, 46 + 16 * wave, 0.9]]) {
+        ctx.globalAlpha = alpha * much;
+        ctx.drawImage(mote(deep), px - d / 2, py - d / 2, d, d);
+      }
+    }
+    ctx.restore();
   }
-  if (yours) yourBells(ctx, t, poses[0], strokes, shaken);
+  if (yours) yourLights(ctx, t, poses[0], strokes, shaken);
   if (say > 0) {
     const style = { font: 'sans', weight: 700, sp: 2.2 };
     type(ctx, 'YOUR HAND:', 1130, 142, { ...style, size: 40, color: '#2b1c5a', a: clamp(2 * say) });

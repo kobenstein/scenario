@@ -4,7 +4,7 @@ import { aim, hand, mixPose, POSE } from '../lib/hands.mjs';
 import { WHO } from '../lib/look.mjs';
 import { pole } from '../lib/robot.mjs';
 import {
-  aquarium, asOne, AT_RIVER, atTheDoor, atTheWindow, BACK_STRIP, BASIN, bathroom, bathTime, beforeTheDoor, BELL_DOOR, BELL_HELPER, bellWall, betweenHands, BIG, bigHand, bodyThatKeeps, box, castOn, CHIMNEY, doorFromAbove, doorLeaf, engraved, ENTRANCE, entrance, entranceAt, faded, feltHat, FIRST_STOP, flakes, foldedNote, FRAMED,
+  aquarium, asOne, AT_RIVER, atTheDoor, atTheWindow, atYourDoor, FOAM_FULL, foamIntoFaces, BACK_STRIP, BASIN, bathroom, bathTime, beforeTheDoor, BELL_DOOR, BELL_HELPER, bellWall, betweenHands, BIG, bigHand, bodyThatKeeps, box, castOn, CHIMNEY, doorLeaf, engraved, ENTRANCE, entrance, entranceAt, faded, feltHat, FIRST_STOP, flakes, foldedNote, FRAMED,
   georgenasWindow, greatWheel, gripperRide, HALL_SCREEN, hallShadow, helperAt, helperInRow, HER_PANE, HILL_YOU, hillOfMissed, HOUSE, houseInSnow, houseWithoutDoor, HUNG_HAT, inTheGlass, KEPT, LAST_WALKER, lather, LONG_THREAD, mahjongStreet, mastDoor, MIRROR, museumPole, onOnePage, onTrial, outSheGoes, paintedPeople, PANE,
   paneBars, paneLight, paperHours, placed, planRoom, PLATE, plateNow, pointBetween, POSTER_POLE, posterWall, PRINT, reachingHelper, RIDE, rr, screenFrame, SEATED, seatedShadow, shadowSack, sheetRect, SITS, steeredPole, STEPS_ACROSS, tankPole, tankThread, tankView, theCoast, theHouse, thread, veil, washBasin, wayAcross,
   weekLines, wetHand, WHEEL, wheelAtDoor, within,
@@ -197,9 +197,15 @@ const tilesAt = (t, s) => {
   const last = said(s, '4.21', 'get');
   return { set: (i, side) => clamp((t - start - 0.085 * i - (side > 0 ? 0.05 : 0)) / 0.3), rest: [lin(start + 0.78, start + 1.24, t), lin(start + 0.66, start + 1.12, t)], last: bk(clamp((t - last + 0.5) / 0.52), 1.1), come: 1 - (1 - lin(last - 0.72, last - 0.42, t)) ** 3, cam: s2(lin(s.a, s.b + 0.3, t)) };
 };
-const queueAt = (t, s) => {
-  const [comes, robot, gets, out] = [said(s, '4.23', 'comes'), s.r('4.24'), said(s, '4.24', 'gets'), said(s, '4.24', 'out')];
-  return { arms: mix(0.5, 1, s2(lin(s.a + 0.25, said(s, '4.23', 'watching') + 0.1, t))), step: s2(lin(s.a, comes + 0.4, t)), part: s2(lin(robot + 0.25, gets + 0.1, t)), go: lin(robot + 0.35, out + 1.25, t), aside: lin(robot + 0.12, robot + 0.9, t) };
+/** 4.23, 4.24: you hold them off. On "But" a wheel comes in from the left, you look down and step aside, they look at each other and make way */
+const gateAt = (t, s) => {
+  const [watching, but] = [said(s, '4.23', 'watching'), s.r('4.24')];
+  const rolls = Math.max(0, t - but + 0.06);
+  return {
+    arms: mix(0.72, 1, bk(lin(watching - 0.45, watching + 0.1, t))) * (1 - s2(lin(but + 0.3, but + 0.85, t))), look: s2(lin(but + 0.08, but + 0.42, t)) * (1 - 0.72 * s2(lin(but + 1.7, but + 2.5, t))),
+    aside: s2(lin(but + 0.36, but + 1.16, t)), whisper: s2(lin(but + 0.2, but + 0.5, t)), gone: t - but - 0.66, wave: s2(lin(said(s, '4.24', 'go') - 0.1, said(s, '4.24', 'go') + 0.4, t)),
+    rolled: rolls > 0 ? 1.5 * rolls + 0.25 * Math.max(0, rolls - 2.4) ** 2 : null,
+  };
 };
 const bodyAt = (t, s) => ({ walk: s2(lin(s.a + 0.2, said(s, '4.25', 'body') + 0.2, t)), press: lin(said(s, '4.25', 'body') + 0.05, said(s, '4.25', 'keeps') + 0.05, t), feel: Math.max(0, t - said(s, '4.25', 'keeps')) });
 const riverAt = (t, s) => ({ name: s2(lin(s.a + 0.64, s.a + 1.04, t)), dark: mix(0.55, 1, s2(lin(said(s, '4.36', 'shoulders') - 0.7, said(s, '4.36', 'shoulders') + 0.2, t))), turn: -0.3 * Math.sin(Math.PI * lin(s.a + 0.6, s.b, t)) });
@@ -675,53 +681,44 @@ export default () => [
       const toes = Math.sin(Math.PI * lin(s.a + 1.2, s.a + 2.3, t)) + s2(lin(hours - 0.1, hours + 0.4, t)) * (1 - 0.6 * s2(lin(worth, worth + 0.6, t)));
       placed(ctx, [960, 620], 1 + 0.05 * s2(lin(s.a, s.b, t)), [960, 620], (c) => bathTime(c, t, { stretch: toes, words: s2(lin(hours - 0.45, hours + 0.05, t)) }));
     },
-    out: { // the bubbles come up to us and are round helmets, seen from straight above
+    out: { // the foam climbs over the bath until it fills the picture, and ball by ball it is helmets that look in at your door
       k: 'fn', lead: 0.6, dur: 1.35,
-      fn(ctx, u, before, after, t, s) {
-        const e = s2(u);
-        const q = queueAt(t, following(s, '4.25'));
-        placed(ctx, [960, 900], 1 + 0.5 * e, [960, 900], before);
-        // seven bubbles come up out of the foam. They grow, run together, and behind them lies the ground from above
-        const holes = [[960, 300], [960, 1000], [330, 860], [1600, 820], [250, 230], [1700, 190], [1300, 560]].map(([x, y], i) => { const k = lin(0.05 + 0.04 * i, 0.5 + 0.04 * i, u); return [x, y + 520 * (1 - s2(k)) * (y < 700 ? 1 : 0.4), 820 * k ** 1.8]; }).filter(([, , size]) => size > 3);
-        const ground = { ...q, helmets: 0, shadows: s2(lin(0.55, 1, u)) };
-        if (u > 0.82) doorFromAbove(ctx, t, ground);
-        else if (holes.length) {
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 22;
-          for (const [x, y, size] of holes) { ctx.beginPath(); ctx.arc(x, y, size, 0, 7); ctx.stroke(); } // under the ground: a skin only where they end
-          within(ctx, (c) => holes.forEach(([x, y, size]) => { c.moveTo(x + size, y); c.arc(x, y, size, 0, 7); }), (c) => doorFromAbove(c, t, ground));
-        }
-        doorFromAbove(ctx, t, { ...q, foam: 1 - s2(lin(0.1, 0.9, u)), helmets: s2(lin(0, 0.2, u)), queue: true });
+      fn(ctx, u, before, after, t) {
+        if (u < FOAM_FULL) before(ctx);
+        else after(ctx);
+        foamIntoFaces(ctx, t, u);
       },
     },
   },
-  // ── 4.23 and 4.24 · who comes in, and who gets to go out ──
+  // ── 4.23 and 4.24 · who wants to come in, and who gets to go out ──
   {
     id: '4.23',
     draw(ctx, t, s) {
-      doorFromAbove(ctx, t, queueAt(t, s));
+      atYourDoor(ctx, t, gateAt(t, s));
     },
-    out: { // the shadow of the wheelchair stays behind, gets up and grows until it is somebody who sits. From behind her a room opens like a fan of light, then a light goes on inside her
+    out: { // her shadow stays behind in your hall, gets up and grows until it is somebody who sits. From behind her a room opens like a fan of light, then a light goes on inside her
       k: 'fn', lead: 0.5, dur: 1.5,
       fn(ctx, u, before, after, t, s) {
-        const grown = s2(lin(0.02, 0.6, u));
-        const h = 150 * (SEATED.h / 150) ** grown;
-        const near = (h - 150) / (SEATED.h - 150);
-        const P = { x: mix(1006, SEATED.x, near), y: mix(352, SEATED.y, near), h };
-        const fan = 1.06 * s2(lin(0.26, 0.76, u));
-        if (fan < 1) before(ctx);
+        const grown = s2(lin(0.22, 0.64, u));
+        const from = [960, 918, 560];
+        const h = from[2] * (SEATED.h / from[2]) ** grown;
+        const near = (h - from[2]) / (SEATED.h - from[2]);
+        const P = { x: mix(from[0], SEATED.x, near), y: mix(from[1], SEATED.y, near), h };
+        const fan = 1.06 * s2(lin(0.34, 0.8, u));
+        const gate = gateAt(t, s);
+        const lies = lin(0, 0.2, u); // what lies of her shadow in the hall folds up to the threshold and stands up there, as if on a hinge
+        if (fan < 1) atYourDoor(ctx, t, { ...gate, herShadow: 1 - s2(lies) });
         const room = (c) => bodyThatKeeps(c, t, { part: 'room', shadow: P });
         if (fan >= 1) room(ctx);
         else if (fan > 0) within(ctx, (c) => { c.moveTo(P.x, P.y); c.arc(P.x, P.y, 3200, -Math.PI / 2 - fan, -Math.PI / 2 + fan); c.closePath(); }, room);
+        if (u <= 0) return;
         if (grown < 1) {
-          const up = s2(lin(0.02, 0.36, u)); // it lies on the snow, then it stands
-          const alpha = lin(0, 0.1, u) * mix(0.5, 1, lin(0.1, 0.34, u));
-          const she = (c) => seatedShadow(c, P, mixHex('#5a66b6', '#1f2866', Math.round(16 * lin(0.06, 0.4, u)) / 16));
+          const up = 1 - (1 - lin(0.165, 0.37, u)) ** 3; // quickly out of the flat part, where a shadow is only a stain
           ctx.save();
-          ctx.translate(P.x, P.y); ctx.transform(1, 0, mix(-0.55, 0, up), mix(0.32, 1, up), 0, 0); ctx.translate(-P.x, -P.y);
-          if (alpha < 1) asOne(ctx, alpha, she); else she(ctx);
+          ctx.translate(P.x, P.y); ctx.scale(1, up); ctx.translate(-P.x, -P.y);
+          if (up > 0.01) seatedShadow(ctx, P, mixHex('#45338c', '#1f2866', Math.round(16 * lin(0.17, 0.45, u)) / 16));
           ctx.restore();
-        } else bodyThatKeeps(ctx, t, { ...bodyAt(t, following(s, '4.26')), part: 'body', lit: s2(lin(0.6, 0.92, u)), glow: s2(lin(0.6, 0.9, u)) });
+        } else bodyThatKeeps(ctx, t, { ...bodyAt(t, following(s, '4.26')), part: 'body', lit: s2(lin(0.62, 0.92, u)), glow: s2(lin(0.62, 0.9, u)) });
       },
     },
   },

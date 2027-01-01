@@ -2,7 +2,7 @@
 import { bk, clamp, glide, lin, mix, s2 } from '../../../../bausatz/index.mjs';
 import { joins } from '../lib/joins.mjs';
 import { into, SHAPES } from '../lib/s3_parts.mjs';
-import { intoTheLight } from '../lib/s4b_parts.mjs';
+import { clothFlies } from '../lib/s5a_hug_parts.mjs';
 import {
   atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, fistOpens, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, SPARE, squeezesBack, stripesAreSlats, sunStrip, twoWords, upToHim, wallTurns,
 } from '../lib/s5a_parts.mjs';
@@ -11,14 +11,30 @@ const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
 /** When a word is said, counted from the start of a row on */
 const said = (s, row, word) => s.T.G(word, undefined, s.r(row) - 0.3);
 
-/** 5.01 to 5.04: a light, round it on "him" a robot that falls apart on "not the robot", his lamp, and the cave beside his bed */
-function lamp(t, s) {
+/** She has her arms round him from "hugging" in the clip (4.82) until after "him". On "not the robot" it rolls out of the picture, on "he had been there" we go back into the room and she runs to her cave (5.03), and lets it in (5.04) */
+const HUG_FROM = 2.1; // seconds before "Him." at which her arms go round him
+const FALL = 0.42; // seconds from the bed to the floor, below the edge of the picture
+const RUN = 1.7; // seconds from his bed to the cave
+function embrace(t, s) {
   const [him, robot, he, took, let_] = [s.r('5.01'), said(s, '5.02', 'robot'), s.r('5.03'), s.r('5.04'), said(s, '5.04', 'let')];
+  const arms = him - HUG_FROM;
+  const lets = robot + 0.1; // she lets go
+  const jumps = lets + 0.36; // off the bed, out of the picture at its lower edge
+  const runs = jumps + FALL;
+  const gone = lin(runs, runs + RUN, t);
+  const way = gone < 0.5 ? 0.5 * (2 * gone) ** 1.35 : 1 - 0.5 * (2 - 2 * gone) ** 1.5;
+  const fallen = Math.max(0, t - jumps);
+  const arrived = runs + RUN;
   return {
-    seen: s2(lin(him - 0.12, him + 0.42, t)),
-    near: lin(him - 0.12, robot + 0.8, t),
-    off: [0, 0.07, 0.13, 0.2, 0.25].map((late) => t - (robot - 0.1 + late)),
-    room: s2(lin(he - 0.18, he + 0.56, t)),
+    near: lin(arms - 0.3, lets + 0.3, t),
+    back: s2(lin(jumps + 0.24, he + 1.1, t)),
+    him: { held: s2(lin(arms + 0.15, arms + 0.95, t)) * (1 - s2(lin(lets + 0.05, lets + 0.6, t))), shut: s2(lin(arms + 0.6, arms + 1.15, t)) * (1 - s2(lin(lets + 0.1, lets + 0.4, t))), smile: s2(lin(arms + 0.8, arms + 1.6, t)) },
+    hug: fallen < FALL ? {
+      hold: s2(lin(arms - 0.28, arms + 0.42, t)), off: s2(lin(lets, lets + 0.38, t)), shut: s2(lin(arms + 0.2, arms + 0.6, t)) * (1 - s2(lin(lets - 0.02, lets + 0.22, t))), smile: s2(lin(arms + 0.1, arms + 0.9, t)),
+      blown: (1 - s2(lin(arms - 0.35, arms + 0.9, t))) ** 1.5, down: 560 * fallen ** 2 - 30 * fallen, aside: 40 * fallen,
+    } : null,
+    leaves: s2(lin(s.r('5.02') - 0.02, s.r('5.02') + 1.5, t)),
+    run: fallen >= FALL ? { way, ph: way * 6.1, amp: 1.6 * s2(lin(0, 0.12, gone)) * (1 - s2(lin(0.86, 1, gone))), turned: s2(lin(arrived - 0.16, arrived + 0.1, t)), holds: s2(lin(arrived - 0.02, arrived + 0.24, t)) } : null,
     way: s2(lin(he, took + 0.35, t)),
     open: s2(lin(took - 0.05, took + 0.55, t)),
     wakes: s2(lin(took - 0.75, took - 0.42, t)),
@@ -26,6 +42,14 @@ function lamp(t, s) {
     warm: s2(lin(let_ - 0.22, let_ + 0.16, t)),
   };
 }
+/** Out of the clip: the cloth that she swings there comes over us, and when it has passed it lies round the shoulders of the girl at his bed */
+const underTheCloth = {
+  k: 'fn', lead: 0, dur: 1.0,
+  fn(ctx, u, clip, after, t) {
+    (u < 0.37 ? clip : after)(ctx);
+    clothFlies(ctx, u, t);
+  },
+};
 
 /** 5.05 to 5.07: the family up the stairs, the one in the shade, the light behind the paper that answers */
 function wall(t, s) {
@@ -111,7 +135,8 @@ function gap(t, s) {
 }
 
 export default () => [
-  { id: '5.01', pre: 0.98, fromClip: intoTheLight([930, 425, 60]), out: way(0.2, 1.05, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, lamp(t, s)) },
+  { id: '5.01', pre: 2.98, fromClip: underTheCloth, // the last words of the clip are heard over her picture
+    out: way(0.2, 1.05, (ctx, u, a, b) => intoTheCave(ctx, u, a, b)), draw: (ctx, t, s) => bedside(ctx, t, embrace(t, s)) },
   { id: '5.05', draw: (ctx, t, s) => family(ctx, t, wall(t, s)), out: way(0.12, 0.85, (ctx, u, a, b, t, s) => (u < 1 ? fromYourBed(ctx, t, { ...bed(t, s.T), drop: u, wall: a }) : b(ctx))) },
   { id: '5.08', out: way(0.25, 0.85, settles((ctx, u, a, b) => stripesAreSlats(ctx, u, a, b))), draw: (ctx, t, s) => fromYourBed(ctx, t, bed(t, s.T)) },
   {

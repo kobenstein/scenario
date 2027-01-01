@@ -1618,15 +1618,34 @@ export function bathhouse(ctx, t, { reading, shrug = 0, cam }) {
 
 // ── 1.22: they are more than one ──
 /**
- * The five who share the work, x, y = the feet, to = where the thread leaves the picture. All of them are in the light of a person, but no two are dressed alike.
+ * The five who share the work, x, y = the feet, to = where the thread leaves the picture. All of them stand in the light of a person, and each wears clothes of his own.
  * The two in front sit with their backs to us: they are the two of the next picture, the lens only goes forward to them. The left one is the right one mirrored, so both are lit from the middle.
  */
+const SKINS = { rose: ['#e2a67e', '#9a5546'], clay: ['#a8704c', '#5a3431'], sand: ['#cf9264', '#7f4636'] };
+/** A band of round() that runs on past both sides of her: the cloth is cut to her outline anyway */
+const pastTheEdge = (band) => band.map(([x, y], i) => { const half = band.length / 2; const out = { 0: -1, [half - 1]: 1, [half]: 1, [2 * half - 1]: -1 }[i] ?? 0; return [x + 60 * out * Math.sign(band[half - 1][0] - band[0][0]), y]; });
+/** Clothes of their own, not of light: a knitted jumper with a shirt collar and turned up cuffs, and if it is wanted with stripes. For pilot() */
+const clothed = ([jumper, shade], trousers, skin, { collar = '#f4ead6', stripes = null, hair = '#4a2a22', strap = '#e0a052' } = {}) => ({
+  wear: { jumper, shade, trousers, lit: '#ffe0a8', glove: SKINS[skin][0], skin: SKINS[skin][0], skinShade: SKINS[skin][1], cuff: collar, shoe: '#2b2458', hair, strap },
+  outfit: {
+    cuff: 0.13,
+    torso: (c, { round, on, front }) => {
+      if (stripes) for (let y = -770; y < -500; y += 62) form(c, pastTheEdge(round(y, y + 24, 1)), stripes, sh(...on(75 - front, y), ...on(-10 - front, y), shade, 0.75));
+      form(c, pastTheEdge(round(-492, -440, 1)), mixHex(jumper, shade, 0.45)); // the ribbed hem
+    },
+    collar: (c, { round, patch, sees, on, front }) => {
+      form(c, round(-862, -836, 4, 9), collar, sh(...on(72 - front, -850), ...on(-front, -850), '#9a86a8', 0.7));
+      if (sees(0, 20)) for (const side of [-1, 1]) form(c, patch([[side * 2, -846], [side * 48, -856], [side * 46, -826], [side * 18, -798]], 7), collar, sh(...on(side * 22, -798), ...on(side * 22, -846), '#9a86a8', 0.6));
+      if (sees(180, 60)) form(c, patch([[118, -842], [150, -846], [180, -847], [210, -846], [242, -842], [226, -812], [180, -800], [134, -812]], 8), collar, sh(...on(228, -820, 8), ...on(150, -835, 8), '#9a86a8', 0.6)); // it lies on his shoulders, seen from behind
+    },
+  },
+});
 const CREW = [
-  { x: 960, y: 752, h: 380, yaw: 12, to: [1172, -60], wear: { jumper: '#ef9f45', trousers: '#94502a' } },
-  { x: 604, y: 690, h: 366, yaw: 38, sit: 1, to: [470, -60], hair: 'bun', wear: { jumper: '#c8693c', trousers: '#6e3823', hair: '#4e2613' } },
-  { x: 1322, y: 682, h: 362, yaw: -36, to: [1590, -60], wear: { jumper: '#e3b25a', trousers: '#7f4526', hair: '#b06a2c' } },
-  { x: 764, y: 905, h: 400, to: [812, -60], hair: 'bun', wear: { jumper: '#d97b38', trousers: '#6e3823', shade: '#7e3a20', lit: '#ffdc98', hair: '#5a2b15', strap: '#e0a052' } },
-  { x: 1156, y: 905, h: 400, to: [1262, -60], wear: { jumper: '#c25f3a', trousers: '#5e3020', shade: '#6b2d1d', lit: '#ffd694', hair: '#38180f', strap: '#e0a052' } },
+  { x: 960, y: 752, h: 380, yaw: 12, to: [1172, -60], ...clothed(['#6f8fc0', '#2b3a74'], '#4a3a5e', 'sand') },
+  { x: 604, y: 690, h: 366, yaw: 38, sit: 1, to: [470, -60], hair: 'bun', ...clothed(['#8a4a86', '#3a1b52'], '#33407a', 'clay', { hair: '#2a1822' }) },
+  { x: 1322, y: 682, h: 362, yaw: -36, to: [1590, -60], ...clothed(['#8a9a4a', '#3a4630'], '#5a3c40', 'rose', { hair: '#b06a2c' }) },
+  { x: 764, y: 905, h: 400, to: [812, -60], hair: 'bun', ...clothed(['#2f8a8c', '#133a52'], '#3b3170', 'rose', { stripes: '#dcebd6', hair: '#6a3a22' }) },
+  { x: 1156, y: 905, h: 400, to: [1262, -60], ...clothed(['#b04a42', '#511a34'], '#2f3a70', 'clay', { hair: '#241420' }) },
 ];
 /** The point in a hand of the pilot where the thread starts */
 const gripOf = (p, side) => { const one = p.hands[side]; return Array.isArray(one) ? one : one.grip ?? one.palm ?? [one.x, one.y]; };
@@ -1702,9 +1721,9 @@ export function coneOfLight(ctx, t, { wide = 0, opens, cam, night = 0, threads =
     inside(c, pool, (q) => { q.globalAlpha *= 0.62; q.drawImage(shapes, 0, 0, W, H); });
     c.restore();
     for (const i of [1, 2, 0]) {
-      const { x, y, h, yaw, sit = 0, to, wear, hair } = CREW[i];
+      const { x, y, h, yaw, sit = 0, to, wear, outfit, hair } = CREW[i];
       const since = foundFor(t, i, opens);
-      const o = { pose: 'steer', yaw, sit, t: t + 1.3 * i, glow: 0.8, wash: 0.55, knit: 1, wear, hair };
+      const o = { pose: 'steer', yaw, sit, t: t + 1.3 * i, glow: 0.8, wash: 0.3, knit: 0.5, wear, outfit, hair };
       inLight(c, wide, beamPath(wide), (q, tint) => { if (sit) stool(q, x, y, h, tint ? [tint, tint, tint] : undefined); pilot(q, x, y, h, { ...o, tint }); }, mixHex(UNLIT, '#060a2c', night));
       const grown = s2(lin(-0.05, 0.4, since)) * threads;
       const light = pulseOf(since, i); // when the thread is drawn in, the light on it runs back down with it
@@ -1726,8 +1745,8 @@ const seated = (i, t) => ({
   right: { at: [212 + 10 * Math.sin(1.3 * t + i), -770 + 22 * Math.sin(1.9 * t + 2 * i), 196], fingers: [-0.1, -0.35, 1], palm: [-0.9, 0.2, 0.2], elbow: [1, 0.8, -0.3], hand: 'fist' },
 });
 function posed(c, i, x, y, h, t, tint, more = {}) {
-  const { wear, hair } = CREW[i];
-  scaled(c, x, y, 1, (q) => { stool(q, 0, 0, h, tint ? [tint, tint, tint] : undefined); pilot(q, 0, 0, h, { ...seated(i - 3, t), wear, hair, peeks: true, knit: 1, wash: 0.3, ...more, tint }); }, 0, i === 3);
+  const { wear, outfit, hair } = CREW[i];
+  scaled(c, x, y, 1, (q) => { stool(q, 0, 0, h, tint ? [tint, tint, tint] : undefined); pilot(q, 0, 0, h, { ...seated(i - 3, t), wear, outfit, hair, peeks: true, knit: 0.5, wash: 0.2, ...more, tint }); }, 0, i === 3);
 }
 const SEATS = [{ x: 430, y: 1420, h: 1080 }, { x: 1490, y: 1420, h: 1080 }];
 /**

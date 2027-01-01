@@ -20,7 +20,7 @@ export const PILOT_STRIDE = 0.427;
 export const RUNG = 0.17;
 
 /** Everything on her is light, only more or less of it */
-const GLOW = { jumper: '#ffbd68', trousers: '#ec9a48', shoe: '#a85a26', glove: '#fff3c8', skin: '#ffdca2', hair: '#8f4a1e', glasses: '#41200f', strap: '#6d3a1c', shade: '#c2682a', lit: PERSON.lit };
+const GLOW = { jumper: '#ffbd68', trousers: '#ec9a48', shoe: '#a85a26', glove: '#fff3c8', skin: '#ffdca2', hair: '#8f4a1e', glasses: '#41200f', strap: '#6d3a1c', shade: '#c2682a', lit: PERSON.lit, cuff: null, skinShade: null };
 
 /** Runs draw() while her clothes have other colours. wear = some of the names in GLOW */
 function dressed(wear, draw) {
@@ -32,6 +32,11 @@ function dressed(wear, draw) {
   } finally {
     Object.assign(GLOW, before);
   }
+}
+
+/** Draws her bare skin: with an outfit its shadow has a colour of its own, else a dark coat would throw its night on her face */
+function flesh(draw) {
+  return GLOW.skinShade ? dressed({ shade: GLOW.skinShade }, draw) : draw();
 }
 
 const TORSO = smooth([[-842, 30, -5, 31, 2], [-834, 44, -5, 38, 2], [-824, 68, -5, 45, 2.1], [-810, 90, -4, 52, 2.2], [-786, 102, -2, 59, 2.3], [-740, 102, 1, 63, 2.4], [-680, 96, 3, 62, 2.4], [-620, 87, 3, 57, 2.3], [-566, 82, 1, 54, 2.3], [-516, 86, 0, 57, 2.3], [-474, 91, -2, 61, 2.4], [-458, 89, -2, 60, 2.4]].map(([y, ...more]) => [y - BUILD.waist, ...more]), 2);
@@ -105,6 +110,9 @@ function poseOf({ pose = 'stand', ...options }) {
  * glow 0..1 = the light round her · tint = one flat colour instead of light, for a silhouette · t moves her a little
  * wear = other colours for her clothes, for a large picture or several of them side by side: { jumper, trousers, shoe, glove, skin, hair, strap, shade, lit }
  * knit 0..1 = one sees that the jumper is one: rib collar, hem, seams from the neck to the armpits · wash = how much her light washes the cloth out, 1 as ever
+ * outfit = clothes that are more than a colour, drawn on the jumper and on the head while she turns under them: { torso(c, k), collar(c, k), head(c, k) }, each of them if it is needed, and cuff = the share of her forearm that the end of the sleeve takes.
+ *   k.on(degrees from her front, y, lifted = 0) → its place in the picture, y in her measures (shoulders −800, belt −545; on the head −79 = crown, 71 = chin) · k.patch([[degrees, y], …], lifted) → an outline on her
+ *   torso is cut to her outline, collar lies over her neck and under her chin, k.round(y0, y1, lifted0, lifted1) is a band that goes all round her. Then wear may also say cuff = the end of her sleeves and skinShade = the shadow on her skin
  * peeks = seen from behind, the glasses stick out beside her head. Without it they are there only while they are in front of it, and a head that turns shows them all at once
  */
 export function pilot(ctx, x, y, h, options = {}) {
@@ -192,7 +200,22 @@ function limb(see, [a, b, c], [start, thick, middle, end], colour) {
   });
 }
 
-function partsOf({ see, body, pelvis, torso, head, legs, arms }, { glasses = 1, hair = 'short', knit = 0, peeks = false }) {
+/** What an outfit needs to draw on an upright body of hers. from = the number that is taken off its y */
+function clothesOn(see, where, rows, from = 0) {
+  const { on, sees, beside } = skinOf(see, where, rows);
+  const spot = (degrees, y, lifted = 0) => on(0, degrees, y - from, lifted).slice(0, 2);
+  const patch = (points, lifted = 0) => points.flatMap(([degrees, y], i) => {
+    const [to, low] = points[(i + 1) % points.length];
+    return Array.from({ length: 6 }, (_, step) => spot(mix(degrees, to, step / 6), mix(y, low, step / 6), lifted));
+  });
+  const round = (y0, y1, out0 = 0, out1 = out0) => {
+    const seen = Array.from({ length: 19 }, (_, i) => 10 * i - 90 - beside(0));
+    return [...seen.map((degrees) => spot(degrees, y0, out0)), ...seen.reverse().map((degrees) => spot(degrees, y1, out1))];
+  };
+  return { on: spot, patch, round, sees: (degrees, half = 0) => sees(degrees, half), front: beside(0), lit: GLOW.lit, shade: GLOW.shade };
+}
+
+function partsOf({ see, body, pelvis, torso, head, legs, arms }, { glasses = 1, hair = 'short', knit = 0, peeks = false, outfit = null }) {
   const [belly, chest] = [pelvis.origin[2], torso.at(0, -150, 0)[2]];
   const part = (near, line, colour, girth) => ({ near, lines: [line], paint: (c) => cloth(c, [line], colour, girth) });
   const lower = legs.flatMap(({ hip, knee, ankle, foot }) => {
@@ -206,16 +229,17 @@ function partsOf({ see, body, pelvis, torso, head, legs, arms }, { glasses = 1, 
   const jumper = outlineOf(see, stack(torso, TORSO));
   const trunk = [
     part(belly + 2, outlineOf(see, stack(pelvis, HIPS)), GLOW.trousers, 80),
-    part(chest + 19, outlineOf(see, tube(torso.at(0, -266, -8), head.at(0, 40, -8), [[0, 33], [110, 30]], [0, 0])), mixHex(GLOW.skin, GLOW.shade, 0.5), 30),
-    { near: chest + 20, lines: [jumper], paint: (c) => { cloth(c, [jumper], GLOW.jumper, 90); if (knit > 0) seams(c, see, torso, jumper, knit); } },
+    part(chest + 19, outlineOf(see, tube(torso.at(0, -266, -8), head.at(0, 40, -8), [[0, 33], [110, 30]], [0, 0])), mixHex(GLOW.skin, GLOW.skinShade ?? GLOW.shade, 0.5), 30),
+    { near: chest + 20, lines: [jumper], paint: (c) => { cloth(c, [jumper], GLOW.jumper, 90); if (knit > 0) seams(c, see, torso, jumper, knit); if (outfit?.torso) form(c, jumper, null, (q) => outfit.torso(q, clothesOn(see, torso, TORSO, BUILD.waist))); } },
+    ...(outfit?.collar ? [{ near: chest + 20.6, lines: [], paint: (c) => outfit.collar(c, clothesOn(see, torso, TORSO, BUILD.waist)) }] : []),
     ...(knit > 0 ? [part(chest + 20.5, outlineOf(see, tube(torso.at(0, -314, -9), torso.at(0, -283, -6), [[0, 37], [31, 46]], [5, 3])), mixHex(GLOW.jumper, GLOW.shade, 0.45), 26)] : []),
   ];
   const upper = arms.flatMap((arm) => {
     const { shoulder, elbow, wrist } = arm;
     const { before } = handLines({ ...arm, holds: null }, see);
     const [sleeve, fore] = limb(see, [shoulder, elbow, wrist], [36, 37, 27, 21], GLOW.jumper);
-    const cuff = part(0, outlineOf(see, tube(mix3(elbow, wrist, 0.82), add(wrist, arm.along, 8), [[0, 25], [32, 23]], [4, 4])), GLOW.glove, 24);
-    const hand = { lines: before, paint: (c) => layPads(c, before, GLOW.glove, rgba(GLOW.shade, 0.8), 1.1) };
+    const cuff = part(0, outlineOf(see, outfit?.cuff ? tube(mix3(elbow, wrist, 1 - outfit.cuff), add(wrist, arm.along, 5), [[0, 22.5], [20, 21.5]], [2, 2]) : tube(mix3(elbow, wrist, 0.82), add(wrist, arm.along, 8), [[0, 25], [32, 23]], [4, 4])), GLOW.cuff ?? GLOW.glove, 24);
+    const hand = { lines: before, paint: (c) => layPads(c, before, GLOW.glove, rgba(GLOW.skinShade ?? GLOW.shade, 0.8), 1.1) };
     const [x, y] = see(shoulder);
     /** … with the shadow that it throws on her */
     const over = (one) => ({
@@ -245,7 +269,7 @@ function partsOf({ see, body, pelvis, torso, head, legs, arms }, { glasses = 1, 
       between(one, Math.min(z, belly - 80) + rank, chest + 60 + Math.max(0, z - chest) + rank, s2(lin(from, from + 36, z - chest)))
     ));
   });
-  return [...lower, ...trunk, { near: Math.max(head.origin[2], chest) + 40, ...headOf(see, head, { glasses, hair, peeks }) }, ...upper];
+  return [...lower, ...trunk, { near: Math.max(head.origin[2], chest) + 40, ...headOf(see, head, { glasses, hair, peeks, outfit }) }, ...upper];
 }
 
 /** What makes the jumper one: the hem and two seams from the neck to the armpits, on the side that we see */
@@ -268,7 +292,7 @@ function seams(c, see, torso, jumper, knit) {
 }
 
 /** Hair, a face without features, the headset with its strap */
-function headOf(see, head, { glasses, hair, peeks }) {
+function headOf(see, head, { glasses, hair, peeks, outfit }) {
   const { on, sees, beside } = skinOf(see, head, SKULL);
   const skull = outlineOf(see, stack(head, SKULL));
   const front = beside(0); // where her nose looks, in degrees from us
@@ -291,12 +315,13 @@ function headOf(see, head, { glasses, hair, peeks }) {
     paint(c) {
       if (box && behind) cloth(c, [box], GLOW.glasses, 14);
       if (bun) form(c, bun, GLOW.hair, side(bun, LEFT, 22, PERSON.base, 0.75).grain);
-      cloth(c, [skull], GLOW.skin, 56);
+      flesh(() => cloth(c, [skull], GLOW.skin, 56));
       form(c, skull, null, (q) => {
         cloth(q, [cap], GLOW.hair, 1);
         for (const { grain } of [side(skull, LEFT, 34, PERSON.base, 0.75), side(skull, TO_RIGHT, 60, GLOW.glasses, 0.5)]) form(q, cap, null, grain);
         if (strap.length > 1) form(q, [...strap.map((degrees) => on(0, degrees, -13, 3)), ...strap.reverse().map((degrees) => on(0, degrees, 5, 3))], GLOW.strap);
       });
+      outfit?.head?.(c, clothesOn(see, head, SKULL));
       if (!box || behind) return;
       cloth(c, [box], GLOW.glasses, 14);
       const shine = [-44, -36, -28, -20].map((degrees) => on(0, degrees, -19, 24));
