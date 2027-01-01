@@ -69,3 +69,11 @@ Claude, GPT Astra, Gemini. Same task for all three, first answers given blind, n
 - **Schweiz:** Wer den billigeren alten Strom wollte, musste ihn ausdrücklich verlangen. Grün kostete 3,6 bis 8,3 % mehr ([Futurity](https://www.futurity.org/sustainable-energy-default-electricity-2531032/)). Der Brief am Kühlschrank ist eine erzählte Szene, kein Beleg.
 - **Drei Billionen, Geld aus Subventionen, „half“, Bedingung ohne neue Kohle:** Claude, Runden 8 und 9. „Almost eighty“ ist das späte Ende (2090).
 - **Astra zur Kohle und zum Teppich:** Astra, Runden 2 und 5. Gemini zur Lücke bei Kohle: Runde 5.
+
+## Nachgetragen für vo-v12 (31.12., neuer Einstieg nach Feedback von Lino)
+- **Los Angeles:** Feuer ab 7.1.2025, mehr als 16.000 Gebäude zerstört. Das Feuerwetter war durch den Klimawandel rund 35 % wahrscheinlicher, große Unsicherheit ([World Weather Attribution](https://www.worldweatherattribution.org/climate-change-increased-the-likelihood-of-wildfire-disaster-in-highly-exposed-los-angeles-area/)).
+- **Texas:** Guadalupe River, 4.7.2025, 26 Fuß (8 m) in 45 Minuten. Vergleichbare Wetterlagen sind heute bis zu 7 % nasser ([CBC zu ClimaMeter](https://www.cbc.ca/lite/story/1.7578905), schnelle Auswertung, nicht begutachtet).
+- **„Made all three worse“** heißt wahrscheinlicher oder stärker, nicht allein verursacht.
+- **Frühstück:** Vergleich aus der Stanford-Mitteilung (F12), gilt für 3 Grad.
+- **200 Millionen:** Weltbank, oberes Ende der Spanne (F13), innerhalb des eigenen Landes. Deshalb „could be“ im Text und „upper estimate“ im Bild.
+- **Sturmwarnung statt „cool room“:** Frühwarnung wirkt gegen jedes Wetter (F8).

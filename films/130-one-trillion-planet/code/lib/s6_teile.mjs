@@ -203,10 +203,10 @@ export function skepsisVorn(c, x, y, h, { t = 0, offen = 0, haelt = 0, nod = 0, 
     const [pr, ar] = arm(1, 112, [[176, -606], [-72, -654]], [[150, -606], [140, -470]], [[150, -606], [140, -470]], 0);
     const [pl, al] = arm(-1, 112, [[-176, -596], [66, -606]], [[-150, -606], [-140, -470]], [[-196, -640], [-286, -640]], haelt);
     const faust = (pts, key, options, w) => { const [a, b] = [pts[1], pts[2]]; const v = Math.atan2(b[1] - a[1], b[0] - a[0]); const k = s2(lin(0.36, 0.62, offen)); if (k <= 0.02) return; q.save(); q.translate(b[0], b[1]); q.scale(k, k); q.translate(-b[0], -b[1]); legHand(q, key, b[0] + 34 * Math.cos(v), b[1] + 34 * Math.sin(v), 118, options, w ?? v + Math.PI / 2); q.restore(); }; // die Hand gleitet aus dem Ärmel, nichts springt
-    if (offen > 0.35) faust(pr, 'ruht r', { pose: POSE.relaxed, yaw: 110, sleeve: false, kurz: 0.62, l: 0.4, r: 1 });
+    if (offen > 0.35) faust(pr, 'ruht r', { pose: POSE.relaxed, side: 'left', yaw: 110, sleeve: false, kurz: 0.62, l: 0.4, r: 1 });
     ar(q);
-    if (haelt > 0.04) legHand(q, 'schale klein', pl[2][0] - 44, pl[2][1] - 8, 150, { pose: POSE.bowl, yaw: 74, roll: -90, side: 'left', sleeve: false, kurz: 0.62, l: 1, r: 0.2, top: 0.6 }, 0.6 * (1 - haelt) * -1);
-    else if (offen > 0.35) faust(pl, 'ruht l', { pose: POSE.relaxed, side: 'left', yaw: 110, sleeve: false, kurz: 0.62, l: 1, r: 0.2 });
+    if (haelt > 0.04) legHand(q, 'schale klein', pl[2][0] - 44, pl[2][1] - 8, 150, { pose: POSE.bowl, yaw: 264, roll: -90, sleeve: false, kurz: 0.62, l: 1, r: 0.2, top: 0.6 }, 0.6 * (1 - haelt) * -1);
+    else if (offen > 0.35) faust(pl, 'ruht l', { pose: POSE.relaxed, yaw: 110, sleeve: false, kurz: 0.62, l: 1, r: 0.2 });
     al(q);
     if (offen < 0.4) { const k = 1 - s2(lin(0.06, 0.38, offen)); const [hx, hy] = pl[2]; q.save(); q.translate(hx, hy); q.scale(Math.max(0.02, k), Math.max(0.02, k)); legHand(q, 'liegt auf', 52, -22 - atem, 112, { pose: POSE.rest, yaw: 180, sleeve: false, kurz: 0.6, l: 1, r: 0.4 }, 1.36); q.restore(); }
   });
@@ -247,7 +247,7 @@ export function regenhand(ctx, t, cam, { fall = -9 }) {
     const [x, y] = TROPFORT;
     const auf = fall - 0.55;
     const ruck = auf > 0 ? 9 * Math.exp(-5 * auf) * Math.sin(auf * 22) : 0;
-    c.drawImage(art('F6 grosse hand', 2700, 1500, (q) => hand(q, 900, 760, 880, { look: SKEPSIS.look, pose: POSE.bowl, yaw: 70, roll: -90, side: 'left', elbow: [2700, 1050], l: 0.5, r: 0.25, top: 1, shade: 0.8 }), 1), 40, -80 + ruck + 4 * Math.sin(t * 1.4), 2700, 1500);
+    c.drawImage(art('F6 grosse hand', 2700, 1500, (q) => hand(q, 900, 760, 880, { look: SKEPSIS.look, pose: POSE.bowl, yaw: 264, roll: -90, elbow: [2700, 1050], l: 0.5, r: 0.25, top: 1, shade: 0.8 }), 1), 40, -80 + ruck + 4 * Math.sin(t * 1.4), 2700, 1500);
     if (fall > 0 && auf < 0) { const yy = mix(-160, y, (fall / 0.55) ** 1.6); form(c, (q) => { q.moveTo(x, yy - 92); q.bezierCurveTo(x + 14, yy - 40, x + 32, yy - 20, x + 28, yy + 6); q.arc(x, yy + 4, 29, 0.1, Math.PI - 0.1); q.bezierCurveTo(x - 32, yy - 20, x - 14, yy - 40, x, yy - 92); }, '#8fb4f0', sh(x - 30, yy - 40, x + 12, yy + 10, '#ffffff', 0.9), sh(x + 32, yy + 34, x, yy, '#2f4a9c', 0.7)); }
     if (auf >= 0) {
       const r = 58 * xo(lin(0, 0.35, auf));

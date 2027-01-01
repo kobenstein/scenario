@@ -42,26 +42,26 @@ export default (T) => {
     });
   };
   const hausCam = (t, s) => { const u = sanft(t, s.a + 0.9, s.b + 0.6); return { x: mix(-10, 60, u), y: mix(0, 26, u), z: mix(1, 1.09, u) }; };
-  const hausBild = (ohneDach) => (ctx, t, s) => A.haus(ctx, t, hausCam(t, s), { heiss: sanft(t, s.w('hottest') - 0.3, s.w('hottest') + 0.7), summt: sanft(t, s.b - 0.5, s.b - 0.2), ohneDach });
+  const hausBild = (ohneDach) => (ctx, t, s) => A.haus(ctx, t, hausCam(t, s), { heiss: sanft(t, s.w('storm') - 1.3, s.w('storm') + 0.3), summt: sanft(t, s.b - 0.5, s.b - 0.2), ohneDach });
 
   // ── 1.06, 1.07 · Licht: der Bildschirm · riesig: Telefon und Glas · ohne Ton: es brummt nachts, du liest wie heiß es wird und wohin ──
-  const warnung = spanne('Your phone buzzes', 'It tells you how bad');
+  const warnung = spanne('Your phone buzzes', 'It tells you how high');
   const tischCam = (t, s0, s = warnung(s0)) => ({ x: mix(-40, 30, lin(s.a - 0.6, s.b + 0.4, t)), y: mix(-24, 6, sanft(t, s.a - 0.5, s.a + 1)), z: mix(1.12, 1.03, sanft(t, s.a - 0.5, s.a + 2)) });
   const tisch = (ctx, t, s0, punkte = true, s = warnung(s0)) => {
     const b = s.w('buzzes');
-    const les = s.r(R('It tells you how bad'));
+    const les = s.r(R('It tells you how high'));
     const puls = (von) => sanft(t, von, von + 0.06) * (1 - sanft(t, von + 0.42, von + 0.5));
     const z = puls(b - 0.05) + puls(b + 0.62) + puls(b + 1.22);
     const x = kf(t, [[b - 0.05, 1290], [b + 0.4, 1190, s2], [b + 0.62, 1190], [b + 1.05, 1090, s2], [b + 1.22, 1090], [b + 1.6, 1032, s2]]);
     const wohin = s.w('where to go');
     return A.nachttisch(ctx, t, tischCam(t, s), {
       x, zittert: z, wellen: sanft(t, b + 0.6, b + 1.1), an: sanft(t, b - 0.1, b + 0.1), liegt: sanft(t, les - 0.5, les + 0.35, (v) => v),
-      grad: sanft(t, s.w('how bad'), s.w('get') + 0.1), karte: q4(lin(wohin - 0.45, wohin + 0.15, t)), weg: lin(wohin - 0.05, s.we('to go') + 0.1, t), punkte,
+      grad: sanft(t, s.w('how high'), s.we('get') + 0.1), karte: q4(lin(wohin - 0.45, wohin + 0.15, t)), weg: lin(wohin - 0.05, s.we('to go') + 0.1, t), punkte,
     });
   };
 
   // ── 1.08, 1.09 · Licht: es läuft kühl aus dem Tor · riesig: die Halle · ohne Ton: Betten, Nachbarn, ein schlafendes Kind, jemand reicht dir Wasser ──
-  const kuehl = spanne("Down the street there's", "It doesn't sound like genius");
+  const kuehl = spanne("Up on the hill, the school", "It doesn't sound like genius");
   const halleCam = (t, s0, s = kuehl(s0)) => { const n = s.r(R("It doesn't sound like genius")); const u = sanft(t, n - 0.6, n + 1.1); return { x: mix(mix(-30, 30, lin(s.a, n, t)), -120, u), y: mix(0, 74, u), z: mix(mix(1.0, 1.04, lin(s.a, n, t)), 1.42, u) }; };
   const halleBild = (ctx, t, s0, s = kuehl(s0)) => {
     const n = s.r(R("It doesn't sound like genius"));
@@ -196,8 +196,8 @@ export default (T) => {
     { id: R('Claude and Astra begin'), draw: auftragBild(false), out: (next, s) => A.dachfahrt((t) => bauCam(t, s), (t) => hausCam(t, next.s), (c, t) => auftragBild(true)(c, t, s), (c, t) => hausBild(true)(c, t, next.s)) },
     { id: R('They begin with you'), draw: hausBild(false), out: (next, s) => portal({ A: (t) => A.feld(hausCam(t, s), 1, A.NACHTTISCH), B: () => [960, 540, 1920, 1080], lead: 0.55, dur: 1.3, rad: 0.05 }) },
     { id: R('Your phone buzzes'), draw: tisch },
-    { id: R('It tells you how bad'), draw: tisch, out: (next, s) => A.punktfahrt((c, t, p) => tisch(c, t, s, p), (t) => halleCam(t, next.s), (t) => { const z = warnung(s); return lin(z.w('where to go') - 0.05, z.we('to go') + 0.1, t); }) },
-    { id: R("Down the street there's"), draw: halleBild },
+    { id: R('It tells you how high'), draw: tisch, out: (next, s) => A.punktfahrt((c, t, p) => tisch(c, t, s, p), (t) => halleCam(t, next.s), (t) => { const z = warnung(s); return lin(z.w('where to go') - 0.05, z.we('to go') + 0.1, t); }) },
+    { id: R("Up on the hill, the school"), draw: halleBild },
     { id: R("It doesn't sound like genius"), draw: halleBild, out: (next, s) => lachenwisch({ von: (t) => { const [x, y] = A.becherOrt(912, 672, 1); const [px, py, z] = A.imBild(halleCam(t, s), 1, x, y - 8 - 54 * 0.64); return [px, py, 15.4 * z, 0.3]; }, lead: 0.45, dur: 1.15, kante: '#bfe8ff', seed: 9, unruhe: 0.12 }) },
     { id: R('But countries with good'), draw: fluss, out: A.stegwirdgleis() },
     { id: R('In twenty twenty-one'), draw: strasse(), out: (next, s) => A.schildfaellt((t) => glS(t, s), (t) => berCam(t, next.s), (c, t) => strasse({ tafelDa: false })(c, t, s), (c, t) => ber({ ohneHeft: true })(c, t, next.s)) },

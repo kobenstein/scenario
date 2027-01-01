@@ -1,97 +1,124 @@
 [
 {
 "id": "H.01",
-"start": 0.73,
-"dur": 5.55,
-"text": "Last summer, heat killed an estimated fifty thousand people in Europe's cities.",
+"start": 0.72,
+"dur": 8.31,
+"text": "I gave three rival artificial intelligences an extra trillion dollars a year, on paper, and one job: fix climate change.",
 "type": "W",
-"picture": "LEITBILD-Zimmer: ein Schlafzimmer unterm Dach in einer heißen Nacht, zugezogene Vorhänge, durch den Spalt fällt ein schmaler amberfarbener Lichtstreif quer über das Bett; „fifty thousand“ die Zahl steht als Lichtschrift auf dem Vorhangstoff, der sich kaum bewegt",
+"picture": "DAS TITELBILD ZUM LEBEN ERWECKT: die Erde als goldene Kugel, dahinter beugen sich CLAUDE, GEMINI und GPT ASTRA mit Schraubenschlüsseln darüber, du stehst klein im gelben Mantel davor; „trillion“ $1 TRILLION A YEAR geht über ihnen an, „fix climate change“ TO FIX EARTH, die Schlüssel drehen",
 "mark": "N*"
 },
 {
 "id": "H.02",
-"start": 6.28,
-"dur": 4.22,
-"text": "For most of them, researchers say, the reason was climate change.",
+"start": 9.03,
+"dur": 4.75,
+"text": "Claude, Gemini, and GPT Astra, from the makers of ChatGPT.",
 "type": "E",
-"picture": "Derselbe Vorhang von ganz nah: hinter dem Stoff wird es heißer und heller, vom Amber zum fast weißen Gold; „climate change“ die Stofffalten sind Messstreifen, von Falte zu Falte heller (Quelle klein: ESTIMATE · EUROPEAN CITIES · SUMMER 2026)",
+"picture": "Dieselbe Kugel, näher: vor jeder der drei klappt ihr Namensschild auf, sie schauen einander an; FROM THE MAKERS OF CHATGPT",
 "mark": "B"
 },
 {
 "id": "H.03",
-"start": 10.5,
-"dur": 2.41,
-"text": "Heat doesn't look like a disaster.",
+"start": 13.78,
+"dur": 1.08,
+"text": "You've seen why.",
 "type": "S",
-"picture": "Die Straße vor dem Haus am Tag, alles friedlich, blauer Himmel, ein Hund liegt flach im einzigen Schattenstreifen: nichts sieht nach Unglück aus ⇐ der Lichtspalt im Vorhang wird zum Sonnenstreif auf dem Pflaster",
-"mark": "N"
-},
-{
-"id": "H.04",
-"start": 12.91,
-"dur": 4.53,
-"text": "It looks like a bedroom with the curtains closed, and a night that won't cool down.",
-"type": "S",
-"picture": "Aufsicht aufs Bett: jemand liegt wach auf der Decke, ein nasses Tuch auf der Stirn, ein Ventilator schiebt die Luft nur im Kreis; „won't cool down“ der Mondfleck auf dem Laken glüht warm statt kühl ⇐ der Schatten des Hauses kippt und wird zum Bett",
-"mark": "N"
-},
-{
-"id": "H.05",
-"start": 17.44,
-"dur": 2.23,
-"text": "And heat is only the start.",
-"type": "M",
-"picture": "Der Mondfleck läuft über die Bettkante und breitet sich als trockene Erde aus",
+"picture": "Auf der Kugel glimmen drei Stellen auf: Kalifornien, Texas, Europa ⇐ die Kamera fällt in die erste hinein",
 "mark": "B"
 },
 {
-"id": "H.06",
-"start": 19.67,
-"dur": 6.69,
-"text": "With it come failing harvests, dry wells, floods, and millions of people who have to leave home.",
-"type": "M",
-"picture": "Eine einzige lange Fahrt über ein Land wie ein Wandteppich: „harvests“ Ähren knicken in Reihen um · „wells“ ein Eimer schlägt unten auf Stein · „floods“ braunes Wasser steht bis zu den Fensterbänken · „leave home“ eine Menschenreihe mit Bettzeug auf dem Rücken zieht über die Hügelkante ⇐ aus dem Mondfleck wird das Ährenfeld",
+"id": "H.04",
+"start": 14.86,
+"dur": 4.78,
+"text": "In Los Angeles, fire took more than sixteen thousand buildings, in winter.",
+"type": "S",
+"picture": "LOS ANGELES bei Nacht: ein Hang voller kleiner Häuser, der Feuersaum läuft über den Kamm herunter, Fenster um Fenster geht aus; 16,000+ BUILDINGS · JANUARY 2025",
 "mark": "N*"
 },
 {
-"id": "H.07",
-"start": 26.36,
-"dur": 5.66,
-"text": "Today, very few people live in places where even the average day is dangerously hot.",
+"id": "H.05",
+"start": 19.64,
+"dur": 4.04,
+"text": "In Texas, a river rose twenty-six feet in forty-five minutes.",
 "type": "E",
-"picture": "Weltkarte aus Lichtpunkten wie eine Tischdecke auf einem runden Tisch; „very few“ nur an zwei winzigen Stellen glüht es amberfarben (Sahararand) ⇐ die Menschenreihe läuft in die Punkte der Karte aus",
+"picture": "TEXAS: ein Pegelstab am Ufer, das Wasser schießt an den Strichen hoch bis unter das Dach der Hütte; 26 FEET · IN 45 MINUTES, eine kleine Uhr läuft mit ⇐ der Feuerschein kippt weg",
+"mark": "N*"
+},
+{
+"id": "H.06",
+"start": 23.68,
+"dur": 4.78,
+"text": "And in Europe's cities, heat killed an estimated fifty thousand people last summer.",
+"type": "W",
+"picture": "EUROPA nur im Vorbeigehen: das abgedunkelte Schlafzimmer, jemand liegt still auf dem Bett; HEAT KILLED AN ESTIMATED 50,000 als Lichtschrift auf dem Vorhang ⇐ die Flut steigt über das Bild",
 "mark": "N"
 },
 {
-"id": "H.08",
-"start": 32.02,
-"dur": 4.26,
-"text": "On today's path, by the end of the century, it could be two billion.",
+"id": "H.07",
+"start": 28.46,
+"dur": 3.3,
+"text": "Climate change made all three worse.",
 "type": "E",
-"picture": "Die Glut läuft wie ein Brandloch in Stoff rund um den Äquator, still und breit; „two billion“ die Zahl steht groß über dem glimmenden Rand",
-"mark": "B*"
+"picture": "Derselbe Vorhang von ganz nah, von Falte zu Falte heller, wie Messstreifen; CLIMATE CHANGE",
+"mark": "B"
+},
+{
+"id": "H.08",
+"start": 31.76,
+"dur": 2.79,
+"text": "But the biggest thing at stake is food.",
+"type": "E",
+"picture": "Drei Teller auf dem dunklen Tuch mit der gestickten Welt: Frühstück, Mittag, Abendessen",
+"mark": "N"
 },
 {
 "id": "H.09",
-"start": 36.28,
-"dur": 8.69,
-"text": "So I took three rivals, built by companies that compete with each other: Claude, Gemini, and GPT Astra, from the makers of ChatGPT.",
+"start": 34.55,
+"dur": 6.35,
+"text": "At three degrees of warming, the world could lose so much of it, it'd be like everyone on Earth giving up breakfast.",
 "type": "E",
-"picture": "Drei Cyan-Scheiben gehen über dem Tisch auf wie drei Monde, jede anders: CLAUDE mit einem dicken Ring, GEMINI mit zwei verschränkten Ringen, GPT ASTRA mit einem Punkt auf einer Umlaufbahn; jeder Name landet auf seinem Wort, sie rücken voneinander ab ⇐ der Brandrand hebt sich als Ring ab",
-"mark": "N*"
+"picture": "+3°C steht darüber, dann leert sich der Frühstücksteller, die anderen zwei bleiben; LIKE EVERYONE GIVING UP BREAKFAST (STANFORD)",
+"mark": "B*"
 },
 {
 "id": "H.10",
-"start": 44.97,
-"dur": 5.95,
-"text": "I gave them an extra trillion dollars a year, on paper, to keep the Earth a place we can live.",
+"start": 40.9,
+"dur": 3.91,
+"text": "And when the well runs dry and nothing grows, people have to leave.",
 "type": "M",
-"picture": "DER TOPF: du, winzig im gelben Mantel, schiebst einen haushohen goldenen Suppentopf mit zwei Henkeln über den Boden vor die drei Scheiben; „trillion“ $1,000,000,000,000 A YEAR ist in seinen Rand getrieben, „on paper“ er steht auf einem Bogen Papier, der sich unter ihm wellt",
-"mark": "N*"
+"picture": "Eine Fahrt über das Land wie ein Wandteppich: „well“ der Eimer schlägt unten auf Stein · „nothing grows“ die Ähren knicken in Reihen um · „leave“ Menschen mit Bettzeug auf dem Rücken ziehen über die Hügelkante ⇐ der Dotter auf dem Teller wird zur Sonne über dem Feld",
+"mark": "N"
 },
 {
 "id": "H.11",
-"start": 50.92,
+"start": 44.81,
+"dur": 3.4,
+"text": "By twenty fifty, that could be two hundred million.",
+"type": "E",
+"picture": "Der Zug wird länger, bis zum Horizont; 200 MILLION · BY 2050 (WORLD BANK, bis zu 216 Millionen innerhalb ihrer Länder)",
+"mark": "B*"
+},
+{
+"id": "H.12",
+"start": 48.21,
+"dur": 6.36,
+"text": "On this channel, we hand humanity's biggest problems to artificial intelligence, to see if it finds a way out.",
+"type": "E",
+"picture": "Weltkarte als Tischdecke auf einem runden Tisch; ein Glutring brennt sich um die Erde, auf „artificial intelligence“ stehen die drei dahinter auf und beugen sich darüber, du stehst davor ⇐ die Menschenreihe läuft in die Stiche der Karte aus",
+"mark": "N*"
+},
+{
+"id": "H.13",
+"start": 54.57,
+"dur": 2.7,
+"text": "This may be the biggest one yet.",
+"type": "E",
+"picture": "Auf dem Tisch stehen kleine Schilder CRIME, WORK, LONELINESS; dahinter klappt das größte auf: CLIMATE",
+"mark": "B"
+},
+{
+"id": "H.14",
+"start": 57.27,
 "dur": 2.17,
 "text": "First, each planned alone.",
 "type": "E",
@@ -99,8 +126,8 @@
 "mark": "N"
 },
 {
-"id": "H.12",
-"start": 53.09,
+"id": "H.15",
+"start": 59.44,
 "dur": 2.9,
 "text": "You might expect a giant mirror in space.",
 "type": "E",
@@ -108,8 +135,8 @@
 "mark": "N"
 },
 {
-"id": "H.13",
-"start": 55.99,
+"id": "H.16",
+"start": 62.34,
 "dur": 3.05,
 "text": "But all three came back with almost the same plan.",
 "type": "E",
@@ -117,8 +144,8 @@
 "mark": "N"
 },
 {
-"id": "H.14",
-"start": 59.04,
+"id": "H.17",
+"start": 65.39,
 "dur": 3.9,
 "text": "And still, Claude gives the full plan at most one chance in ten.",
 "type": "E",
@@ -126,8 +153,8 @@
 "mark": "N*"
 },
 {
-"id": "H.15",
-"start": 62.94,
+"id": "H.18",
+"start": 69.29,
 "dur": 2.2,
 "text": "Why, if they all agree?",
 "type": "M",
@@ -136,8 +163,8 @@
 },
 {
 "id": "1.01",
-"start": 65.14,
-"dur": 2.59,
+"start": 71.49,
+"dur": 2.57,
 "text": "All three had been given the same words.",
 "type": "E",
 "picture": "Drei gleiche Umschläge gleiten im selben Augenblick in die drei Nischen, auf jedem dieselbe Zeile ⇐ der Tropfen löst sich und wird zum Siegel des Umschlags",
@@ -145,8 +172,8 @@
 },
 {
 "id": "1.02",
-"start": 67.73,
-"dur": 6.79,
+"start": 74.06,
+"dur": 6.96,
 "text": "\"Your job: stop the planet from getting any hotter, and protect people from the warming that can no longer be avoided.\"",
 "type": "E",
 "picture": "Der Satz selbst als Bauwerk: links „stop the planet from getting any hotter“ als schwerer Riegel vor einer Glut, rechts „protect people …“ als Dach, unter dem kleine Menschen stehen; beide Hälften bauen sich Wort für Wort im Takt auf",
@@ -154,8 +181,8 @@
 },
 {
 "id": "1.03",
-"start": 74.52,
-"dur": 3.01,
+"start": 81.02,
+"dur": 2.94,
 "text": "You'd probably jump on the first half of that sentence.",
 "type": "E",
 "picture": "Alle Blicke gehen zum linken Riegel, dort drängen sich Leute und stemmen sich dagegen; du auch",
@@ -163,8 +190,8 @@
 },
 {
 "id": "1.04",
-"start": 77.53,
-"dur": 2.53,
+"start": 83.96,
+"dur": 2.6,
 "text": "Claude and Astra begin with the second.",
 "type": "E",
 "picture": "Zwei Scheiben (CLAUDE, GPT ASTRA) ziehen am Gedränge vorbei und bleiben über dem Dach rechts stehen",
@@ -172,43 +199,43 @@
 },
 {
 "id": "1.05",
-"start": 80.06,
-"dur": 3.22,
-"text": "They begin with you, on the hottest night of the year.",
+"start": 86.56,
+"dur": 3.38,
+"text": "They begin with you, on the night before a storm.",
 "type": "M",
-"picture": "Unter dem Dach liegst du: dasselbe Schlafzimmer, aber jetzt von außen durch das Fenster gesehen, die Hitze flimmert über den Ziegeln ⇐ das gezeichnete Dach wird zum echten",
+"picture": "Unter dem Dach liegst du: dasselbe Haus von außen durch das Fenster gesehen, schwere Wolken ziehen auf, der erste Regen läuft über die Ziegel ⇐ das gezeichnete Dach wird zum echten",
 "mark": "N"
 },
 {
 "id": "1.06",
-"start": 83.28,
-"dur": 2.36,
-"text": "Your phone buzzes before the heat arrives.",
+"start": 89.94,
+"dur": 2.45,
+"text": "Your phone buzzes before the water comes.",
 "type": "S",
-"picture": "Ganz nah am Nachttisch: das Telefon zittert über das Holz, stößt an ein Wasserglas, Kreise laufen im Wasser",
+"picture": "Ganz nah am Nachttisch: das Telefon zittert über das Holz, stößt an ein Wasserglas, Kreise laufen im Wasser; am Fenster läuft Regen",
 "mark": "N"
 },
 {
 "id": "1.07",
-"start": 85.64,
-"dur": 2.83,
-"text": "It tells you how bad it will get, and where to go.",
+"start": 92.39,
+"dur": 2.96,
+"text": "It tells you how high it will get, and where to go.",
 "type": "E",
-"picture": "Auf dem Bildschirm eine einfache Skala, die von Gelb zu Amber hinaufkriecht, dann ein Weg mit Punkten durch dein Viertel; TOMORROW 41°C · COOL ROOM 300 M",
+"picture": "Auf dem Bildschirm steigt eine Wasserlinie an einem Haus hoch, dann ein Weg mit Punkten durch dein Viertel; FLOOD WARNING 6 FT · SCHOOL 300 M",
 "mark": "B"
 },
 {
 "id": "1.08",
-"start": 88.47,
-"dur": 3.61,
-"text": "Down the street there's a cool room, open all night.",
+"start": 95.35,
+"dur": 3.42,
+"text": "Up on the hill, the school is open all night.",
 "type": "S",
-"picture": "Die Straße bei Nacht aus Augenhöhe: eine Turnhalle mit offenen Flügeltüren, kühles Licht fließt heraus wie Wasser über die Stufen, drinnen Feldbetten, Nachbarn, ein schlafendes Kind ⇐ der Punkteweg auf dem Bildschirm wird zum Gehweg",
+"picture": "Die Schule auf dem Hügel, Türen offen, warmes Licht läuft über die nassen Stufen, drinnen Feldbetten, Nachbarn, ein schlafendes Kind, draußen Regen ⇐ der Punkteweg auf dem Bildschirm wird zum Gehweg",
 "mark": "N"
 },
 {
 "id": "1.09",
-"start": 92.08,
+"start": 98.77,
 "dur": 2.13,
 "text": "It doesn't sound like genius.",
 "type": "M",
@@ -217,7 +244,7 @@
 },
 {
 "id": "1.10",
-"start": 94.21,
+"start": 100.9,
 "dur": 5.58,
 "text": "But countries with good warning systems lose about six times fewer lives in disasters.",
 "type": "E",
@@ -226,7 +253,7 @@
 },
 {
 "id": "1.11",
-"start": 99.79,
+"start": 106.48,
 "dur": 4.68,
 "text": "In twenty twenty-one, a heat wave killed people in Oregon and Washington.",
 "type": "E",
@@ -235,7 +262,7 @@
 },
 {
 "id": "1.12",
-"start": 104.47,
+"start": 111.16,
 "dur": 4.33,
 "text": "Vivek Shandas, a professor in Portland, had seen it coming.",
 "type": "M",
@@ -244,7 +271,7 @@
 },
 {
 "id": "1.13",
-"start": 108.8,
+"start": 115.49,
 "dur": 5.97,
 "text": "[CLIP C1]",
 "type": "C",
@@ -253,7 +280,7 @@
 },
 {
 "id": "1.14",
-"start": 114.77,
+"start": 121.46,
 "dur": 3.28,
 "text": "And by the river, a new wall is waiting for the next flood.",
 "type": "M",
@@ -262,7 +289,7 @@
 },
 {
 "id": "1.15",
-"start": 118.05,
+"start": 124.74,
 "dur": 2.03,
 "text": "You could never build that alone.",
 "type": "S",
@@ -271,7 +298,7 @@
 },
 {
 "id": "1.16",
-"start": 120.08,
+"start": 126.77,
 "dur": 3.65,
 "text": "Astra put it like this: \"You can buy a new carpet after a flood.",
 "type": "E",
@@ -280,7 +307,7 @@
 },
 {
 "id": "1.17",
-"start": 123.73,
+"start": 130.42,
 "dur": 3.61,
 "text": "You cannot individually rebuild your town's drainage system.\"",
 "type": "E",
@@ -289,7 +316,7 @@
 },
 {
 "id": "1.18",
-"start": 127.34,
+"start": 134.03,
 "dur": 5.21,
 "text": "So about a quarter of the money goes into protecting people, most of it in poorer countries.",
 "type": "E",
@@ -298,7 +325,7 @@
 },
 {
 "id": "1.19",
-"start": 132.55,
+"start": 139.24,
 "dur": 3.22,
 "text": "Astra puts in more than either of the others.",
 "type": "E",
@@ -307,7 +334,7 @@
 },
 {
 "id": "1.20",
-"start": 135.77,
+"start": 142.46,
 "dur": 2.71,
 "text": "But a warning only gets you through this summer.",
 "type": "S",
@@ -316,7 +343,7 @@
 },
 {
 "id": "1.21",
-"start": 138.48,
+"start": 145.17,
 "dur": 2.43,
 "text": "The next one can still be hotter.",
 "type": "M",
@@ -325,7 +352,7 @@
 },
 {
 "id": "1.22",
-"start": 140.91,
+"start": 147.6,
 "dur": 3.83,
 "text": "To slow that down, the machines went after something you can't see.",
 "type": "E",
@@ -334,7 +361,7 @@
 },
 {
 "id": "1.23",
-"start": 144.74,
+"start": 151.43,
 "dur": 5.44,
 "text": "Tonight, gas is escaping from an old well, from pipelines, from garbage dumps.",
 "type": "E",
@@ -343,7 +370,7 @@
 },
 {
 "id": "1.24",
-"start": 150.18,
+"start": 156.87,
 "dur": 2.93,
 "text": "It's methane, and it traps a lot of heat.",
 "type": "E",
@@ -352,7 +379,7 @@
 },
 {
 "id": "1.25",
-"start": 153.11,
+"start": 159.8,
 "dur": 1.6,
 "text": "But it has one weakness.",
 "type": "E",
@@ -361,7 +388,7 @@
 },
 {
 "id": "1.26",
-"start": 154.71,
+"start": 161.4,
 "dur": 3.13,
 "text": "After about twelve years, it fades.",
 "type": "E",
@@ -370,7 +397,7 @@
 },
 {
 "id": "1.27",
-"start": 157.84,
+"start": 164.53,
 "dur": 1.84,
 "text": "So you send out crews.",
 "type": "S",
@@ -379,7 +406,7 @@
 },
 {
 "id": "1.28",
-"start": 159.68,
+"start": 166.37,
 "dur": 1.92,
 "text": "They find the holes and seal them.",
 "type": "M",
@@ -388,7 +415,7 @@
 },
 {
 "id": "1.29",
-"start": 161.6,
+"start": 168.29,
 "dur": 1.74,
 "text": "They catch the gas at the dump.",
 "type": "E",
@@ -397,7 +424,7 @@
 },
 {
 "id": "1.30",
-"start": 163.34,
+"start": 170.03,
 "dur": 1.95,
 "text": "You'd barely notice any of it.",
 "type": "S",
@@ -406,7 +433,7 @@
 },
 {
 "id": "1.31",
-"start": 165.29,
+"start": 171.98,
 "dur": 3.51,
 "text": "But the air would, within years instead of decades.",
 "type": "E",
@@ -415,7 +442,7 @@
 },
 {
 "id": "1.32",
-"start": 168.8,
+"start": 175.49,
 "dur": 1.47,
 "text": "Claude did the math.",
 "type": "E",
@@ -424,7 +451,7 @@
 },
 {
 "id": "1.33",
-"start": 170.27,
+"start": 176.96,
 "dur": 6.25,
 "text": "Done fast, this prevents twice as much warming by twenty fifty as all the money it spends on CO2.",
 "type": "E",
@@ -433,7 +460,7 @@
 },
 {
 "id": "1.34",
-"start": 176.52,
+"start": 183.21,
 "dur": 3.33,
 "text": "Then why not put the whole trillion into leaks?",
 "type": "M",
@@ -442,7 +469,7 @@
 },
 {
 "id": "1.35",
-"start": 179.85,
+"start": 186.54,
 "dur": 3.17,
 "text": "Because CO2 doesn't fade in twelve years.",
 "type": "E",
@@ -451,7 +478,7 @@
 },
 {
 "id": "1.36",
-"start": 183.02,
+"start": 189.71,
 "dur": 3.77,
 "text": "It stays for centuries, and every year we add more.",
 "type": "E",
@@ -460,7 +487,7 @@
 },
 {
 "id": "1.37",
-"start": 186.79,
+"start": 193.48,
 "dur": 1.96,
 "text": "Methane can slow the heat down.",
 "type": "E",
@@ -469,7 +496,7 @@
 },
 {
 "id": "1.38",
-"start": 188.75,
+"start": 195.44,
 "dur": 2.16,
 "text": "CO2 decides where it ends.",
 "type": "E",
@@ -478,7 +505,7 @@
 },
 {
 "id": "1.39",
-"start": 190.91,
+"start": 197.6,
 "dur": 1.69,
 "text": "Claude found a picture for it.",
 "type": "E",
@@ -487,7 +514,7 @@
 },
 {
 "id": "1.40",
-"start": 192.6,
+"start": 199.29,
 "dur": 1.26,
 "text": "Think of a bathtub.",
 "type": "W",
@@ -496,7 +523,7 @@
 },
 {
 "id": "1.41",
-"start": 193.86,
+"start": 200.55,
 "dur": 3.21,
 "text": "The tub is the air, and the water is CO2.",
 "type": "E",
@@ -505,7 +532,7 @@
 },
 {
 "id": "1.42",
-"start": 197.07,
+"start": 203.76,
 "dur": 2.5,
 "text": "Everything we burn keeps the tap running.",
 "type": "E",
@@ -514,7 +541,7 @@
 },
 {
 "id": "1.43",
-"start": 199.57,
+"start": 206.26,
 "dur": 2.07,
 "text": "Now turn the tap halfway down.",
 "type": "M",
@@ -523,7 +550,7 @@
 },
 {
 "id": "1.44",
-"start": 201.64,
+"start": 208.33,
 "dur": 1.4,
 "text": "It feels like progress.",
 "type": "M",
@@ -532,7 +559,7 @@
 },
 {
 "id": "1.45",
-"start": 203.04,
+"start": 209.73,
 "dur": 4.52,
 "text": "But Claude says: \"A half-closed tap still fills the bath.\"",
 "type": "E",
@@ -541,7 +568,7 @@
 },
 {
 "id": "1.46",
-"start": 207.56,
+"start": 214.25,
 "dur": 1.54,
 "text": "It has to be shut.",
 "type": "M",
@@ -550,7 +577,7 @@
 },
 {
 "id": "1.47",
-"start": 209.1,
+"start": 215.79,
 "dur": 4.0,
 "text": "So this is where the biggest share goes, about half of the money.",
 "type": "E",
@@ -559,7 +586,7 @@
 },
 {
 "id": "1.48",
-"start": 213.1,
+"start": 219.79,
 "dur": 5.53,
 "text": "You make electricity without coal and gas, from sun, wind, water and nuclear power.",
 "type": "E",
@@ -568,7 +595,7 @@
 },
 {
 "id": "1.49",
-"start": 218.63,
+"start": 225.32,
 "dur": 4.81,
 "text": "Then you plug in whatever still burns something, from your car to the furnace in your basement.",
 "type": "E",
@@ -577,7 +604,7 @@
 },
 {
 "id": "1.50",
-"start": 223.44,
+"start": 230.13,
 "dur": 3.57,
 "text": "One night you notice how quiet the street has become.",
 "type": "S",
@@ -586,7 +613,7 @@
 },
 {
 "id": "1.51",
-"start": 227.01,
+"start": 233.7,
 "dur": 1.59,
 "text": "It sounds finished.",
 "type": "M",
@@ -595,7 +622,7 @@
 },
 {
 "id": "1.52",
-"start": 228.6,
+"start": 235.29,
 "dur": 5.05,
 "text": "But then the three got to read each other's plans, and Gemini found a hole in Astra's.",
 "type": "E",
@@ -604,7 +631,7 @@
 },
 {
 "id": "1.53",
-"start": 233.65,
+"start": 240.34,
 "dur": 4.74,
 "text": "Astra was paying for clean power, and nothing to close old coal plants early.",
 "type": "E",
@@ -613,7 +640,7 @@
 },
 {
 "id": "1.54",
-"start": 238.39,
+"start": 245.08,
 "dur": 1.5,
 "text": "Astra saw it, too.",
 "type": "M",
@@ -622,7 +649,7 @@
 },
 {
 "id": "1.55",
-"start": 239.89,
+"start": 246.58,
 "dur": 4.15,
 "text": "\"Building clean power doesn't necessarily close a single coal plant.\"",
 "type": "E",
@@ -631,7 +658,7 @@
 },
 {
 "id": "1.56",
-"start": 244.04,
+"start": 250.73,
 "dur": 4.86,
 "text": "And later: \"I paid to build clean power without paying to close coal plants.\"",
 "type": "E",
@@ -640,7 +667,7 @@
 },
 {
 "id": "1.57",
-"start": 248.9,
+"start": 255.59,
 "dur": 2.34,
 "text": "Now Astra pays to close them as well.",
 "type": "E",
@@ -649,7 +676,7 @@
 },
 {
 "id": "1.58",
-"start": 251.24,
+"start": 257.93,
 "dur": 3.36,
 "text": "But somewhere, that tap is a person's job.",
 "type": "M",
@@ -658,7 +685,7 @@
 },
 {
 "id": "1.59",
-"start": 254.6,
+"start": 261.29,
 "dur": 1.37,
 "text": "Say it's yours.",
 "type": "M",
@@ -667,7 +694,7 @@
 },
 {
 "id": "1.60",
-"start": 255.97,
+"start": 262.66,
 "dur": 3.49,
 "text": "You work at the coal plant, like half the people you know.",
 "type": "S",
@@ -676,7 +703,7 @@
 },
 {
 "id": "1.61",
-"start": 259.46,
+"start": 266.15,
 "dur": 4.38,
 "text": "Now somebody wants to buy it, just to shut it down.",
 "type": "S",
@@ -685,7 +712,7 @@
 },
 {
 "id": "1.62",
-"start": 263.84,
+"start": 270.53,
 "dur": 2.36,
 "text": "Claude's plan has a rule for that day.",
 "type": "E",
@@ -694,7 +721,7 @@
 },
 {
 "id": "1.63",
-"start": 266.2,
+"start": 272.89,
 "dur": 3.83,
 "text": "First, you get a contract, and first pick of the new jobs.",
 "type": "E",
@@ -703,7 +730,7 @@
 },
 {
 "id": "1.64",
-"start": 270.03,
+"start": 276.72,
 "dur": 2.32,
 "text": "Only then does the gate close.",
 "type": "M",
@@ -712,7 +739,7 @@
 },
 {
 "id": "1.65",
-"start": 272.35,
+"start": 279.04,
 "dur": 3.54,
 "text": "And a little still drips in, from farms and cement.",
 "type": "E",
@@ -721,7 +748,7 @@
 },
 {
 "id": "1.66",
-"start": 275.89,
+"start": 282.58,
 "dur": 2.49,
 "text": "So something has to take that back out.",
 "type": "M",
@@ -730,7 +757,7 @@
 },
 {
 "id": "1.67",
-"start": 278.38,
+"start": 285.07,
 "dur": 2.59,
 "text": "Forests do it, if you let them stand.",
 "type": "E",
@@ -739,7 +766,7 @@
 },
 {
 "id": "1.68",
-"start": 280.97,
+"start": 287.66,
 "dur": 6.9,
 "text": "Later, machines join in that pull CO2 straight out of the air, even what came out of the very first cars.",
 "type": "M",
@@ -748,7 +775,7 @@
 },
 {
 "id": "1.69",
-"start": 287.87,
+"start": 294.56,
 "dur": 4.35,
 "text": "Once as much goes out as drips in, the water stops rising.",
 "type": "E",
@@ -757,7 +784,7 @@
 },
 {
 "id": "1.70",
-"start": 292.22,
+"start": 298.91,
 "dur": 2.36,
 "text": "The Earth stops getting hotter.",
 "type": "M",
@@ -766,7 +793,7 @@
 },
 {
 "id": "1.71",
-"start": 294.58,
+"start": 301.27,
 "dur": 1.77,
 "text": "That's not just a picture.",
 "type": "M",
@@ -775,7 +802,7 @@
 },
 {
 "id": "1.72",
-"start": 296.35,
+"start": 303.04,
 "dur": 5.03,
 "text": "Michael Mann, a climate scientist, told the US Congress the same thing.",
 "type": "E",
@@ -784,7 +811,7 @@
 },
 {
 "id": "1.73",
-"start": 301.38,
+"start": 308.07,
 "dur": 8.76,
 "text": "[CLIP C3]",
 "type": "C",
@@ -793,7 +820,7 @@
 },
 {
 "id": "1.74",
-"start": 310.14,
+"start": 316.83,
 "dur": 1.21,
 "text": "Protect people.",
 "type": "E",
@@ -802,7 +829,7 @@
 },
 {
 "id": "1.75",
-"start": 311.35,
+"start": 318.04,
 "dur": 1.22,
 "text": "Stop the leaks.",
 "type": "E",
@@ -811,7 +838,7 @@
 },
 {
 "id": "1.76",
-"start": 312.57,
+"start": 319.26,
 "dur": 1.31,
 "text": "Shut the tap.",
 "type": "E",
@@ -820,7 +847,7 @@
 },
 {
 "id": "1.77",
-"start": 313.88,
+"start": 320.57,
 "dur": 1.59,
 "text": "Catch the last drips.",
 "type": "E",
@@ -829,7 +856,7 @@
 },
 {
 "id": "1.78",
-"start": 315.47,
+"start": 322.16,
 "dur": 1.25,
 "text": "That's the whole plan.",
 "type": "E",
@@ -838,7 +865,7 @@
 },
 {
 "id": "1.79",
-"start": 316.72,
+"start": 323.41,
 "dur": 1.81,
 "text": "It fits on the back of your hand.",
 "type": "S",
@@ -847,7 +874,7 @@
 },
 {
 "id": "1.80",
-"start": 318.53,
+"start": 325.22,
 "dur": 3.76,
 "text": "So where does that one in ten come from?",
 "type": "E",
@@ -856,7 +883,7 @@
 },
 {
 "id": "2.01",
-"start": 322.29,
+"start": 328.98,
 "dur": 2.87,
 "text": "A plan can be simple and still be wrong.",
 "type": "E",
@@ -865,7 +892,7 @@
 },
 {
 "id": "2.02",
-"start": 325.16,
+"start": 331.85,
 "dur": 2.43,
 "text": "So I asked the machines to attack it.",
 "type": "E",
@@ -874,7 +901,7 @@
 },
 {
 "id": "2.03",
-"start": 327.59,
+"start": 334.28,
 "dur": 2.27,
 "text": "And the trouble starts with the trillion.",
 "type": "E",
@@ -883,7 +910,7 @@
 },
 {
 "id": "2.04",
-"start": 329.86,
+"start": 336.55,
 "dur": 2.03,
 "text": "It sounds like enough to buy anything.",
 "type": "E",
@@ -892,7 +919,7 @@
 },
 {
 "id": "2.05",
-"start": 331.89,
+"start": 338.58,
 "dur": 2.09,
 "text": "It doesn't even buy this plan.",
 "type": "E",
@@ -901,7 +928,7 @@
 },
 {
 "id": "2.06",
-"start": 333.98,
+"start": 340.67,
 "dur": 1.75,
 "text": "The plan needs about three.",
 "type": "E",
@@ -910,7 +937,7 @@
 },
 {
 "id": "2.07",
-"start": 335.73,
+"start": 342.42,
 "dur": 3.54,
 "text": "The second trillion is hiding in basements like yours.",
 "type": "M",
@@ -919,7 +946,7 @@
 },
 {
 "id": "2.08",
-"start": 339.27,
+"start": 345.96,
 "dur": 3.03,
 "text": "It's January, and your furnace just died.",
 "type": "S",
@@ -928,7 +955,7 @@
 },
 {
 "id": "2.09",
-"start": 342.3,
+"start": 348.99,
 "dur": 3.1,
 "text": "A repairman stands on the stairs with two offers.",
 "type": "S",
@@ -937,7 +964,7 @@
 },
 {
 "id": "2.10",
-"start": 345.4,
+"start": 352.09,
 "dur": 2.7,
 "text": "One is a new furnace that burns gas.",
 "type": "E",
@@ -946,7 +973,7 @@
 },
 {
 "id": "2.11",
-"start": 348.1,
+"start": 354.79,
 "dur": 3.09,
 "text": "The other is a heat pump that burns nothing at all.",
 "type": "E",
@@ -955,7 +982,7 @@
 },
 {
 "id": "2.12",
-"start": 351.19,
+"start": 357.88,
 "dur": 1.84,
 "text": "You're not thinking about the planet.",
 "type": "S",
@@ -964,7 +991,7 @@
 },
 {
 "id": "2.13",
-"start": 353.03,
+"start": 359.72,
 "dur": 3.54,
 "text": "You're wearing two sweaters, and you're looking at the price.",
 "type": "S",
@@ -973,7 +1000,7 @@
 },
 {
 "id": "2.14",
-"start": 356.57,
+"start": 363.26,
 "dur": 2.73,
 "text": "If the clean one is the better deal, you take it.",
 "type": "E",
@@ -982,7 +1009,7 @@
 },
 {
 "id": "2.15",
-"start": 359.3,
+"start": 365.99,
 "dur": 3.69,
 "text": "And without noticing, you've just put your own money into the plan.",
 "type": "E",
@@ -991,7 +1018,7 @@
 },
 {
 "id": "2.16",
-"start": 362.99,
+"start": 369.68,
 "dur": 4.86,
 "text": "Enough nights like that, in enough homes and companies, and you have a trillion a year.",
 "type": "M",
@@ -1000,7 +1027,7 @@
 },
 {
 "id": "2.17",
-"start": 367.85,
+"start": 374.54,
 "dur": 2.15,
 "text": "But the third one is still missing.",
 "type": "E",
@@ -1009,7 +1036,7 @@
 },
 {
 "id": "2.18",
-"start": 370.0,
+"start": 376.69,
 "dur": 2.97,
 "text": "And Claude would start looking at the gas pump.",
 "type": "S",
@@ -1018,7 +1045,7 @@
 },
 {
 "id": "2.19",
-"start": 372.97,
+"start": 379.66,
 "dur": 7.4,
 "text": "In twenty twenty-six, governments were on track to spend about a trillion dollars making oil, gas and coal cheaper.",
 "type": "E",
@@ -1027,7 +1054,7 @@
 },
 {
 "id": "2.20",
-"start": 380.37,
+"start": 387.06,
 "dur": 5.6,
 "text": "Claude would give most of that to families like yours, in cash, before filling up gets more expensive.",
 "type": "M",
@@ -1036,7 +1063,7 @@
 },
 {
 "id": "2.21",
-"start": 385.97,
+"start": 392.66,
 "dur": 2.31,
 "text": "Only a part would go into the plan.",
 "type": "E",
@@ -1045,7 +1072,7 @@
 },
 {
 "id": "2.22",
-"start": 388.28,
+"start": 394.97,
 "dur": 1.99,
 "text": "And if that money never comes?",
 "type": "E",
@@ -1054,7 +1081,7 @@
 },
 {
 "id": "2.23",
-"start": 390.27,
+"start": 396.96,
 "dur": 1.46,
 "text": "The tap still closes.",
 "type": "E",
@@ -1063,7 +1090,7 @@
 },
 {
 "id": "2.24",
-"start": 391.73,
+"start": 398.42,
 "dur": 3.9,
 "text": "It just closes later, and until then, the water keeps rising.",
 "type": "E",
@@ -1072,7 +1099,7 @@
 },
 {
 "id": "2.25",
-"start": 395.63,
+"start": 402.32,
 "dur": 2.5,
 "text": "So I asked all three for a date.",
 "type": "E",
@@ -1081,7 +1108,7 @@
 },
 {
 "id": "2.26",
-"start": 398.13,
+"start": 404.82,
 "dur": 3.68,
 "text": "When would the Earth stop getting hotter?",
 "type": "W",
@@ -1090,7 +1117,7 @@
 },
 {
 "id": "2.27",
-"start": 401.81,
+"start": 408.5,
 "dur": 1.99,
 "text": "Astra said twenty fifty.",
 "type": "E",
@@ -1099,7 +1126,7 @@
 },
 {
 "id": "2.28",
-"start": 403.8,
+"start": 410.49,
 "dur": 1.21,
 "text": "So did Gemini.",
 "type": "E",
@@ -1108,7 +1135,7 @@
 },
 {
 "id": "2.29",
-"start": 405.01,
+"start": 411.7,
 "dur": 1.82,
 "text": "It's a beautiful answer.",
 "type": "M",
@@ -1117,7 +1144,7 @@
 },
 {
 "id": "2.30",
-"start": 406.83,
+"start": 413.52,
 "dur": 3.26,
 "text": "A baby born tonight would just be starting out in life.",
 "type": "S",
@@ -1126,7 +1153,7 @@
 },
 {
 "id": "2.31",
-"start": 410.09,
+"start": 416.78,
 "dur": 1.65,
 "text": "Claude was the odd one out.",
 "type": "E",
@@ -1135,7 +1162,7 @@
 },
 {
 "id": "2.32",
-"start": 411.74,
+"start": 418.43,
 "dur": 2.61,
 "text": "Its date was more than ten years later.",
 "type": "E",
@@ -1144,7 +1171,7 @@
 },
 {
 "id": "2.33",
-"start": 414.35,
+"start": 421.04,
 "dur": 1.74,
 "text": "Remember, these are rivals.",
 "type": "M",
@@ -1153,7 +1180,7 @@
 },
 {
 "id": "2.34",
-"start": 416.09,
+"start": 422.78,
 "dur": 2.86,
 "text": "You'd expect each of them to defend its own answer.",
 "type": "E",
@@ -1162,7 +1189,7 @@
 },
 {
 "id": "2.35",
-"start": 418.95,
+"start": 425.64,
 "dur": 1.84,
 "text": "So I asked them to bet.",
 "type": "M",
@@ -1171,7 +1198,7 @@
 },
 {
 "id": "2.36",
-"start": 420.79,
+"start": 427.48,
 "dur": 1.93,
 "text": "Whose date would you put your money on?",
 "type": "E",
@@ -1180,7 +1207,7 @@
 },
 {
 "id": "2.37",
-"start": 422.72,
+"start": 429.41,
 "dur": 2.17,
 "text": "Astra didn't protect itself.",
 "type": "E",
@@ -1189,7 +1216,7 @@
 },
 {
 "id": "2.38",
-"start": 424.89,
+"start": 431.58,
 "dur": 3.89,
 "text": "\"I'd bet on Claude's 2063 over our 2050.\"",
 "type": "E",
@@ -1198,7 +1225,7 @@
 },
 {
 "id": "2.39",
-"start": 428.78,
+"start": 435.47,
 "dur": 1.1,
 "text": "And Gemini?",
 "type": "E",
@@ -1207,7 +1234,7 @@
 },
 {
 "id": "2.40",
-"start": 429.88,
+"start": 436.57,
 "dur": 3.22,
 "text": "\"I'd bet on Claude's early 2060s.\"",
 "type": "E",
@@ -1216,7 +1243,7 @@
 },
 {
 "id": "2.41",
-"start": 433.1,
+"start": 439.79,
 "dur": 3.21,
 "text": "Two of the three machines had just bet against themselves.",
 "type": "E",
@@ -1225,7 +1252,7 @@
 },
 {
 "id": "2.42",
-"start": 436.31,
+"start": 443.0,
 "dur": 5.42,
 "text": "The reason was other people's money: their early date had counted on far more of it showing up.",
 "type": "E",
@@ -1234,7 +1261,7 @@
 },
 {
 "id": "2.43",
-"start": 441.73,
+"start": 448.42,
 "dur": 2.73,
 "text": "So picture what lies between those two dates.",
 "type": "E",
@@ -1243,7 +1270,7 @@
 },
 {
 "id": "2.44",
-"start": 444.46,
+"start": 451.15,
 "dur": 4.56,
 "text": "More than ten summers, and every one of them has a chance to beat the last.",
 "type": "M",
@@ -1252,7 +1279,7 @@
 },
 {
 "id": "2.45",
-"start": 449.02,
+"start": 455.71,
 "dur": 2.68,
 "text": "But that only explains why the plan runs late.",
 "type": "M",
@@ -1261,7 +1288,7 @@
 },
 {
 "id": "2.46",
-"start": 451.7,
+"start": 458.39,
 "dur": 3.12,
 "text": "Late is not the same as one in ten.",
 "type": "E",
@@ -1270,7 +1297,7 @@
 },
 {
 "id": "2.47",
-"start": 454.82,
+"start": 461.51,
 "dur": 2.15,
 "text": "It's only partly the tools.",
 "type": "E",
@@ -1279,7 +1306,7 @@
 },
 {
 "id": "2.48",
-"start": 456.97,
+"start": 463.66,
 "dur": 5.44,
 "text": "The machines that pull CO2 out of the air are still tiny, and that does worry Claude.",
 "type": "E",
@@ -1288,7 +1315,7 @@
 },
 {
 "id": "2.49",
-"start": 462.41,
+"start": 469.1,
 "dur": 4.28,
 "text": "But almost everything else in this plan already exists, somewhere.",
 "type": "E",
@@ -1297,7 +1324,7 @@
 },
 {
 "id": "2.50",
-"start": 466.69,
+"start": 473.38,
 "dur": 2.01,
 "text": "Mostly, it's us.",
 "type": "M",
@@ -1306,7 +1333,7 @@
 },
 {
 "id": "2.51",
-"start": 468.7,
+"start": 475.39,
 "dur": 8.27,
 "text": "Claude doubts that voters and governments will go along with this, and keep going, through all the years when nothing seems to change.",
 "type": "M",
@@ -1315,7 +1342,7 @@
 },
 {
 "id": "3.01",
-"start": 476.97,
+"start": 483.66,
 "dur": 2.58,
 "text": "You probably know somebody who wouldn't.",
 "type": "S",
@@ -1324,7 +1351,7 @@
 },
 {
 "id": "3.02",
-"start": 479.55,
+"start": 486.24,
 "dur": 5.45,
 "text": "So we played that person: a skeptic who doesn't care about the climate, and says so.",
 "type": "E",
@@ -1333,7 +1360,7 @@
 },
 {
 "id": "3.03",
-"start": 485.0,
+"start": 491.69,
 "dur": 2.59,
 "text": "And a real skeptic starts with the machines.",
 "type": "E",
@@ -1342,7 +1369,7 @@
 },
 {
 "id": "3.04",
-"start": 487.59,
+"start": 494.28,
 "dur": 1.58,
 "text": "So you three agree.",
 "type": "E",
@@ -1351,7 +1378,7 @@
 },
 {
 "id": "3.05",
-"start": 489.17,
+"start": 495.86,
 "dur": 1.39,
 "text": "Is that because it's true?",
 "type": "E",
@@ -1360,7 +1387,7 @@
 },
 {
 "id": "3.06",
-"start": 490.56,
+"start": 497.25,
 "dur": 2.26,
 "text": "Or because you've all read the same things?",
 "type": "M",
@@ -1369,7 +1396,7 @@
 },
 {
 "id": "3.07",
-"start": 492.82,
+"start": 499.51,
 "dur": 1.26,
 "text": "It can be both.",
 "type": "E",
@@ -1378,7 +1405,7 @@
 },
 {
 "id": "3.08",
-"start": 494.08,
+"start": 500.77,
 "dur": 3.06,
 "text": "So the answer to the next question doesn't come from them.",
 "type": "E",
@@ -1387,7 +1414,7 @@
 },
 {
 "id": "3.09",
-"start": 497.14,
+"start": 503.83,
 "dur": 2.99,
 "text": "How do we know it's us, and not the sun?",
 "type": "W",
@@ -1396,7 +1423,7 @@
 },
 {
 "id": "3.10",
-"start": 500.13,
+"start": 506.82,
 "dur": 5.07,
 "text": "If the sun were heating the Earth, it would have to get warmer high up in the atmosphere, too.",
 "type": "E",
@@ -1405,7 +1432,7 @@
 },
 {
 "id": "3.11",
-"start": 505.2,
+"start": 511.89,
 "dur": 2.25,
 "text": "So you'd have to go up there and check.",
 "type": "M",
@@ -1414,7 +1441,7 @@
 },
 {
 "id": "3.12",
-"start": 507.45,
+"start": 514.14,
 "dur": 3.52,
 "text": "Weather balloons did, and then satellites, for decades.",
 "type": "E",
@@ -1423,7 +1450,7 @@
 },
 {
 "id": "3.13",
-"start": 510.97,
+"start": 517.66,
 "dur": 2.09,
 "text": "Up there, it's getting colder.",
 "type": "E",
@@ -1432,7 +1459,7 @@
 },
 {
 "id": "3.14",
-"start": 513.06,
+"start": 519.75,
 "dur": 2.52,
 "text": "And down here, it keeps getting warmer.",
 "type": "E",
@@ -1441,7 +1468,7 @@
 },
 {
 "id": "3.15",
-"start": 515.58,
+"start": 522.27,
 "dur": 2.02,
 "text": "A stronger sun wouldn't do that.",
 "type": "E",
@@ -1450,7 +1477,7 @@
 },
 {
 "id": "3.16",
-"start": 517.6,
+"start": 524.29,
 "dur": 1.43,
 "text": "CO2 would.",
 "type": "E",
@@ -1459,7 +1486,7 @@
 },
 {
 "id": "3.17",
-"start": 519.03,
+"start": 525.72,
 "dur": 2.73,
 "text": "It holds the heat down here, where you live.",
 "type": "E",
@@ -1468,7 +1495,7 @@
 },
 {
 "id": "3.18",
-"start": 521.76,
+"start": 528.45,
 "dur": 3.48,
 "text": "That pattern is the fingerprint scientists had been looking for.",
 "type": "E",
@@ -1477,7 +1504,7 @@
 },
 {
 "id": "3.19",
-"start": 525.24,
+"start": 531.93,
 "dur": 2.82,
 "text": "And the fingerprint is ours.",
 "type": "E",
@@ -1486,7 +1513,7 @@
 },
 {
 "id": "3.20",
-"start": 528.06,
+"start": 534.75,
 "dur": 3.02,
 "text": "Ben Santer has spent his career on that pattern.",
 "type": "E",
@@ -1495,7 +1522,7 @@
 },
 {
 "id": "3.21",
-"start": 531.08,
+"start": 537.77,
 "dur": 3.21,
 "text": "He went looking for anything else that could have made it.",
 "type": "E",
@@ -1504,7 +1531,7 @@
 },
 {
 "id": "3.22",
-"start": 534.29,
+"start": 540.98,
 "dur": 11.47,
 "text": "[CLIP C4]",
 "type": "C",
@@ -1513,7 +1540,7 @@
 },
 {
 "id": "3.23",
-"start": 545.76,
+"start": 552.45,
 "dur": 2.07,
 "text": "All right, so it's us.",
 "type": "M",
@@ -1522,7 +1549,7 @@
 },
 {
 "id": "3.24",
-"start": 547.83,
+"start": 554.52,
 "dur": 1.54,
 "text": "Then who pays?",
 "type": "E",
@@ -1531,7 +1558,7 @@
 },
 {
 "id": "3.25",
-"start": 549.37,
+"start": 556.06,
 "dur": 5.16,
 "text": "Why should somebody who can barely cover the rent pay for the weather?",
 "type": "S",
@@ -1540,7 +1567,7 @@
 },
 {
 "id": "3.26",
-"start": 554.53,
+"start": 561.22,
 "dur": 2.5,
 "text": "This would be the moment for a lecture.",
 "type": "E",
@@ -1549,7 +1576,7 @@
 },
 {
 "id": "3.27",
-"start": 557.03,
+"start": 563.72,
 "dur": 2.51,
 "text": "But Astra gave the skeptic the point.",
 "type": "E",
@@ -1558,7 +1585,7 @@
 },
 {
 "id": "3.28",
-"start": 559.54,
+"start": 566.23,
 "dur": 3.65,
 "text": "\"If you're struggling to pay rent, you have a very good argument.\"",
 "type": "E",
@@ -1567,7 +1594,7 @@
 },
 {
 "id": "3.29",
-"start": 563.19,
+"start": 569.88,
 "dur": 2.76,
 "text": "And Gemini needed only two words.",
 "type": "E",
@@ -1576,7 +1603,7 @@
 },
 {
 "id": "3.30",
-"start": 565.95,
+"start": 572.64,
 "dur": 1.64,
 "text": "\"Guilt fails.\"",
 "type": "E",
@@ -1585,7 +1612,7 @@
 },
 {
 "id": "3.31",
-"start": 567.59,
+"start": 574.28,
 "dur": 1.95,
 "text": "You probably know that guilt.",
 "type": "M",
@@ -1594,7 +1621,7 @@
 },
 {
 "id": "3.32",
-"start": 569.54,
+"start": 576.23,
 "dur": 5.24,
 "text": "You stand in the supermarket, or at the airport, and feel like you're the problem.",
 "type": "M",
@@ -1603,7 +1630,7 @@
 },
 {
 "id": "3.33",
-"start": 574.78,
+"start": 581.47,
 "dur": 1.82,
 "text": "And it doesn't even work.",
 "type": "M",
@@ -1612,7 +1639,7 @@
 },
 {
 "id": "3.34",
-"start": 576.6,
+"start": 583.29,
 "dur": 6.48,
 "text": "Ask people in Germany or the US, and more than a third say they'd give one percent of their income for the climate.",
 "type": "E",
@@ -1621,7 +1648,7 @@
 },
 {
 "id": "3.35",
-"start": 583.08,
+"start": 589.77,
 "dur": 3.13,
 "text": "When it counts, almost nobody does.",
 "type": "E",
@@ -1630,7 +1657,7 @@
 },
 {
 "id": "3.36",
-"start": 586.21,
+"start": 592.9,
 "dur": 5.94,
 "text": "Katharine Hayhoe is a climate scientist, and she talks to people who doubt her all the time.",
 "type": "M",
@@ -1639,7 +1666,7 @@
 },
 {
 "id": "3.37",
-"start": 592.15,
+"start": 598.84,
 "dur": 2.6,
 "text": "She knows what guilt does to them.",
 "type": "E",
@@ -1648,7 +1675,7 @@
 },
 {
 "id": "3.38",
-"start": 594.75,
+"start": 601.44,
 "dur": 11.66,
 "text": "[CLIP C5]",
 "type": "C",
@@ -1657,7 +1684,7 @@
 },
 {
 "id": "4.01",
-"start": 606.41,
+"start": 613.1,
 "dur": 4.27,
 "text": "So a plan that needs billions of saints is a bad plan.",
 "type": "E",
@@ -1666,7 +1693,7 @@
 },
 {
 "id": "4.02",
-"start": 610.68,
+"start": 617.37,
 "dur": 3.42,
 "text": "A good one has to work even when nobody is thinking about it.",
 "type": "M",
@@ -1675,7 +1702,7 @@
 },
 {
 "id": "4.03",
-"start": 614.1,
+"start": 620.79,
 "dur": 1.77,
 "text": "Like a letter you never answer.",
 "type": "M",
@@ -1684,7 +1711,7 @@
 },
 {
 "id": "4.04",
-"start": 615.87,
+"start": 622.56,
 "dur": 1.58,
 "text": "It's from your power company.",
 "type": "E",
@@ -1693,7 +1720,7 @@
 },
 {
 "id": "4.05",
-"start": 617.45,
+"start": 624.14,
 "dur": 2.68,
 "text": "Starting next month, you're getting green electricity.",
 "type": "E",
@@ -1702,7 +1729,7 @@
 },
 {
 "id": "4.06",
-"start": 620.13,
+"start": 626.82,
 "dur": 1.53,
 "text": "It costs a little more.",
 "type": "E",
@@ -1711,7 +1738,7 @@
 },
 {
 "id": "4.07",
-"start": 621.66,
+"start": 628.35,
 "dur": 3.52,
 "text": "If you don't want it, just tell us, and you'll get the old kind.",
 "type": "E",
@@ -1720,7 +1747,7 @@
 },
 {
 "id": "4.08",
-"start": 625.18,
+"start": 631.87,
 "dur": 1.82,
 "text": "You'll decide on the weekend.",
 "type": "M",
@@ -1729,7 +1756,7 @@
 },
 {
 "id": "4.09",
-"start": 627.0,
+"start": 633.69,
 "dur": 3.82,
 "text": "So the letter goes in the glove compartment, with the parking tickets.",
 "type": "S",
@@ -1738,7 +1765,7 @@
 },
 {
 "id": "4.10",
-"start": 630.82,
+"start": 637.51,
 "dur": 1.44,
 "text": "The weekend passes.",
 "type": "S",
@@ -1747,7 +1774,7 @@
 },
 {
 "id": "4.11",
-"start": 632.26,
+"start": 638.95,
 "dur": 4.48,
 "text": "By spring, it's still in there, and you've been on green power for months.",
 "type": "M",
@@ -1756,7 +1783,7 @@
 },
 {
 "id": "4.12",
-"start": 636.74,
+"start": 643.43,
 "dur": 4.1,
 "text": "Two companies in Switzerland really made green power the normal choice.",
 "type": "E",
@@ -1765,7 +1792,7 @@
 },
 {
 "id": "4.13",
-"start": 640.84,
+"start": 647.53,
 "dur": 2.88,
 "text": "Before, hardly anyone had picked the green kind.",
 "type": "E",
@@ -1774,7 +1801,7 @@
 },
 {
 "id": "4.14",
-"start": 643.72,
+"start": 650.41,
 "dur": 3.79,
 "text": "Now most people had it, and five years later, they still did.",
 "type": "E",
@@ -1783,7 +1810,7 @@
 },
 {
 "id": "4.15",
-"start": 647.51,
+"start": 654.2,
 "dur": 1.95,
 "text": "Hold on, says the skeptic.",
 "type": "M",
@@ -1792,7 +1819,7 @@
 },
 {
 "id": "4.16",
-"start": 649.46,
+"start": 656.15,
 "dur": 1.05,
 "text": "You're tricking me.",
 "type": "E",
@@ -1801,7 +1828,7 @@
 },
 {
 "id": "4.17",
-"start": 650.51,
+"start": 657.2,
 "dur": 2.67,
 "text": "You're just counting on me to forget.",
 "type": "M",
@@ -1810,7 +1837,7 @@
 },
 {
 "id": "4.18",
-"start": 653.18,
+"start": 659.87,
 "dur": 2.48,
 "text": "It would be a trick if the door were locked.",
 "type": "E",
@@ -1819,7 +1846,7 @@
 },
 {
 "id": "4.19",
-"start": 655.66,
+"start": 662.35,
 "dur": 2.95,
 "text": "But anyone who asked got the old kind back.",
 "type": "E",
@@ -1828,7 +1855,7 @@
 },
 {
 "id": "4.20",
-"start": 658.61,
+"start": 665.3,
 "dur": 2.45,
 "text": "Still, the skeptic is onto something.",
 "type": "M",
@@ -1837,7 +1864,7 @@
 },
 {
 "id": "4.21",
-"start": 661.06,
+"start": 667.75,
 "dur": 1.99,
 "text": "That letter made your bill go up.",
 "type": "E",
@@ -1846,7 +1873,7 @@
 },
 {
 "id": "4.22",
-"start": 663.05,
+"start": 669.74,
 "dur": 2.04,
 "text": "And one day, you'd notice.",
 "type": "M",
@@ -1855,7 +1882,7 @@
 },
 {
 "id": "4.23",
-"start": 665.09,
+"start": 671.78,
 "dur": 5.36,
 "text": "So the machines took a lesson from it: the easy way has to be the cheaper way, too.",
 "type": "E",
@@ -1864,7 +1891,7 @@
 },
 {
 "id": "4.24",
-"start": 670.45,
+"start": 677.14,
 "dur": 3.3,
 "text": "That lesson came from somebody who doubted the machines.",
 "type": "M",
@@ -1873,7 +1900,7 @@
 },
 {
 "id": "4.25",
-"start": 673.75,
+"start": 680.44,
 "dur": 6.13,
 "text": "This channel wants superintelligence to turn out well for everybody, and that will take many more lessons like it.",
 "type": "M",
@@ -1882,7 +1909,7 @@
 },
 {
 "id": "4.26",
-"start": 679.88,
+"start": 686.57,
 "dur": 1.33,
 "text": "Got doubts of your own?",
 "type": "M",
@@ -1891,7 +1918,7 @@
 },
 {
 "id": "4.27",
-"start": 681.21,
+"start": 687.9,
 "dur": 0.64,
 "text": "Good.",
 "type": "M",
@@ -1900,7 +1927,7 @@
 },
 {
 "id": "4.28",
-"start": 681.85,
+"start": 688.54,
 "dur": 2.46,
 "text": "Subscribe, and bring them along.",
 "type": "E",
@@ -1909,7 +1936,7 @@
 },
 {
 "id": "4.29",
-"start": 684.31,
+"start": 691.0,
 "dur": 2.56,
 "text": "Want to learn how films like this are made?",
 "type": "M",
@@ -1918,7 +1945,7 @@
 },
 {
 "id": "4.30",
-"start": 686.87,
+"start": 693.56,
 "dur": 1.84,
 "text": "I will share my knowledge soon.",
 "type": "E",
@@ -1927,7 +1954,7 @@
 },
 {
 "id": "4.31",
-"start": 688.71,
+"start": 695.4,
 "dur": 2.55,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",
@@ -1936,7 +1963,7 @@
 },
 {
 "id": "4.32",
-"start": 691.26,
+"start": 697.95,
 "dur": 2.55,
 "text": "It's noon, in a rented apartment.",
 "type": "S",
@@ -1945,7 +1972,7 @@
 },
 {
 "id": "4.33",
-"start": 693.81,
+"start": 700.5,
 "dur": 4.19,
 "text": "There's a pile of laundry on the floor, and somebody has been waiting for the clock.",
 "type": "S",
@@ -1954,7 +1981,7 @@
 },
 {
 "id": "4.34",
-"start": 698.0,
+"start": 704.69,
 "dur": 3.87,
 "text": "Because now, for three hours, the power costs nothing.",
 "type": "E",
@@ -1963,7 +1990,7 @@
 },
 {
 "id": "4.35",
-"start": 701.87,
+"start": 708.56,
 "dur": 4.31,
 "text": "The sun is high, and solar panels are pouring electricity into the grid.",
 "type": "E",
@@ -1972,7 +1999,7 @@
 },
 {
 "id": "4.36",
-"start": 706.18,
+"start": 712.87,
 "dur": 1.99,
 "text": "So the washing machine goes on.",
 "type": "E",
@@ -1981,7 +2008,7 @@
 },
 {
 "id": "4.37",
-"start": 708.17,
+"start": 714.86,
 "dur": 1.28,
 "text": "Then the dishwasher.",
 "type": "E",
@@ -1990,7 +2017,7 @@
 },
 {
 "id": "4.38",
-"start": 709.45,
+"start": 716.14,
 "dur": 2.01,
 "text": "Then every phone in the house.",
 "type": "E",
@@ -1999,7 +2026,7 @@
 },
 {
 "id": "4.39",
-"start": 711.46,
+"start": 718.15,
 "dur": 4.69,
 "text": "In parts of Australia, you can already choose a deal like that, even if you rent.",
 "type": "E",
@@ -2008,7 +2035,7 @@
 },
 {
 "id": "4.40",
-"start": 716.15,
+"start": 722.84,
 "dur": 2.61,
 "text": "By evening, the shirts are dry.",
 "type": "S",
@@ -2017,7 +2044,7 @@
 },
 {
 "id": "4.41",
-"start": 718.76,
+"start": 725.45,
 "dur": 2.43,
 "text": "Nobody became a better person today.",
 "type": "M",
@@ -2026,7 +2053,7 @@
 },
 {
 "id": "4.42",
-"start": 721.19,
+"start": 727.88,
 "dur": 2.03,
 "text": "Somebody did the laundry.",
 "type": "S",
@@ -2035,7 +2062,7 @@
 },
 {
 "id": "4.43",
-"start": 723.22,
+"start": 729.91,
 "dur": 10.24,
 "text": "Claude wants midday power like that in its plan, and Gemini wants the power itself to be yours: panels on your roof, or shared with the neighbors, and a battery for the night.",
 "type": "E",
@@ -2044,7 +2071,7 @@
 },
 {
 "id": "4.44",
-"start": 733.46,
+"start": 740.15,
 "dur": 3.64,
 "text": "Then the sun works for you, whatever you think about the climate.",
 "type": "E",
@@ -2053,7 +2080,7 @@
 },
 {
 "id": "4.45",
-"start": 737.1,
+"start": 743.79,
 "dur": 2.96,
 "text": "But try telling that to somebody at the coal plant.",
 "type": "M",
@@ -2062,7 +2089,7 @@
 },
 {
 "id": "4.46",
-"start": 740.06,
+"start": 746.75,
 "dur": 1.8,
 "text": "A cheap wash is nice.",
 "type": "M",
@@ -2071,7 +2098,7 @@
 },
 {
 "id": "4.47",
-"start": 741.86,
+"start": 748.55,
 "dur": 3.76,
 "text": "What good is it if the thing you're closing is my job?",
 "type": "E",
@@ -2080,7 +2107,7 @@
 },
 {
 "id": "4.48",
-"start": 745.62,
+"start": 752.31,
 "dur": 3.37,
 "text": "There's the contract, and first pick of the new jobs.",
 "type": "E",
@@ -2089,7 +2116,7 @@
 },
 {
 "id": "4.49",
-"start": 748.99,
+"start": 755.68,
 "dur": 1.35,
 "text": "That's good for you.",
 "type": "M",
@@ -2098,7 +2125,7 @@
 },
 {
 "id": "4.50",
-"start": 750.34,
+"start": 757.03,
 "dur": 3.98,
 "text": "But is it enough for a whole town?",
 "type": "W",
@@ -2107,7 +2134,7 @@
 },
 {
 "id": "5.01",
-"start": 754.32,
+"start": 761.01,
 "dur": 5.6,
 "text": "In Weirton, West Virginia, there's a man who knows that question better than any machine.",
 "type": "W",
@@ -2116,7 +2143,7 @@
 },
 {
 "id": "5.02",
-"start": 759.92,
+"start": 766.61,
 "dur": 3.16,
 "text": "His family made steel there for three generations.",
 "type": "E",
@@ -2125,7 +2152,7 @@
 },
 {
 "id": "5.03",
-"start": 763.08,
+"start": 769.77,
 "dur": 2.22,
 "text": "His name is Dot Gilliam.",
 "type": "E",
@@ -2134,7 +2161,7 @@
 },
 {
 "id": "5.04",
-"start": 765.3,
+"start": 771.99,
 "dur": 3.26,
 "text": "In a town like that, the mill isn't only where you work.",
 "type": "S",
@@ -2143,7 +2170,7 @@
 },
 {
 "id": "5.05",
-"start": 768.56,
+"start": 775.25,
 "dur": 2.41,
 "text": "It's how you explain who you are.",
 "type": "M",
@@ -2152,7 +2179,7 @@
 },
 {
 "id": "5.06",
-"start": 770.97,
+"start": 777.66,
 "dur": 1.99,
 "text": "Then the steel days ended.",
 "type": "W",
@@ -2161,7 +2188,7 @@
 },
 {
 "id": "5.07",
-"start": 772.96,
+"start": 779.65,
 "dur": 5.7,
 "text": "And a couple of years ago, on that same land, a new factory went up, one that makes batteries.",
 "type": "E",
@@ -2170,7 +2197,7 @@
 },
 {
 "id": "5.08",
-"start": 778.66,
+"start": 785.35,
 "dur": 1.9,
 "text": "Somebody had to help equip it.",
 "type": "E",
@@ -2179,7 +2206,7 @@
 },
 {
 "id": "5.09",
-"start": 780.56,
+"start": 787.25,
 "dur": 2.14,
 "text": "One of them was Dot.",
 "type": "M",
@@ -2188,7 +2215,7 @@
 },
 {
 "id": "5.10",
-"start": 782.7,
+"start": 789.39,
 "dur": 1.96,
 "text": "It would be nice to stop there.",
 "type": "S",
@@ -2197,7 +2224,7 @@
 },
 {
 "id": "5.11",
-"start": 784.66,
+"start": 791.35,
 "dur": 4.58,
 "text": "But in the steel days, twelve thousand people worked in Weirton's mill.",
 "type": "E",
@@ -2206,7 +2233,7 @@
 },
 {
 "id": "5.12",
-"start": 789.24,
+"start": 795.93,
 "dur": 2.63,
 "text": "The battery factory has about five hundred jobs.",
 "type": "E",
@@ -2215,7 +2242,7 @@
 },
 {
 "id": "5.13",
-"start": 791.87,
+"start": 798.56,
 "dur": 2.05,
 "text": "So yes, it can be done.",
 "type": "E",
@@ -2224,7 +2251,7 @@
 },
 {
 "id": "5.14",
-"start": 793.92,
+"start": 800.61,
 "dur": 2.29,
 "text": "And no, it isn't enough yet.",
 "type": "E",
@@ -2233,7 +2260,7 @@
 },
 {
 "id": "5.15",
-"start": 796.21,
+"start": 802.9,
 "dur": 3.24,
 "text": "A town can't live on one lucky factory.",
 "type": "E",
@@ -2242,7 +2269,7 @@
 },
 {
 "id": "5.16",
-"start": 799.45,
+"start": 806.14,
 "dur": 3.27,
 "text": "Peter Hille works in the coal country of Appalachia.",
 "type": "E",
@@ -2251,7 +2278,7 @@
 },
 {
 "id": "5.17",
-"start": 802.72,
+"start": 809.41,
 "dur": 3.38,
 "text": "He told Congress what towns like these need.",
 "type": "M",
@@ -2260,7 +2287,7 @@
 },
 {
 "id": "5.18",
-"start": 806.1,
+"start": 812.79,
 "dur": 7.45,
 "text": "[CLIP C6]",
 "type": "C",
@@ -2269,7 +2296,7 @@
 },
 {
 "id": "5.19",
-"start": 813.55,
+"start": 820.24,
 "dur": 5.16,
 "text": "Maybe that's why Astra, of all things, judges the whole plan by a town.",
 "type": "M",
@@ -2278,7 +2305,7 @@
 },
 {
 "id": "5.20",
-"start": 818.71,
+"start": 825.4,
 "dur": 5.36,
 "text": "\"The planet gets fixed when we can shut down the coal plant without shutting down the town.\"",
 "type": "M",
@@ -2287,7 +2314,7 @@
 },
 {
 "id": "5.21",
-"start": 824.07,
+"start": 830.76,
 "dur": 3.76,
 "text": "That leaves the question that ends most arguments about the climate.",
 "type": "S",
@@ -2296,7 +2323,7 @@
 },
 {
 "id": "5.22",
-"start": 827.83,
+"start": 834.52,
 "dur": 1.48,
 "text": "What about China?",
 "type": "E",
@@ -2305,7 +2332,7 @@
 },
 {
 "id": "5.23",
-"start": 829.31,
+"start": 836.0,
 "dur": 5.33,
 "text": "So stand at an intersection there for a minute, in one of the big cities, at rush hour.",
 "type": "S",
@@ -2314,7 +2341,7 @@
 },
 {
 "id": "5.24",
-"start": 834.64,
+"start": 841.33,
 "dur": 4.56,
 "text": "The light turns green, and more and more of the cars pull away without a sound.",
 "type": "S",
@@ -2323,7 +2350,7 @@
 },
 {
 "id": "5.25",
-"start": 839.2,
+"start": 845.89,
 "dur": 4.61,
 "text": "There are so many electric cars and trains now that they've helped China burn less oil.",
 "type": "E",
@@ -2332,7 +2359,7 @@
 },
 {
 "id": "5.26",
-"start": 843.81,
+"start": 850.5,
 "dur": 4.62,
 "text": "And for more than two years, its CO2 has mostly stopped growing.",
 "type": "E",
@@ -2341,7 +2368,7 @@
 },
 {
 "id": "5.27",
-"start": 848.43,
+"start": 855.12,
 "dur": 7.36,
 "text": "But follow the power line out of the city, far enough, and you may find a coal plant so new that the paint still shines.",
 "type": "M",
@@ -2350,7 +2377,7 @@
 },
 {
 "id": "5.28",
-"start": 855.79,
+"start": 862.48,
 "dur": 3.01,
 "text": "China hasn't added this many in about ten years.",
 "type": "E",
@@ -2359,7 +2386,7 @@
 },
 {
 "id": "5.29",
-"start": 858.8,
+"start": 865.49,
 "dur": 3.57,
 "text": "The quiet car and the new smokestack, on the same wire.",
 "type": "E",
@@ -2368,7 +2395,7 @@
 },
 {
 "id": "5.30",
-"start": 862.37,
+"start": 869.06,
 "dur": 4.13,
 "text": "And almost a third of the world's CO2 comes from this one country.",
 "type": "E",
@@ -2377,7 +2404,7 @@
 },
 {
 "id": "5.31",
-"start": 866.5,
+"start": 873.19,
 "dur": 1.69,
 "text": "Claude doesn't talk around it.",
 "type": "M",
@@ -2386,7 +2413,7 @@
 },
 {
 "id": "5.32",
-"start": 868.19,
+"start": 874.88,
 "dur": 5.46,
 "text": "\"Without China it fails, but China builds most solar panels, and I'm buying.\"",
 "type": "E",
@@ -2395,7 +2422,7 @@
 },
 {
 "id": "5.33",
-"start": 873.65,
+"start": 880.34,
 "dur": 1.76,
 "text": "But there's a condition.",
 "type": "E",
@@ -2404,7 +2431,7 @@
 },
 {
 "id": "5.34",
-"start": 875.41,
+"start": 882.1,
 "dur": 5.21,
 "text": "The money and the orders go only to countries that stop building new coal plants.",
 "type": "E",
@@ -2413,7 +2440,7 @@
 },
 {
 "id": "5.35",
-"start": 880.62,
+"start": 887.31,
 "dur": 2.5,
 "text": "Listen to what it isn't asking for.",
 "type": "E",
@@ -2422,7 +2449,7 @@
 },
 {
 "id": "5.36",
-"start": 883.12,
+"start": 889.81,
 "dur": 2.17,
 "text": "China doesn't have to be generous.",
 "type": "E",
@@ -2431,7 +2458,7 @@
 },
 {
 "id": "5.37",
-"start": 885.29,
+"start": 891.98,
 "dur": 3.29,
 "text": "It has to want the order more than the next smokestack.",
 "type": "M",
@@ -2440,7 +2467,7 @@
 },
 {
 "id": "5.38",
-"start": 888.58,
+"start": 895.27,
 "dur": 3.37,
 "text": "And nobody can promise you that it will.",
 "type": "E",
@@ -2449,7 +2476,7 @@
 },
 {
 "id": "6.01",
-"start": 891.95,
+"start": 898.64,
 "dur": 1.97,
 "text": "The skeptic takes a moment.",
 "type": "M",
@@ -2458,7 +2485,7 @@
 },
 {
 "id": "6.02",
-"start": 893.92,
+"start": 900.61,
 "dur": 3.01,
 "text": "And then asks the fairest question of all.",
 "type": "M",
@@ -2467,7 +2494,7 @@
 },
 {
 "id": "6.03",
-"start": 896.93,
+"start": 903.62,
 "dur": 0.76,
 "text": "Fine.",
 "type": "M",
@@ -2476,7 +2503,7 @@
 },
 {
 "id": "6.04",
-"start": 897.69,
+"start": 904.38,
 "dur": 1.3,
 "text": "So what do I get?",
 "type": "E",
@@ -2485,7 +2512,7 @@
 },
 {
 "id": "6.05",
-"start": 898.99,
+"start": 905.68,
 "dur": 4.26,
 "text": "In the weather, for a long time, almost nothing you could see.",
 "type": "E",
@@ -2494,7 +2521,7 @@
 },
 {
 "id": "6.06",
-"start": 903.25,
+"start": 909.94,
 "dur": 4.22,
 "text": "Put two worlds side by side, one with the plan and one without.",
 "type": "E",
@@ -2503,7 +2530,7 @@
 },
 {
 "id": "6.07",
-"start": 907.47,
+"start": 914.16,
 "dur": 3.75,
 "text": "Until about the middle of the century, you can hardly tell them apart.",
 "type": "E",
@@ -2512,7 +2539,7 @@
 },
 {
 "id": "6.08",
-"start": 911.22,
+"start": 917.91,
 "dur": 3.06,
 "text": "Almost the same heat, almost the same storms.",
 "type": "E",
@@ -2521,7 +2548,7 @@
 },
 {
 "id": "6.09",
-"start": 914.28,
+"start": 920.97,
 "dur": 3.55,
 "text": "You'd do everything right, and the sky wouldn't thank you.",
 "type": "M",
@@ -2530,7 +2557,7 @@
 },
 {
 "id": "6.10",
-"start": 917.83,
+"start": 924.52,
 "dur": 4.23,
 "text": "And then, slowly, they part.",
 "type": "E",
@@ -2539,7 +2566,7 @@
 },
 {
 "id": "6.11",
-"start": 922.06,
+"start": 928.75,
 "dur": 3.25,
 "text": "It's a summer night, near the end of the century.",
 "type": "W",
@@ -2548,7 +2575,7 @@
 },
 {
 "id": "6.12",
-"start": 925.31,
+"start": 932.0,
 "dur": 5.96,
 "text": "Two people lie awake in the same bedroom, on the same street, one in each world.",
 "type": "E",
@@ -2557,7 +2584,7 @@
 },
 {
 "id": "6.13",
-"start": 931.27,
+"start": 937.96,
 "dur": 3.35,
 "text": "Both are a child you know today, grown old.",
 "type": "E",
@@ -2566,7 +2593,7 @@
 },
 {
 "id": "6.14",
-"start": 934.62,
+"start": 941.31,
 "dur": 5.45,
 "text": "In the first world, the last summer was bad, and the next one will probably be worse.",
 "type": "S",
@@ -2575,7 +2602,7 @@
 },
 {
 "id": "6.15",
-"start": 940.07,
+"start": 946.76,
 "dur": 3.77,
 "text": "Food has become expensive, because too many harvests failed.",
 "type": "M",
@@ -2584,7 +2611,7 @@
 },
 {
 "id": "6.16",
-"start": 943.84,
+"start": 950.53,
 "dur": 2.14,
 "text": "And the house next door is crowded.",
 "type": "S",
@@ -2593,7 +2620,7 @@
 },
 {
 "id": "6.17",
-"start": 945.98,
+"start": 952.67,
 "dur": 3.6,
 "text": "A family moved in there after their own well ran dry.",
 "type": "E",
@@ -2602,7 +2629,7 @@
 },
 {
 "id": "6.18",
-"start": 949.58,
+"start": 956.27,
 "dur": 2.63,
 "text": "In the second world, it's hot, too.",
 "type": "S",
@@ -2611,7 +2638,7 @@
 },
 {
 "id": "6.19",
-"start": 952.21,
+"start": 958.9,
 "dur": 2.04,
 "text": "Hotter than the summers you know.",
 "type": "S",
@@ -2620,7 +2647,7 @@
 },
 {
 "id": "6.20",
-"start": 954.25,
+"start": 960.94,
 "dur": 3.39,
 "text": "The harvests have suffered here as well, only less.",
 "type": "M",
@@ -2629,7 +2656,7 @@
 },
 {
 "id": "6.21",
-"start": 957.64,
+"start": 964.33,
 "dur": 1.96,
 "text": "But next door, it's quiet.",
 "type": "S",
@@ -2638,7 +2665,7 @@
 },
 {
 "id": "6.22",
-"start": 959.6,
+"start": 966.29,
 "dur": 1.78,
 "text": "That family never came.",
 "type": "E",
@@ -2647,7 +2674,7 @@
 },
 {
 "id": "6.23",
-"start": 961.38,
+"start": 968.07,
 "dur": 4.38,
 "text": "Their well still has water, and tonight they're asleep in their own beds.",
 "type": "S",
@@ -2656,7 +2683,7 @@
 },
 {
 "id": "6.24",
-"start": 965.76,
+"start": 972.45,
 "dur": 2.59,
 "text": "Neither of the two can see the other world.",
 "type": "E",
@@ -2665,7 +2692,7 @@
 },
 {
 "id": "6.25",
-"start": 968.35,
+"start": 975.04,
 "dur": 7.93,
 "text": "So the one in the better world kicks off the sheet, stares at the ceiling, and thinks: all that money, and it's still hot.",
 "type": "M",
@@ -2674,7 +2701,7 @@
 },
 {
 "id": "6.26",
-"start": 976.28,
+"start": 982.97,
 "dur": 1.36,
 "text": "How could they know?",
 "type": "M",
@@ -2683,7 +2710,7 @@
 },
 {
 "id": "6.27",
-"start": 977.64,
+"start": 984.33,
 "dur": 3.84,
 "text": "From that bed, the quiet next door is just quiet.",
 "type": "S",
@@ -2692,7 +2719,7 @@
 },
 {
 "id": "6.28",
-"start": 981.48,
+"start": 988.17,
 "dur": 1.79,
 "text": "And the thought isn't even wrong.",
 "type": "E",
@@ -2701,7 +2728,7 @@
 },
 {
 "id": "6.29",
-"start": 983.27,
+"start": 989.96,
 "dur": 3.68,
 "text": "A lot of the damage comes anyway, even if we do all of it.",
 "type": "E",
@@ -2710,7 +2737,7 @@
 },
 {
 "id": "6.30",
-"start": 986.95,
+"start": 993.64,
 "dur": 3.77,
 "text": "The tub is still full, and emptying it will take generations.",
 "type": "M",
@@ -2719,7 +2746,7 @@
 },
 {
 "id": "6.31",
-"start": 990.72,
+"start": 997.41,
 "dur": 2.03,
 "text": "But the water has stopped rising.",
 "type": "E",
@@ -2728,7 +2755,7 @@
 },
 {
 "id": "6.32",
-"start": 992.75,
+"start": 999.44,
 "dur": 1.69,
 "text": "That's what the skeptic gets.",
 "type": "M",
@@ -2737,7 +2764,7 @@
 },
 {
 "id": "6.33",
-"start": 994.44,
+"start": 1001.13,
 "dur": 1.75,
 "text": "Not the old summers back.",
 "type": "M",
@@ -2746,7 +2773,7 @@
 },
 {
 "id": "6.34",
-"start": 996.19,
+"start": 1002.88,
 "dur": 2.2,
 "text": "An end to it getting worse.",
 "type": "E",
@@ -2755,7 +2782,7 @@
 },
 {
 "id": "6.35",
-"start": 998.39,
+"start": 1005.08,
 "dur": 1.26,
 "text": "Is that enough?",
 "type": "M",
@@ -2764,7 +2791,7 @@
 },
 {
 "id": "6.36",
-"start": 999.65,
+"start": 1006.34,
 "dur": 6.2,
 "text": "We don't know, because our skeptic never gave a verdict, so that one is yours to answer.",
 "type": "M",
@@ -2773,7 +2800,7 @@
 },
 {
 "id": "7.01",
-"start": 1005.85,
+"start": 1012.54,
 "dur": 2.73,
 "text": "So which of the two worlds will it be?",
 "type": "M",
@@ -2782,7 +2809,7 @@
 },
 {
 "id": "7.02",
-"start": 1008.58,
+"start": 1015.27,
 "dur": 1.66,
 "text": "Claude expects neither.",
 "type": "E",
@@ -2791,7 +2818,7 @@
 },
 {
 "id": "7.03",
-"start": 1010.24,
+"start": 1016.93,
 "dur": 2.75,
 "text": "There's a line in its answer that's easy to miss.",
 "type": "E",
@@ -2800,7 +2827,7 @@
 },
 {
 "id": "7.04",
-"start": 1012.99,
+"start": 1019.68,
 "dur": 2.79,
 "text": "\"If half happens, which I expect.\"",
 "type": "E",
@@ -2809,7 +2836,7 @@
 },
 {
 "id": "7.05",
-"start": 1015.78,
+"start": 1022.47,
 "dur": 1.03,
 "text": "Half.",
 "type": "E",
@@ -2818,7 +2845,7 @@
 },
 {
 "id": "7.06",
-"start": 1016.81,
+"start": 1023.5,
 "dur": 2.52,
 "text": "So Claude doesn't think we'll do nothing.",
 "type": "M",
@@ -2827,7 +2854,7 @@
 },
 {
 "id": "7.07",
-"start": 1019.33,
+"start": 1026.02,
 "dur": 4.07,
 "text": "It thinks we'll start, and mean it, and then stop somewhere in the middle.",
 "type": "M",
@@ -2836,7 +2863,7 @@
 },
 {
 "id": "7.08",
-"start": 1023.4,
+"start": 1030.09,
 "dur": 1.25,
 "text": "You know that kind of half.",
 "type": "M",
@@ -2845,7 +2872,7 @@
 },
 {
 "id": "7.09",
-"start": 1024.65,
+"start": 1031.34,
 "dur": 1.21,
 "text": "It's in your garage.",
 "type": "S",
@@ -2854,7 +2881,7 @@
 },
 {
 "id": "7.10",
-"start": 1025.86,
+"start": 1032.55,
 "dur": 3.91,
 "text": "It's the bike you took apart, and really did want to fix.",
 "type": "S",
@@ -2863,7 +2890,7 @@
 },
 {
 "id": "7.11",
-"start": 1029.77,
+"start": 1036.46,
 "dur": 1.23,
 "text": "A bike can wait.",
 "type": "S",
@@ -2872,7 +2899,7 @@
 },
 {
 "id": "7.12",
-"start": 1031.0,
+"start": 1037.69,
 "dur": 1.39,
 "text": "The tub can't.",
 "type": "E",
@@ -2881,7 +2908,7 @@
 },
 {
 "id": "7.13",
-"start": 1032.39,
+"start": 1039.08,
 "dur": 7.06,
 "text": "With half the plan, it keeps getting hotter for ten or twenty years longer, and it only stops once the other half follows.",
 "type": "E",
@@ -2890,7 +2917,7 @@
 },
 {
 "id": "7.14",
-"start": 1039.45,
+"start": 1046.14,
 "dur": 1.78,
 "text": "Put an age on Claude's date.",
 "type": "E",
@@ -2899,7 +2926,7 @@
 },
 {
 "id": "7.15",
-"start": 1041.23,
+"start": 1047.92,
 "dur": 3.05,
 "text": "Somebody who is fourteen today could be around fifty.",
 "type": "E",
@@ -2908,7 +2935,7 @@
 },
 {
 "id": "7.16",
-"start": 1044.28,
+"start": 1050.97,
 "dur": 1.53,
 "text": "That's with the whole plan.",
 "type": "E",
@@ -2917,7 +2944,7 @@
 },
 {
 "id": "7.17",
-"start": 1045.81,
+"start": 1052.5,
 "dur": 4.35,
 "text": "With half of it, the same kid would be over sixty, maybe almost eighty.",
 "type": "E",
@@ -2926,7 +2953,7 @@
 },
 {
 "id": "7.18",
-"start": 1050.16,
+"start": 1056.85,
 "dur": 5.2,
 "text": "But there's one good argument against Claude, and you've probably opened its door twice today.",
 "type": "S",
@@ -2935,7 +2962,7 @@
 },
 {
 "id": "7.19",
-"start": 1055.36,
+"start": 1062.05,
 "dur": 6.29,
 "text": "Refrigerators used to run on chemicals that ate a hole in the sky, in the layer that shields you from the sun.",
 "type": "E",
@@ -2944,7 +2971,7 @@
 },
 {
 "id": "7.20",
-"start": 1061.65,
+"start": 1068.34,
 "dur": 3.32,
 "text": "To heal it, the whole world had to stop making them.",
 "type": "M",
@@ -2953,7 +2980,7 @@
 },
 {
 "id": "7.21",
-"start": 1064.97,
+"start": 1071.66,
 "dur": 2.89,
 "text": "And at first, China and India stayed out.",
 "type": "E",
@@ -2962,7 +2989,7 @@
 },
 {
 "id": "7.22",
-"start": 1067.86,
+"start": 1074.55,
 "dur": 3.91,
 "text": "If somebody had asked you that day, you might have said what Claude says now.",
 "type": "M",
@@ -2971,7 +2998,7 @@
 },
 {
 "id": "7.23",
-"start": 1071.77,
+"start": 1078.46,
 "dur": 1.65,
 "text": "We'll do half.",
 "type": "E",
@@ -2980,7 +3007,7 @@
 },
 {
 "id": "7.24",
-"start": 1073.42,
+"start": 1080.11,
 "dur": 3.94,
 "text": "Then came a shared pot of money, and the pot paid for the switch.",
 "type": "M",
@@ -2989,7 +3016,7 @@
 },
 {
 "id": "7.25",
-"start": 1077.36,
+"start": 1084.05,
 "dur": 1.72,
 "text": "China and India came in.",
 "type": "E",
@@ -2998,7 +3025,7 @@
 },
 {
 "id": "7.26",
-"start": 1079.08,
+"start": 1085.77,
 "dur": 2.72,
 "text": "In the end, so did every country on Earth.",
 "type": "E",
@@ -3007,7 +3034,7 @@
 },
 {
 "id": "7.27",
-"start": 1081.8,
+"start": 1088.49,
 "dur": 3.13,
 "text": "Today, the world hardly makes those chemicals anymore.",
 "type": "E",
@@ -3016,7 +3043,7 @@
 },
 {
 "id": "7.28",
-"start": 1084.93,
+"start": 1091.62,
 "dur": 2.44,
 "text": "And you still have cold milk.",
 "type": "S",
@@ -3025,7 +3052,7 @@
 },
 {
 "id": "7.29",
-"start": 1087.37,
+"start": 1094.06,
 "dur": 3.43,
 "text": "Susan Solomon helped find out what was eating that hole.",
 "type": "E",
@@ -3034,7 +3061,7 @@
 },
 {
 "id": "7.30",
-"start": 1090.8,
+"start": 1097.49,
 "dur": 3.65,
 "text": "She gives the credit to the people who built the replacements.",
 "type": "M",
@@ -3043,7 +3070,7 @@
 },
 {
 "id": "7.31",
-"start": 1094.45,
+"start": 1101.14,
 "dur": 6.87,
 "text": "[CLIP C7]",
 "type": "C",
@@ -3052,7 +3079,7 @@
 },
 {
 "id": "7.32",
-"start": 1101.32,
+"start": 1108.01,
 "dur": 1.88,
 "text": "This time it's much bigger.",
 "type": "E",
@@ -3061,7 +3088,7 @@
 },
 {
 "id": "7.33",
-"start": 1103.2,
+"start": 1109.89,
 "dur": 2.03,
 "text": "It's nearly everything we burn.",
 "type": "E",
@@ -3070,7 +3097,7 @@
 },
 {
 "id": "7.34",
-"start": 1105.23,
+"start": 1111.92,
 "dur": 2.46,
 "text": "But it didn't take saints back then, either.",
 "type": "E",
@@ -3079,7 +3106,7 @@
 },
 {
 "id": "7.35",
-"start": 1107.69,
+"start": 1114.38,
 "dur": 2.2,
 "text": "It took a pot.",
 "type": "W",
@@ -3088,7 +3115,7 @@
 },
 {
 "id": "S.01",
-"start": 1109.89,
+"start": 1116.58,
 "dur": 6.2,
 "text": "Next summer, somewhere, a fourteen-year-old will lie awake because the night won't cool down.",
 "type": "S",
@@ -3097,7 +3124,7 @@
 },
 {
 "id": "S.02",
-"start": 1116.09,
+"start": 1122.78,
 "dur": 5.93,
 "text": "They'll get up, pull back the curtains, push the window open, and wait for the air to move.",
 "type": "S",
@@ -3106,7 +3133,7 @@
 },
 {
 "id": "S.03",
-"start": 1122.02,
+"start": 1128.71,
 "dur": 3.71,
 "text": "Around their fiftieth birthday, there will be another night like that.",
 "type": "M",
@@ -3115,7 +3142,7 @@
 },
 {
 "id": "S.04",
-"start": 1125.73,
+"start": 1132.42,
 "dur": 2.26,
 "text": "Maybe it's as bad as it will ever get.",
 "type": "E",
@@ -3124,7 +3151,7 @@
 },
 {
 "id": "S.05",
-"start": 1127.99,
+"start": 1134.68,
 "dur": 2.8,
 "text": "Maybe it's just one more on the way up.",
 "type": "E",
@@ -3133,7 +3160,7 @@
 },
 {
 "id": "S.06",
-"start": 1130.79,
+"start": 1137.48,
 "dur": 2.14,
 "text": "Which one it will be isn't a riddle.",
 "type": "E",
@@ -3142,7 +3169,7 @@
 },
 {
 "id": "S.07",
-"start": 1132.93,
+"start": 1139.62,
 "dur": 2.19,
 "text": "We know where the tap is.",
 "type": "W",
@@ -3151,7 +3178,7 @@
 },
 {
 "id": "S.08",
-"start": 1135.12,
+"start": 1141.81,
 "dur": 3.08,
 "text": "These three machines could only put a plan on paper.",
 "type": "M",
@@ -3160,7 +3187,7 @@
 },
 {
 "id": "S.09",
-"start": 1138.2,
+"start": 1144.89,
 "dur": 3.49,
 "text": "One day, superintelligence could help us carry it out.",
 "type": "M",
@@ -3169,7 +3196,7 @@
 },
 {
 "id": "S.10",
-"start": 1141.69,
+"start": 1148.38,
 "dur": 4.56,
 "text": "We make these films so that it's good for everybody, that kid at the window first.",
 "type": "M",
@@ -3178,7 +3205,7 @@
 },
 {
 "id": "S.11",
-"start": 1146.25,
+"start": 1152.94,
 "dur": 1.53,
 "text": "Is that worth a click to you?",
 "type": "M",
@@ -3187,7 +3214,7 @@
 },
 {
 "id": "S.12",
-"start": 1147.78,
+"start": 1154.47,
 "dur": 1.53,
 "text": "Subscribe.",
 "type": "E",
@@ -3196,7 +3223,7 @@
 },
 {
 "id": "S.13",
-"start": 1149.31,
+"start": 1156.0,
 "dur": 2.56,
 "text": "Want to learn how films like this are made?",
 "type": "E",
@@ -3205,7 +3232,7 @@
 },
 {
 "id": "S.14",
-"start": 1151.87,
+"start": 1158.56,
 "dur": 1.84,
 "text": "I will share my knowledge soon.",
 "type": "E",
@@ -3214,7 +3241,7 @@
 },
 {
 "id": "S.15",
-"start": 1153.71,
+"start": 1160.4,
 "dur": 2.74,
 "text": "The waitlist is in the pinned comment.",
 "type": "E",

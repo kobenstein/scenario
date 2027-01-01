@@ -16,9 +16,11 @@ CHAPTERS
 SOURCES
 
 What is at stake
+• Los Angeles fires, January 2025, World Weather Attribution: https://www.worldweatherattribution.org/climate-change-increased-the-likelihood-of-wildfire-disaster-in-highly-exposed-los-angeles-area/
+• Texas flood, July 2025: https://www.cbc.ca/lite/story/1.7578905
 • 50,000 heat deaths in Europe's cities, LSHTM 2026: https://www.lshtm.ac.uk/newsevents/news/2026/more-50000-heat-related-deaths-estimated-european-urban-areas-during-summer
-• Two billion people in dangerous heat, Nature Sustainability 2023: https://www.eurekalert.org/news-releases/989473
-• Climate migration, World Bank: https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050
+• Food at three degrees, Stanford / Nature 2025: https://sustainability.stanford.edu/news/climate-change-cuts-global-crop-yields-even-when-farmers-adapt
+• Climate migration, World Bank (up to 216 million, within their own countries): https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050
 
 The plan
 • Early warning systems, WMO: https://wmo.int/media/news/early-warning-protection-expands-worldwide
