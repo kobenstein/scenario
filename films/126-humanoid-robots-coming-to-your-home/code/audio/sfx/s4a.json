@@ -5,7 +5,7 @@
   {"on": "4.09 $ -0.02", "play": "cloth", "with": {"dur": 0.42, "peak": 0.2, "size": 0.9, "stiff": 0.3}, "db": -9, "pan": [-0.2, 0.2], "room": "flat", "see": "he hangs his hat on it"},
   {"on": "4.10 $ 0.04", "play": "paper", "with": {"dur": 0.5, "peak": 0.2, "size": 0.9, "stiff": 0.7}, "db": -9, "pan": 0.0, "see": "behind the small door lies a plan, it unfolds"},
   {"on": "4.12 $ 0.02", "play": "relay", "with": {"size": 0.6}, "db": -12, "pan": [-0.4, 0.4], "hits": [0, 0.13, 0.26], "see": "the signs of the plan light up one after the other"},
-  {"on": "4.14 $ 0.03", "play": "knock", "with": {"material": "glass", "pitch": 820, "hard": 0.25, "ring": 0.12}, "db": -11, "pan": 0.1, "room": "flat", "see": "the empty plate"},
+  {"on": "4.14 $ 0.03", "play": "knock", "with": {"material": "glass", "pitch": 820, "hard": 0.25, "ring": 0.12}, "db": -11, "pan": 0.1, "room": "flat", "see": "he takes the plate with the sandwich"},
   {"on": "4.15 $ 0.02", "play": "tap", "with": {"dur": 1.2, "hands": 0.6}, "db": -10, "pan": -0.3, "room": "bath", "fade": [0.03, 0.25], "see": "water runs, he rubs his hands under it"},
   {"on": "4.18 $ 0.06", "play": "limb", "with": {"dur": 0.45, "peak": 0.4, "size": 0.6, "pad": 0.3, "stop": 0.0}, "db": -10, "pan": [0.0, 0.2], "room": "flat", "see": "her wheelchair starts to roll towards the open door"},
   {"on": "4.20 $ -0.04", "play": "snow", "with": {"weight": 0.8}, "db": -8, "pan": 0.0, "see": "the wheel throws up fresh snow"},
