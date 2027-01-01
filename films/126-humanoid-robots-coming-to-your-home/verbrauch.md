@@ -48,6 +48,30 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Station 5a (5.01 bis 5.29) | Bau-Agent | Opus 5.6 | high | 329.919 |
 | Station 5b mit Endbild (5.30 bis Schluss) | Bau-Agent | Opus 5.6 | high | 352.077 |
 | Ton: Mischung, Untertitel, Geräusche bis 4a | Ton-Agent | Opus 5.6 | high | 253.759 |
+| Station 1a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 136.132 |
+| Station 1b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 222.340 |
+| Station 2a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 282.838 |
+| Station 4b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 351.183 |
+| Station 5a, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 336.230 |
+| Station 5b, Kritik Runde 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 249.811 |
+| Station 2b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 381.374 |
+| Station 3, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 377.936 |
+| Station 4a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 128.433 |
+| Station 4b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 343.855 |
+| Station 5a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 372.294 |
+| Station 5b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 297.364 |
+| Feinschliff Stationen 1 bis 3 | Bau | Opus 5.6 | high | 343.074 |
+| Feinschliff Stationen 4 und 5 | Bau | Opus 5.6 | high | 337.213 |
+| Geräusche für 4b, 5a, 5b, alle Listen nachgezogen, Mischung | Ton | Opus 5.6 | high | 372.540 |
+| Faktenblick vom 1. Januar | Prüfer | Opus 5.6 | max | 321.682 |
+| Schlusskritik Hook und Station 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 385.962 |
+| Schlusskritik Station 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 294.408 |
+| Schlusskritik Station 3 und 4a, mit Ausbessern | Kritiker | Opus 5.6 | max | 177.007 |
+| Schlusskritik Station 4b und 5, mit Ausbessern | Kritiker | Opus 5.6 | max | 315.229 |
+| Testzuschauer über den ganzen Film | Kritiker | Opus 5.6 | max | 253.997 |
+| Zuschauerwünsche Station 1 und 2a | Bau | Opus 5.6 | high | 257.960 |
+| Zuschauerwünsche Station 2b bis 4a | Bau | Opus 5.6 | high | 231.018 |
+| Zuschauerwünsche Station 5 und Endbild | Bau | Opus 5.6 | high | 258.245 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 

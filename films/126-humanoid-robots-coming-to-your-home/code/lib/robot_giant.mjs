@@ -23,6 +23,7 @@ import { mix3, outlineOf, rowAt, skinOf, stack } from './robot_solid.mjs';
  *   'glass' with level 0..1 = how high the cyan stands in him, inside(ctx) = drawn in him, in his units
  * only = ['head', 'torso', 'legs', 'left', 'right'] draws just these
  * close = true: for a look from near by. Every pad of his fingers gets its own light and shadow, arms and hands throw their shadow on his legs too, the cup of a shoulder goes up with a raised arm
+ * throat 0..1 = how much one sees of his dark neck in the collar and of its shadow, 1 as ever. When he comes down on us from above with his head back, the rest of it is a crescent that looks like a grin: then 0
  * ground 0..1 = the short dark at his soles. It falls away from the light: to the side by l and r, towards us from shade .5 on. cast = [x, z] turns it by hand, in units.
  * Lens: eye = height of our eyes in his units (430 = in front of his belly, 1500 = we look down at him), far = our distance (smaller = more perspective) · t moves him a little
  */

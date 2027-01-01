@@ -31,22 +31,31 @@ Nach einer Änderung an einer Liste reicht: `python3 sfx/all.py <ausgabe> <teil>
 | `sfx/<teil>.json` | Liste der Geräusche eines Teils. |
 | `sfx/render.py`, `kit.py`, `synth.py`, `level.py` | Liste zu Tonspur, Instrumente, Bausteine, Zeiten und Pegel. |
 
-## 4b, 5a und 5b ergänzen
+## Bilder der echten Clips
 
-1. `sfx/s4b.json`, `sfx/s5a.json`, `sfx/s5b.json` nach dem Muster von `s4a.json` anlegen. Solange eine Liste fehlt, wird der Teil übersprungen und genannt.
-2. Zeiten nie in Sekunden, immer als Zeile und Abstand: `"4.57 $ 0.05"` nach dem letzten Wort, `"5.14 rings 0.1"` ab einem Wort, `"5.01 -.2"` vor der Zeile. Dann überlebt die Liste eine neue Sprachaufnahme.
-3. `from` und `length` so wählen, dass nichts über den Schnitt der Werbepause reicht.
-4. Den einen Aufruf starten.
+Drei Schritte, in dieser Reihenfolge, alles außerhalb des Repos:
 
-Musik, Stille und Untertitel stehen für diese Teile schon.
+1. `cut_clips.py <roh> <isolierte Stimmen> <clips>` schneidet die Ausschnitte.
+2. `clip_frames.sh <clips> <bilder>` macht daraus Einzelbilder, `clip_handles.py <roh> <bilder> <neuer Ordner>` hängt vorn und hinten Bilder aus der Quelle an. So bewegt sich der Clip schon, während er aufgeht, und bleibt nach dem letzten Wort nicht als Standbild stehen.
+3. `CLIP_FRAMES=<neuer Ordner> node audio/frame_c3.mjs` zeichnet den Bildschirm um den kleinen Clip C3.
+
+Danach `export CLIP_FRAMES=<neuer Ordner>`. Die erste Zahl in `HANDLES` steht in `film.mjs` als `lead` beim selben Clip.
+
+## Eine Liste ändern
+
+1. Zeiten nie in Sekunden, immer als Zeile und Abstand: `"4.57 $ 0.05"` nach dem letzten Wort, `"5.14 rings 0.1"` ab einem Wort, `"5.01 -.2"` vor der Zeile. Dann überlebt die Liste eine neue Sprachaufnahme.
+2. `from` und `length` so wählen, dass nichts über den Schnitt der Werbepause reicht. Fehlt eine Liste, wird der Teil übersprungen und genannt.
+3. `see` sagt, was man in diesem Moment sieht. Nach einem Umbau am Bild die Zeiten dagegen lesen: Alle zehn Listen sind am 1.1.2027 mit den Vorschauen der zweiten Kritikrunde verglichen. 1.27 (Socke, Glastür, Trommel) folgt schon dem neuen Bild.
 
 ## Zeichen des Films
 
 Immer über `"use"`, dann klingen sie jedes Mal gleich (`SIGNS` in `render.py`):
 
-- `bell`, die Türklingel. Noch zu setzen: 5.14, 5.52, 5.57/5.58.
-- `pats`, zwei Klapse auf das Handtuch im Abstand von 0,58 s wie im Bild. Noch zu setzen: 5.46.
-- `drop`, der Tropfen aus der ersten Minute.
+- `bell`, die Türklingel: H.03, H.20, 2.59, 3.14, 5.14, 5.52, 5.58. In 5.55 läuft sie als Welle durch viele fremde Klingeln (`bells`).
+- `pats`, zwei Klapse auf das Handtuch im Abstand von 0,58 s wie im Bild: 2.13, 2.15, 2.16, 5.46 und die der Mutter in 5.53. Liegt der erste Klaps auf einem Wort, nimmt `second` den zweiten so weit zurück, dass das Paar überall gleich klingt.
+- `drop`, der Tropfen aus der ersten Minute: H.01, H.09, 3.33.
+
+Dazu die Klopfer: 5.07 (du, dann die Antwort durch die Wand), fünf Türen in 5.17, 5.19 und 5.31.
 
 ## Pegel
 

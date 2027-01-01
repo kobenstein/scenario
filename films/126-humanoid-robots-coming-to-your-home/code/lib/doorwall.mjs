@@ -2,7 +2,7 @@
 //
 //   endlessWall({ cam: { x: 0, y: 0, size: 300, yaw: 0 }, hour: 'dusk', open: 0, bell: (col, row) => 0 }).draw(ctx, t)
 //   bellPlate(ctx, 1290, 500, 480, { text: 'SUBSCRIBE', lit: 1 })
-import { art, clamp, form, H, halo, lin, mixHex, orb, P, plate, rgba, sh, type, W, withUnit } from '../../../../bausatz/index.mjs';
+import { art, canvas, clamp, form, H, halo, lin, memo, mixHex, orb, P, plate, rgba, sh, type, W, withUnit } from '../../../../bausatz/index.mjs';
 import { bell as brassBell, doorStyle, smallDoor, YOURS } from './home.mjs';
 
 const GAP = { x: 1.12, y: 1.72 }; // distance of two doors, in heights of a door
@@ -27,6 +27,14 @@ const door = (c, x, y, h, i, j, hour, open) => {
 /** The same from memory: size in px, open in eighths */
 const picture = (i, j, size, hour, open) => art(`s3 doorwall ${i === 0 && j === 0 ? 'yours' : number(i, j)} ${size} ${hour} ${open}`, (BOX.left + BOX.right) * size, (BOX.top + BOX.foot) * size,
   (c) => withUnit(1, () => door(c, BOX.left * size, BOX.top * size, size, i, j, hour, open / 8)));
+/** A turning door on a page of its own, so that it can be laid down half transparent as one piece. Each call paints over the last one */
+function wholeDoor(i, j, size, hour, open) {
+  const [page, c] = memo(`s3 doorwall page ${size}`, () => canvas(Math.ceil((BOX.left + BOX.right) * size), Math.ceil((BOX.top + BOX.foot) * size)));
+  c.reset();
+  withUnit(1, () => door(c, BOX.left * size, BOX.top * size, size, i, j, hour, open));
+  return page;
+}
+const TINY = 26; // px: a door lower than this turns in steps
 const SHINE = 0.42; // how far a lit bell shines, in heights of the door
 /** A lit bell, the same for every door. It lies over the dark one */
 const shining = (size) => art(`s3 doorwall bell ${size}`, 2 * SHINE * size, 2 * SHINE * size, (c) => withUnit(1, () => {
@@ -36,14 +44,15 @@ const shining = (size) => art(`s3 doorwall bell ${size}`, 2 * SHINE * size, 2 * 
 }));
 
 /**
- * endlessWall({ cam, hour, open, bell, rung, who })
+ * endlessWall({ cam, hour, open, bell, rung, who, sun })
  * cam: x, y = which door is in the middle, in columns and rows, stepless · size = height of that door in px, 640 = one door, 100 = more than a hundred · yaw = degrees, 0 = from the front … 70 = along the wall, its right end is the far one · px = where the middle lies in the picture
  * hour: 'dusk' | 'morning' | share 0..1 between them (how golden the wall is)
- * open, bell = 0..1 for all or (column, row) → 0..1. A door should rest at 0, 1/4 … 1, yours also at 1/8, 3/8 …: those are kept as pictures and cost next to nothing · rung = (column, row) → seconds since that bell was pressed, or -1: rings run out of it
+ * open, bell = 0..1 for all or (column, row) → 0..1. A door should rest at 0, 1/4 … 1, yours also at 1/8, 3/8 …: those are kept as pictures and cost next to nothing, a door that is turning is painted live · rung = (column, row) → seconds since that bell was pressed, or -1: rings run out of it
  * who(ctx, column, row, { x, y, h }) draws someone on the ledge before a door, called for every door in the picture, the far ones first. h = height of the door, he is as high as it
+ * sun = the sun stands half behind the far end of the wall, 0..1 = how far it has risen, null = no sun
  * → { at(column, row, dx, dy) → { x, y, h } a spot in heights of the door from its threshold, flat(ctx, column, row, dx, dy, (c, k) => …) draws flat on the wall from there, 1 = the height of a door, draw(ctx, t) }
  */
-export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung = null, who = null } = {}) {
+export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung = null, who = null, sun = null } = {}) {
   const { x: cx = 0, y: cy = 0, size = 300, yaw = 0, px = [W / 2, H / 2] } = cam;
   const morning = hour === 'morning' ? 1 : hour === 'dusk' ? 0 : clamp(hour);
   const [cos, sin] = [Math.cos((yaw * Math.PI) / 180), Math.sin((yaw * Math.PI) / 180)];
@@ -118,12 +127,16 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
           const swings = (wide * 8) % 1 > 0;
           const parts = i === 0 && j === 0 ? 8 : { 120: 1, 200: 2 }[big] ?? 4; // yours in finer steps, because it may rest half open, the far ones in fewer: every step is a picture that costs memory
           const step = Math.floor(wide * parts);
-          const next = wide * parts - step; // the next step fades in over the last one, so it moves without a jerk
+          const next = wide * parts - step; // of a tiny one the next step fades in over the last, so it moves without a jerk
           const base = c.globalAlpha;
           for (const [n, [name, alpha]] of hours.entries()) {
-            if (big === 680 && swings) { // close to us it is painted live
+            if (swings && spot.h > TINY) { // painted live, so the leaf stays solid while it turns
               c.globalAlpha = base * alpha;
-              door(c, 0, 0, 1, i, j, name, wide);
+              const first = lin(0, 0.14, wide); // while it opens a crack the light in its windows comes on
+              if (first < 1) c.drawImage(picture(i, j, big, name, 0), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot);
+              c.globalAlpha *= first;
+              if (c.globalAlpha === 1) door(c, 0, 0, 1, i, j, name, wide);
+              else c.drawImage(wholeDoor(i, j, big, name, wide), -BOX.left, -BOX.top, BOX.left + BOX.right, BOX.top + BOX.foot);
               continue;
             }
             const steps = !swings ? [[wide * 8, 1]] : [[(step * 8) / parts, n ? 1 - next : 1], [((step + 1) * 8) / parts, next]]; // the second hour lies over the first and must not grow denser than its share
@@ -171,6 +184,16 @@ export function endlessWall({ cam = {}, hour = 'dusk', open = 0, bell = 0, rung 
             ctx.restore();
           }
           for (const [name, share] of [['dusk', 1 - morning], ['morning', morning]]) halo(ctx, end, px[1], 620, HOURS[name].sky[1], 0.75 * share, { grain: 0.25, flat: 1 });
+          if (sun !== null) {
+            const y = px[1] + 20 - 60 * sun;
+            halo(ctx, end, y, 500, '#ffb84e', 0.62 + 0.2 * sun, { op: 'source-over', grain: 0.3 });
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(end, 0, Math.max(0, W - end), H);
+            ctx.clip();
+            form(ctx, (q) => q.arc(end, y, 90, 0, 7), '#ffdf8c', orb(end, y - 8, 190, '#fff8de', 1));
+            ctx.restore();
+          }
         }
       }
     },

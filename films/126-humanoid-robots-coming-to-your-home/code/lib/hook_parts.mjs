@@ -58,6 +58,8 @@ function drop(ctx, x, y, r, angle, long) {
   form(ctx, (c) => c.ellipse(r * 0.3, 0, r * 0.34, r * 0.27, 0, 0, 7), '#fffdf4');
   ctx.restore();
 }
+/** burst/drop: in the very first picture of the film these two would stand on the half wall and at your hand like the flame of a candle */
+const LIKE_A_FLAME = ['-3/11', '-3/12'];
 /** The spray: at both ends of an arc a handful of drops leaves the bristles. m = second of his work, spot = the giant, floor = [top, bottom] where they land. */
 function spray(ctx, m, spot, { gravity = 1500, floor = [880, 985], size = 1 } = {}) {
   const first = Math.floor((m - 1.5) / (STROKE / 2));
@@ -66,13 +68,13 @@ function spray(ctx, m, spot, { gravity = 1500, floor = [880, 985], size = 1 } = 
     const chance = prng(900 + 7 * (k + 40));
     const side = Math.abs(k) % 2 ? -1 : 1; // the way the brush was going when it turned back
     for (let i = 0; i < 13; i++) {
-      const [a, b, c, d] = [chance(), chance(), chance(), chance()];
+      const [a, b, c, d, e] = [chance(), chance(), chance(), chance(), chance()]; // all five, also for one that is not born yet: or the others change their path when it comes
       const age = m - start - 0.2 * ((i * 0.618) % 1);
-      if (age <= 0) continue;
+      if (age <= 0 || LIKE_A_FLAME.includes(`${k}/${i}`)) continue;
       const [x0, y0] = bristlesAt(start, spot);
       const [vx, vy] = [side * mix(40, 300, b) - 150 - 470 * a * a, mix(-420, 160, c)];
       const r = mix(3.2, 9.5, d ** 2) * size;
-      const land = mix(...floor, chance());
+      const land = mix(...floor, e);
       const lands = (-vy + Math.sqrt(vy * vy + 2 * gravity * (land - y0))) / gravity;
       const x = x0 + vx * Math.min(age, lands);
       if (age >= lands) { // a ring on the wet tiles
@@ -900,11 +902,14 @@ export function pillsAndDoor(ctx, t, { focus = 0, bottle = true, counter = 1, cr
   const [bx, by] = [BOTTLE.x - 300 * focus, BOTTLE.y + 70 * focus];
   const put = (picture, dx, dy, w, h) => {
     const soft = s2(lin(0.05, 0.75, focus));
-    ctx.save();
-    ctx.drawImage(picture[0], bx + dx * near, by + dy * near, w * near, h * near);
-    ctx.globalAlpha *= soft;
-    if (soft > 0) ctx.drawImage(picture[1], bx + dx * near, by + dy * near, w * near, h * near);
-    ctx.restore();
+    const sharp = 1 - s2(lin(0.7, 1, soft)); // it goes under the soft one, or its hard outline stays round the blur
+    for (const [i, alpha] of [sharp, soft].entries()) {
+      if (alpha <= 0) continue;
+      ctx.save();
+      ctx.globalAlpha *= alpha;
+      ctx.drawImage(picture[i], bx + dx * near, by + dy * near, w * near, h * near);
+      ctx.restore();
+    }
   };
   if (counter > 0) {
     ctx.save();
@@ -979,6 +984,7 @@ export function throughTheWardrobe(ctx, u, { room, t }) {
 // ── H.07, H.08 ──
 const SLIT = { x: 250, y: 92, w: 1420, h: 37, step: 62, count: 7 }; // the vents in giantBack()
 const NEAR_BACK = { s: 2.2, x: 960 - 960 * 2.2, y: 540 - 296 * 2.2 }; // so near that they look like a blind
+const WHOLE_BACK = { s: 0.93, x: 67, y: 10, more: 90 }; // so far back that the plate stands above the subtitle
 /** What the sun shows between the slats: your bed, the pills, your daughter's door, side by side in the morning */
 const sunnyRoom = () => art('hook sunny room', W, H, (c) => {
   c.drawImage(plate(W, H, (x, y) => clamp(0.93 - 0.32 * Math.hypot((x - 700) / 1500, (y - 300) / 900) - (y > 880 ? 0.22 : 0)), [[0, '#8f6a9c'], [0.3, '#d99a5c'], [0.55, '#ffc868'], [0.8, '#ffdf98'], [1, '#fff0c4']], { grain: 0.24, seed: 61 }), 0, 0);
@@ -1009,12 +1015,13 @@ const sunnyRoom = () => art('hook sunny room', W, H, (c) => {
  * screw 0..1, sweep -1..1 as in giantBack() · dark 0..1 = how much of the metal is still in the dark · rattle = seconds since the slats came down
  */
 export function slits(ctx, { light, away = 0, screw = 0, sweep = 0, dark = 1, rattle = 9 }) {
-  const { s, x, y } = zoomTo(NEAR_BACK, { s: 1, x: 0, y: 0 }, away);
+  const { s, x, y } = zoomTo(NEAR_BACK, WHOLE_BACK, away);
+  const { more } = WHOLE_BACK;
   ctx.save();
   ctx.translate(x, y);
   ctx.scale(s, s);
-  giantBack(ctx, { vents: 1, screw, sweep, text: 'MACHINE' });
-  if (dark > 0) { ctx.fillStyle = rgba('#050822', 0.84 * dark); ctx.fillRect(-10, -10, W + 20, H + 20); }
+  giantBack(ctx, { vents: 1, screw, sweep, text: 'MACHINE', more });
+  if (dark > 0) { ctx.fillStyle = rgba('#050822', 0.84 * dark); ctx.fillRect(-more, -more, W + 2 * more, H + 2 * more); }
   ctx.restore();
   for (let i = 0; i < SLIT.count; i++) sunStrip(ctx, slitAt(i, { s, x, y }, light(i), rattle));
 }
@@ -1227,8 +1234,9 @@ export function throughTheScrew(ctx, u, { back, floor }) {
   const FULL = 1250; // radius at which a disc covers the picture
   const [come, go] = [lin(0, 0.46, u) ** 2.1, 1 - (1 - lin(0.4, 1, u)) ** 2.6];
   const first = u < 0.46;
-  const r = first ? LAST_SCREW.r * (FULL / LAST_SCREW.r) ** come : JOINT.r * (FULL / JOINT.r) ** (1 - go);
-  const from = first ? LAST_SCREW : JOINT;
+  const { s, x: left, y: top } = WHOLE_BACK;
+  const from = first ? { x: left + LAST_SCREW.x * s, y: top + LAST_SCREW.y * s, r: LAST_SCREW.r * s } : JOINT;
+  const r = from.r * (FULL / from.r) ** (first ? come : 1 - go);
   const z = r / from.r;
   const share = first ? come ** 0.7 : 1 - go; // how near the disc is to the middle of the picture
   const [x, y] = [mix(from.x, W / 2, share), mix(from.y, H / 2, share)];

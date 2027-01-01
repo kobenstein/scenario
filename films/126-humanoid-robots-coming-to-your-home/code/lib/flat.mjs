@@ -309,7 +309,8 @@ export function paperer(c, S, t) {
   const at = (x, y) => S.pt(foot + x, y, Z);
   const wood = ['#a8683f', '#ffd08a'];
   const plank = (a, b, wide) => form(c, (q) => blob(q, limb([at(...a), at(...b)], [wide * k, wide * k], 4)), wood[0], sh(at(...a)[0] - 0.05 * k, 0, at(...a)[0] + 0.03 * k, 0, wood[1], 0.6));
-  form(c, (q) => q.ellipse(...at(0.05, 0), 0.62 * k, 0.09 * k, 0, 0, 7), rgba('#241748', 0.55));
+  const cast = [[-0.5, Z], [0.56, Z], [0.98, Z - 1.35], [0.2, Z - 1.35]].map(([x, z]) => S.pt(foot + x, 0, z)); // towards us, away from the windows, as the bed throws it
+  form(c, cast, null, sh(0, S.Y(0, Z) - 6, 0, S.Y(0, Z - 1.35), '#241748', 0.85));
   plank([0.52, 0], [0.12, 1.5], 0.018);
   plank([-0.46, 0], [-0.12, 1.5], 0.024);
   plank([0.3, 0], [0.06, 1.5], 0.024);

@@ -77,9 +77,10 @@ export function henryLamp(ctx, x, y, k, { burns = 1, table = true, base = 1, hou
   });
 }
 
-/** Henry in his bed, head on the right, half sitting. Origin = the floor under the foot of the bed, one unit = 1 cm. nod −1..1, hand 0..1 = his fingers move, lit 0..1 = the lamp on him */
-function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false } = {}) {
+/** Henry in his bed, head on the right, half sitting. Origin = the floor under the foot of the bed, one unit = 1 cm. nod −1..1, hand 0..1 = his fingers move, lit 0..1 = the lamp on him, himself = see henryRoom */
+function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false, himself = null } = {}) {
   const warm = (colour, share) => mixHex(colour, LAMPLIGHT, share * lit);
+  const part = (name, own) => (himself?.[name] ? himself[name](c, own) : own());
   // frame
   for (const x of [16, 214]) form(c, [[x - 4, -40], [x + 4, -40], [x + 3, 0], [x - 3, 0]], L.wood[0], sh(x + 5, 0, x - 2, 0, L.wood[2], 0.8));
   form(c, (q) => q.roundRect(232, -152, 10, 140, 4), L.wood[0], sh(244, 0, 234, 0, warm(L.wood[1], 0.6), 0.9));
@@ -88,7 +89,7 @@ function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false } = {}
   // mattress, its head end raised
   form(c, (q) => blob(q, [[4, -50, 1], [4, -66], [130, -67], [160, -80], [226, -132], [234, -120], [232, -50, 1]]), L.linen[0], sh(240, -120, 150, -70, warm(L.linen[1], 0.35), 0.85), sh(60, -46, 60, -62, L.linen[2], 0.7));
   form(c, (q) => blob(q, [[178, -118], [196, -146], [226, -168], [238, -160], [236, -128], [214, -110], [190, -104]]), L.linen[1], sh(242, -160, 200, -130, warm('#ffffff', 0.25), 0.9), sh(180, -100, 200, -124, L.linen[2], 0.75)); // pillow
-  if (him) {
+  if (him) part('body', () => {
     const look = { skin: ['#c98f69', '#ffd3a2', '#74483a'], hair: ['#7d7690', '#f0dcc4', '#4a4468'], coat: ['#56699a', '#c4cfee', '#28325e'] };
     const up = 0.7 * Math.sin(1.4 * t);
     form(c, limb([[184, -128 - up], [196, -142]], [8, 7], 12), look.skin[0], sh(180, -120, 190, -134, look.skin[2], 0.7)); // neck
@@ -109,7 +110,7 @@ function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false } = {}
     c.lineTo(3, -1.6);
     c.stroke();
     c.restore();
-  }
+  });
   // the grey-blue blanket
   const swell = him ? 0.9 * Math.sin(1.4 * t) : 0;
   const cover = him ? [...(neat ? [[158, -105 - swell], [142, -105 - swell]] : [[172, -122 - swell], [150, -108 - swell]]), [124, -98 - swell], [100, -93], [72, -96], [46, -88], [28, -92], [14, -104], [4, -98]] : [[150, -82], [120, -74], [80, -73], [40, -74], [6, -74]];
@@ -118,22 +119,26 @@ function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false } = {}
   for (const fold of [[[20, -84], [26, -60], [22, -34]], [[62, -88], [58, -62], [66, -34]], [[104, -86], [110, -60], [104, -32]], [[142, -92], [136, -66], [144, -36]]]) form(c, limb(fold, [0.6, 2.4, 0.8], 20), rgba(L.blanket[2], 0.75));
   if (him) {
     form(c, (q) => blob(q, neat ? [[152, -100 - swell], [162, -101 - swell], [172, -86], [171, -60], [165, -60], [166, -84], [157, -97 - swell]] : [[176, -124 - swell], [186, -100], [168, -62], [158, -62], [172, -98], [162, -116 - swell]]), L.linen[1], sh(190, -110, 164, -90, warm('#ffffff', 0.3), 0.8), sh(160, -60, 172, -90, L.linen[2], 0.6)); // the sheet turned over
-    form(c, limb([[176, -118 - swell], [156, -99 - swell], [132, -101 - swell]], [8.5, 7.5, 5.5], 24), '#56699a', sh(182, -130, 150, -104, warm('#c4cfee', 0.4), 0.85), sh(150, -90, 154, -100, '#28325e', 0.7)); // his arm on it
-    form(c, (q) => blob(q, [[133, -106 - swell], [124, -107 - swell], [116, -102 - swell], [117, -98 - swell], [126, -96 - swell], [134, -97 - swell]]), '#c98f69', sh(130, -110, 124, -100, warm('#ffd3a2', 0.3), 0.8));
+    part('arm', () => {
+      form(c, limb([[176, -118 - swell], [156, -99 - swell], [132, -101 - swell]], [8.5, 7.5, 5.5], 24), '#56699a', sh(182, -130, 150, -104, warm('#c4cfee', 0.4), 0.85), sh(150, -90, 154, -100, '#28325e', 0.7)); // his arm on it
+      form(c, (q) => blob(q, [[133, -106 - swell], [124, -107 - swell], [116, -102 - swell], [117, -98 - swell], [126, -96 - swell], [134, -97 - swell]]), '#c98f69', sh(130, -110, 124, -100, warm('#ffd3a2', 0.3), 0.8));
+    });
   }
 }
 
 /**
- * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun, neat })
+ * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun, neat, evenMoon, himself })
  * view: 'side' (default) the bed from the side, lens low · 'room' the whole room · 'floor' from the carpet · { x, h, d, yh, f } any camera, see lampCamera([930, 425, 60]) and betweenViews(a, b, u)
  *       The two looks out of his own eyes are henryPillow() and henryCeiling().
  * hour: 0 night … 0.25 dusk … 1 bright day · lamp: 0..1, burns (it always does in this film) · door: 0 shut … 1 wide open, inDoor(ctx, { x, y, k }) paints who stands in it: origin of px as in the picture, x, y = middle of the threshold, k = px per metre
  * him: false = the bed is empty · nod: −1..1 his head · sun: null or 0..1 = the patch of sun has wandered from the foot to his head
  * → { S, at, back(ctx, t), bed(ctx, t), dark(ctx, share, t) }
  * neat: true = the sheet is only a narrow hem on the blanket, so his pyjamas reach down to it, and the bed throws its shadow away from the lamp (false: a wide sheet, an oval on the floor)
+ * evenMoon: true = the moonlight on the floor starts on a whole row of pixels. Otherwise its solid and its stippled part leave a thin dark line between them that comes and goes while the camera moves
+ * himself: { body(c, own), arm(c, own) } paints him in another way, in cm of the bed: body before the blanket, arm on top of it. own() paints what stands there otherwise (5.01, where we are close to him)
  *   at.lamp { x, y, w, h } the shade in px · at.head, at.hand, at.foot, at.blanket { x, y, k } · at.door { x0, y0, x1, y1 } · at.cave { x0, x1, y, k } the free floor left of the bed · at.floor(X, Z) { x, y, k }
  */
-export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = true, nod = 0, inDoor = null, sun = null, neat = false } = {}) {
+export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = true, nod = 0, inDoor = null, sun = null, neat = false, evenMoon = false, himself = null } = {}) {
   const cam = VIEWS[view] ?? view;
   if (typeof cam === 'string') throw new Error(`Henry's room has no view '${view}'. Known: ${Object.keys(VIEWS)}`);
   const S = stage(cam);
@@ -226,9 +231,10 @@ export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = t
       for (let x = HENRY.left; x < HENRY.right; x += 0.34) form(ctx, [fall(x, Z), fall(x + 0.012, Z), fall(x + 0.012, near), fall(x, near)], rgba(L.floor[2], 0.55));
       const slide = -1.5; // the light comes in from the right
       const front = (2.75 - near) / 1.3;
+      const solid = evenMoon ? Math.round(S.Y(0, 0.2)) : S.Y(0, 0.2);
       for (const i of [0, 1, 2]) {
         const [u0, u1] = [mix(wx0, wx1, i / 3 + 0.02), mix(wx0, wx1, (i + 1) / 3 - 0.02)];
-        form(ctx, [fall(u0 + slide * 0.2, 2.5), fall(u1 + slide * 0.2, 2.5), fall(u1 + slide * front, 2.75 - 1.3 * front), fall(u0 + slide * front, 2.75 - 1.3 * front)], rgba(L.moon, mix(0.3, 0.55, L.day)), sh(S.X(slide, 1), S.Y(0, 0.2), S.X(slide, 1), S.Y(0, 2.6), L.moon, 0.7));
+        form(ctx, [fall(u0 + slide * 0.2, 2.5), fall(u1 + slide * 0.2, 2.5), fall(u1 + slide * front, 2.75 - 1.3 * front), fall(u0 + slide * front, 2.75 - 1.3 * front)], rgba(L.moon, mix(0.3, 0.55, L.day)), sh(S.X(slide, 1), solid, S.X(slide, 1), S.Y(0, 2.6), L.moon, 0.7));
       }
       // what the lamp gives to wall and floor
       if (lamp > 0) {
@@ -245,7 +251,7 @@ export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = t
         form(ctx, [under(2.4, -0.03), under(2.4, 0.95), under(0, 0.95), under(0, -0.03)], rgba('#05071f', 0.62));
         form(ctx, [under(0, -0.03), under(0, 0.95), under(-1.5, 1.05), under(-1.5, -0.14)], null, sh(under(0.1, 0)[0], 0, under(-1.35, 0)[0], 0, '#05071f', 0.72));
       } else form(ctx, (q) => q.ellipse(ox + 118 * bed.k, oy + 1 * bed.k, 150 * bed.k, 13 * bed.k, 0, 0, 7), rgba('#05071f', 0.6));
-      scaled(ctx, ox, oy, bed.k, (c) => henryInBed(c, t, L, { nod, him, lit: lamp * (1 - 0.5 * L.day), neat }));
+      scaled(ctx, ox, oy, bed.k, (c) => henryInBed(c, t, L, { nod, him, lit: lamp * (1 - 0.5 * L.day), neat, himself }));
       if (sun !== null) { // the patch of sun goes over the bed
         const [x, y] = bed.at(mix(-40, 260, sun), 96);
         halo(ctx, x, y, 90 * bed.k, '#fff3cf', 0.85, { grain: 0.3 });
@@ -326,9 +332,10 @@ const OVERHEAD = [
 ];
 /**
  * His ceiling, seen from the pillow: always the same corner, the same stain, the same glow of the lamp from below. which = 0 … 3, may lie between two lamps: the old one drops out of the picture, the next one swings in
+ * swap: 'turn' = instead it stays in its place and turns once round its cable, and from behind it is the next one. turned = seconds since then, it still sways
  * letters(ctx) = what stands on the plaster
  */
-export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = null, zoom = 1 } = {}) {
+export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, swap = 'drop', turned = 9, letters = null, zoom = 1 } = {}) {
   const L = palette(hour);
   const corner = [1330, 640];
   scaled(ctx, 960, 540, zoom, (c) => {
@@ -353,9 +360,10 @@ export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = 
     const n = Math.floor(which);
     const u = which - n;
     const swing = 0.03 * Math.sin(1.7 * t);
-    const show = (i, drop, turn) => { if (!OVERHEAD[i]) return; c.save(); c.translate(560, 300 + drop); c.rotate(turn); OVERHEAD[i](c, 0); c.restore(); };
+    const show = (i, drop, turn, face = 1) => { if (!OVERHEAD[i]) return; c.save(); c.translate(560, 300 + drop); c.rotate(turn); if (face < 1) c.scale(face, 1); OVERHEAD[i](c, 0); c.restore(); };
     form(c, (q) => q.ellipse(560, 196, 30, 12, 0, 0, 7), L.linen[2]);
-    if (u === 0) show(n, 0, swing);
+    if (swap === 'turn') { const face = Math.cos(Math.PI * s2(u)); show(face < 0 ? n + 1 : n, 0, swing + 0.13 * Math.exp(-4.5 * turned) * Math.sin(11 * turned), Math.max(0.05, Math.abs(face))); }
+    else if (u === 0) show(n, 0, swing);
     else { show(n, 1400 * lin(0, 0.55, u) ** 2, swing + 0.5 * lin(0, 0.5, u)); show(n + 1, -620 * (1 - s2(lin(0.3, 1, u))), swing + 0.22 * (1 - lin(0.3, 1, u))); }
   });
 }

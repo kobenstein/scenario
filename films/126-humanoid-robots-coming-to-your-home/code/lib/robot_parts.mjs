@@ -203,7 +203,7 @@ const onSlice = (cos, sin, wide, high) => [wide * Math.sign(cos) * Math.abs(cos)
 /** How near his chest is. Arms and head have to know whether they lie in front of it. */
 const nearOf = ({ pelvis, torso }) => Math.max(torso.at(0, -180, 0)[2] + 34, pelvis.origin[2] + 27);
 
-function trunkParts(pose, body, tone, chest) {
+function trunkParts(pose, body, tone, chest, neckSeen = 1) {
   const { see, pelvis, torso, head } = pose;
   const hips = outlineOf(see, stack(pelvis, HIPS));
   const waist = outlineOf(see, [...stack(pelvis, [[-46, 142, 4, 110, 2.4]]), ...stack(torso, [[-24, 146, 6, 112, 2.4]])]);
@@ -213,7 +213,7 @@ function trunkParts(pose, body, tone, chest) {
     c.save();
     c.translate(throat[0], throat[1]);
     c.scale(1.6, 0.5);
-    orb(10, 0, 76, tone.dark, 1, 0.7)(c);
+    orb(10, 0, 76, tone.dark, neckSeen, 0.7)(c);
     c.restore();
   };
   const paintBody = (c) => {
@@ -232,7 +232,7 @@ function trunkParts(pose, body, tone, chest) {
     { near: Math.min(belt, torso.at(0, -180, 0)[2]) - 12, kind: 'joint', lines: [waist], paint: (c) => rubber(c, waist, tone) },
     ...between({ kind: 'shell', lines: [hips], paint: (c) => shell(c, hips, tone, { along: along(see, pelvis.at(0, 0, 0), pelvis.at(0, 300, 0)), girth: 150, steps: [under(see, pelvis.at(0, -54, 0), pelvis.at(0, -16, 0), tone, 0.8)] }) }, belt + 26, near + 0.5, leaning),
     { near, kind: 'body', lines: [body], paint: paintBody },
-    ...neck.slice(0, collar > 0 ? 2 : 1).map((line, i) => ({ near: i ? near + 0.4 : near - 4, kind: 'joint', lines: [line], paint: (c) => rubber(c, line, tone) })),
+    ...neck.slice(0, collar > 0 ? 2 : 1).map((line, i) => ({ near: i ? near + 0.4 : near - 4, kind: 'joint', lines: [line], paint: i && neckSeen < 1 ? (c) => { c.save(); c.globalAlpha *= neckSeen; rubber(c, line, tone); c.restore(); } : (c) => rubber(c, line, tone) })),
   ].map((part) => ({ ...part, group: 'torso' }));
 }
 
@@ -458,14 +458,15 @@ function armParts(pose, { cover, body, belly, thighs = [] }, arm, tone, far) {
   ];
   // What lies in front of his body throws its shadow on it, the further away the deeper
   const [towards, lower] = [tone.l < tone.r ? -1 : 1, 0.75];
-  const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [[...behind, ...before].flat(), handZ, Math.max(ahead(handZ), free(wrist))]];
+  const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [Object.assign([...behind, ...before].flat(), { pads: [...behind, ...before] }), handZ, Math.max(ahead(handZ), free(wrist))]];
   const shade = {
     near: near + 0.7, kind: 'shade', lines: [],
     paint: (c) => form(c, (q) => [body, belly, ...thighs].forEach((line) => trace(q, line)), null, (q) => {
       for (const [line, z, share] of thrown) {
         const away = 13 + 0.16 * clamp(z - middle - 90, 0, 260);
-        const moved = hull(line).map(([x, y]) => [x + towards * away, y + lower * away]);
-        form(q, moved, rgba(tone.dark, 0.62 * share * (1 - 0.6 * tone.night)));
+        const along = ([x, y]) => [x + towards * away, y + lower * away];
+        const pads = tone.soft && line.pads?.map((pad) => wound(pad.map(along))); // soft: a hand throws the shadow of a hand, finger by finger, not of the hull round it
+        form(q, pads ? (z) => pads.forEach((pad) => trace(z, pad)) : hull(line).map(along), rgba(tone.dark, 0.62 * share * (1 - 0.6 * tone.night)));
       }
     }),
   };
@@ -475,6 +476,9 @@ function armParts(pose, { cover, body, belly, thighs = [] }, arm, tone, far) {
     ...(shown < 1 ? between({ kind: 'joint', lines: [cup], paint: band }, near - 5.2, near + 1.15 + Math.max(0, shoulder[2] - middle), shown, edge) : []),
   ].map((part) => ({ ...part, group: one < 0 ? 'left' : 'right' }));
 }
+
+/** The same outline, always wound the same way: then many of them make one shape without holes */
+const wound = (line) => (line.reduce((sum, [x, y], i) => { const [a, b] = line[(i + 1) % line.length]; return sum + x * b - a * y; }, 0) < 0 ? [...line].reverse() : line);
 
 /** All his parts from back to front, for the skeleton of one pose and the options of giant() */
 export function partsOf(pose, options) {
@@ -489,7 +493,7 @@ export function partsOf(pose, options) {
   const thighs = options.close ? legs.filter(({ kind }) => kind !== 'joint').flatMap(({ lines }) => lines) : [];
   const parts = [
     ...legs,
-    ...trunkParts(pose, chest, tone, options.chest),
+    ...trunkParts(pose, chest, tone, options.chest, options.throat),
     ...headParts(pose, tone, options),
     ...pose.arms.flatMap((arm) => armParts(pose, { cover, body: chest, belly: outlineOf(see, stack(pose.pelvis, HIPS)), thighs }, arm, tone, farOf(arm.shoulder[2]))),
   ];

@@ -249,15 +249,39 @@ function dogAsleep(c, look, { t, l, r, ...face }) {
   form(c, (q) => blob(q, limb([[-460, -60], [-560, -28], [-640, -30]], [32, 26, 16], 24), { k: 0.4 }), look.base, sh(0, 10, 0, -50, look.dark));
 }
 
+/** Sitting, the chest turned to us, the head still to the right: both front legs side by side, a haunch on either side, the tail comes out behind the nearer one */
+function dogBefore(c, look, { t, wag, l, r, tilt, ...face }) {
+  const breath = 4 * Math.sin(t * 2.3);
+  const swing = wagging(t, wag);
+  form(c, (q) => blob(q, limb([[-150, -50], [-290, -62 - 0.5 * Math.abs(swing)], [-376, -140 - 1.6 * swing]], [38, 31, 18], 40), { k: 0.4 }), look.base, sh(0, 10, 0, -140, look.dark));
+  const haunch = (x, y, wide, high) => smooth([[x - wide, y + 0.5 * high], [x - 0.98 * wide, y - 0.3 * high], [x - 0.4 * wide, y - high], [x + 0.45 * wide, y - 0.95 * high], [x + wide, y - 0.2 * high], [x + 0.9 * wide, y + 0.6 * high], [x + 0.4 * wide, 0, 1], [x - 0.7 * wide, 0, 1]]);
+  form(c, haunch(176, -128, 112, 150), look.base, sh(0, 20, 30, -210, look.dark), r && sh(300, -120, 200, -130, r));
+  // the trunk, narrow at the neck, wide where it sits
+  form(c, smooth([[-22, -716], [-112, -610], [-158 - breath, -470], [-196 - breath, -300], [-206, -150], [-150, -44], [0, -30], [150, -44], [196, -160], [186 + breath, -310], [178 + breath, -470], [176, -600], [166, -716]]), look.base,
+    sh(0, 40, 20, -330, look.dark), sh(-230, 0, -110, -30, look.dark, 0.5), r && sh(206, -420, 112, -400, r));
+  form(c, haunch(-158, -126, 132, 172), look.base, sh(-150, 30, -140, -170, look.dark), sh(-180, -330, -150, -190, l || look.lit, 0.9));
+  // the front legs in the middle, the nearer one a little lower and thicker
+  const fore = (x, thick, low) => smooth([[x - 0.9 * thick, -400], [x - thick, -250], [x - 0.74 * thick, -96 + low], [x - 0.98 * thick, -34 + low], [x - 0.9 * thick, low, 1], [x + 1.16 * thick, low, 1], [x + 1.2 * thick, -36 + low], [x + 0.76 * thick, -100 + low], [x + 0.96 * thick, -250], [x + 0.9 * thick, -400]]);
+  form(c, fore(106, 50, -8), look.dark, sh(170, 0, 84, 0, r || look.lit, 0.95), sh(0, 20, 0, -120, look.dark, 0.5));
+  form(c, fore(-26, 58, 6), look.base, sh(0, 36, 0, -190, look.dark), sh(-100, 0, -44, 0, look.dark, 0.55), sh(46, 0, -16, 0, r || look.lit, 0.6));
+  for (const [x, low, thick] of [[-26, 6, 58], [106, -8, 50]]) for (const side of [-0.28, 0.42]) form(c, (q) => q.roundRect(x + side * thick, low - 22, 5, 20, 2.5), look.dark); // toes
+  for (const [x, y, wide] of [[-206, 4, 84], [206, -8, 66]]) form(c, smooth([[x - wide, y, 1], [x - 0.9 * wide, y - 36], [x, y - 50], [x + 0.9 * wide, y - 34], [x + wide, y, 1]]), look.bib ?? look.base, sh(0, y + 12, 0, y - 44, look.bibDark), r && sh(x + wide, 0, x + 0.3 * wide, 0, r));
+  // the chest over the legs, then neck and head
+  form(c, smooth([[-96, -560], [-120, -450], [-92, -350], [10, -296], [110, -346], [150, -450], [140, -560], [60, -640]]), look.base, sh(0, -280, 10, -390, look.dark, 0.6), sh(170, -470, 40, -450, r || look.lit, 0.9));
+  form(c, (q) => blob(q, limb([[28, -590], [92, -716], [120, -790]], [132, 104, 88], 30), { k: 0.4 }), look.base, sh(-130, -640, 10, -690, look.dark, 0.5), r && sh(214, -700, 130, -690, r));
+  scaled(c, 140, -850, 1, (q) => dogHead(q, look, { l, r, ...face }), tilt);
+}
+
 /**
  * The dog. x, y = ground under its middle, h = its height sitting up (about .55 m).
- * pose: 'run' with ph = distance / (h · DOG_STRIDE) | 'skid' | 'stand' | 'sit' | 'up' (paws against something) | 'sleep'.
+ * pose: 'run' with ph = distance / (h · DOG_STRIDE) | 'skid' | 'stand' | 'sit' | 'before' (sits with its chest to us, looks to the right) | 'up' (paws against something) | 'sleep'.
  * t = time (breath, tail) · wag 0..1 · tilt = head to one side in radians · pant 0..1 · eyes 0..1 · ear = angle of the ear · flip, look, l, r as for the cat
  */
 export function dog(ctx, x, y, h, { pose = 'stand', ph = 0, t = 0, wag = 0, tilt = 0, pant = 0, eyes = 1, ear = null, flip = false, look = DOG, l = null, r = null } = {}) {
   const light = { l: flip ? r : l, r: flip ? l : r };
   scaled(ctx, x, y, h / 1000, (c) => {
     if (pose === 'sleep') { dogAsleep(c, look, { t, ...light }); return; }
+    if (pose === 'before') { dogBefore(c, look, { t, wag, tilt, ...light, eyes, pant, ear: ear ?? 0 }); return; }
     const joints = pose === 'run' ? gallop(ph) : dogs[pose](t, wag);
     joints.skull.tilt += tilt;
     rigged(c, joints, look, dogHead, { ...light, eyes, pant, ear: ear ?? joints.ear ?? 0 });

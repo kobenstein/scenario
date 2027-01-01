@@ -37,19 +37,21 @@ export const LAST_SCREW = { x: SCREWS[3][0], y: SCREWS[3][1], r: 27 };
 
 /**
  * His back fills the whole picture: sheet metal in raking light, air vents, a type plate.
- * vents 0..1 = how far the slats are open (0 = closed, one smooth sheet) · screw 0..1 = the last screw turns and pulls tight · text = what the plate says · sweep −1..1 = where the raking light stands
+ * vents 0..1 = how far the slats are open (0 = closed, one smooth sheet) · screw 0..1 = the last screw turns and pulls tight · text = what the plate says · sweep −1..1 = where the raking light stands ·
+ * more = px of sheet metal that go on beyond every edge of the picture, for a camera that stands further back
  */
-export function giantBack(ctx, { vents = 1, screw = 1, text = 'MACHINE', sweep = 0 } = {}) {
+export function giantBack(ctx, { vents = 1, screw = 1, text = 'MACHINE', sweep = 0, more = 0 } = {}) {
   const tone = tones({ l: 1, r: 0.3, shade: 0.55 });
-  const metal = memo('giant back', () => plate(W, H, (x, y) => 0.86 - 0.62 * (x / W) ** 1.15 - 0.16 * (y / H) + 0.05 * Math.sin(x / 300), SHEET, { grain: 0.3, seed: 8 }));
-  ctx.drawImage(metal, 0, 0);
+  const light = (x, y) => 0.86 - 0.62 * (Math.max(0, x) / W) ** 1.15 - 0.16 * (y / H) + 0.05 * Math.sin(x / 300);
+  const metal = memo(more ? `giant back ${more}` : 'giant back', () => plate(W + 2 * more, H + 2 * more, (x, y) => light(x - more, y - more), SHEET, { grain: 0.3, seed: 8 }));
+  ctx.drawImage(metal, -more, -more);
   halo(ctx, mix(-200, 1500, (sweep + 1) / 2), 120, 900, tone.light, 0.28, { flat: 0.8 });
   // seams of the sheets, with a fold of light beside them
-  for (const [x, y, w, h] of [[116, 0, 5, H], [W - 121, 0, 5, H], [116, 548, W - 232, 5]]) {
+  for (const [x, y, w, h] of [[116, -more, 5, H + 2 * more], [W - 121, -more, 5, H + 2 * more], [116, 548, W - 232, 5]]) {
     form(ctx, (c) => c.rect(x, y, w, h), rgba(tone.joint, 0.85));
     form(ctx, (c) => c.rect(x + (h > w ? w : 0), y + (h > w ? 0 : h), h > w ? 3 : w, h > w ? h : 3), rgba(tone.light, 0.5));
   }
-  for (const x of [66, W - 66]) for (let y = 80; y < H; y += 184) rivet(ctx, x, y, tone);
+  for (const x of [66, W - 66]) for (let y = 80 - 184 * Math.ceil(more / 184); y < H + more; y += 184) rivet(ctx, x, y, tone);
   for (let i = 0; i < VENT.rows; i++) slat(ctx, VENT.y + i * VENT.step, vents, tone);
   typePlate(ctx, text, tone);
   SCREWS.forEach((spot, i) => screwHead(ctx, ...spot, i < 3 ? 1 : screw, 0.5 + 1.9 * i, tone));

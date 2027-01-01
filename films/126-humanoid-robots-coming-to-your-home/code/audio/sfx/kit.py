@@ -40,12 +40,13 @@ def doorbell(rng, notes=('A5', 'F5'), gap=.52, dur=1.7, near=1.0, pan=0):
     return place(x if near >= 1 else soft(x, 900 + 5200 * near), pan)
 
 
-def pats(rng, gap=.58, pan=0):
-    """Two light pats of a padded hand on a folded towel: a soft dull push, the loops of the cloth give, a little air comes out. No blow."""
+def pats(rng, gap=.58, second=-1.5, pan=0):
+    """Two light pats of a padded hand on a folded towel: a soft dull push, the loops of the cloth give, a little air comes out. No blow.
+    second = level of the second one: lower where the first falls on a word and mix.py holds it back, so that the pair is heard the same way every time."""
     y = []
     for i in range(2):
         n = samples(.34)
-        y += [(-1.5 * i, i * gap, burst(rng, n, 175, .55, .030)), (-5 - 1.5 * i, i * gap, burst(rng, n, 520, .75, .016)), (-13 - 1.5 * i, i * gap + .004, band(rng, n, 1900, .8) * bell(n, .03, .8)),
+        y += [(second * i, i * gap, burst(rng, n, 175, .55, .030)), (-5 - 1.5 * i, i * gap, burst(rng, n, 520, .75, .016)), (-13 - 1.5 * i, i * gap + .004, band(rng, n, 1900, .8) * bell(n, .03, .8)),
               (-15, i * gap + .10, band(rng, samples(.22), 1300, .8) * bell(samples(.22), .07))]
     return place(stack(*y), pan)
 
@@ -131,12 +132,12 @@ def clip_on(rng, pitch=620, pan=0):
 
 
 # ── a house ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def washer(rng, dur=3.0, turn=.95, pan=0):
+def washer(rng, dur=3.0, turn=.95, hum=-6, pan=0):
     """A washing machine behind its glass: the motor hums, water swashes over, the socks fall over once a turn."""
     n = samples(dur)
     t = np.arange(n) / SR
     lift = .5 + .5 * np.sin(TAU * turn * t)
-    y = [(-6, 0, sum(np.sin(TAU * 58 * k * t + rng.uniform(0, TAU)) * a for k, a in ((1, 1), (2, .8), (3, .35), (5, .12))) * wander(rng, n, 5, 1)),
+    y = [(hum, 0, sum(np.sin(TAU * 58 * k * t + rng.uniform(0, TAU)) * a for k, a in ((1, 1), (2, .8), (3, .35), (5, .12))) * wander(rng, n, 5, 1)),
          (0, 0, band(rng, n, 430 + 260 * lift, .8) * lift ** 1.5 * wander(rng, n, 9, 3)), (-7, 0, drops(rng, n, 45 * lift, 300, 1500, .022))]
     for k in range(int(dur * turn)):
         y.append((-2 + rng.normal(0, 1), (k + .30) / turn, burst(rng, samples(.3), 150, .7, .035)))
@@ -183,6 +184,70 @@ def crowd(rng, dur=.8, peak=.3, many=26, spread=.7):
     y = [(-60, 0, np.stack([band(rng, n, 200, .5)] * 2, axis=1))]
     for t in on_path(bell(n, peak, .6), many):
         y.append((rng.normal(-3, 3), t, place(stack((0, 0, burst(rng, samples(.2), rng.uniform(120, 260), .7, .020)), (-9, 0, band(rng, samples(.12), 1500, .9) * bell(samples(.12), .02))), rng.uniform(-spread, spread))))
+    return stack(*y)
+
+
+# ── Tokyo, Henry's room, the last ten minutes ────────────────────────────────────────────────────────────────────────────
+def salt(rng, dur=.9, peak=.2, heavy=.5, pan=0):
+    """A handful of salt flies and trickles down on something: thousands of dry grains, no hiss of air."""
+    n = samples(dur)
+    v = curve(n, (0, 0), (peak, 1), (.55 * dur, .35), (dur, 0)) * wander(rng, n, 14, 3)
+    return place(stack((0, 0, grains(rng, n, 3000 * v, 2200, 7500, .0005, .7) * (.3 + .7 * np.clip(v, 0, 1))), (-5 - 6 * heavy, 0, grains(rng, n, 420 * v, 900, 2600, .0012, .9)),
+                       (-13, 0, band(rng, n, 1300, .9) * v)), pan, bell(n, peak, .7))
+
+
+def driver(rng, dur=.5, note=196, pan=0):
+    """A small cordless screwdriver: the motor whirs up, the gears run along, the screw sits and it stops."""
+    n = samples(dur)
+    v = curve(n, (0, 0), (.07, 1), (.72 * dur, .8), (dur, 0))
+    turn = np.cumsum(note * (.55 + .45 * v) * (1 + .010 * (wander(rng, n, 30, 1) - 1))) / SR
+    motor = sum(np.sin(TAU * k * turn + rng.uniform(0, TAU)) * a for k, a in ((1, 1), (2, .7), (3, .5), (4.02, .35), (6.03, .22), (9.05, .10)))
+    return place(stack((0, 0, soft(motor, 1700) * v * wander(rng, n, 40, 2)), (-7, 0, band(rng, n, 1500 * (.6 + .4 * v), .8) * v * wander(rng, n, 60, 4)), (-12, 0, band(rng, n, 420, .8) * v * wander(rng, n, 25, 3))), pan)
+
+
+def breath(rng, dur=.5, peak=.2, pan=0):
+    """Somebody breathes out in the cold, close to us: soft air between the lips, nothing in the throat."""
+    n = samples(dur)
+    v = bell(n, peak, .6)
+    return place(stack((0, 0, band(rng, n, 950 * (.85 + .25 * v), .8) * v * wander(rng, n, 9, 1.5)), (-6, 0, band(rng, n, 2300, .7) * v ** 1.5 * wander(rng, n, 12, 2)), (-9, 0, band(rng, n, 430, .7) * v)), pan, v)
+
+
+def ball(rng, size=1.0, soft_at=.5, pan=0):
+    """A light beach ball touches something: the thin skin gives with a round hollow tone, the air inside answers."""
+    n = samples(.30)
+    t = np.arange(n) / SR
+    f = 205 / size
+    skin = sum(a * np.sin(TAU * f * k * (t + .010 * np.exp(-t / .03)) + p) * fall(n, d) for k, a, d, p in ((1, 1, .050, 0), (1.72, .55, .034, .7), (2.61, .28, .022, 1.9), (3.9, .14, .012, .4)))
+    return place(stack((0, 0, skin * np.minimum(1, t / (.001 + .004 * soft_at))), (-7, 0, burst(rng, n, 620, .9, .014)), (-13 - 5 * soft_at, 0, burst(rng, samples(.06), 1900, .8, .006))), pan)
+
+
+def tap(rng, dur=1.2, hands=.6, pan=0):
+    """Water runs from a tap into a basin, two hands rub each other in it."""
+    n = samples(dur)
+    v = curve(n, (0, 0), (.10, .9), (.5 * dur, 1), (.8 * dur, .7), (dur, 0))
+    rub = np.clip(np.sin(TAU * 3.1 * np.arange(n) / SR), 0, 1) ** 1.5 * v
+    return place(stack((0, 0, band(rng, n, 1500, 1.0) * v * wander(rng, n, 18, 2)), (-3, 0, drops(rng, n, 170 * v, 500, 2400, .012)), (-9, 0, band(rng, n, 420, .8) * v * wander(rng, n, 10, 3)),
+                       (-14 + 12 * hands, .04, band(rng, n, 780, .7) * rub * wander(rng, n, 30, 3))), pan)
+
+
+def blower(rng, dur=.9, note=311, pan=0):
+    """A paper party blower: the tongue unrolls with a rustle, a small reed quacks, then it rolls up again."""
+    n = samples(dur)
+    t = np.arange(n) / SR
+    v = curve(n, (0, 0), (.05, .7), (.20, 1), (.72 * dur, .8), (.86 * dur, .2), (dur, 0))
+    turn = np.cumsum(note * (.90 + .10 * v) * (1 + .008 * np.sin(TAU * 21 * t))) / SR
+    reed = sum(np.sin(TAU * k * turn) * a for k, a in ((1, .55), (2, 1), (3, .75), (4, .5), (5, .35), (7, .16)))
+    return place(stack((0, 0, soft(reed, 1500) * v * wander(rng, n, 33, 2)), (-9, 0, band(rng, n, 1700, .8) * v * wander(rng, n, 45, 4)), (-8, .02, grains(rng, samples(.16), 1700, 1200, 5200, .0008, .9)),
+                       (-12, .84 * dur, grains(rng, samples(.12), 1300, 1200, 5200, .0008, .9))), pan)
+
+
+def bells(rng, dur=1.6, many=11, spread=.8):
+    """A whole wall of front doors rings: every door has its own small bell, all from one chord, and your own brass bell begins."""
+    y = [(0, 0, doorbell(rng, near=.5))]
+    notes = ('C6', 'F5', 'A5', 'D6', 'C5', 'F6', 'G5', 'A4')
+    for i in range(1, many):
+        a, b = notes[i % 8], notes[(i * 3 + 1) % 8]
+        y.append((rng.uniform(-9, -3), dur * (i / many) ** .8 + rng.normal(0, .02), doorbell(rng, (a, b), rng.uniform(.26, .44), 1.0, rng.uniform(.1, .5), rng.uniform(-spread, spread))))
     return stack(*y)
 
 

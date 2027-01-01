@@ -9,10 +9,10 @@ export const LEFT = [-0.88, -0.48];
 export const RIGHT = [0.92, -0.39];
 
 /** The colours of one picture. Beyond shade .5 his front falls into the shadow, at 1 he stands against the light. */
-export function tones({ shell = SHELL, light = shell.lit, l = 1, r = 0.35, shade = 0.5, close = false } = {}) {
+export function tones({ shell = SHELL, light = shell.lit, l = 1, r = 0.35, shade = 0.5, close = false, soft = 0 } = {}) {
   const night = Math.round(lin(0.5, 1, shade) * 16) / 16; // in steps: every new colour needs new grain
   return {
-    l, r, shade, light, night, shell, close,
+    l, r, shade, light, night, shell, close, soft,
     base: mixHex(mixHex(shell.base, shell.dark, night), shell.joint, 0.42 * night),
     dark: mixHex(shell.dark, shell.joint, 0.12 + 0.63 * night),
     joint: mixHex(shell.joint, shell.visor, 0.35 * night),

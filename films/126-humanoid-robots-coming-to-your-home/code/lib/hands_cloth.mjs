@@ -10,7 +10,7 @@ const BAND = [SOCK.blue, '#8fb0ff', '#1d2f7c'];
 
 /**
  * A folded towel, its layers to us, seen a little from above. x, y = middle of its upper front edge, w = width in px · layers = folds on top of each other · rise = how much of its upper side we see
- * dent = { at: −1..1 along the front, deep 0..1, wide }: a hand presses there. The cloth gives way and all layers below a little less: pat() in the hands has the timing
+ * dent = { at: −1..1 along the front, deep 0..1, wide, squeeze }: a hand presses there, squeeze 0..1 = how dark that makes the folds, without it as dark as it is deep. The cloth gives way and all layers below a little less: pat() in the hands has the timing
  * colours, band = [base, lit, shadow] of the cloth and of its woven stripes
  */
 export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, dent = null, l = 0.2, r = 1, top = 0, under = 0, shade = 0.75, colours = TERRY, band = BAND, flat = null } = {}) {
@@ -20,6 +20,7 @@ export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, de
   const press = (u, layer) => (dent ? dent.deep * 0.85 * h * Math.exp(-(((u * 2 - 1 - dent.at) / (dent.wide ?? 0.42)) ** 2)) * (1 - layer / (layers + 0.6)) ** 1.1 : 0);
   const steps = 48;
   const reach = (dent?.wide ?? 0.42) * 0.5 * w;
+  const squeeze = dent?.squeeze ?? dent?.deep ?? 0;
   const wave = (u, i) => 0.05 * h * Math.sin(u * 5 + 2.1 * i);
   /** The upper line of a layer; the lowest one lies flat on the table */
   const line = (i, from = 0, to = 1) => Array.from({ length: steps + 1 }, (_, k) => {
@@ -51,18 +52,18 @@ export function towel(ctx, x, y, w, { layers = 4, rise = 0.24, thick = 0.075, de
       fall(x, middle + 0.62 * h, x, middle - 0.2 * h, dark, shade, w),
       ...plateLight(outline, light, colours, 0.5 * shade, { deep: 0.4, litTo: 0.8 }),
       fall(x, middle - 0.62 * h, x, middle - 0.28 * h, lit, 0.7 * light.bright, w));
-    if (dent?.deep > 0.02) form(ctx, outline, null, orb(x + (dent.at * w) / 2, middle + press(0.5 + dent.at / 2, i), 1.15 * reach, dark, 0.75 * clamp(dent.deep) * shade, 1.1)); // under the hand the folds are squeezed together
+    if (squeeze > 0.02) form(ctx, outline, null, orb(x + (dent.at * w) / 2, middle + press(0.5 + dent.at / 2, i), 1.15 * reach, dark, 0.75 * clamp(squeeze) * shade, 1.1)); // under the hand the folds are squeezed together
   }
   if (flat) {
     form(ctx, face, flat);
     return face;
   }
   form(ctx, face, base, ...plateLight(face, light, colours, shade, { deep: 0.5 }), fall(x, y - rise * w, x, y - 0.55 * rise * w, dark, 0.3 * shade, w));
-  if (dent && dent.deep > 0.02) { // the hollow: dark where it falls away from the lamp, lit where it climbs up to it again
+  if (squeeze > 0.02) { // the hollow: dark where it falls away from the lamp, lit where it climbs up to it again
     const at = topAt((dent.at + 1) / 2, 0.35);
     const side = light.side[0] >= 0 ? 1 : -1;
     ctx.save();
-    ctx.globalAlpha *= clamp(dent.deep * 1.3);
+    ctx.globalAlpha *= clamp(squeeze * 1.3);
     const patch = (aside, colour, alpha) => [-0.45, 0, 0.45].map((more) => orb(at[0] + (aside + more) * reach, at[1], 0.62 * reach, colour, alpha, 1));
     form(ctx, face, null, ...patch(0.4 * side, dark, 0.5 * shade), ...patch(-0.95 * side, lit, 0.3 * light.bright));
     ctx.restore();
@@ -80,12 +81,13 @@ const STRIPES = [[0.05, 0.062], [0.075, 0.105], [0.118, 0.13], [0.87, 0.882], [0
 /**
  * A towel that is folded over: its right end comes up and lies down on the left. x, y = middle of the table line below it, w = its width when flat, u 0..1 = flat to folded
  * depth = [dx, dy] how far it goes back into the picture · loft 0..1: folded cloth stands up a little until somebody pats it · dent = { at: x in the picture, deep 0..1, wide in px }: a hand presses there
+ * plies = layers of cloth in each half: 2 = a towel that was folded once before, then its thickness is really there and four layers lie on each other at the end · thickness of a half, gap between the two halves, puff = how far the loft lifts the upper one, all as shares of w · stripes = where the woven stripes are, shares of its length
  * Returns { hold: [x, y] of the end in the hand, angle = where the cloth points there, face = outline of the whole cloth, for the shadow of a hand on it }
  */
-export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 1, top = 0, under = 0, shade = 0.75, colours = TERRY, band = BAND, flat = null, loft = 0, dent = null, draw = true } = {}) {
+export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 1, top = 0, under = 0, shade = 0.75, colours = TERRY, band = BAND, flat = null, loft = 0, dent = null, draw = true, plies = 1, thickness = 0.03, gap = 0.014, puff = 0.036, stripes = STRIPES } = {}) {
   const light = lampsFrom({ l, r, top, under });
   const back = [depth[0] * w, depth[1] * w];
-  const thick = 0.03 * w;
+  const thick = thickness * w;
   const turn = Math.PI * clamp(1.25 * u + 0.12 * Math.sin(Math.PI * u)); // how far the end has turned over
   const lift = Math.sin(Math.PI * u) ** 0.85;
   const end = [x + w * mix(0.5, -0.47, u), y - 0.3 * w * lift - thick * u];
@@ -113,7 +115,7 @@ export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 
   const line = [...Array.from({ length: 13 }, (_, i) => [mix(x - w / 2, start, i / 12), y]), ...rest.slice(1)];
   const settled = clamp((u - 0.72) / 0.28) ** 2 * (3 - 2 * clamp((u - 0.72) / 0.28));
   if (settled > 0) { // it comes to lie: below flat, above flat, and a round fold between them
-    const r = 0.014 * w;
+    const r = gap * w;
     const fold = x + 0.012 * w;
     line.forEach((p, i) => {
       const round = clamp((i - 12) / 9);
@@ -128,7 +130,7 @@ export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 
   const stands = loft * clamp((u - 0.75) / 0.25) ** 2;
   if (stands > 0 || dent?.deep) line.forEach((p, i) => {
     const upper = i > bend ? (i - bend) / (line.length - 1 - bend) : 0;
-    p[1] -= stands * 0.036 * w * Math.sin(Math.PI * upper ** 0.8);
+    p[1] -= stands * puff * w * Math.sin(Math.PI * upper ** 0.8);
     if (dent) p[1] += dent.deep * 0.03 * w * (upper ? 1 : 0.12) * Math.exp(-(((p[0] - dent.at) / dent.wide) ** 2)) * clamp(1.4 * upper + (upper ? 0.3 : 1));
   });
   const result = { hold: line.at(-1).slice(), angle: (Math.atan2(line.at(-1)[1] - line.at(-3)[1], line.at(-1)[0] - line.at(-3)[0]) * 180) / Math.PI };
@@ -145,10 +147,27 @@ export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 
     const front = Array.from({ length: n + 1 }, (_, i) => at(mix(from, to, i / n)));
     return [...front, ...front.map(behind).reverse()];
   };
-  result.face = hull([...line, ...line.map(behind)]);
+  const fine = plies > 1 ? 2600 : 260; // round a thick fold the outer side is much longer than the inner one: with few points it would get corners
+  const near = plies > 1 ? 4 : 1;
+  const edge = Array.from({ length: fine + 1 }, (_, i) => at(i / fine));
+  const wide = thick * (plies > 1 ? 1 : mix(0.7, 1.3, settled));
+  /** The front edge as far as a share of its thickness: 0 = the side we saw at first, 1 = the side that lay on the table */
+  const away = (share) => edge.map(([px, py], i) => {
+    const [a, b] = [edge[Math.max(0, i - near)], edge[Math.min(fine, i + near)]];
+    const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [px - ((b[1] - a[1]) / n) * wide * share, py + ((b[0] - a[0]) / n) * wide * share];
+  });
+  const outer = away(1);
+  result.face = hull([...line, ...line.map(behind), ...(plies > 1 ? [...outer, ...outer.map(behind)] : [])]);
   if (!draw) return result;
+  const put = (list, s) => { const i = Math.min(fine - 1, Math.floor(s * fine)); return list[i].map((v, k) => mix(v, list[i + 1][k], s * fine - i)); };
+  /** The side that lay on the table, once it has turned up: with real thickness it is as much higher */
+  const upper = (from, to, n = 240) => {
+    const front = Array.from({ length: n + 1 }, (_, i) => put(outer, mix(from, to, i / n)));
+    return [...front, ...front.map(behind).reverse()];
+  };
   // runs of the cloth that show us the same side
-  const count = 60;
+  const count = plies > 1 ? 600 : 60;
   const sideAt = (s) => {
     const [a, b] = [at(clamp(s - 0.004)), at(clamp(s + 0.004))];
     return Math.sign((b[0] - a[0]) * back[1] - (b[1] - a[1]) * back[0]) || -1;
@@ -161,13 +180,14 @@ export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 
   }
   const paint = (outline, tone, over) => form(ctx, outline, flat ?? tone[0], ...(flat ? [] : over));
   for (const { side, from, to } of runs) {
-    const outline = strip(from, to);
     const inner = side > 0; // the side that lay on the table
+    const seen = inner && plies > 1 ? upper : strip;
+    const outline = seen(from, to);
     paint(outline, colours, [...plateLight(outline, light, colours, inner ? shade : 0.8 * shade, { deep: inner ? 0.7 : 0.5, litTo: inner ? 0.55 : 1 }), inner && fall(x, y, x, y - 0.3 * w, colours[2], 0.5 * shade, 2 * w)]);
     if (flat) continue;
-    for (const [a, b] of STRIPES) {
+    for (const [a, b] of stripes) {
       const [p, q] = [Math.max(a, from), Math.min(b, to)];
-      if (q > p) paint(strip(p, q, 5), band, plateLight(outline, light, band, shade));
+      if (q > p) paint(seen(p, q, plies > 1 ? 40 : 5), band, plateLight(outline, light, band, shade));
     }
   }
   if (!flat && settled > 0) { // between the two halves it is dark
@@ -178,22 +198,18 @@ export function towelFold(ctx, x, y, w, u, { depth = [0.05, -0.2], l = 0.2, r = 
     ctx.restore();
   }
   if (!flat) { // its thick front edge
-    const fine = 260;
-    const edge = Array.from({ length: fine + 1 }, (_, i) => at(i / fine));
-    const wide = thick * mix(0.7, 1.3, settled);
-    const outer = edge.map(([px, py], i) => {
-      const [a, b] = [edge[Math.max(0, i - 1)], edge[Math.min(fine, i + 1)]];
-      const n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-      return [px - ((b[1] - a[1]) / n) * wide, py + ((b[0] - a[0]) / n) * wide];
-    });
     const steps = (dark) => fall(x, y + thick, x, y - 0.4 * w * lift - thick, dark, 0.7 * shade, 2 * w);
     form(ctx, [...edge, ...[...outer].reverse()], colours[0], steps(colours[2]));
     form(ctx, (q) => { // the stripes run on over it
-      for (const [a, b] of STRIPES) {
-        const put = (list, s) => { const i = Math.floor(s * fine); return list[i].map((v, k) => mix(v, list[i + 1][k], s * fine - i)); };
-        trace(q, [put(edge, a), put(edge, b), put(outer, b), put(outer, a)]);
-      }
+      const along = (list, a, b) => (plies > 1 ? Array.from({ length: 33 }, (_, i) => put(list, mix(a, b, i / 32))) : [put(list, a), put(list, b)]);
+      for (const [a, b] of stripes) trace(q, [...along(edge, a, b), ...along(outer, b, a)]);
     }, band[0], steps(band[2]));
+    for (let ply = 1; ply < plies; ply++) { // each layer is round in front: a dark line between two of them, light on the shoulder of the next
+      const mid = away(ply / plies);
+      const line = (half, colour, alpha, down = 0) => { ctx.save(); ctx.globalAlpha *= alpha; form(ctx, [...mid.map(([px, py]) => [px, py - half + down]), ...mid.map(([px, py]) => [px, py + half + down]).reverse()], colour); ctx.restore(); };
+      line(0.11 * thick / plies, mixHex(colours[2], '#2a1d4a', 0.25), 0.75);
+      line(0.2 * thick / plies, colours[2], 0.28, -0.12 * thick / plies);
+    }
   }
   return result;
 }

@@ -98,7 +98,7 @@ Kein Mensch hat ein Gesicht. Wer im Rollstuhl sitzt oder im Bett liegt, ist aufr
 | Kamera | atmet immer, keine Reißschwenks, Endbild 15 s fast still |
 
 ## Farben
-Nachtblau und Indigo = Welt · Bernstein und Gold = Mensch, Licht, Klingel · Cyan = Software · Creme = Papier, Schnee, Schrift. Kein Rot, auch nicht bei der Laterne in Asakusa.
+Nachtblau und Indigo = Welt · Bernstein und Gold = Mensch, Licht, Klingel · Cyan = Software · Creme = Papier, Schnee, Schrift. Kein Rot, auch nicht bei der Papierlaterne in Tokio.
 Die drei Werte je Zeile sind Anker (dunkel, mittel, Licht), keine Fesseln.
 
 | Teil | Farbwelt | Anker |
@@ -110,7 +110,7 @@ Die drei Werte je Zeile sind Anker (dunkel, mittel, Licht), keine Fesseln.
 | 2b · 2.29 bis 2.69 | Bühnennacht: Tinte, Glühlampen, Cyan; 2.46 bis 2.62 Nacht mit Sternen und Türgold wie auf den Thumbnails; zum Schluss Morgen in deinem Haus | `#070a22` `#0f7f9f` `#ffd36b` |
 | 3 · 3.01 bis 3.48 | Sommerlicht kippt in Novemberregen, dann tiefe Tinte mit Cyan, am Ende violette Nacht | `#070a22` `#0a4a66` `#8fe6ff` |
 | 4a · 4.01 bis 4.47 | Schneeweiß, Creme, Himmelblau; Fackellicht im Fels; das Aquarium | `#4f7be0` `#c9d8f5` `#fbf8ee` |
-| 4b · 4.48 bis 4.82 | Abend in Asakusa in Bernstein und Pflaume, dann Nachmittagsgold bei Henry | `#2a1740` `#d97b2c` `#ffd889` |
+| 4b · 4.48 bis 4.82 | Abend in der Altstadt von Tokio in Bernstein und Pflaume, dann Nachmittagsgold bei Henry | `#2a1740` `#d97b2c` `#ffd889` |
 | 5a · 5.01 bis 5.29 | aus dem Dunkel in den goldenen Morgen vom Anfang, dann Abend mit Außenlampe | `#241a4a` `#8a4f7a` `#ffc98a` |
 | 5b · 5.30 bis Ende | aus Cyan und Regen ins warme Gold | `#2a1f55` `#c9802f` `#ffe6a0` |
 
@@ -308,11 +308,11 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 3.11 | 3.12 | die warme Zeile wird die Schiene der Türkette |
 | 3.13 | 3.14 | die Kamera weicht rückwärts durch das Holz hinaus, links und rechts stehen immer mehr Türen |
 | 3.18 | 3.19 | die Kamera fährt um die Kante der Türenwand herum |
-| 3.21 | 3.22 | die Arbeitslampe geht aus, ihr letzter Schein ist der Mondstreifen auf dem Teppich |
-| 3.22 | 3.23 | der Sauger gleitet weiter, der Mondstreifen wird der Schein einer Lampe auf einem fremden Teppich |
+| 3.21 | 3.22 | die Werkstatt geht aus, das Licht unter der Lampe wird kalt, wandert über den Boden und ist der Mondstreifen auf dem Teppich |
+| 3.22 | 3.23 | der Sauger bleibt stehen, der Mond geht aus, im Dunkeln fährt die Kamera zurück, eine Lampe geht an: ein fremdes Zimmer |
 | 3.24 | 3.25 | die tausend Lichtpunkte kommen näher, und in jedem steht jemand |
 | 3.26 | 3.27 | eine der leuchtenden Scheiben wird der Türknauf, davor hebt sich die Faust |
-| 3.29 | 3.30 | der Lichtrand um die zugefallene Tür zerspringt in zwölf Sterne |
+| 3.29 | 3.30 | der Lichtrand um die zugefallene Tür zerspringt in zwölf Stücke, jedes fliegt als Stern an seinen Platz auf einer Stahltür, die von rechts davorfährt |
 | 3.30 | 3.31 | ein Stern wird die tief stehende Sonne über der Straße |
 | 3.31 | 3.32 | das aufgesprungene Schloss glänzt, wird rund und ist der Tropfen an der Bürste |
 | 3.33 | 3.34 | die Kamera folgt den wegrutschenden Füßen in die Höhe und bleibt mit ihnen in der Luft stehen |
@@ -352,13 +352,13 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 4.50 | 4.51 | ein Verdeck klappt hoch, seine Rippen sind die Rippen der Laterne |
 | 4.51 | 4.52 | die Kamera schwebt herunter bis an die Schulter |
 | 4.52 | 4.53 | die runden Rücken der beiden Steinlöwen werden die der Ringer |
-| 4.54 | 4.55 | das Wort aus Salz wird die Gravur auf dem Schild |
+| 4.54 | 4.55 | das Salz des Wortes rieselt in die Buchstaben eines Türschilds; auf „has bought a home“ rinnt es hinaus, und die Gravur steht dunkel da |
 | 4.55 | 4.56 | der letzte Schraubenkopf wird das Rad des Blechautos |
 | 4.56 | 4.57 | **harter Schnitt**, Pause 5 (Tabelle oben) |
 | 4.58 | 4.59 | die Kamera zieht sich zurück, die hellen Augen gehören dem rechten von zwei Köpfen, dann gehen auch sie noch einmal aus |
 | 4.62 | 4.63 | der echte Clip öffnet sich, wie es im Bild davor steht |
 | 4.63 | 4.64 | der Clip schließt sich in das helle Dachfenster am Ende der Linie (dort liegt jetzt `screen` für C8) |
-| 4.64 | 4.65 | der Faden führt weiter und endet an einem erhobenen Arm |
+| 4.64 | 4.65 | ein zweiter Faden von jemandem, den wir nicht sehen, läuft hoch über die Dächer, an ihrem Fenster vorbei, hinter der Hauswand weiter ins Bad und endet an einem erhobenen Arm |
 | 4.65 | 4.66 | das Badfenster wird die helle Fläche, auf der beide nebeneinander stehen |
 | 4.68 | 4.69 | der linke, der nicht gegrüßt hat, tritt aus dem Licht, übrig bleibt eine dunkle Schulterkante |
 | 4.70 | 4.71 | das Schild am Pullover wird die kleine Tür |
@@ -382,22 +382,22 @@ Aus der Bildliste erzeugt. „⇐“ dort heißt: So entsteht dieses Bild aus de
 | 5.20 | 5.21 | der Punkt am Horizont wird der Spion in deiner Tür |
 | 5.22 | 5.23 | das I von IN wird dein erhobener Zeigefinger |
 | 5.23 | 5.24 | der Finger krümmt sich, die Hand geht auf |
-| 5.25 | 5.26 | die Motte setzt sich auf die Spitze eines riesigen Fingers |
+| 5.25 | 5.26 | eine Fahrt an seinem Körper hoch, von den Ringelsocken bis zur Brust, die Motte fliegt voraus und landet auf seinem Finger |
 | 5.28 | 5.29 | die Schilder gehen eines nach dem anderen aus, Regen läuft darüber |
 | 5.29 | 5.30 | die Kette schwingt zurück, wird dünn und ist der hängende Faden |
 | 5.31 | 5.32 | die Kamera taucht durch die Maschen der Ringelsocke in das Cyan ein |
 | 5.35 | 5.36 | die Bernsteinfiguren stehen still in Reihen und sind Teile im Gussrahmen |
 | 5.37 | 5.38 | das Namensschild wird ein Kennzeichen |
-| 5.39 | 5.40 | der Mittag wird Morgengrau, von der Kreuzung bleiben nur der Bordstein und der Henkel seines Eimers |
+| 5.39 | 5.40 | er bleibt stehen, die Nacht zieht hinter ihm vorbei, er setzt sich, sein Schild dreht sich im Fallen um und ist der Zettel FREE |
 | 5.40 | 5.41 | der Zettel weht hoch, füllt das Bild und ist das helle Feld um deine Tür |
 | 5.42 | 5.43 | die Umrisse im Spion legen sich hin und sind Bergketten |
-| 5.44 | 5.45 | die dünnen Strahlen laufen zusammen und sind das goldene Licht im Milchglasfenster |
+| 5.44 | 5.45 | der Bildschirm des Telefons wird das Fenster deiner Küche, das Licht ihres Hauses das goldene Glas |
 | 5.46 | 5.47 | das gefaltete Tuch bekommt Stufen und ist deine Treppe |
 | 5.47 | 5.48 | das schiefe Regal wird die schiefe Girlande |
 | 5.48 | 5.49 | das eine helle Krankenhausfenster wird das eine helle Klingelschild |
 | 5.49 | 5.50 | das leere Schild daneben wird das Produktschild auf seiner Brust |
 | 5.51 | 5.52 | die kleine tiefblaue Tür wächst, bis sie deine Haustür ist |
 | 5.52 | 5.53 | du nimmst die Kette ab, die Tür geht auf |
-| 5.53 | 5.54 | das goldene Licht bleibt stehen, die Kamera weicht zurück |
+| 5.53 | 5.54 | seine kleine Tür wächst zu deiner Haustür, deine Mutter geht hinein, du kommst heraus |
 | 5.56 | 5.57 | die Kamera kommt vor einer der offenen Türen zur Ruhe, an ihrer Klingel |
 | 5.58 | 5.59 | das leuchtende Klingelschild wird die kleine Lampe über dem Zeichentisch in seiner Brust |
