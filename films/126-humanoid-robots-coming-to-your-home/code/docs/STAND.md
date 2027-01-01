@@ -1,6 +1,6 @@
 # Film 126 · Stand zum Fortsetzen
 
-**1. Jänner 2027, 3:30 Wien: IM BAU, der ganze Film steht, jeder Teil hat zwei Kritiken hinter sich, der Hook drei.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
+**1. Jänner 2027, 4:15 Wien: IM BAU, der ganze Film steht samt Ton, jeder Teil hat zwei Kritiken hinter sich, der Hook drei. Es fehlen die letzte Kritik über den ganzen Film in 1080p, der Endrender und der Upload.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
 
 Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.md`, `shots.md`. Was jeder Agent zusätzlich bekommt: `AUFTRAG-BAU.md`, `AUFTRAG-KRITIK.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"`, Skript und Kritik mit `effort: "max"`. Im Bericht die Modell-ID nennen lassen.
 
@@ -13,7 +13,9 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 - **Feste Figuren, Räume, Hände** (`code/lib/`), Anleitung in `FIGUREN.md`.
 - **Musik:** neun Stücke, `audio/music/prompts.json` (Briefe, Längen, Einsatzzeilen). Die Tondateien liegen unter `/mnt/project-files/scenario/film-126-home-robots/musik/`, geprüft auf Stimmen (gemessen, nicht gehört).
 - **Alle Stationen und das Endbild** gebaut (siehe Tabelle).
-- **Mischung und Untertitel** für den ganzen Film, Geräusche bis 4.47. Ein Aufruf in `audio/README.md`.
+- **Mischung, Untertitel und Geräusche** für den ganzen Film (199 Geräusche, −14,1 LUFS, −1,2 dBTP, gemessen, nicht gehört). Ein Aufruf in `audio/README.md`.
+- **Feinschliff vom 1.1.:** 13 Stellen neu gezeichnet (1.27, 2.19 bis 2.21, 2.35, 2.54, 2.58, 3.16, 4.37 bis 4.39, 4.68, 5.17 bis 5.19, 5.30, 5.40, 5.42/5.43, 5.47/5.48), dazu Kleinigkeiten in 1.64, 3.18, 3.31 und 5.56.
+- **Faktenblick vom 1.1.** (`skript/faktencheck.md`, letzter Abschnitt): kein Satz muss geändert werden.
 
 ## Bau
 | Teil | Zeilen | Zeit im Film | Stand |
@@ -28,7 +30,8 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 | s4b | 4.48 bis 4.82 | 12:33 bis 14:37 | **frei.** Runde 2: 8, eingebaut |
 | s5a | 5.01 bis 5.29 | 14:37 bis 16:00 | **frei.** Runde 2: 7,5, eingebaut, danach 8 |
 | s5b | 5.30 bis 5.61 und Endbild | 16:00 bis 17:41 | **frei.** Runde 2: 7,5, eingebaut, danach 8 |
-| Ton | Geräusche, Mischung, Untertitel | ganzer Film | Mischung und Untertitel fertig. Geräusche für 4b, 5a, 5b fehlen, die für 2b, 3, 4a noch einmal gegen die ausgebesserten Bilder prüfen |
+| Ton | Geräusche, Mischung, Untertitel | ganzer Film | fertig. Nach jeder Änderung am Bild die Geräusche dieser Stelle gegen das Bild prüfen |
+| alles | Schlusskritik über den ganzen Film in 1080p | 0:00 bis 17:41 | läuft: vier Kritiker für je ein Stück (deckt Runde 3 für s1a und s2a mit ab), einer als Zuschauer |
 
 Höchstens drei Bau-Agenten zugleich und höchstens sechs Agenten insgesamt (mit acht startete die Umgebung dreimal neu), jeder Teil mit eigener Kritik (frei ab 8 ohne offenen Muss-Punkt, höchstens drei Runden). Die Noten stehen in `motion-kritik.md`, die Berichte in `kritik/`. Kritiker öffnen beides erst, wenn ihre eigenen Noten stehen.
 

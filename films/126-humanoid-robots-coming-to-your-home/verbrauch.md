@@ -60,6 +60,10 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Station 4b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 343.855 |
 | Station 5a, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 372.294 |
 | Station 5b, Kritik Runde 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 297.364 |
+| Feinschliff Stationen 1 bis 3 | Bau | Opus 5.6 | high | 343.074 |
+| Feinschliff Stationen 4 und 5 | Bau | Opus 5.6 | high | 337.213 |
+| Geräusche für 4b, 5a, 5b, alle Listen nachgezogen, Mischung | Ton | Opus 5.6 | high | 372.540 |
+| Faktenblick vom 1. Januar | Prüfer | Opus 5.6 | max | 321.682 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 
