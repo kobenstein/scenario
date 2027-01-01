@@ -76,8 +76,8 @@
   "voice_isolated": false
  },
  "C2": {
-  "speaker": "Georgena Moran",
-  "role": "Portland, Oregon (voice)",
+  "speaker": "Voice: Georgena Moran",
+  "role": "At home in Portland, steering the robot",
   "year": 2026,
   "src": "Hello Robot",
   "file": "C2.mp4",
