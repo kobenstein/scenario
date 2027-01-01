@@ -21,7 +21,7 @@
   {"on": "5.52 $ 0.02", "play": "keys", "with": {"dur": 0.36, "peak": 0.12, "many": 11}, "db": -10, "pan": -0.1, "room": "room", "see": "you take the chain off your door"},
   {"on": "5.53 $ 0.22", "use": "pats", "db": -9, "pan": 0.0, "see": "your mother pats the towel on her arm twice"},
   {"on": "5.54 $ -0.98", "play": "cloth", "with": {"dur": 0.34, "peak": 0.09, "size": 0.8, "stiff": 0.2}, "db": -11, "pan": -0.1, "see": "you take the other end of the towel"},
-  {"on": "5.54 $ 0.81", "play": "bells", "db": -6, "room": "street", "see": "a wave of doorbells runs over the wall of doors"},
+  {"on": "5.54 $ 0.95", "play": "bells", "db": -6, "room": "street", "see": "a wave of doorbells runs over the wall of doors"},
   {"on": "5.58 0.06", "use": "bell", "db": -4, "room": "street", "see": "his finger and yours press the button together"},
   {"on": "5.59 $ 0.08", "play": "paper", "with": {"dur": 0.48, "peak": 0.14, "size": 1.0, "stiff": 0.5}, "db": -9, "pan": 0.0, "room": "room", "see": "you lift the drawing off the table and turn it round"},
   {"on": "5.61 waitlist 0.20", "play": "pin", "db": -7, "pan": 0.4, "room": "room", "see": "the note WAITLIST is pinned to his open door"},
