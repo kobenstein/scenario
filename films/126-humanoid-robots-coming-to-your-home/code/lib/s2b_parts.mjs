@@ -750,9 +750,10 @@ export function marquee(ctx, t, { rows = [1, 1, 1], empty = 0, walk = 0, settled
     f.drawImage(signBoard(), 0, 0);
     if (empty > 0) { // the board goes dim but for the place where the date would hang
       form(f, (c) => c.rect(0, 0, SIGN.w, 389), rgba('#4a2c6a', 0.5 * empty));
-      form(f, (c) => c.rect(0, 389, 868, 171), rgba('#4a2c6a', 0.22 * empty));
-      const [x0, x1, y0, y1] = [884, 1474, 404, 524];
-      form(f, (c) => c.rect(868, 389, SIGN.w - 868, 147), rgba('#fffef6', empty), sh(SIGN.w + 200, 0, 1300, 0, rgba('#ffe9b0', 1), 0.5 * empty));
+      const from = 892; // with air behind the colon
+      form(f, (c) => c.rect(0, 389, from, 171), rgba('#4a2c6a', 0.22 * empty));
+      const [x0, x1, y0, y1] = [from + 16, 1474, 404, 524];
+      form(f, (c) => c.rect(from, 389, SIGN.w - from, 147), rgba('#fffef6', empty), sh(SIGN.w + 200, 0, 1300, 0, rgba('#ffe9b0', 1), 0.5 * empty));
       f.save();
       f.globalAlpha = empty; f.strokeStyle = '#c0743a'; f.lineWidth = 7; f.lineCap = 'round'; f.setLineDash([22, 20]);
       f.beginPath(); f.roundRect(x0 + 10, y0 + 2, x1 - x0 - 20, y1 - y0 - 6, 10); f.stroke();

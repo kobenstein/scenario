@@ -656,7 +656,7 @@ const SUIT = {
       if (sees(0, 26)) for (const side of [-1, 1]) form(c, patch([[side * 2, -848], [side * 46, -862], [side * 44, -832], [side * 15, -806]], 6), '#fffaf0', sh(...on(side * 20, -806), ...on(side * 20, -850), '#a58fb4', 0.6));
       if (sees(0, 20)) form(c, patch([[-9, -832], [9, -832], [6, -808], [-6, -808]], 8), '#a63a55', sh(...on(9, -820, 8), ...on(-5, -820, 8), '#3f1236', 0.7));
     },
-    head(c, k) { parting(c, k); headphones(c, k); },
+    head(c, k) { features(c, k, { skin: '#eab487', dark: '#95503f', brow: '#4a2c30', smile: 0.15, nose: Math.abs(k.front) < 62 }); parting(c, k); headphones(c, k); }, // in profile parting() has the nose
   },
 };
 /** Combed hair with a neat parting at his left: it is swept from there over the forehead and shines. Seen from the side his nose stands out */
@@ -726,11 +726,11 @@ const OVERALLS = {
   },
 };
 /** A small friendly face on a head of pilot(), from the front to the profile: eyes, brows, nose, smile, ear. smile 0..1, lids 0..1 = shut */
-function features(c, { on, sees, front, patch }, { skin = '#e9ac7c', dark = '#a0553f', brow = '#4a2528', smile = 0.8 } = {}) {
+function features(c, { on, sees, front, patch }, { skin = '#e9ac7c', dark = '#a0553f', brow = '#4a2528', smile = 0.8, nose = true } = {}) {
   const out = Math.sign(front) || 1; // the side of his face that is farther from us
   const across = s2(lin(20, 75, Math.abs(front)));
   for (const side of [-1, 1]) if (sees(side * 92, 4)) form(c, (q) => blob(q, [[-10, -12], [3, -16], [9, -6], [4, 8], [-3, 16], [-9, 8]].map(([dx, y]) => on(side * (94 + dx), y + 4, 4))), skin, sh(...on(side * 84, 4, 4), ...on(side * 104, 4, 4), dark, 0.7));
-  form(c, [on(0, -12, 0), on(0, 0, 6 + 4 * across), on(0, 11, 11 + 6 * across), on(0, 18, 8 + 5 * across), on(0, 22, 1), on(-out * 15, 17, 1), on(-out * 13, 4, 1)], skin, sh(...on(0, 24, 4), ...on(0, 4, 4), dark, 0.75));
+  if (nose) form(c, [on(0, -12, 0), on(0, 0, 6 + 4 * across), on(0, 11, 11 + 6 * across), on(0, 18, 8 + 5 * across), on(0, 22, 1), on(-out * 15, 17, 1), on(-out * 13, 4, 1)], skin, sh(...on(0, 24, 4), ...on(0, 4, 4), dark, 0.75));
   for (const side of [-1, 1]) {
     if (!sees(side * 24, -6)) continue;
     const [x, y] = on(side * 25, -3, 1);
@@ -811,7 +811,7 @@ export function inTheMirror(ctx, t, { u, way, ghost = 0, fog = 0, gold = 1, shee
       if (ghost > 0) {
         const [picture, q] = page('s1b ghost');
         halo(q, 1150, 420, 420, P.amber, 0.7, { grain: 0.2 });
-        pilot(q, 1150, 1130, 960, { pose: 'hush', yaw: 0, glow: 0, t, ...SUIT });
+        pilot(q, 1150, 1130, 960, { pose: 'hush', yaw: 0, glow: 0, t, ...SUIT, right: { at: [-6, -904, 104], fingers: [-0.1, -1, 0.05], palm: [-1, 0, -0.35], elbow: [1, 0.7, 0.1], hand: 'point' } }); // his finger lies across his lips
         c.save();
         c.globalAlpha *= 0.94 * ghost;
         c.drawImage(picture, 0, 0);
@@ -2913,7 +2913,7 @@ export function shirtSpreads(ctx, u, { x, y, w, sway }, [x0, x1, y0, y1], hang) 
 }
 /**
  * 1.62. come 0..1 = a man comes along the ridge from the right and stops beside the robot · takes 0..1 = he turns to the shirt and lays his hands on its hands, from then on his light is in its eyes
- * arms 0..1 = its arms go up and unfold the shirt · shake 0..1 = the two of them give it one shake · machine false = the slope without it · shirtThere = it holds the shirt · sign(c) in px of the picture
+ * arms 0..1 = its arms go up and the shirt that it carries folded drops open · shake 0..1 = the two of them give it one shake · machine false = the slope without it · shirtThere = it holds the shirt · sign(c) in px of the picture
  */
 export function onTheSlope(ctx, t, { come = 1, takes = 0, arms = 1, shake = 0, glance = 0, machine = true, shirtThere = true, sign = null, near = 0 }) {
   const y = ledgeFoot();
@@ -2930,15 +2930,21 @@ export function onTheSlope(ctx, t, { come = 1, takes = 0, arms = 1, shake = 0, g
       const unfolded = s2(lin(0.3, 1, arms));
       helper(c, LEDGE.x, y, LEDGE.h, {
         t, look: mix(0.55 * arms, 1, glance), lamp: s2(lin(0.8, 1, takes)), l: 1, r: 0.8, shade: 0.5, hands,
-        before: shirtThere && unfolded > 0 ? (q) => shirt(q, (hands[0][0] + hands[1][0]) / 2, hands[0][1], LINEN.w * unfolded, { sway: swaying(t, shake) }) : null,
+        before: shirtThere ? (q) => {
+          q.save();
+          q.translate((hands[0][0] + hands[1][0]) / 2, hands[0][1]);
+          q.scale(1, mix(0.12, 1, unfolded)); // folded it is a flat parcel between its hands
+          shirt(q, 0, 0, LINEN.w * mix(0.8, 1, unfolded), { sway: swaying(t, shake) });
+          q.restore();
+        } : null,
       });
     }
     if (come <= 0) return;
-    const [start, stop, tall] = [2330, 1922, 430];
-    const x = mix(start, stop, come) - 20 * takes;
+    const [start, stop, tall] = [2330, 1906, 430]; // both shoes on the ledge: right of 1915 the ground falls away
+    const x = mix(start, stop, come) - 4 * takes;
     const stands = s2(lin(0.84, 1, come));
     const ground = (at) => { const i = on.findLastIndex(([from]) => from <= at); return i < 0 ? ridgeAt(at, LEDGE).y : mix(on[i][1], on[i + 1][1], (at - on[i][0]) / (on[i + 1][0] - on[i][0])); };
-    const foot = mix(ground(x) + 9, y + 2, s2(lin(0.5, 1, come)));
+    const foot = mix(ground(x + 30) + 9, y + 5, s2(lin(0.72, 1, come))); // on the steep part the foot that carries him is behind him, there the ground is lower
     const size = LEDGE.h / tall;
     /** One of its hands, in his measures: that is where his own go */
     const onto = ([hx, hy], z) => ({ on: [((LEDGE.x - x) * 1000) / tall + hx * size, ((y - foot) * 1000) / tall + (hy - 10) * size, z], palm: [-0.2, 1, -0.3], elbow: [0.7, 1, -0.2], fingers: [0, 0.3, 1], hand: 'rest' });

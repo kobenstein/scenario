@@ -2312,7 +2312,7 @@ function handFull(ctx, side, on, near, t) {
       }
     });
   });
-  ctx.drawImage(glassRim(side), -520, -620, 1040, 1500); // the shell stays as a rim of glass
+  faded(ctx, s2(lin(0, 0.16, on)), (c) => c.drawImage(glassRim(side), -520, -620, 1040, 1500)); // the shell stays as a rim of glass, it lights up in a few pictures
 }
 /** Only the outer edge of his hand, 9 px wide: the hand minus the same hand made narrower */
 const glassRim = (side) => still(`glass rim ${side}`, (c) => {

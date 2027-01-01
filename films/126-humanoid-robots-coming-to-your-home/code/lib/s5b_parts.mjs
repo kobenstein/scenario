@@ -418,7 +418,7 @@ export function whoIsInHim(ctx, t, { near = 1, clear = 0, people = null, pane = 
 }
 
 // ═════════════════════════ 5.36, 5.37 · the fifth part ═════════════════════════
-const KIT = { x: 1086, y: 600, w: 1520 };
+const KIT = { x: 1263, y: 590, w: 1140 }; // beside his little door, so that one sees the tag click onto it, with the same air to the tag and to the edge of the picture
 const BUILT = { x: 540, h: 1960, door: 790 }; // he stands on the left and looks over the kit, the middle of his little door lies at (x, door)
 const TAG = { x: BUILT.x, y: BUILT.door + 4, k: 0.74 };
 const builtHim = (t) => ({ t, l: 1, r: 0.45, shade: 0.6, light: '#ffe2b0', chest: { seam: 1, light: 0.75 } });
