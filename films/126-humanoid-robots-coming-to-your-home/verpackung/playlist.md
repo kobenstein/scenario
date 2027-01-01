@@ -4,7 +4,7 @@
 - **Endscreen unten links:** die Playlist von oben.
 - **Abo-Kreis:** Mitte 900/640, Durchmesser rund 300.
 - **Zeit:** 17:26,0 bis 17:41,0. Freie, stille Flächen im Schlussbild: x 90 bis 700, y 140 bis 483 und y 520 bis 863.
-- **Themenfamilie** für `kanalanalyse/familien.json`: beim Upload eintragen (Roboter, wie #116).
+- **Themenfamilie** in `kanalanalyse/familien.json`: `alltag`, eingetragen am 1.1.2027.
 
 # Werbepausen
 Fünf, im Studio als m:ss:Bild, jeweils am Bildschnitt nach der offenen Frage.
@@ -17,4 +17,10 @@ Fünf, im Studio als m:ss:Bild, jeweils am Bildschnitt nach der offenen Frage.
 | 4 | 10:11:18 | Why on earth would you open the door? |
 | 5 | 13:07:12 | But how would you know there's a person in there, and not just a clever toy? |
 
-Im fertigen Film beide Bilder an jeder Stelle ansehen (Zeit × 30, aufgerundet), bevor sie im Studio gesetzt werden.
+Beide Bilder an jeder Stelle am fertigen Film angesehen (1.1.2027): Das neue Bild beginnt genau dort.
+
+# YouTube
+- Video `W9Crmg7RIMk`, privat hochgeladen am 1.1.2027, erscheint Mo 4.1.2027 um 17:00 Wien. Thumbnail A gesetzt, in der Playlist.
+- **Studio erledigt am 1.1., nach dem Neuladen abgelesen. Bitte nichts davon noch einmal setzen:** Werbung an, Anzeigeneignung „Nichts davon“ · die fünf Pausen von oben, automatisch aus, keine Warnung · A/B-Test „Nur Thumbnail“ mit A, B und C gespeichert (Studio zeigt „Nicht berechtigt“, einziger Grund ist „nicht öffentlich“, er startet mit der Veröffentlichung) · Endscreen 17:26 bis Schluss wie oben · Untertitel Englisch aus `untertitel-en.srt` veröffentlicht · bezahlte Werbung Nein, KI-Kennzeichnung Ja, nicht für Kinder · kein Urheberrechtsanspruch.
+- Master: 17:41, 3.861.851.829 Bytes, sha256 `9b38b52e5fb5a4c7aae799dbc30e89ca5cbffad2ecaa6570465cddd4887ad9b0`. Liegt geprüft auf Jakobs MacBook in `~/Movies/TheGoodTakeoff-126` (nicht löschen), nach Google Drive erst, wenn dort Platz ist.
+- **Offen am Mo 4.1. nach 17:00:** Kurs-Kommentar anpinnen (Konto A), nachsehen, ob der Test läuft und die Werbung an ist, `films/belegung/126.json` löschen, am nächsten Tag die Klickrate lesen.
