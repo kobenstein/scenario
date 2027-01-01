@@ -1,6 +1,6 @@
 # Film 126 · Stand zum Fortsetzen
 
-**1. Jänner 2027, 0:00 Wien: IM BAU, der ganze Film steht, jeder Teil hat mindestens eine Kritik hinter sich.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
+**1. Jänner 2027, 3:30 Wien: IM BAU, der ganze Film steht, jeder Teil hat zwei Kritiken hinter sich, der Hook drei.** #120 und #131 sind eingeplant, der Koordinator hat um 04:06 das Startzeichen gegeben. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
 
 Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.md`, `shots.md`. Was jeder Agent zusätzlich bekommt: `AUFTRAG-BAU.md`, `AUFTRAG-KRITIK.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"`, Skript und Kritik mit `effort: "max"`. Im Bericht die Modell-ID nennen lassen.
 
@@ -22,12 +22,12 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 | s1a | 1.01 bis 1.34 | 1:02 bis 2:31 | Runde 2: 7,5, eingebaut. Runde 3 als Bestätigung offen |
 | s1b | 1.35 bis 1.68 | 2:31 bis 4:34 | **frei.** Runde 2: 8, eingebaut |
 | s2a | 2.01 bis 2.28 | 4:34 bis 6:17 | Runde 2: 7,5, eingebaut. Runde 3 als Bestätigung offen |
-| s2b | 2.29 bis 2.69 | 6:17 bis 8:05 | Runde 1: 7,5, eingebaut. Runde 2 läuft |
-| s3 | 3.01 bis 3.48 | 8:05 bis 10:11 | Runde 1: 7,5, eingebaut. Runde 2 läuft |
-| s4a | 4.01 bis 4.47 | 10:11 bis 12:33 | Runde 1: 7, eingebaut. Runde 2 läuft |
-| s4b | 4.48 bis 4.82 | 12:33 bis 14:37 | Runde 1: 7,5, eingebaut. Runde 2 läuft |
-| s5a | 5.01 bis 5.29 | 14:37 bis 16:00 | Runde 1: 7,5, eingebaut. Runde 2 läuft |
-| s5b | 5.30 bis 5.61 und Endbild | 16:00 bis 17:41 | Runde 1: 7, eingebaut. Runde 2 läuft |
+| s2b | 2.29 bis 2.69 | 6:17 bis 8:05 | **frei.** Runde 2: 7,5, eingebaut, danach 8,5 |
+| s3 | 3.01 bis 3.48 | 8:05 bis 10:11 | **frei.** Runde 2: 7,5, eingebaut, danach 8,5 |
+| s4a | 4.01 bis 4.47 | 10:11 bis 12:33 | **frei.** Runde 2: 7, eingebaut, danach 8 |
+| s4b | 4.48 bis 4.82 | 12:33 bis 14:37 | **frei.** Runde 2: 8, eingebaut |
+| s5a | 5.01 bis 5.29 | 14:37 bis 16:00 | **frei.** Runde 2: 7,5, eingebaut, danach 8 |
+| s5b | 5.30 bis 5.61 und Endbild | 16:00 bis 17:41 | **frei.** Runde 2: 7,5, eingebaut, danach 8 |
 | Ton | Geräusche, Mischung, Untertitel | ganzer Film | Mischung und Untertitel fertig. Geräusche für 4b, 5a, 5b fehlen, die für 2b, 3, 4a noch einmal gegen die ausgebesserten Bilder prüfen |
 
 Höchstens drei Bau-Agenten zugleich und höchstens sechs Agenten insgesamt (mit acht startete die Umgebung dreimal neu), jeder Teil mit eigener Kritik (frei ab 8 ohne offenen Muss-Punkt, höchstens drei Runden). Die Noten stehen in `motion-kritik.md`, die Berichte in `kritik/`. Kritiker öffnen beides erst, wenn ihre eigenen Noten stehen.
