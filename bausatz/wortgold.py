@@ -151,7 +151,8 @@ def gild(subtitles, words):
             a, b = round((on - start) * 1000), round((off - start) * 1000)
             plain = f'\\1c&H{style["PrimaryColour"][-6:]}&\\3c&H{style["OutlineColour"][-6:]}&\\3a&H{style["OutlineColour"][2:4]}&\\bord{style["Outline"]}'
             dark = f'\\1c{colour(INK)}\\3c{colour(INK)}\\3a&H00&\\bord0.5'
-            parts.append(f'{{{plain}\\t({a},{a + 1},{dark})\\t({b},{b + 1},{plain})}}{word}' if a > 0 else f'{{{dark}\\t({b},{b + 1},{plain})}}{word}')
+            # done by the very millisecond the gold comes or goes: a frame that falls exactly on it would otherwise show the old word dark without gold
+            parts.append(f'{{{plain}\\t({a - 1},{a},{dark})\\t({b - 1},{b},{plain})}}{word}' if a > 0 else f'{{{dark}\\t({b - 1},{b},{plain})}}{word}')
         out += [*gold, f'Dialogue: 1,{begin.strip()},{finish.strip()},{name},{actor},{left},{right},{bottom},{effect},{tags}{" ".join(parts)}']
 
     if compared and equal < 0.7 * compared:
