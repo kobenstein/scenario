@@ -1,4 +1,4 @@
-{"part": "s4b", "from": 753.4, "length": 124.4, "out": 0.05, "about": "The ticket, Aya and the small robot in Asakusa, salt, the eyes that light up, a stranger in the dark, Henry and the girl.",
+{"part": "s4b", "from": 753.4, "length": 124.4, "out": 0.05, "about": "The ticket, Aya and the small robot in old Tokyo, salt, the eyes that light up, a stranger in the dark, Henry and the girl.",
  "cues": [
   {"on": "4.48 $ -0.26", "play": "paper", "with": {"dur": 0.34, "peak": 0.06, "size": 0.7, "stiff": 0.9}, "db": -8, "pan": [0.2, 0.5], "room": "open", "see": "a hand has torn off the corner of the ticket"},
   {"on": "4.52 $ 0.52", "play": "knock", "with": {"material": "wood", "pitch": 640, "hard": 0.35, "ring": 0.35, "loose": 0.15}, "db": -9, "pan": [-0.2, 0.2], "scatter": 0.3, "room": "open", "hits": {"n": 13, "dur": 0.8, "ease": 0.9, "jitter": 0.012}, "see": "a bamboo blind rattles up in front of the stone lions"},

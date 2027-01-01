@@ -64,6 +64,14 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Feinschliff Stationen 4 und 5 | Bau | Opus 5.6 | high | 337.213 |
 | Geräusche für 4b, 5a, 5b, alle Listen nachgezogen, Mischung | Ton | Opus 5.6 | high | 372.540 |
 | Faktenblick vom 1. Januar | Prüfer | Opus 5.6 | max | 321.682 |
+| Schlusskritik Hook und Station 1, mit Ausbessern | Kritiker | Opus 5.6 | max | 385.962 |
+| Schlusskritik Station 2, mit Ausbessern | Kritiker | Opus 5.6 | max | 294.408 |
+| Schlusskritik Station 3 und 4a, mit Ausbessern | Kritiker | Opus 5.6 | max | 177.007 |
+| Schlusskritik Station 4b und 5, mit Ausbessern | Kritiker | Opus 5.6 | max | 315.229 |
+| Testzuschauer über den ganzen Film | Kritiker | Opus 5.6 | max | 253.997 |
+| Zuschauerwünsche Station 1 und 2a | Bau | Opus 5.6 | high | 257.960 |
+| Zuschauerwünsche Station 2b bis 4a | Bau | Opus 5.6 | high | 231.018 |
+| Zuschauerwünsche Station 5 und Endbild | Bau | Opus 5.6 | high | 258.245 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 

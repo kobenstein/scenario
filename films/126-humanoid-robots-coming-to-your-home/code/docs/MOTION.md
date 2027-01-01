@@ -98,7 +98,7 @@ Kein Mensch hat ein Gesicht. Wer im Rollstuhl sitzt oder im Bett liegt, ist aufr
 | Kamera | atmet immer, keine Reißschwenks, Endbild 15 s fast still |
 
 ## Farben
-Nachtblau und Indigo = Welt · Bernstein und Gold = Mensch, Licht, Klingel · Cyan = Software · Creme = Papier, Schnee, Schrift. Kein Rot, auch nicht bei der Laterne in Asakusa.
+Nachtblau und Indigo = Welt · Bernstein und Gold = Mensch, Licht, Klingel · Cyan = Software · Creme = Papier, Schnee, Schrift. Kein Rot, auch nicht bei der Papierlaterne in Tokio.
 Die drei Werte je Zeile sind Anker (dunkel, mittel, Licht), keine Fesseln.
 
 | Teil | Farbwelt | Anker |
@@ -110,7 +110,7 @@ Die drei Werte je Zeile sind Anker (dunkel, mittel, Licht), keine Fesseln.
 | 2b · 2.29 bis 2.69 | Bühnennacht: Tinte, Glühlampen, Cyan; 2.46 bis 2.62 Nacht mit Sternen und Türgold wie auf den Thumbnails; zum Schluss Morgen in deinem Haus | `#070a22` `#0f7f9f` `#ffd36b` |
 | 3 · 3.01 bis 3.48 | Sommerlicht kippt in Novemberregen, dann tiefe Tinte mit Cyan, am Ende violette Nacht | `#070a22` `#0a4a66` `#8fe6ff` |
 | 4a · 4.01 bis 4.47 | Schneeweiß, Creme, Himmelblau; Fackellicht im Fels; das Aquarium | `#4f7be0` `#c9d8f5` `#fbf8ee` |
-| 4b · 4.48 bis 4.82 | Abend in Asakusa in Bernstein und Pflaume, dann Nachmittagsgold bei Henry | `#2a1740` `#d97b2c` `#ffd889` |
+| 4b · 4.48 bis 4.82 | Abend in der Altstadt von Tokio in Bernstein und Pflaume, dann Nachmittagsgold bei Henry | `#2a1740` `#d97b2c` `#ffd889` |
 | 5a · 5.01 bis 5.29 | aus dem Dunkel in den goldenen Morgen vom Anfang, dann Abend mit Außenlampe | `#241a4a` `#8a4f7a` `#ffc98a` |
 | 5b · 5.30 bis Ende | aus Cyan und Regen ins warme Gold | `#2a1f55` `#c9802f` `#ffe6a0` |
 

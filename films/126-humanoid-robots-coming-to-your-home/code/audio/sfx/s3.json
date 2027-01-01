@@ -18,7 +18,7 @@
   {"on": "3.30 $ -1.04", "play": "lock", "with": {"turn": 0.3, "size": 1.3}, "db": -8, "pan": 0.0, "room": "hall", "see": "the ring of stars turns and locks"},
   {"on": "3.31 $ -0.39", "play": "latch", "with": {"size": 0.7}, "db": -9, "pan": 0.1, "see": "the padlock opens at the state line"},
   {"on": "3.33 0.45", "use": "drop", "pan": 0.0, "see": "the drop from the first minute lands on the tile"},
-  {"on": "3.36 $ -0.72", "play": "limb", "with": {"dur": 0.85, "peak": 0.3, "size": 1.3, "pad": 0.6, "stop": 0.8}, "db": -8, "pan": [-0.4, 0.0], "room": "room", "see": "the giant tips over the bed and catches himself"},
+  {"on": "3.36 $ -0.72", "play": "limb", "with": {"dur": 0.85, "peak": 0.3, "size": 0.95, "pad": 1.0, "stop": 1.0}, "db": -5, "pan": [-0.4, 0.0], "room": "room", "see": "the giant tips over the bed and catches himself"},
   {"on": "3.37 0.44", "play": "pad", "with": {"size": 1.4}, "db": -6, "pan": 0.2, "room": "open", "hits": [0, 0.06], "gain": [0, -3], "see": "he comes down on one of the two wooden stop buttons"},
   {"on": "3.42 $ 0.56", "play": "knock", "with": {"material": "wood", "pitch": 230, "hard": 0.2, "ring": 0.4}, "db": -9, "pan": -0.1, "room": "room", "see": "the legs wait in the umbrella stand"},
   {"on": "3.44 $ -1.45", "play": "latch", "with": {"size": 0.9}, "db": -8, "pan": 0.0, "room": "open", "see": "the small door in his chest opens, somebody is in there"},
