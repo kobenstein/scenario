@@ -1,7 +1,7 @@
 // Part 1a, 1.01 to 1.34: Turing is the person inside. What a robot at your door really brings along.
 import { at, bk, c3i, c3o, clamp, closeInto, form, glide, H, halo, kf, lin, mix, mixHex, morph, P, q4, ring, s2, scaled, sh, spring, type, W, xo } from '../../../../bausatz/index.mjs';
 import {
-  barsOnScreen, bathhouse, betweenThem, brochureAt, brochureCover, CHEST, CLOSE, coneOfLight, footprints, fortyHatches, fromTheBowl, frontTwo, headPast, headRadius, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundromat, lightSweep, looseHead, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, overTheRim, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab, YOU,
+  barsOnScreen, bathhouse, betweenThem, brochureAt, brochureCover, CHEST, CLOSE, coneOfLight, footprints, fortyHatches, fromTheBowl, frontTwo, headPast, headRadius, heap, heat, heatPicture, heatScale, HOLE, hugAndHill, humanInside, inside, laterVisit, laundress, laundromat, lightSweep, looseHead, nameTag, NEAR, nearScrub, onPage, onScreen, onThePath, onTheTiles, overTheRim, PORT, reader, rect, REST, rolling, scaleParts, splitAt, sweepAt, theShow, theVan, through, thrownSock, tilesTurn, tipOver, twoAndTwo, washOver, wetSlab, YOU,
 } from '../lib/s1a_parts.mjs';
 import { ARM } from '../lib/robot.mjs';
 import { brush } from '../lib/things.mjs';
@@ -343,13 +343,25 @@ function twoTwo(ctx, t, s) {
 const vanCam = (s, t) => { const down = s2(lin(s.r('1.27') - 0.45, said(s, '1.27', 'washes') + 0.1, t)); return { x: mix(mix(-24, 16, lin(s.a, s.r('1.27'), t)), -613.9, down), y: mix(0, 291.7, down), z: mix(1.035, 3.54, down) }; };
 /** How far the van still has to roll */
 const rolls = (s, t) => 1950 * (1 - lin(s.r('1.24') - 0.5, said(s, '1.24', 'driver') + 0.1, t)) ** 2.1;
+/** 1.27: when the hand comes, throws the last sock in and shuts the glass door, in seconds of the film. The sounds lie on `shuts` and `starts` */
+const laundryAt = (s) => {
+  const [somebody, washes, socks_] = [said(s, '1.27', 'somebody'), said(s, '1.27', 'washes'), said(s, '1.27', 'socks')];
+  return { opens: somebody + 0.17, comes: somebody + 0.37, throws: washes, lands: washes + 0.27, takes: washes + 0.17, shuts: washes + 0.4, starts: socks_, leaves: socks_ + 0.32, gone: socks_ + 0.8, angle: 112 };
+};
 function van(ctx, t, s) {
   const [driver, helper, door, answers, texts, washes] = [said(s, '1.24', 'driver'), said(s, '1.25', 'helper'), said(s, '1.25', 'door'), said(s, '1.26', 'answers'), said(s, '1.26', 'texts'), said(s, '1.27', 'washes')];
   const stop = driver + 0.1;
+  const wash = laundryAt(s);
+  const runs_ = t - wash.starts;
+  const clock = runs_ > 0 ? t - 0.35 * Math.exp(-runs_ / 0.35) : wash.starts - 0.35; // it starts slowly, soon it runs as fast as ever
+  const glass = (time) => wash.angle * bk(lin(wash.opens, wash.opens + 0.34, time), 1.1) * (1 - lin(wash.takes, wash.shuts, time) ** 1.7);
+  const flies = lin(wash.throws, wash.lands, t);
   theVan(ctx, t, {
     gone: rolls(s, t), dip: ring(t - stop, 1.6, 4) + 0.7 * lin(stop - 0.5, stop, t) * (t < stop ? 1 : 0),
     driver: s2(lin(driver - 0.12, driver + 0.3, t)), door: xo(lin(helper - 0.3, helper + 0.35, t)), ramp: lin(helper - 0.1, helper + 0.18, t) ** 2 * (1 - 0.05 * Math.abs(ring(t - helper - 0.18, 4, 9))), helper: lin(helper + 0.2, door + 0.72, t), texts: s2(lin(answers - 0.25, answers + 0.35, t)), bubbles: t - texts + 0.08,
-    drum: s2(lin(washes - 0.45, washes + 0.15, t)), suds: t - washes, names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t) + lin(s.r('1.27') - 0.5, s.r('1.27') - 0.12, t), lin(washes - 0.1, washes + 0.35, t)], // TEXTS is gone before the camera cuts it
+    drum: s2(lin(washes - 0.55, washes - 0.05, t)), suds: runs_, clock,
+    laundry: { topFirst: true, still: 1 - s2(lin(wash.starts + 0.02, wash.starts + 0.5, t)), water: s2(lin(wash.starts, wash.starts + 0.6, t)), door: glass(t), without: flies < 1 ? 0 : -1, big: mix(1.5, 1, s2(lin(wash.starts, wash.starts + 0.5, t))) },
+    over: (c) => { thrownSock(c, flies, { from: [235, 350], cam: vanCam(s, t) }); laundress(c, t, { ...wash, door: glass, cam: vanCam(s, t) }); }, names: [lin(driver - 0.05, driver + 0.4, t), 1, lin(answers - 0.05, answers + 0.4, t) + lin(s.r('1.27') - 0.5, s.r('1.27') - 0.12, t), lin(washes - 0.1, washes + 0.35, t)], // TEXTS is gone before the camera cuts it
     cam: vanCam(s, t),
   });
 }

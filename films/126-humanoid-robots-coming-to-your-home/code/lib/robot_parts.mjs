@@ -458,14 +458,15 @@ function armParts(pose, { cover, body, belly, thighs = [] }, arm, tone, far) {
   ];
   // What lies in front of his body throws its shadow on it, the further away the deeper
   const [towards, lower] = [tone.l < tone.r ? -1 : 1, 0.75];
-  const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [[...behind, ...before].flat(), handZ, Math.max(ahead(handZ), free(wrist))]];
+  const thrown = [[upper, upperZ, upperAhead], [fore, foreZ, foreAhead], [Object.assign([...behind, ...before].flat(), { pads: [...behind, ...before] }), handZ, Math.max(ahead(handZ), free(wrist))]];
   const shade = {
     near: near + 0.7, kind: 'shade', lines: [],
     paint: (c) => form(c, (q) => [body, belly, ...thighs].forEach((line) => trace(q, line)), null, (q) => {
       for (const [line, z, share] of thrown) {
         const away = 13 + 0.16 * clamp(z - middle - 90, 0, 260);
-        const moved = hull(line).map(([x, y]) => [x + towards * away, y + lower * away]);
-        form(q, moved, rgba(tone.dark, 0.62 * share * (1 - 0.6 * tone.night)));
+        const along = ([x, y]) => [x + towards * away, y + lower * away];
+        const pads = tone.soft && line.pads?.map((pad) => wound(pad.map(along))); // soft: a hand throws the shadow of a hand, finger by finger, not of the hull round it
+        form(q, pads ? (z) => pads.forEach((pad) => trace(z, pad)) : hull(line).map(along), rgba(tone.dark, 0.62 * share * (1 - 0.6 * tone.night)));
       }
     }),
   };
@@ -475,6 +476,9 @@ function armParts(pose, { cover, body, belly, thighs = [] }, arm, tone, far) {
     ...(shown < 1 ? between({ kind: 'joint', lines: [cup], paint: band }, near - 5.2, near + 1.15 + Math.max(0, shoulder[2] - middle), shown, edge) : []),
   ].map((part) => ({ ...part, group: one < 0 ? 'left' : 'right' }));
 }
+
+/** The same outline, always wound the same way: then many of them make one shape without holes */
+const wound = (line) => (line.reduce((sum, [x, y], i) => { const [a, b] = line[(i + 1) % line.length]; return sum + x * b - a * y; }, 0) < 0 ? [...line].reverse() : line);
 
 /** All his parts from back to front, for the skeleton of one pose and the options of giant() */
 export function partsOf(pose, options) {

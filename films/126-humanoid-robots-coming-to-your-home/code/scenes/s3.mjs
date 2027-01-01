@@ -139,7 +139,7 @@ function byNight(t, s) {
 
 /** 3.14 to 3.18 in one breath: one bell, all bells, all doors, your door */
 function theWall(ctx, t, s) {
-  const [ring, one, time, will, them, good, every, are, you] = [said(s, '3.14', 'ring'), said(s, '3.14', 'one'), said(s, '3.14', 'time'), said(s, '3.15', 'will'), said(s, '3.15', 'them'), said(s, '3.16', 'good'), said(s, '3.16', 'every'), s.r('3.17'), said(s, '3.17', 'you')];
+  const [ring, one, time, will, them, good, day, every, are, you] = [said(s, '3.14', 'ring'), said(s, '3.14', 'one'), said(s, '3.14', 'time'), said(s, '3.15', 'will'), said(s, '3.15', 'them'), said(s, '3.16', 'good'), said(s, '3.16', 'day'), said(s, '3.16', 'every'), s.r('3.17'), said(s, '3.17', 'you')];
   const back = s2(lin(time + 0.35, them + 0.1, t));
   const home = s2(lin(are - 0.75, are + 0.25, t));
   const start = { x: 0.62, y: 0.02, size: 640 * (300 / 640) ** (0.5 * lin(s.a, time + 0.6, t)), yaw: 0 };
@@ -153,7 +153,7 @@ function theWall(ctx, t, s) {
   const opens = wave(good - 0.5, 20);
   const pressed = t - one;
   const wall = endlessWall({
-    cam, hour: s2(lin(good - 0.5, every + 0.5, t)),
+    cam, hour: s2(lin(good - 0.5, every + 0.5, t)), sun: s2(lin(good, day + 0.36, t)),
     bell: (i, j) => (i === 1 && j === 0 ? lin(one - 0.04, one + 0.05, t) : lin(0, 0.12, rings(i, j))),
     rung: (i, j) => (rings(i, j) >= 0 ? rings(i, j) : i === 1 && j === 0 && pressed >= 0 ? pressed % 1.6 : -1),
     open: (i, j) => (i === 0 && j === 0 ? 0.625 : 1) * s2(lin(0, 0.7, opens(i, j))),
@@ -168,7 +168,7 @@ function theWall(ctx, t, s) {
     const sub = s.r('3.18');
     youInside(ctx, t, wall.at(0, 0), 1 - lin(sub + 0.2, sub + 0.5, t), s2(lin(0.36, 0.86, home)), wall.at(0, 0, 0.21, 0).x);
     const plate = wall.at(0, 0, 0.6, 0.56);
-    subscribe(ctx, t, { x: plate.x, y: plate.y, w: 0.54 * plate.h }, { grow: lin(you - 0.05, you + 0.4, t), near: lin(sub - 0.45, sub + 0.2, t), since: t - sub - 0.24 });
+    subscribe(ctx, t, { x: plate.x, y: plate.y, w: 0.54 * plate.h }, { grow: lin(you - 0.05, you + 0.65, t), near: lin(sub - 0.45, sub + 0.2, t), since: t - sub - 0.24 });
   }
 }
 

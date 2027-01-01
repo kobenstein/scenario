@@ -232,7 +232,13 @@ const pulseAt = (t, s) => { const from = (said(s, '4.38', 'robot') + 0.5 + said(
 const coastAt = (t, s) => {
   const [too, robot, by, wife, turn, controls] = [said(s, '4.38', 'too'), said(s, '4.38', 'robot'), said(s, '4.38', 'beside'), said(s, '4.39', 'wife'), said(s, '4.39', 'turn'), said(s, '4.39', 'controls')];
   const run = lin(too - 0.2, robot + 0.55, t);
+  const [portland, grown] = [said(s, '4.37', 'Portland'), s.r('4.38')];
+  const over = s.r('4.40') - 0.72; // here the way through the gate begins: by then nobody holds on to the robot
   return {
+    they: {
+      north: s2(lin(portland - 0.25, portland + 0.35, t)) * (1 - s2(lin(grown + 0.35, too, t))), comes: s2(lin(grown + 0.35, too, t)),
+      bend: s2(lin(robot - 0.05, robot + 0.75, t)), step: lin(by - 0.75, by - 0.05, t), touch: s2(lin(by - 0.35, by + 0.16, t)), free: lin(over - 0.62, over, t), wave: s2(lin(controls - 0.25, controls + 0.1, t)),
+    },
     names: [s2(lin(said(s, '4.37', 'Portland') - 0.35, said(s, '4.37', 'Portland') + 0.05, t)), s2(lin(said(s, '4.37', 'Francisco') - 0.55, said(s, '4.37', 'Francisco') - 0.1, t))],
     grown: s2(lin(s.r('4.38') - 0.1, too + 0.45, t)), run: run > 0 && run < 1 ? s2(run) * 0.5 + run * 0.5 : null, open: 0.92 * s2(lin(robot - 0.05, robot + 0.4, t)), inside: s2(lin(robot + 0.5, by, t)),
     pulse: pulseAt(t, s), // from now on what she does runs down the thread, always starting at her window
@@ -915,7 +921,7 @@ export default () => [
         const hole = [...near(1424, 500), 232 * 1.12, 372 * 1.12];
         const now = coastAt(t, s);
         const game = gameAt(t, following(s, '4.43'));
-        const coast = (part) => (c) => placed(c, [1180, 640], 1.12, [1180, 640], (q) => theCoast(q, t, { ...now, part, robot: false, apart: 190 * s2(lin(0, 0.7, u)) })); // the two step aside
+        const coast = (part) => (c) => placed(c, [1180, 640], 1.12, [1180, 640], (q) => theCoast(q, t, { ...now, part, robot: false, spare: 1 - lin(0, 0.3, u), apart: 190 * s2(lin(0, 0.7, u)) })); // the two step aside
         const wall = (c) => { coast('back')(c); veil(c, '#3f74d0', 0.8 * s2(lin(0.42, 0.66, u))); }; // the light of the water falls on the wall we go through
         through(ctx, e, hole, wall, (c) => faded(c, lin(0.02, 0.2, u), () => aquarium(c, t, { ...game, robot: false })), gate);
         const centre = [hole[0] + hole[2] / 2, hole[1] + hole[3] / 2];
@@ -941,7 +947,7 @@ export default () => [
         const end = [P.x - mix(26 / 470, 0.28 * 92 / 470, k) * P.h, P.y - mix((902 - 650) / 470, (902 - 654) / 470 + 0.05 * 92 / 470, k) * P.h];
         thread(ctx, pointBetween(outside(...L.from), inside(...T.from), k), end, { slack: mix(L.more.slack, T.more.slack, k), sway: mix(L.more.sway * 1.12 * zoom, T.more.sway * z * cover, k), t, width: mix(4 * 1.12 * zoom, T.width * z * cover, k), pulse: now.pulse, glow: 1 });
         if (u < 0.99) placed(ctx, at, zoom ** 1.6, centre, coast('front'));
-        castOn(ctx, P.x, P.y, { long: mix(from.shadow.long, to.shadow.long, k), skew: mix(from.shadow.skew, to.shadow.skew, k), a: mix(from.shadow.a, to.shadow.a, k) }, (c) => pole(c, 0, 0, P.h, { yaw: mix(60, 88, k), tint: mixHex(from.shadow.colour, to.shadow.colour, Math.round(k * 16) / 16), lift: mix(0.5, 0.7, k), out: 0.3 }));
+        castOn(ctx, P.x, P.y, { long: mix(from.shadow.long, to.shadow.long, k), skew: mix(from.shadow.skew, to.shadow.skew, k), a: mix(from.shadow.a, to.shadow.a, k) }, (c) => pole(c, 0, 0, P.h, { ...Object.fromEntries(['grip', 'twist', 'look', 'lean'].map((key) => [key, mix(from.look[key], 0, k)])), yaw: mix(from.look.yaw, 88, k), tint: mixHex(from.shadow.colour, to.shadow.colour, Math.round(k * 16) / 16), lift: mix(from.look.lift, 0.7, k), out: mix(from.look.out, 0.3, k) }));
         steeredPole(ctx, P, look, { ...to.door, open: mix(from.door.open, to.door.open, k), light: mix(from.door.light, to.door.light, k) });
       },
     },

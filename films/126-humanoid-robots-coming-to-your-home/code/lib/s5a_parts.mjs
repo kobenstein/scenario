@@ -1237,22 +1237,38 @@ const DEEP = 0.82; // from one door to the next, in distances at which a door st
 const [HOLE_W, HOLE_H] = [600, 880];
 const FACE = { w: 2800, h: 1560, x: 1400, y: 1440 }; // one house front, origin = middle of the threshold
 const hole = (c) => c.rect(-HOLE_W / 2, -HOLE_H, HOLE_W, HOLE_H);
+/** The door of today: cream white in the evening, lit from the right like the wall beside it */
+const CREAM = { base: '#efe0c4', light: () => [sh(HOLE_W, 0, 0, HOLE_H * 0.9, '#fff8e2', 0.9), sh(0, HOLE_H, HOLE_W * 0.62, HOLE_H * 0.12, '#b294a8', 0.72)] };
 /** The five fronts, from today back to the cave. wall(c, r) paints the front, leaf(c, r) what closes it, in the units of the front */
 const FRONTS = [
-  { // today: smooth plaster, a loudspeaker with a lit button
+  { // today: smooth plaster, a cream door, one big bell push of brass with the light of the lamp on it and nobody's name below
     ground: ['#3b3f94', '#20235f'], lines: 8, by: 'swing', sleeve: '#4f6fd0', skin: 'light', lit: '#ffdf9c',
     wall(c) {
       c.drawImage(plate(FACE.w, FACE.h, (x, y) => 0.18 + 0.75 * Math.exp(-(((x - FACE.x - 440) / 560) ** 2 + ((y - 800) / 520) ** 2)), [[0, '#2b3388'], [0.45, '#5160bd'], [1, '#c9b4d6']], { grain: 0.34, seed: 171 }), -FACE.x, -FACE.y);
-      form(c, rect(-HOLE_W / 2 - 46, -HOLE_H - 46, HOLE_W / 2 + 46, 0), '#d7d3ee', sh(HOLE_W / 2 + 46, 0, -HOLE_W / 2, 0, '#fff0cc', 0.8), sh(-HOLE_W / 2 - 46, 0, 0, 0, '#6f74b8', 0.7));
-      form(c, rrPts(392, -640, 150, 300, 20), '#27306f', sh(540, -640, 392, -340, '#6f80d8', 0.6));
-      for (let i = 0; i < 6; i++) form(c, rrPts(420, -612 + 18 * i, 94, 7, 3.5), '#121846');
-      for (let i = 0; i < 3; i++) form(c, rrPts(420, -476 + 42 * i, 94, 28, 8), i === 1 ? '#ffd27a' : '#5b6cc4', sh(514, 0, 420, 0, '#fff4cf', i === 1 ? 0.8 : 0.2));
-      halo(c, 467, -420, 120, '#ffcf70', 0.6, { grain: 0.3 });
+      form(c, rect(-HOLE_W / 2 - 46, -HOLE_H - 46, HOLE_W / 2 + 46, 0), '#5a4f9c', sh(HOLE_W / 2 + 46, 0, -HOLE_W / 2, 0, '#c79fc4', 0.75), sh(-HOLE_W / 2 - 46, 0, 0, 0, '#2c2a72', 0.8)); // a dark surround, so that the door is the lightest thing here
+      form(c, rect(-HOLE_W / 2 - 46, -HOLE_H - 46, HOLE_W / 2 + 46, -HOLE_H - 38), '#d9b3cf', sh(-HOLE_W / 2 - 46, 0, 200, 0, '#5a4f9c', 1));
+      const [bx, by] = [478, -520];
+      halo(c, bx + 10, by - 20, 330, '#ffc877', 0.62, { grain: 0.4 });
+      form(c, soft(circlePts(bx - 16, by + 20, 76)), rgba('#1a1a58', 0.5)); // its shadow, away from the lamp
+      form(c, circlePts(bx, by, 74), '#c98f3e', sh(bx + 62, by - 62, bx - 20, by + 10, '#fff0bf', 1), sh(bx - 66, by + 62, bx - 20, by + 18, '#7d4a38', 0.75));
+      form(c, circlePts(bx, by, 58), '#a8702f', sh(bx - 50, by + 50, bx + 10, by - 10, '#ffdf95', 0.9), sh(bx + 52, by - 52, bx + 10, by - 10, '#5b3038', 0.8)); // a hollow round the button
+      form(c, circlePts(bx, by, 40), '#f0c06a', orb(bx + 12, by - 14, 40, '#fffbe6', 1), sh(bx - 40, by + 36, bx - 8, by + 6, '#a8683a', 0.7));
+      form(c, soft([[bx + 2, by - 27], [bx + 17, by - 27], [bx + 27, by - 14], [bx + 20, by - 15], [bx + 10, by - 21]]), '#ffffff');
+      form(c, rrPts(bx - 86, by + 118, 164, 62, 8), rgba('#1a1a58', 0.5));
+      form(c, rrPts(bx - 78, by + 108, 156, 60, 8), '#c98f3e', sh(bx + 80, by + 100, bx - 20, by + 150, '#fff0bf', 0.95), sh(bx - 80, by + 172, bx, by + 130, '#6b3d3a', 0.8));
+      form(c, rrPts(bx - 67, by + 119, 134, 38, 4), '#efe4d0', sh(bx + 70, 0, bx - 50, 0, '#fffaf0', 0.9), sh(0, by + 116, 0, by + 128, '#a58d92', 0.7)); // an empty card behind glass
+      for (const dx of [-72.5, 72.5]) form(c, circlePts(bx + dx, by + 138, 3), '#6b3d3a');
     },
     leaf(c) {
-      form(c, rect(0, 0, HOLE_W, HOLE_H), '#1d6f86', sh(HOLE_W, 0, 0, HOLE_H, '#5cc0c4', 0.65), sh(0, HOLE_H, HOLE_W * 0.6, 0, '#0c3553', 0.8));
-      for (let i = 1; i < 6; i++) form(c, rect(i * 100 - 3, 0, i * 100 + 3, HOLE_H), '#0f4a63');
-      form(c, rrPts(522, 330, 22, 300, 11), '#ffe0a0', sh(544, 0, 522, 0, '#b8863c', 0.7));
+      form(c, rect(0, 0, HOLE_W, HOLE_H), CREAM.base, ...CREAM.light());
+      for (let i = 1; i < 6; i++) { // grooves: a dark side and a lit one
+        form(c, rect(i * 100 - 4, 0, i * 100 + 2, HOLE_H), '#8d7c98', sh(0, 0, 0, HOLE_H * 0.8, '#b7a3a8', 0.8));
+        form(c, rect(i * 100 - 9, 0, i * 100 - 4, HOLE_H), rgba('#fffdf2', 0.75));
+      }
+      form(c, rect(0, 0, HOLE_W, 40), null, sh(0, 0, 0, 44, '#6a5a90', 0.65)); // the lintel throws its shadow
+      form(c, rrPts(510, 342, 22, 306, 11), rgba('#6a5a90', 0.55));
+      for (const y of [368, 592]) form(c, rrPts(524, y, 18, 16, 4), '#8a5a34');
+      form(c, rrPts(522, 330, 22, 300, 11), '#d79f4a', sh(545, 0, 528, 0, '#fff0bd', 1), sh(521, 0, 530, 0, '#7f4c34', 0.9));
     },
   },
   { // a porch: white boards, a fly screen
@@ -1516,7 +1532,8 @@ function glassDoor(c, t, { open = 0, clear = 0, whole = 0, hit = -1, him = 1 }) 
   form(q, [[-240, -860], [-60, -860], [-290, -330], [-290, -640]], rgba('#ffffff', 0.13 * shine));
   form(q, [[-20, -860], [30, -860], [-290, -120], [-290, -230]], rgba('#ffffff', 0.1 * shine));
   q.globalAlpha *= lin(30, 260, clear);
-  for (const [x0, y0, x1, y1] of [[-300, -880, -270, 0], [270, -880, 300, 0], [-300, -880, 300, -850], [-300, -34, 300, 0]]) form(q, rect(x0, y0, x1, y1), '#1d6f86', sh(300, -880, -300, 0, '#5cc0c4', 0.65));
+  for (const [x0, y0, x1, y1] of [[-300, -880, -270, 0], [270, -880, 300, 0], [-300, -880, 300, -850], [-300, -34, 300, 0]]) form(q, rect(x0, y0, x1, y1), CREAM.base, sh(300, -880, -300, -90, '#fff8e2', 0.9), sh(-300, 0, 72, -774, '#b294a8', 0.72));
+  form(q, rect(-270, -850, 270, -34), null, sh(0, -850, 0, -836, '#5a4f9c', 0.6), sh(270, 0, 258, 0, '#5a4f9c', 0.55)); // the frame stands out over the glass
   q.restore();
   closes(c, 0, open, t, open > 0 ? freeze(sheet) : sheet, SHOWN);
 }

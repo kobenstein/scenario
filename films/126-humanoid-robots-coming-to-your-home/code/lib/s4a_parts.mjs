@@ -1,12 +1,12 @@
 // Everything that part 4a (4.01 to 4.47) shows and that does not come from a library: Brenda and Brian in the snow, Georgena at the museum.
 import {
-  art, bk, blob, canvas, clamp, dress, flatLook, form, H, halo, handShape, limb, lin, mix, mixHex, orb, personF, personS, personT, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, withUnit,
+  art, bk, blob, canvas, clamp, dress, even, flatLook, form, H, halo, handShape, limb, lin, mix, mixHex, morph, orb, personF, personS, personT, prng, rgba, s2, scaled, sh, soft, stage, trace, type, W, withUnit,
 } from '../../../../bausatz/index.mjs';
 import { makeThing, plateLight, space } from '../../../../bausatz/hands-solid.mjs';
 import { hull } from '../../../../bausatz/hands-shape.mjs';
-import { collar } from '../../../../bausatz/coat.mjs';
-import { breath } from '../../../../bausatz/person-parts.mjs';
-import { seenFrom } from '../../../../bausatz/slices.mjs';
+import { coatBody, coatCut, collar, halves, HIP, hoodBehind, neckline } from '../../../../bausatz/coat.mjs';
+import { breath, headF, joint, legShape, shading, SHOE_SIDE, shoeFront } from '../../../../bausatz/person-parts.mjs';
+import { seenFrom, sliceAt } from '../../../../bausatz/slices.mjs';
 import { aim, hand, handAt, handPath, mixPose, POSE } from './hands.mjs';
 import { towel } from './hands_cloth.mjs';
 import { jacketOnHook } from './home_hall.mjs';
@@ -2387,16 +2387,185 @@ export const museumPole = (t, { wave = 0, inside = 0, open = 0, both = 0 } = {})
   };
 };
 /**
+ * somebodyHere(ctx, x, y, h, options): one of the two sisters, half turned. She bends, shifts her weight, reaches for things and steps. Same units and same coat as personF.
+ * yaw = degrees her body turns to the right of the picture · face = degrees her head turns, nod −1..1 = up, tilt = radians her head leans to the right
+ * bow = radians from the hip, to the right of the picture · hips = [x, y] her weight · feet = [left, right], each [x, y over the ground]
+ * left, right = the arms as they lie in the picture: { at: [x, y] of the palm, upright units, turn = radians of the fingers, thumb, bend = side of the elbow, size = 0 in the pocket }
+ * warm = { at: [x, y] in the picture, r, a }: a second light, it falls on everything of her that is near it */
+function somebodyHere(ctx, x, y, h, { t = 0, look, hair, yaw = 0, face = yaw, nod = 0, tilt = 0, bow = 0, hips = [0, 0], feet = [[-46, 0], [46, 0]], left, right, l = 1, r = 0.35, shade = 0.4, warm = null } = {}) {
+  const k = h / 1000;
+  const turned = (yaw * Math.PI) / 180;
+  const [across, ahead] = [Math.cos(turned), Math.sin(turned)];
+  const seen = seenFrom(turned);
+  const near = yaw >= 0 ? -1 : 1; // the side of the picture on which the arm and the leg lie that are closer to us
+  const [coat, coatLit, coatDark] = look.coat;
+  const lit = (...steps) => shading(look, ...steps);
+  const light = { l, r };
+  const paint = (q) => scaled(q, x, y, k, (c) => {
+    const drop = hips[1] - breath(t);
+    // legs: the far one first
+    for (const side of [-near, near]) {
+      const [fx, up] = feet[side < 0 ? 0 : 1];
+      const hip = [hips[0] + side * 46 * across, -470 + drop * 0.5];
+      const ankle = [fx - 5 * ahead, -42 - up];
+      const long = Math.max(422, Math.hypot(ankle[0] - hip[0], ankle[1] - hip[1] - 8) + 0.8); // a leg that carries her is straight
+      const knee = joint([hip[0], hip[1] + 8], ankle, 0.504 * long, 0.496 * long, ahead < 0 ? -1 : 1);
+      const base = side === near || look.flat ? look : { ...look, legs: [mixHex(look.legs[0], look.legs[2], 0.6 * Math.abs(ahead)), look.legs[1], look.legs[2]] };
+      const bones = [hip, knee, ankle];
+      legShape(c, base, bones, [60, 46, 31], { dark: [0, -360, 0, -170] });
+      const [out, in_] = [Math.min(knee[0], ankle[0]), Math.max(knee[0], ankle[0])];
+      form(c, limb(bones, [60, 46, 31]), null, ...lit(sh(out - 48, 0, out - 24, 0, look.legs[1], 0.7 * l), sh(in_ + 48, 0, in_ + 24, 0, look.legs[1], 0.5 * r)));
+      const way = ahead < 0 ? -1 : 1;
+      const shoe = even(shoeFront(0, 0), 48);
+      const sideShoe = even(SHOE_SIDE.map(([px, py, corner]) => [px * way, py - 4, corner]), 48);
+      const outline = morph(sideShoe, shoe, s2(lin(0.95, 0.1, Math.abs(ahead))));
+      form(c, outline.map(([px, py]) => [px + fx, py - up]), look.shoe, ...lit(sh(fx - 38, 0, fx - 16, 0, coatLit, 0.5 * l), sh(fx + 44, 0, fx + 22, 0, coatLit, 0.5 * r)));
+    }
+    c.translate(hips[0], drop);
+    const cloth = { t, l, r, shade };
+    const [skirt, torso] = halves(coatCut());
+    const arm = (side) => {
+      const way = side < 0 ? left : right;
+      const close = side === near;
+      // where her hand is, seen from her bent body
+      const [dx, dy] = [way.at[0] - hips[0], way.at[1] - drop - HIP];
+      const palm = [dx * Math.cos(bow) + dy * Math.sin(bow), HIP + dy * Math.cos(bow) - dx * Math.sin(bow)];
+      const turn = (way.turn ?? Math.PI / 2) - bow;
+      const wrist = [palm[0] - 25 * Math.cos(turn), palm[1] - 25 * Math.sin(turn)];
+      const shoulder = [side * 96 * across + (close ? -6 : 10) * ahead, -764 - 12 * lin(-640, -900, wrist[1])];
+      const reach = Math.max(1, Math.hypot(wrist[0] - shoulder[0], wrist[1] - shoulder[1]) / 282); // a stretched arm brings its shoulder along
+      const elbow = joint(shoulder, wrist, 150 * reach, 134 * reach, way.bend ?? -side);
+      const outline = limb([shoulder, elbow, wrist], close ? [49, 46, 31] : [45, 41, 30]);
+      const xs = outline.map(([px]) => px);
+      const [from, to] = [Math.min(...xs), Math.max(...xs)];
+      const size = way.size ?? 1;
+      const showHand = () => { if (size > 0.02) handShape(c, look, palm[0], palm[1], turn, l > r ? -1 : 1, 1.08 * size, way.thumb ?? 1); };
+      if (!close) showHand();
+      if (close && !look.flat) within(c, (q) => { blob(q, seen.outline(torso)); blob(q, seen.outline(skirt)); }, () => shadowOn(c, limb([shoulder, elbow, wrist].map(([px, py]) => [px + 9, py + 13]), [51, 48, 34]), coatDark, 0.55)); // its shadow on her coat
+      form(c, outline, close ? coat : mixHex(coatDark, coat, 0.55), ...lit(
+        side < 0 ? sh(to + 24, -640, to - 76, -650, coatDark, shade * 0.9) : sh(from - 24, -640, from + 76, -650, coatDark, shade * 0.9),
+        sh(from - 4, 0, from + (close ? 40 : 30), 0, coatLit, l * (close ? 1 : 0.6)), sh(to + 4, 0, to - 34, 0, coatLit, r)));
+      if (close) showHand();
+    };
+    const upper = (draw) => { c.save(); c.translate(0, HIP); c.rotate(bow); c.translate(0, -HIP); draw(); c.restore(); };
+    upper(() => arm(-near));
+    coatBody(c, look, seen, skirt, { ...cloth, l: 0, r: 0 });
+    const edges = seen.outline(skirt).map(([px]) => px); // its light: as wide as on a coat of one piece
+    const chest = sliceAt(coatCut(), -640);
+    const inward = mix(8, 32, seen.sideways);
+    form(c, seen.outline(skirt).map(([px, py]) => [px * 0.985, py - 3]), null, ...lit(sh(Math.min(...edges) - 4, -560, seen.edge(chest, -1)[0] + inward, -560, coatLit, l), sh(Math.max(...edges) + 4, -560, seen.edge(chest, 1)[0] - inward, -560, coatLit, r)));
+    upper(() => {
+      hoodBehind(c, look, seen, light);
+      coatBody(c, look, seen, torso, { ...cloth, hem: false });
+      if (!look.flat) { // the zip goes on over the hip
+        c.save(); c.globalAlpha *= 0.8; c.strokeStyle = coatDark; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath();
+        blob(c, [-800, -690, -560, HIP].map((py) => seen.on(sliceAt(coatCut(), py), 0.06)), { close: false });
+        c.stroke(); c.restore();
+      }
+      arm(near);
+      neckline(c, look, seen);
+      c.save();
+      c.translate(12 * ahead, -922);
+      c.rotate(tilt - 0.35 * bow + 0.012 * Math.sin(0.8 * t));
+      headF(c, look, hair, face / 90, nod, light);
+      c.restore();
+      collar(c, look, seen, light);
+    });
+  });
+  if (!warm || warm.a <= 0.01) { paint(ctx); return; }
+  onOnePage(ctx, 1, paint, (c) => { // the light from the little door stays on her, it does not fall past her
+    c.globalCompositeOperation = 'source-atop';
+    orb(...warm.at, warm.r, SHELL_LIGHT, warm.a, 1.7)(c);
+  });
+}
+/** Two poses of somebodyHere, u 0..1 from one to the other */
+const poseMix = (a, b, u) => (typeof b === 'number' ? mix(a ?? b, b, u) : Array.isArray(b) ? b.map((v, i) => poseMix(a[i], v, u)) : Object.fromEntries(Object.keys(b).map((key) => [key, poseMix(a[key], b[key], u)])));
+/** Both feet on a way of `far` units in n steps: [left, right] as somebodyHere wants them, seen from the body that goes along */
+const stepping = (feet, far, n, u) => {
+  const first = far < 0 ? 0 : 1; // the foot on the side she goes to starts
+  return feet.map(([x, up], side) => {
+    const turns = [0, 1, 2, 3, 4, 5].filter((i) => i < n && i % 2 === (side === first ? 0 : 1));
+    const gone = turns.reduce((sum, i) => sum + s2(lin(i / n, (i + 1) / n, u)), 0) / turns.length;
+    const lift = turns.reduce((sum, i) => sum + Math.sin(Math.PI * lin(i / n, (i + 1) / n, u)), 0);
+    return [x + far * (gone - s2(u)), up + 26 * lift];
+  });
+};
+/**
+ * The two sisters beside the robot, as [x, y, h, who, options of somebodyHere].
+ * they = { north = they look up to where she lives, comes = they see her come down the thread, bend = the elder one leans down to the little door, a hand on its mast, step = the younger one comes closer,
+ * touch = she lays a hand on its screen as on a shoulder, free = both let go of it, wave = she waves back } , each 0..1 · pole = its P and look, apart = px each of them has stepped aside, out of `way` */
+function sistersNow(t, they, { P, look }, apart = 0, way = 190) {
+  const { north = 0, comes = 0, bend = 0, step = 0, touch = 0, free: gone = 0, wave = 0 } = they;
+  const free = s2(gone);
+  const at = poleAt(P.x, P.y, P.h, look);
+  const go = apart / way;
+  const idle = (speed, late) => Math.sin(speed * t + late);
+  const down = Math.PI / 2;
+  // the elder one: a hand in her pocket, then down to the door
+  const one = { x: 1188 - apart, y: 896, h: 500 };
+  const inOne = ([px, py]) => [(px - one.x) / 0.5, (py - one.y) / 0.5];
+  const oneStands = {
+    yaw: 34, face: 26 + 22 * idle(0.62, 0.4), nod: 0.08 * idle(0.9, 1), tilt: 0.03 * idle(0.7, 2), bow: 0.015 * idle(0.62, 0), hips: [-9 + 8 * idle(0.62, -0.6), 3], feet: [[-40, 0], [58, 0]],
+    left: { at: [-62, -446], turn: 1.1, size: 0, thumb: 1, bend: 1 }, right: { at: [112 + 3 * idle(0.62, 0), -448], turn: down + 0.05, size: 1, thumb: 1, bend: -1 },
+  };
+  const oneBends = {
+    yaw: 58, face: 74 + 5 * idle(1.1, 0), nod: -0.35 + 0.16 * idle(2.3, 0.4), tilt: 0.1 + 0.03 * idle(1.1, 1), bow: 0.47 + 0.012 * idle(1.3, 0), hips: [-40, 8], feet: [[-58, 0], [66, 0]],
+    left: { at: [46, -352], turn: 1.25, size: 1, thumb: 1, bend: 1 }, right: { at: inOne([P.x - 6, P.y - 0.80 * P.h]), turn: -0.5, size: 1, thumb: -1, bend: -1 },
+  };
+  const oneGlad = {
+    yaw: 46, face: 66 + 8 * idle(2.1, 0), nod: 0.05 + 0.2 * idle(5.2, 0), tilt: -0.05, bow: 0.1 + 0.015 * idle(5.2, 0.6), hips: [-14, 3], feet: [[-50, 0], [62, 0]],
+    left: { at: [52, -690], turn: -0.55, size: 1, thumb: -1, bend: 1 }, right: { at: [98, -452], turn: down, size: 1, thumb: 1, bend: -1 },
+  };
+  const first = poseMix(poseMix(oneStands, oneBends, bend), oneGlad, free);
+  first.face = mix(mix(first.face, -52, north), mix(-60, 66, s2(lin(0, 0.4, bend))), comes * (1 - s2(lin(0.5, 1, bend))) * (1 - free)); // she follows her with her head, from behind her shoulder to the door
+  first.nod = mix(first.nod, 0.35, north);
+  first.nod = mix(first.nod, 0.1, comes * (1 - bend) * (1 - free));
+  // the younger one: both hands at her front, a step, a hand on its shoulder, and she waves back
+  const from = 1628;
+  const close = 1576;
+  const two = { x: mix(mix(from, close, s2(step)), 1646, free) + apart, y: 896, h: 480 };
+  const inTwo = ([px, py]) => [(px - two.x) / 0.48, (py - two.y) / 0.48];
+  const twoStands = {
+    yaw: -36, face: -24 + 20 * idle(0.55, 2.4), nod: 0.08 * idle(0.8, 0), tilt: 0.03 * idle(0.6, 0), bow: 0.015 * idle(0.55, 1), hips: [8 + 8 * idle(0.55, 1.4), 3], feet: [[-56, 0], [42, 0]],
+    left: { at: [-112, -452], turn: down, size: 1, thumb: 1, bend: 1 }, right: { at: [-16, -640], turn: 3.5, size: 1, thumb: 1, bend: -1 },
+  };
+  const [sx, sy] = at.screen;
+  const twoTouches = {
+    yaw: -46, face: -66 + 5 * idle(0.9, 0), nod: -0.18 + 0.1 * idle(1.7, 1), tilt: -0.13 + 0.02 * idle(1.1, 0), bow: -0.14 + 0.01 * idle(1.2, 0), hips: [14, 4], feet: [[-60, 0], [46, 0]],
+    left: { at: inTwo([sx + 41, sy - 12]), turn: Math.PI + 0.35, size: 1, thumb: 1, bend: 1 }, right: { at: [88, -446], turn: down + 0.1, size: 1, thumb: 1, bend: -1 },
+  };
+  const swing = Math.sin(9 * t);
+  const twoWaves = {
+    yaw: -34, face: -58, nod: 0.05 + 0.08 * swing, tilt: -0.08, bow: 0.05, hips: [6, 3], feet: [[-56, 0], [44, 0]],
+    left: { at: [-96, -452], turn: down, size: 1, thumb: 1, bend: 1 }, right: { at: [176 + 16 * swing, -872 + 4 * swing], turn: -down + 0.3 * swing, size: 1, thumb: -1, bend: -1 },
+  };
+  const second = poseMix(poseMix(twoStands, twoTouches, touch), twoWaves, free);
+  second.right = poseMix(second.right, twoWaves.right, wave * (1 - free));
+  second.face = mix(mix(second.face, -74, north), -62, comes * (1 - touch) * (1 - free));
+  second.nod = mix(second.nod, 0.35, north * (1 - touch));
+  second.feet = free > 0 ? stepping(second.feet, (1646 - close) / 0.48, 2, gone) : stepping(second.feet, (close - from) / 0.48, 2, step);
+  if (go > 0) { first.feet = stepping(first.feet, -way / 0.5, 4, go); second.feet = stepping(second.feet, way / 0.48, 4, go); }
+  return [[one, WHO.sisterOne, first], [two, WHO.sisterTwo, second]];
+}
+/**
  * run 0..1 = the amber figure on the thread, null = not there · inside 0..1 = it stands in the open door · both 0..1 = a second one climbs in beside it · wave 0..1 · wife 0..1 = she sits beside Georgena
  * grown 0..1 = the thread · names = [portland, san francisco]
+ * they = what the sisters do, see sistersNow
+ * spare 0..1 = the shadows of the sisters leave out the place of the shadow that somebody else draws for the pole: two of them would be darker than one
  * part = 'back' without the sisters and the pole, 'front' only them · robot false = the pole, its shadow and its thread are drawn by somebody else */
-export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, wave = 0, wife = 0, grown = 0, names = [1, 1], sisters = 1, apart = 0, pulse = null, part = null, robot = true } = {}) {
+export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, wave = 0, wife = 0, grown = 0, names = [1, 1], sisters = 1, they = {}, apart = 0, pulse = null, part = null, robot = true, spare = 0 } = {}) {
   const P0 = MUSEUM_POLE;
   const shade = '#6c6fb4';
-  const crowd = [[1206 - apart, 896, 500, WHO.sisterOne, 1], [1640 + apart, 896, 480, WHO.sisterTwo, -1]];
+  const thePole = museumPole(t, { wave, inside, open, both });
+  const crowd = sisters > 0 ? sistersNow(t, they, thePole, apart) : [];
   if (part !== 'front') {
     theLand(ctx, t, { wife, names });
-    ctx.drawImage(art(`s4a shadows at the museum${robot ? '' : ', the sisters'}`, W, H, (q) => asOne(q, 0.5, (c) => { for (const [x, y, h, who] of crowd) { c.save(); c.translate(x, y); c.transform(1, 0, -0.9, -0.22, 0, 0); personF(c, 0, 0, h, { look: flatLook(shade), hair: who.hair }); c.restore(); } if (!robot) return; c.save(); c.translate(P0.x, P0.y); c.transform(1, 0, -0.9, -0.22, 0, 0); pole(c, 0, 0, P0.h, { yaw: 60, tint: shade }); c.restore(); })), 0, 0);
+    asOne(ctx, 0.5, (c) => { // the shadows do what they do
+      const lay = (x, y, draw) => { c.save(); c.translate(x, y); c.transform(1, 0, -0.9, -0.22, 0, 0); draw(c); c.restore(); };
+      for (const [{ x, y, h }, who, o] of crowd) lay(x, y, (q) => somebodyHere(q, 0, 0, h, { ...o, t, look: flatLook(shade), hair: who.hair }));
+      if (robot) lay(P0.x, P0.y, (q) => pole(q, 0, 0, P0.h, { ...thePole.look, tint: shade, ground: 0 }));
+      else if (spare > 0) { c.save(); c.globalCompositeOperation = 'destination-out'; onOnePage(c, spare, (z) => { z.save(); z.translate(P0.x, P0.y); z.transform(1, 0, -0.9, -0.22, 0, 0); pole(z, 0, 0, P0.h, { ...thePole.look, tint: shade, ground: 0 }); z.restore(); }); c.restore(); }
+    });
     // the thread comes round behind her sister to the little door
     const L = LONG_THREAD;
     if (grown > 0 && robot) thread(ctx, L.from, L.to, { ...L.more, t, grown, width: 4, pulse, glow: 1 });
@@ -2409,11 +2578,9 @@ export function theCoast(ctx, t, { run = null, inside = 0, open = 0, both = 0, w
     }
   }
   if (part === 'back') return;
-  const seen = s2(inside); // they notice that somebody is in it
-  if (sisters > 0) for (const [x, y, h, who, way] of crowd) personF(ctx, x, y, h, { t: t + (way < 0 ? 1.7 : 0), look: who.look, hair: who.hair, turn: mix(0.5 * Math.sin(0.9 * t + (way > 0 ? 0 : 2)), way * 0.9, seen), nod: 0.1 * Math.sin(2.1 * t + x) + 0.25 * (1 - seen) * Math.sin(0.7 * t + x) - 0.2 * wave, lean: -way * (30 * wave + 5 * Math.sin(1.1 * t + x)), arms: 'down', l: 1, r: 0.35, shade: 0.35 });
-  if (!robot) return;
-  const { P, look, door } = museumPole(t, { wave, inside, open, both });
-  steeredPole(ctx, P, look, door);
+  if (robot) steeredPole(ctx, thePole.P, thePole.look, thePole.door);
+  const warm = { at: [P0.door[0], P0.door[1] - 20], r: 262, a: 0.9 * s2(open) * (0.45 + 0.55 * inside) * (1 - clamp(apart / 60)) };
+  for (const [{ x, y, h }, who, o] of crowd) somebodyHere(ctx, x, y, h, { ...o, t: t + (who === WHO.sisterTwo ? 1.7 : 0), look: who.look, hair: who.hair, l: 1, r: 0.35, shade: 0.35, warm });
 }
 /** Sea and land, her room in the north, the museum in the south */
 function theLand(ctx, t, { wife, names }) {

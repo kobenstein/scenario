@@ -1560,12 +1560,12 @@ const desert = () => still('desert road', (c) => {
     for (const arm of [[[0, 0], [0, -tall]], [[0, -0.9], [0.42, -0.95], [0.44, -1.45]], [[0, -0.7], [-0.4, -0.72], [-0.42, -1.2]]]) form(c, limb(arm.map(([a, b]) => [x + a * k, y + b * k]), arm.map(() => 0.12 * k), 30), green[0], sh(x + 0.5 * green[1] * k, 0, x - 0.05 * k * green[1], 0, '#ffb58a', 0.8));
   }
   // the billboard
-  const [bx0, by0, bx1, by1] = [96, 96, 812, 392];
-  for (const x of [210, 690]) form(c, rect(x - 10, by1, x + 10, 640), '#2a2358', sh(x + 12, 0, x - 2, 0, '#ffb58a', 0.8));
+  const [bx0, by0, bx1, by1] = [136, 96, 852, 392];
+  for (const x of [250, 730]) form(c, rect(x - 10, by1, x + 10, 640), '#2a2358', sh(x + 12, 0, x - 2, 0, '#ffb58a', 0.8));
   form(c, rect(bx0 - 14, by0 - 14, bx1 + 14, by1 + 14), '#2a2358', sh(bx1 + 20, 0, bx1 - 60, 0, '#ffb58a', 0.8));
   form(c, rect(bx0, by0, bx1, by1), '#fbe9d2', sh(bx1, by1, bx0 + 200, by0, '#ffc890', 0.6), sh(bx0, by0, bx0 + 260, by1, '#b89ac8', 0.5));
   type(c, 'AMERICA', (bx0 + bx1) / 2, 224, { size: 128, align: 'center', color: '#1f2a7a' });
-  form(c, rect(236, 250, 672, 254), '#1f2a7a');
+  form(c, rect(276, 250, 712, 254), '#1f2a7a');
   type(c, 'DEPENDS ON YOUR STATE', (bx0 + bx1) / 2, 326, { size: 44, font: 'sans', weight: 700, sp: 0.6, align: 'center', color: '#1f2a7a' });
   // the line across, and its sign
   form(c, [S.pt(-2.1, 0, LINE_Z - 0.17), S.pt(2.1, 0, LINE_Z - 0.17), S.pt(2.1, 0, LINE_Z + 0.17), S.pt(-2.1, 0, LINE_Z + 0.17)], '#fff3dc', sh(1220, 800, 700, 830, '#ffffff', 0.5));

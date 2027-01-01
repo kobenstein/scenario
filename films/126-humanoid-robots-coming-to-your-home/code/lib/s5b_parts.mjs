@@ -57,17 +57,24 @@ const nightSky = () => still('night sky', (c) => {
   for (let i = 0; i < 90; i++) form(c, (q) => q.arc(W * chance(), 620 * chance() ** 1.4, mix(0.9, 2.4, chance() ** 3), 0, 7), rgba('#e4e6ff', 0.25 + 0.65 * chance()));
 });
 /** What hung on the hands of somebody: goggles and two gloves, empty. at = the nail, size = width of the goggles, swing in radians, warm 0..1 = the light of your window falls on them */
-const leftBehind = (ctx, at, size, swing, warm, light) => onItsPage(ctx, (c) => {
-  c.save();
-  c.translate(...at);
-  c.rotate(swing);
-  worn(c, 0, 1.46 * size, 0.95 * size, { way: 'nail', sway: swing * 46, ...light });
-  goggles(c, 0, 0.95 * size, size, { big: true, strap: 'hung', ...light });
-  c.restore();
-  c.globalCompositeOperation = 'source-atop';
-  const x = at[0] - (Math.sin(swing) + 0.5) * size;
-  for (const [reach, share] of [[0.12, 0.75], [0.46, 0.4]]) sh(x, 0, x + reach * size, 0, '#ffdfa6', share * warm)(c);
-});
+const leftBehind = (ctx, at, size, swing, warm, light) => {
+  const things = [(c) => worn(c, 0, 1.46 * size, 0.95 * size, { way: 'nail', sway: swing * 46, ...light }), (c) => goggles(c, 0, 0.95 * size, size, { big: true, strap: 'hung', ...light })];
+  const hung = (draw) => (c) => { c.save(); c.translate(...at); c.rotate(swing); draw(c); c.restore(); };
+  for (const thing of things) onItsPage(ctx, (c) => {
+    hung(thing)(c);
+    const x = at[0] - (Math.sin(swing) + 0.5) * size - Math.abs(swing) * 1.5 * size; // left of all of it: a light that begins inside would draw a line there
+    c.globalCompositeOperation = 'source-atop';
+    for (const [reach, share] of [[0.12 + 1.5 * Math.abs(swing), 0.75], [0.46 + 1.5 * Math.abs(swing), 0.4]]) sh(x, 0, x + reach * size, 0, '#ffdfa6', share * warm)(c);
+    edgeLight(c, hung(thing), [0.026 * size, 0.009 * size], '#ffe9bd', Math.min(1, 1.3 * warm)); // the window finds every edge that turns to it, each finger too
+  });
+};
+/** A bright rim on what the page holds: all of it that does not lie under the same drawing once more, moved [x, y] px away from the light */
+const edgeLight = (c, draw, [x, y], colour, alpha) => {
+  if (alpha <= 0) return;
+  c.globalCompositeOperation = 'source-over';
+  const rim = (q) => { q.save(); draw(q); q.restore(); q.globalCompositeOperation = 'source-in'; q.fillStyle = colour; q.fillRect(-W, -H, 3 * W, 3 * H); q.globalCompositeOperation = 'destination-out'; onItsPage(q, (z) => { z.translate(x, y); draw(z); }); };
+  faded(c, alpha, (q) => asPicture(q, [0, 0, W, H], 1, rim));
+};
 /**
  * level 0..1 = the cyan stands so high in him · grown 0..1 = the land falls away under him: roof, hill, stars · dive 0..1 = the camera falls down to his sock (5.31), a true way through the same land
  * swing = radians · line 0..1 = the thread: at first it is still a chain, and somebody else draws it · things = what hangs on it
@@ -779,7 +786,7 @@ export function forFree(ctx, t, { look = 0, flap = 0, near = 0, dog = 0, only = 
   placed(ctx, [960, 600], 1 + 0.07 * near, [960, 600], (c) => {
     if (only !== 'before') {
       place.back(c, t);
-      place.shadow(c, (q) => giant(q, x, y, h, { ...him, mode: 'flat' }));
+      place.shadow(c, (q) => asPicture(q, [0, 0, W, H], 1, (z) => giant(z, x, y, h, { ...him, mode: 'flat' }))); // one shape, or arm and body would darken each other
     }
     if (!only) {
       onItsPage(c, (q) => giant(q, x, y, h, him));
@@ -881,6 +888,14 @@ const RANGES = [
 const crestOf = (i) => memo(`s5b crest ${i}`, () => { const line = RANGES[i].crest; return (x) => { let n = 1; while (n < line.length - 1 && line[n][0] < x) n++; const [a, b] = [line[n - 1], line[n]]; return mix(a[1], b[1], s2((x - a[0]) / (b[0] - a[0]))); }; });
 /** Your mother's house, behind the last range */
 const FAR_HOUSE = { x: 1110, y: 476, h: 128 };
+const CHIMNEY = [14.5, -133.5]; // its mouth, from the foot of the house
+/** She is at home: smoke. It is drawn before the house, so it comes up out of the pot: narrow and thick there, then wide and thin */
+function fromChimney(ctx, t, x, y) {
+  for (let n = 0; n < 22; n++) {
+    const u = (0.16 * t + n / 22) % 1;
+    halo(ctx, x - 66 * u ** 1.5 + 9 * Math.sin(5 * u + 0.8 * t) * u, y + 7 - 168 * u, 9 + 30 * u, '#7353a6', 0.72 * lin(0, 0.04, u) * (1 - u) ** 1.5, { op: 'source-over', grain: 0.35 });
+  }
+}
 /**
  * What is outside. lie 0..1 = the land rises over the people who pass, and they are mountains · walk = seconds they have walked · home 0..1 = there is the small house with its light
  */
@@ -893,13 +908,10 @@ function beyond(ctx, t, { lie = 0, walk = 0, home: there = 1 }) {
     if (i === 0 && there > 0) { // it stands on the far side, its foot behind the crest
       ctx.save();
       ctx.globalAlpha *= there;
+      fromChimney(ctx, t, at + CHIMNEY[0], FAR_HOUSE.y + CHIMNEY[1]);
       home.house(ctx, at, FAR_HOUSE.y, FAR_HOUSE.h, { from: 'front', light: 'night', window: 1, lamp: 1 });
       ctx.restore();
       halo(ctx, at, FAR_HOUSE.y - 78, 58 + 5 * Math.sin(2 * t), '#ffd36a', 0.55 * there, { grain: 0.3 });
-      for (let n = 0; n < 7; n++) { // she is at home: smoke from the chimney
-        const u = (0.16 * t + n / 7) % 1;
-        halo(ctx, at + 31 - 58 * u ** 1.4 + 7 * Math.sin(5 * u + 0.8 * t) * u, FAR_HOUSE.y - 150 - 128 * u, 8 + 26 * u, '#7a5aa8', 0.62 * there * Math.sin(Math.PI * u ** 0.6), { op: 'source-over', grain: 0.35 });
-      }
     }
     const crest = crestOf(i);
     const u = s2(clamp(1.24 * lie - 0.12 * i));
@@ -932,6 +944,20 @@ function earlyLight(ctx, { x0, y0, x1, y1 }, a, [warm, bright] = ['#ffc873', '#f
 /** 5.40 → 5.41: the street goes under in the night, only the door over there stays, and it is yours */
 export const doorOverThere = (ctx, u, before, after) => onlyThis(ctx, u, before, after, { from: DOOR_THERE, to: FRONT_DOOR, outline: () => rect(-1, -1.76, 1, 1.76), dusk: '#1a2673', ride: [0, 0.64], sink: [0.1, 0.48], becomes: [0.24, 0.5], rise: [0.4, 0.92] });
 const SPY = [912, 647];
+/** The wood of your door from a hand's breadth away: straight fibres from top to bottom, thin long pores, and the light of the hall over it */
+const blueWood = () => still('blue wood', (q) => {
+  const chance = prng(41);
+  const bands = Array.from({ length: 30 }, () => [W * chance(), 8 + 60 * chance() ** 2, (chance() - 0.5) * 0.3]);
+  const tone = Float32Array.from({ length: W + 1 }, (_, x) => bands.reduce((sum, [at, wide, much]) => sum + much * Math.exp(-(((x - at) / wide) ** 2)), 0) + 0.035 * Math.sin(x / 3.1) + 0.03 * Math.sin(x / 7.7 + 1));
+  q.drawImage(plate(W, H, (x, y) => clamp(0.4 + 0.2 * Math.exp(-(((x - 960) / 800) ** 2)) + 0.42 * tone[Math.max(0, Math.min(W, Math.round(x + 5 * Math.sin(y / 420))))]), [[0, '#101a5c'], [0.5, '#2546b4'], [1, '#6f97ff']], { grain: 0.3, seed: 73 }), 0, 0);
+  for (let i = 0; i < 230; i++) { // pores: dark, with a light side
+    const [x, y, long] = [W * chance(), H * (1.3 * chance() - 0.25), 70 + 420 * chance() ** 2];
+    const [wide, deep] = [1 + 1.7 * chance(), 0.2 + 0.4 * chance()];
+    const line = (off) => (c) => blob(c, limb([[x + off, y], [x + off + 2 * Math.sin(i), y + long / 2], [x + off, y + long]], [0.2, wide / 2, 0.2], 10));
+    form(q, line(1.6), rgba('#86a6ff', 0.5 * deep));
+    form(q, line(0), rgba('#0d1550', deep));
+  }
+});
 const INSIDE = (rim) => home.hall({ view: 'hall', light: ['dawn', 'day', 0.7], rim, chain: 1, jacket: { swing: 0 } });
 /** What the round window shows once it is large: middle, radius */
 const ROUND = { x: 960, y: 520, r: 452 };
@@ -950,9 +976,12 @@ export function whoForDoor(ctx, t, { near = 0, through = 0, hand: touch = 1, rim
     const { x: yx, y: yy, h } = place.at.you;
     if (near < 0.75) personF(c, yx + 96, yy + 34, 0.98 * h, { t, ...WHO.you, back: 1, arms: 'reach', raise: 0.62 * touch, l: 0.4, r: 1, shade: 0.7, nod: 0.25 });
   });
-  if (near > 0.55) faded(ctx, lin(0.55, 0.8, near), (c) => c.drawImage(still('blue wood', (q) => {
-    q.drawImage(plate(W, H, (xx, yyy) => clamp(0.34 + 0.3 * Math.exp(-(((xx - 960) / 760) ** 2)) + 0.05 * Math.sin(yyy / 9 + 3 * Math.sin(xx / 260)) + 0.1 * Math.sin(yyy / 57 + Math.sin(xx / 400))), [[0, '#101a5c'], [0.5, '#2546b4'], [1, '#6f97ff']], { grain: 0.4, seed: 73 }), 0, 0);
-  }), 0, 0));
+  if (near > 0.6 && through < 1) faded(ctx, lin(0.6, 0.84, near), (c) => { // the wood goes along with the brass ring on it
+    const [k, wide, tall] = [r / ROUND.r, W, H];
+    c.translate(x, y); c.scale(k, k);
+    const [across, up] = [Math.ceil((W / 2 / k - wide / 2) / wide), Math.ceil((H / 2 / k + Math.abs(y - H / 2) / k - tall / 2) / tall)].map((v) => Math.max(0, v));
+    for (let i = -across; i <= across; i++) for (let j = -up; j <= up; j++) { c.save(); c.translate(i * wide, j * tall); c.scale(i % 2 ? -1 : 1, j % 2 ? -1 : 1); c.drawImage(blueWood(), -wide / 2 - 1, -tall / 2 - 1, wide + 2, tall + 2); c.restore(); }
+  });
   const [k, my] = [Math.min(1, r / ROUND.r) / mix(1.12, 1, through), mix(560, 540, through)]; // the evening in the glass: how large, and which height of it is in the middle
   if (through < 1) home.peephole(ctx, x, y, r, { through: (c) => { c.save(); c.scale(k / r, k / r); c.translate(-960, -my); if (near > 0.3) beyond(c, t, out); c.restore(); } });
   asOne(ctx, lin(0.4, 0.95, through), (c) => framed(c, (q) => q.arc(x, y, 0.965 * r, 0, 7), (q) => { q.translate(x, y); q.scale(k, k); q.translate(-960, -my); beyond(q, t, out); })); // the glass goes away
@@ -1284,7 +1313,7 @@ const onHisWay = (t, steps) => {
   const lift = Math.sin(Math.PI * (steps % 1));
   return { t, eyes: 1, eye: 1300, far: 2100, amp: 0.55 * lift, ph: 0.5 * steps, sway: 16 * (Math.floor(steps) % 2 ? 1 : -1) * lift, nod: 0.12, l: 0.2, r: 0.9, light: '#ffd9ae', shade: 0.7, ground: 0.9 };
 };
-const measuring = (t, no) => ({ ...STAND.level, right: { on: [298, -640, 190], fingers: [0.1, 0.5, 0.7], palm: [-0.2, -0.5, 0.8], elbow: [0.9, 0.5, -0.2], hand: 'grip' }, t, eyes: 1, nod: 0.05, turn: 0.35 + 0.2 * no, tilt: 0.1, l: 0.9, r: 0.3, light: '#ffe2b4', shade: 0.6 });
+const measuring = (t, no) => ({ ...STAND.level, right: { on: [298, -640, 190], fingers: [0.1, 0.5, 0.7], palm: [-0.2, -0.5, 0.8], elbow: [0.45, 1, 0.1], hand: 'grip' }, t, soft: 1, eyes: 1, nod: 0.05, turn: 0.35 + 0.2 * no, tilt: 0.1, l: 0.9, r: 0.3, light: '#ffe2b4', shade: 0.6 });
 /** from = its left end */
 function shelfWall(ctx, from = -WALL.left) {
   const { left, top, w, h } = WALL;
@@ -1434,7 +1463,7 @@ const toFarRoom = (near) => {
   return { zoom, past: zoom ** 2, at: [mix(from[0], to[0], go), mix(from[1], to[1], go)] }; // past = how fast the room goes by, faster than what is out there
 };
 const FLAGS = ['#efe5d6', '#3f63c9', '#d9825a', '#2f8f9c', '#e08fb4'];
-const STOOPED = { ...STAND.stoop, eyes: 1, crouch: 0.5, turn: -0.42, nod: 0.5, tilt: -0.06, l: 1, r: 0.3, light: '#ffe2b4', shade: 0.65, ground: 0.8 };
+const STOOPED = { ...STAND.stoop, soft: 1, eyes: 1, crouch: 0.5, turn: -0.42, nod: 0.5, tilt: -0.06, l: 1, r: 0.3, light: '#ffe2b4', shade: 0.65, ground: 0.8 };
 /** He dances as far as the ceiling lets him: from one leg to the other and back in one beat, his head comes a moment later */
 const dancing = (t, beat) => { const go = 2 * Math.PI * beat; return { ...STOOPED, t, sway: 26 * Math.sin(go), lean: 0.05 * Math.sin(go), tilt: STOOPED.tilt + 0.3 * Math.sin(go - 0.6), crouch: STOOPED.crouch + 0.04 * Math.cos(2 * go) }; };
 /** What he wears moves with him: [left shoulder, right shoulder] in px, roll of his head in radians */
@@ -1488,6 +1517,34 @@ function theRoom(ctx, t, near, him, up) {
   if (up > 0) thread(ctx, ends[1], ends[0], { ...look, sway: -sway, grown: 1 - s2(lin(0.05, 0.55, up)) }); // it goes into the bright window
   else thread(ctx, ...ends, { ...look, sway, pulse: (0.45 * t) % 1 });
 }
+/**
+ * A book on its way to a pennant, solid all the time: it tips over the string head first, its cover opens on the coloured page, and its two lower corners fold behind it.
+ * tip 0..1 = the way · w = its width now · long = the height of the pennant · sag = how far the string bends under the middle of it
+ */
+function bookToPennant(ctx, at, turn, { book: [, , tall, cover], flag, tip, w, long, sag }) {
+  const over = Math.PI * s2(lin(0, 0.62, tip));
+  const opens = s2(lin(0.3, 0.72, tip));
+  const folds = s2(lin(0.5, 1, tip));
+  const high = mix(tall, long, folds);
+  const [cos, sin] = [Math.cos(over), Math.sin(over)];
+  /** x across from its left edge, v from the string to its free end */
+  const spot = (x, v) => [w / 2 + (x - w / 2) * cos + v * sin, (x - w / 2) * sin - v * cos];
+  const half = (w / 2) * (1 - folds);
+  const middle = spot(w / 2, 0).map((v, i) => v + sag[i] * folds);
+  const line = [spot(0, 0), middle, spot(w, 0), spot(w / 2 + half, high), spot(w / 2 - half, high)];
+  const xs = line.map((p) => p[0]);
+  const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+  placed(ctx, at, 1, [0, 0], (c) => form(c, line, flag, sh(x0 - 10, 0, x0 + (x1 - x0) * 0.8, 0, mixHex(flag, '#fff6dc', 0.7), 0.7), (q) => {
+    if (folds > 0 && folds < 1) for (const side of [-1, 1]) { // the corner that is turning away from the light
+      const edge = (x) => w / 2 + side * x;
+      form(q, [spot(edge(w / 2), 0), spot(edge(half), high), spot(edge(half * 0.35), high)], mixHex(flag, '#2a1f63', 0.42));
+    }
+    const page = w * (1 - opens);
+    if (page < 1) return;
+    form(q, [spot(w, 0), spot(w - page, 0), spot(w - page, high), spot(w, high)], cover, sh(x0 - 6, 0, x0 + w * 0.6, 0, mixHex(cover, '#fff0cc', 0.6), 0.75 * (1 - Math.sin(over) * 0.5)), sh(...spot(w / 2, -6), ...spot(w / 2, high * 0.5), '#1f1a5c', 0.5 * (1 - opens)));
+    form(q, [spot(w, high - 26), spot(w - page, high - 26), spot(w - page, high - 34), spot(w, high - 34)], rgba('#fff3da', 0.7));
+  }), turn);
+}
 /** The board sags and is the string, its books tip over it and hang down as pennants */
 function garland(ctx, t, { blow, come, moved, falls = 1 }) {
   const sway = 6 * Math.sin(1.3 * t);
@@ -1508,7 +1565,8 @@ function garland(ctx, t, { blow, come, moved, falls = 1 }) {
     const lean = book ? bookLeans(t, falls, n - 1) : 0;
     const at = book ? onBoard(book[0] + 6 * (n - 1) + 10 * falls).map((v, i) => mix(v, a[i], tip)) : a;
     if (Math.abs(high) < 2) continue;
-    const colour = book ? mixHex(book[3], FLAGS[n % 5], tip) : FLAGS[n % 5];
+    if (book && tip < 1) { bookToPennant(ctx, at, mix(SHELF_TILT + lean, pennant.turn, tip), { book, flag: FLAGS[n % 5], tip, w, long: 0.98 * pennant.w, sag: [mx - pennant.w / 2, my] }); continue; }
+    const colour = FLAGS[n % 5];
     const blown = (0.06 * Math.sin(2 * t + 3 * n + 1) + 0.3 * blow * Math.exp(-(((at[0] - 560) / 260) ** 2))) * tip;
     placed(ctx, at, 1, [0, 0], (c) => form(c, [[0, 0], [mix(w / 2, mx, tip), my * tip], [w, 0], [mix(w, w / 2, tip) + 70 * blown, high], [mix(0, w / 2, tip) + 70 * blown, high]], colour, sh(-10, 0, w * 0.8, 0, mixHex(colour, '#fff6dc', 0.7), 0.7)), mix(SHELF_TILT + lean, pennant.turn, tip));
   }

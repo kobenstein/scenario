@@ -1,8 +1,8 @@
 // Part 1a, 1.01 to 1.34: the tag on his chest, the stage, the other bath, the van, the laundromat and the people of paper.
 import {
-  art, at, bk, blob, c3i, clamp, dress, even, flatLook, form, freeze, H, halo, handShape, layer, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, spring, stage, trace, type, unit, W, withUnit, words, xo,
+  art, at, bk, blob, c3i, c3o, clamp, dress, even, flatLook, form, freeze, H, halo, handShape, kf, layer, limb, lin, memo, mix, mixHex, orb, orbIn, osc, P, personF, personS, personT, plate, prng, q4, rgba, s2, scaled, sh, soft, spline, spring, stage, trace, type, unit, W, withUnit, words, xo,
 } from '../../../../bausatz/index.mjs';
-import { hand, handAt, mixPose, POSE as ROBOT } from './hands.mjs';
+import { hand, handAt, handPath, mixPose, POSE as ROBOT } from './hands.mjs';
 import { phone } from './hands_props.mjs';
 import * as home from './home.mjs';
 import { ARM, giant, giantAt, pilot, pilotAt, thread, threadAt } from './robot.mjs';
@@ -1829,37 +1829,117 @@ const vanShell = () => still('van', (c) => {
   form(c, (q) => q.ellipse(1772, 632, 22, 34, 0.25, 0, 7), '#fff6d8');
   form(c, rect(120, 520, 134, 610), '#8a5fd0');
 });
-function wheel(c, x, y, r, turn, drum, t) {
+function wheel(c, x, y, r, turn, drum, t, state = {}) {
   form(c, (q) => q.arc(x, y, r, 0, 7), '#0b1244', orbIn(x, y, r, '#2f468f', 0.55));
   form(c, (q) => q.arc(x, y, 0.72 * r, 0, 7), '#b9c6ee', sh(x - r, y - r, x, y, '#ffffff', 0.9), sh(x + r, y + r, x, y, '#5f75c4', 0.8));
   if (drum < 1) for (let i = 0; i < 6; i++) { const a = turn + (i * Math.PI) / 3; form(c, (q) => q.arc(x + 0.45 * r * Math.cos(a), y + 0.45 * r * Math.sin(a), 0.11 * r, 0, 7), '#24367f'); }
-  if (drum > 0) washDrum(c, x, y, 0.62 * r * xo(drum), t);
+  if (drum > 0) washDrum(c, x, y, 0.62 * r * xo(drum), t, state);
   else form(c, (q) => q.arc(x, y, 0.13 * r, 0, 7), '#5f75c4');
 }
 const sockSprite = (kind, n = 0) => art(`s1a sock ${kind} ${n}`, 260, 260, (c) => withUnit(2, () => { if (kind === 'pair') socks(c, 130, 130, 190, { roll: n * 40, l: 1, r: 0.5, shade: 0.6, top: 0.6 }); else sock(c, 130, 130, 190, { roll: n * 60, foot: 60, fat: 0.6, sway: n * 8, l: 1, r: 0.5, shade: 0.6, top: 0.5 }); }), 2);
-/** A washing drum behind its round glass: ringed socks go round in it. (x, y) = its middle, r = radius of the glass */
-export function washDrum(c, x, y, r, t, { n = 7, speed = 2.1, glow = 1 } = {}) {
+/** How the socks lie at the bottom while the drum stands still: [x, y] in radii of the glass, angle. The first one is the one that is thrown in, it lies on top */
+const HEAP = [[0.03, 0.4, 0.5], [0.42, 0.55, 2.2], [-0.42, 0.56, 1.1], [0.2, 0.72, 3.5], [-0.2, 0.74, 0.3], [-0.6, 0.42, 2.0], [0.62, 0.36, 1.2]];
+/**
+ * A washing drum behind its round glass: ringed socks go round in it. (x, y) = its middle, r = radius of the glass
+ * still 0..1 = the socks lie in a heap at its bottom · water 0..1 · door = degrees its glass door stands open to the left, 0 = shut · without = this sock is not in it yet · big = how much larger the thrown one still is · topFirst = the thrown one lies on top of the others
+ */
+export function washDrum(c, x, y, r, t, { n = 7, speed = 2.1, glow = 1, still: lies = 0, water: level = 1, door = 0, without = -1, big = 1, topFirst = false } = {}) {
   if (r < 2) return;
   inside(c, (q) => q.arc(x, y, r, 0, 7), (q) => {
     form(q, rect(x - r, y - r, x + r, y + r), '#ffd98a', orb(x - 0.15 * r, y - 0.25 * r, 1.0 * r, '#fff6d8', 0.95 * glow), orbIn(x, y, 1.05 * r, '#c98a3e', 0.7));
     for (let i = 0; i < 22; i++) { const [a, d] = [t * speed + i * 2.4, r * Math.sqrt((i + 0.5) / 22) * 0.95]; form(q, (e) => e.arc(x + d * Math.cos(a), y + d * Math.sin(a), 0.022 * r, 0, 7), rgba('#b87a34', 0.5)); }
-    for (let i = 0; i < n; i++) { // up along the wall, then they fall
+    for (let k = 0; k < n; k++) { // up along the wall, then they fall
+      const i = topFirst ? n - 1 - k : k;
+      if (i === without) continue;
       const v = (t * speed * 0.22 + i / n) % 1;
       const a = v < 0.62 ? mix(1.9, -1.9, v / 0.62) : null;
       const [sx, sy] = a !== null ? [0.62 * Math.cos(a), 0.62 * Math.sin(a)] : ((w) => [mix(-0.2, -0.24, w), mix(-0.586, 0.586, w * w)])((v - 0.62) / 0.38);
-      const size = r * (0.66 + 0.1 * (i % 3));
-      q.save(); q.translate(x + r * sx, y + r * sy); q.rotate(t * speed * 1.4 + i * 1.9); q.drawImage(sockSprite('one', i % 3), -size / 2, -size / 2, size, size); q.restore();
+      const size = r * (0.66 + 0.1 * (i % 3)) * (i ? 1 : big);
+      const [hx, hy, ha] = HEAP[i % HEAP.length];
+      const spin = t * speed * 1.4 + i * 1.9;
+      q.save(); q.translate(x + r * mix(sx, hx, lies), y + r * mix(sy, hy, lies)); q.rotate(lies > 0 ? spin + lies * Math.atan2(Math.sin(ha - spin), Math.cos(ha - spin)) : spin); q.drawImage(sockSprite('one', i % 3), -size / 2, -size / 2, size, size); q.restore();
     }
-    form(q, (e) => { e.moveTo(x - r, y + 0.42 * r + 0.05 * r * Math.sin(t * 3)); for (let k = 0; k <= 12; k++) e.lineTo(x - r + (k / 6) * r, y + 0.46 * r + 0.05 * r * Math.sin(t * 4 + k * 0.9)); e.lineTo(x + r, y + r); e.lineTo(x - r, y + r); e.closePath(); }, rgba('#8fb0ff', 0.42), sh(0, y + 0.4 * r, 0, y + 0.6 * r, '#ffffff', 0.45));
-    form(q, (e) => { e.arc(x, y, 0.9 * r, 3.6, 4.5); e.arc(x, y, 0.78 * r, 4.5, 3.6, true); e.closePath(); }, rgba('#ffffff', 0.6));
+    const low = 0.66 * r * (1 - level);
+    if (level > 0) form(q, (e) => { e.moveTo(x - r, y + low + 0.42 * r + 0.05 * r * Math.sin(t * 3)); for (let k = 0; k <= 12; k++) e.lineTo(x - r + (k / 6) * r, y + low + 0.46 * r + 0.05 * r * Math.sin(t * 4 + k * 0.9)); e.lineTo(x + r, y + r); e.lineTo(x - r, y + r); e.closePath(); }, rgba('#8fb0ff', 0.42), sh(0, y + low + 0.4 * r, 0, y + low + 0.6 * r, '#ffffff', 0.45));
+    if (door <= 0) form(q, (e) => { e.arc(x, y, 0.9 * r, 3.6, 4.5); e.arc(x, y, 0.78 * r, 4.5, 3.6, true); e.closePath(); }, rgba('#ffffff', 0.6));
   });
+  if (door > 0) return openDoor(c, x, y, r, door);
   c.save(); c.strokeStyle = '#eef2ff'; c.lineWidth = 0.13 * r; c.beginPath(); c.arc(x, y, 1.05 * r, 0, 7); c.stroke();
   c.strokeStyle = rgba('#5f75c4', 0.9); c.lineWidth = 0.03 * r; c.beginPath(); c.arc(x, y, 1.12 * r, 0, 7); c.stroke(); c.restore();
 }
+/** A point of the round glass door: [u, v] = where it sits on the shut door, from its middle, in radii of the glass. It hangs on the left. → [x, y] in radii, nearer to us = bigger */
+const onDoor = ([u, v], degrees) => {
+  const a = (degrees * Math.PI) / 180;
+  const [X, Z] = [-1.115 + (1.115 + u) * Math.cos(a), (1.115 + u) * Math.sin(a)];
+  const near = 8.4 / (8.4 - Z);
+  return [-1.15 + (X + 1.15) * near, 0.35 + (v - 0.35) * near];
+};
+/** The glass door of the drum stands open: first the dark seal that it shuts on, then the door itself. Light comes out of the drum, so the side that looks there is warm */
+function openDoor(c, x, y, r, degrees) {
+  const circle = (radius, back = 0) => Array.from({ length: 72 }, (_, i) => (i / 36) * Math.PI).map((a) => { const [px, py] = onDoor([radius * Math.cos(a), radius * Math.sin(a)], degrees); return [x + r * (px + back), y + r * py]; });
+  const hole = (outer, inner) => (q) => { trace(q, outer); trace(q, [...inner].reverse()); };
+  c.save(); c.strokeStyle = '#2a3f98'; c.lineWidth = 0.1 * r; c.beginPath(); c.arc(x, y, 1.04 * r, 0, 7); c.stroke();
+  c.strokeStyle = '#ffdf9c'; c.lineWidth = 0.022 * r; c.beginPath(); c.arc(x, y, 1.0 * r, 0, 7); c.stroke(); c.restore();
+  const open = Math.sin((Math.min(90, degrees) * Math.PI) / 180);
+  const thick = 0.085 * open; // its rim is as thick as a hand
+  form(c, hole(circle(1.115, -thick), circle(0.985, -thick)), '#5f75c4', sh(x - 2 * r, 0, x - r, 0, '#2a3f98', 0.7));
+  form(c, circle(0.985), rgba('#a9c0ff', mix(0.12, 0.42, open)), orb(x - 0.9 * r, y + 0.1 * r, 0.8 * r, '#ffe3a8', 0.55 * open));
+  const glint = Array.from({ length: 17 }, (_, i) => 3.5 + i / 16);
+  form(c, [...glint.map((a) => [0.88, a]), ...glint.reverse().map((a) => [0.75, a])].map(([d, a]) => { const [px, py] = onDoor([d * Math.cos(a), d * Math.sin(a)], degrees); return [x + r * px, y + r * py]; }), rgba('#ffffff', 0.6));
+  form(c, hole(circle(1.115), circle(0.985)), '#eef2ff', sh(x - 1.7 * r, 0, x - 1.1 * r, 0, '#ffd28a', 0.7 * open));
+}
+/** In px of the last framing, from the middle of the drum: how large the hand is there */
+const LAUNDRESS = { look: dress(['#8ea5e2', '#ffe2a8', '#22348a'], 'tan'), size: 520, full: 3.54 };
 /**
- * 1.24 to 1.27. gone px = how far the van still is to the left · dip = it brakes · driver, door, ramp, helper, texts 0..1 · bubbles = seconds since the first · drum 0..1 the rear wheel is a drum · suds = seconds since it washes · names = [0..1 × 4]
+ * 1.27: somebody washes the socks. Only a hand comes into the picture, it throws the last sock in, catches the glass door in the same swing and shuts it.
+ * All in seconds of the film: comes = it is there · throws = the sock leaves it · takes = it has the edge of the door · shuts = the door clicks · leaves = it goes · gone = it is out of the picture · cam = camera of the van
  */
-export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, ramp = 0, helper = 0, texts = 0, bubbles = -1, drum = 0, suds = 0, names = [0, 0, 0, 0], cam }) {
+export function laundress(ctx, t, { comes, throws, takes, shuts, leaves, gone, door, cam }) {
+  const { look, size, full } = LAUNDRESS;
+  if (t <= comes - 0.45 || t >= gone) return;
+  const [cx, cy, r] = onScreen([...VAN.wheels[0], 0.62 * VAN.r], cam);
+  const k = cam.z / full;
+  const put = ([x, y]) => [cx + x * k, cy + y * k];
+  const edge = (degrees) => { const [x, y] = onDoor([1.05, 0.12], degrees); return [(x * r) / k, (y * r) / k]; };
+  const held = edge(door(takes)).map((v, i) => v + [96, 86][i]);
+  const shut = [352, 118];
+  const along = clamp((edge(door(t))[0] - edge(door(takes))[0]) / (edge(0)[0] - edge(door(takes))[0])); // it goes where the edge of the door goes
+  const [x, y] = put(t < takes
+    ? kf(t, [[comes - 0.45, [1120, 980]], [comes, [430, 6], c3o], [throws - 0.06, [474, -14], s2], [takes, held, s2]])
+    : t < shuts + 0.02 ? [mix(held[0], shut[0], along), mix(held[1], shut[1], along) + 40 * Math.sin(Math.PI * along)]
+      : kf(t, [[shuts, shut], [leaves, [shut[0] + 4, shut[1] + 5], s2], [gone, [1180, 1010], c3i]]));
+  const opens = s2(lin(throws - 0.03, throws + 0.1, t));
+  const flat_ = s2(lin(takes - 0.05, shuts - 0.02, t)) * (1 - 0.5 * s2(lin(leaves, gone, t)));
+  const flick = Math.sin(Math.PI * lin(throws - 0.09, takes, t));
+  const o = {
+    look, side: 'right', l: 1, top: 0.7, r: 0, shade: 1, t,
+    pose: mixPose(mixPose(ROBOT.pinch3, ROBOT.hover, opens), ROBOT.flat, 0.85 * flat_),
+    yaw: mix(118, 182, s2(lin(throws, shuts - 0.05, t))), roll: mix(mix(-78, -62, opens), -40, flat_) - 16 * flick,
+    elbow: [x + 760 * k, y + 620 * k], grip: { way: [0, -1, 0], front: [0, 0, 1] },
+  };
+  const S = size * k;
+  const small = 0.56;
+  const hangs = (c, info) => { c.scale(small, small); const line = sock.held({ foot: 48, fat: 0.7, sway: 5 * Math.sin(8 * (t - comes)) * Math.exp(-3 * Math.max(0, t - comes)) })(c, info); return Array.isArray(line) ? line.map(([a, b]) => [a * small, b * small]) : line; };
+  if (t <= throws) return hand(ctx, x, y, S, { ...o, holds: hangs });
+  const near = s2(lin(takes, shuts, t)) * (1 - s2(lin(leaves, leaves + 0.2, t))); // its shadow, when it lies on the glass: the lamp of the drum is behind, so it falls to us and to the right
+  if (near > 0) form(ctx, handPath(x + 26 * k, y + 30 * k, S, o), rgba('#0a1250', 0.42 * near));
+  hand(ctx, x, y, S, o);
+}
+/** The sock in the air, from the hand to its place in the heap. u 0..1 */
+export function thrownSock(ctx, u, { from, cam }) {
+  if (u <= 0 || u >= 1) return;
+  const [cx, cy, r] = onScreen([...VAN.wheels[0], 0.62 * VAN.r], cam);
+  const k = cam.z / LAUNDRESS.full;
+  const [hx, hy, ha] = HEAP[0];
+  const v = 1 - (1 - u) ** 1.7;
+  const [x, y] = [mix(cx + from[0] * k, cx + r * hx, v), mix(cy + from[1] * k, cy + r * hy, v) - 300 * k * Math.sin(Math.PI * u) ** 0.8];
+  const size = mix(360 * k, 1.5 * 0.66 * r * (190 / 260), v);
+  sock(ctx, x, y, size, { roll: mix(84, (ha * 180) / Math.PI, v) + 95 * Math.sin(Math.PI * u) ** 0.8, foot: 60, fat: 0.6, sway: 0, l: 1, r: 0.5, shade: 0.6, top: 0.5 });
+}
+/**
+ * 1.24 to 1.27. gone px = how far the van still is to the left · dip = it brakes · driver, door, ramp, helper, texts 0..1 · bubbles = seconds since the first · drum 0..1 the rear wheel is a drum · suds = seconds since it washes · names = [0..1 × 4] · clock = t of the drum, laundry = its state, see washDrum() · over(ctx) = who stands in front of all this
+ */
+export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, ramp = 0, helper = 0, texts = 0, bubbles = -1, drum = 0, suds = 0, names = [0, 0, 0, 0], clock = t, laundry: drumState = {}, over, cam }) {
   layer(ctx, cam, 0.7, (c) => c.drawImage(vanStreet(), 0, -10));
   layer(ctx, cam, 1, (c) => {
     // your mat on the pavement
@@ -1900,7 +1980,8 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, ramp =
     // wheels
     const turn = -gone / VAN.r;
     wheel(c, ...VAN.wheels[1], VAN.r, turn, 0, t);
-    wheel(c, ...VAN.wheels[0], VAN.r, turn, drum, t);
+    wheel(c, ...VAN.wheels[0], VAN.r, turn, drum, clock, drumState);
+    if (drumState.door > 0) halo(c, ...VAN.wheels[0], 190, '#ffcf7a', 0.4 * Math.sin((Math.min(90, drumState.door) * Math.PI) / 180) * drum, { grain: 0.3 }); // open it lights up what is in front of it
     bubblesUp(c, suds, VAN.wheels[0]);
     c.restore();
     // three bubbles
@@ -1920,6 +2001,7 @@ export function theVan(ctx, t, { gone = 0, dip = 0, driver = 0, door = 0, ramp =
     if (door > 0) inside(c, ramp < 0.5 ? rect(Math.max(694, 1130 - 400 * door), 332, 1128, 800) : rect(-W, 0, 3 * W, 2 * H), (q) => flap(q, ramp));
     if (helper > 0) roller(c, t, helper);
   });
+  over?.(ctx);
 }
 /** The ramp hangs on the sill of the door. down 0 = it stands upright in the door … 1 = it lies on the pavement, before your mat */
 function flap(c, down) {

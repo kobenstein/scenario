@@ -2655,8 +2655,9 @@ function tubSinking(c, t, { S, C, rim }, { near, shade }) { // shade(c) = lays t
   const [inner, open] = [0.825 * CLOSE, 0.33 * S * CLOSE - lip];
   // front = only what stands before the inside. No clip in a clip: the canvas loses it now and then
   const outside = (front) => form(c, (q) => {
-    q.moveTo(...wall[0]); q.bezierCurveTo(...wall[1], ...wall[2], ...wall[3]); q.lineTo(...wall[4]); q.bezierCurveTo(...wall[5], ...wall[6], ...wall[7]);
-    if (front) q.ellipse(0, 0, 0.85 * CLOSE, Math.max(0.01, high - 0.025 * S * CLOSE - 0.5 * lip), 0, 0, Math.PI);
+    const low = front ? 4 * (1 - w) : 0; // begins a little under the cut through the rim, or it shows there as a thin line
+    q.moveTo(wall[0][0], wall[0][1] + low); q.bezierCurveTo(...wall[1], ...wall[2], ...wall[3]); q.lineTo(...wall[4]); q.bezierCurveTo(...wall[5], ...wall[6], wall[7][0], wall[7][1] + low);
+    if (front) q.ellipse(0, low, 0.85 * CLOSE, Math.max(0.01, high - 0.025 * S * CLOSE - 0.5 * lip), 0, 0, Math.PI);
     q.closePath();
   }, body,
     sh(-190 * u, base, -40 * u, base, lit, 0.95 * w), sh(-647, 0, -87, 0, dark, 1 - w), sh(200 * u, base, 20 * u, base, dark, 0.95 * w), sh(0, mix(foot + 10, 144 * u, w), 0, mix(foot - 220, 54 * u, w), dark, mix(1, 0.7, w)), sh(647, 0, 387, 60, lit, 1 - w));

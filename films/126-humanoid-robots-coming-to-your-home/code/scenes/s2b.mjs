@@ -3,7 +3,7 @@ import { bk, clamp, rgba, even, form, scaled, halo, lin, osc, mix, mixHex, ring,
 import { brush, brushHead } from '../lib/things.mjs';
 import {
   atYourTub, BAR_AT, EMPTY_RAIL, lastYear, legsAlone, marquee, byInvitation, californiaSponge, foamWave, spongeInHand, WIPES, paintDoor, roommate, doorQuad, SPONGE,
-  twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
+  twoBaths, dashedGuest, HAND_BAR, HER_DOOR, lastBow, coneDown, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
   winterStreet, overTheCarpet, pillar, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed, cornered,
   BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper,
   asPicture, foldingSign, INCLUDED, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, rolledTray, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW, windowSeen,
@@ -11,6 +11,7 @@ import {
 import { foam, through, tipOver } from '../lib/s1a_parts.mjs';
 import { LYING } from '../lib/hands_together.mjs';
 import { hand, mixPose, POSE } from '../lib/hands.mjs';
+import { DOOR_RATIO } from '../lib/robot.mjs';
 import { CELL, FOUR, part, sprueAt } from '../lib/sprue.mjs';
 
 /** When a word is said, counted from the start of a row on */
@@ -52,9 +53,9 @@ const stageZoom = (t, s) => 1.02 + 0.03 * lin(s.r('2.35'), s.r('2.36'), t);
 /** Where legs at x on the stage are on the screen, for legsAlone() */
 const onScreen = (x, camera, zoom) => ({ x: 960 + (x - 960) * zoom + 0.1 * (960 - camera), y: 540 + (842 - 540) * zoom, h: 1330 * zoom });
 function vegas(ctx, t, s, more = {}) {
-  const [las, start] = [said(s, '2.35', 'Las'), s.r('2.35')];
+  const [las, city, start] = [said(s, '2.35', 'Las'), said(s, '2.35', 'Vegas'), s.r('2.35')];
   const legs = legsNow(t, s);
-  showStage(ctx, t, { legs, lights: 0.25 + 0.75 * lin(start + 0.3, las - 0.2, t), sign: lin(las - 0.12, las + 0.85, t), cam: [0.1 * (960 - legs.x), 0, stageZoom(t, s)], ...more });
+  showStage(ctx, t, { legs, lights: 0.25 + 0.75 * lin(start + 0.3, las - 0.2, t), sign: [lin(start + 0.95, start + 1.35, t), lin(las - 0.1, las + 0.24, t), lin(city - 0.05, city + 0.45, t)], cam: [0.1 * (960 - legs.x), 0, stageZoom(t, s)], ...more });
 }
 
 /** 2.36, 2.37: last year's poster, then the base rolls out of it and you try to knock it over */
@@ -133,10 +134,10 @@ const jewel = (ctx, t, s, more = {}) => likeAJewel(ctx, t, { turned: s2(lin(s.r(
 
 /** 2.53, 2.54: both look up at you, one of them wags */
 function company(ctx, t, s, more = {}) {
-  const [people, included, you] = [s.r('2.54'), said(s, '2.54', 'included'), said(s, '2.53', 'you')];
+  const [included, you] = [said(s, '2.54', 'included'), said(s, '2.53', 'you')];
   const near = s2(lin(you, included + 0.3, t));
   const after = Math.max(0, t - included - 0.3);
-  lookingUp(ctx, t, { door: lin(people - 0.25, people + 0.3, t), sign: lin(included - 0.15, included + 0.25, t), swing: 0.1 * Math.exp(-3 * after) * Math.sin(12 * after), cam: [60 * near, 6 * near, 1 + 0.06 * near], ...more });
+  lookingUp(ctx, t, { door: lin(included, included + 0.3, t), handle: s2(lin(included - 0.14, included - 0.02, t)) * (1 - s2(lin(included + 0.1, included + 0.3, t))), sign: lin(included - 0.15, included + 0.25, t), swing: 0.1 * Math.exp(-3 * after) * Math.sin(12 * after), cam: [60 * near, 6 * near, 1 + 0.06 * near], ...more });
 }
 
 /** 2.55 to 2.57: thirteen thousand orders, not one chore. You press, nothing presses back */
@@ -497,7 +498,7 @@ export default (T) => [
           const k = (1.03 - 1) * lin(s.r('2.52'), s.r('2.53'), t) + 1;
           const goal = [her.x + 0.12 * her.h, her.y - 0.012 * her.h, 0.12 * her.h];
           const [x, y, size] = [mix(960 + 30 * k, goal[0], sinks), mix(540 + 40 * k, goal[1], sinks), Math.exp(mix(Math.log(720 * k), Math.log(goal[2]), sinks))];
-          hand(ctx, x, y, size, { ...LYING, elbow: [x - 1.15 * size, mix(y - 24, y - 1.2 * size, sinks)], l: mix(0.95, 0.4, sinks), r: mix(0.12, 1, sinks), top: 0.6, shade: 0.85 });
+          hand(ctx, x, y, size, { ...LYING, elbow: [x - mix(1.15, 0.5, sinks) * size, y - mix(24, 0.42 * size, sinks)], l: mix(0.95, 0.4, sinks), r: mix(0.12, 1, sinks), top: 0.6, shade: 0.85 });
         }
       },
     },
@@ -509,14 +510,12 @@ export default (T) => [
       fn(ctx, u, before, after, t, s) {
         const go = s2(lin(0, 0.62, u));
         const { her } = SITTING;
-        const spot = [960 + 60 + (her.x - 0.078 * her.h - 960) * 1.06, 540 + 6 + (her.y - 0.392 * her.h - 540) * 1.06];
+        const spot = [960 + 60 + (her.x + 0.001 * HER_DOOR.x * her.h - 960) * 1.06, 540 + 6 + (her.y + 0.001 * HER_DOOR.y * her.h - 540) * 1.06];
         const zoom = Math.exp(go * Math.log(32));
         if (u < 0.62) placed(ctx, pointBetween(spot, [960, 540], go), zoom, spot, (c) => company(c, t, s));
-        const [w, h] = [124, 186].map((v) => v * 0.56 * 1.06 * zoom);
+        const [w, h] = [1, DOOR_RATIO].map((v) => v * 0.001 * HER_DOOR.w * her.h * 1.06 * zoom);
         const mid = pointBetween(spot, [960, 540], go);
-        const a = 0.34;
-        const corner = (dx, dy) => [mid[0] + dx * Math.cos(a) - dy * Math.sin(a), mid[1] + dx * Math.sin(a) + dy * Math.cos(a)];
-        const hole = [corner(-w / 2, -h / 2), corner(w / 2, -h / 2), corner(w / 2, h / 2), corner(-w / 2, h / 2)];
+        const hole = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([dx, dy]) => [mid[0] + (dx * w) / 2, mid[1] + (dy * h) / 2]);
         const night = (c) => { softHand(c, t, s, { burst: lin(0.22, 1, u), queue: Math.max(0.16, lin(s.r('2.55') - 0.4, said(s, '2.55', 'orders'), t) ** 0.8) }); veil(c, '#0f7f9f', 0.75 * (1 - s2(lin(0.25, 0.9, u)))); };
         const shown = lin(0.06, 0.2, u);
         if (shown > 0) { if (u < 0.62) framed(ctx, hole, (c) => faded(c, shown, night)); else night(ctx); }
@@ -533,8 +532,9 @@ export default (T) => [
         const cam = (px, py) => [960 + (px - 960) * 1.03, 530 + (py - 540) * 1.03];
         const lies = lin(0.05, 0.3, u);
         if (u < 0.45) softHand(ctx, t, s, { yours: Math.max(0.001, 1 - leaves * 1.05), her: u < 0.3, lamp: 1 - s2(lin(0.15, 0.44, u)), extra: u < 0.3 ? (c) => { if (lies > 0) tray(c, x + 0.2 * size, y - 0.16 * size, 560 * bk(lies, 0.6), { open: 0.13, tip: 0.02 }); } : null });
-        else butler(ctx, t, s, { cone: s2(lin(0.45, 0.8, u)), withHand: false, withTray: false });
+        else butler(ctx, t, s, { there: false });
         veil(ctx, '#0a1244', 0.9 * (u < 0.45 ? s2(lin(0.28, 0.44, u)) : 1 - s2(lin(0.45, 0.78, u))));
+        if (u >= 0.45) framed(ctx, coneDown(lin(0.45, 0.72, u) ** 1.5), (c) => butler(c, t, s, { withHand: false, withTray: false })); // he stands in the dark until the light falls on him
         if (u >= 0.3) {
           const [[hx, hy], [px, py]] = [cam(x, y), cam(x + 0.2 * size, y - 0.16 * size)];
           const small = 268 * 0.5;

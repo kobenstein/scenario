@@ -1779,11 +1779,17 @@ export function sideBySide(ctx, t, { same = 1, word = 0, greet = 0, eyes = 0, ta
     if (dusk > 0) { const [high, low] = [['#cf9cc4', '#4c328e'], ['#c48cc6', '#5c3488']].map(([between, night]) => (dusk < 0.5 ? mixHex('#ffffff', between, 2 * dusk) : mixHex(between, night, 2 * dusk - 1))); tint(c, 'multiply', 1, [0, 0, 0, H], [[0, high], [1, low]]); }
     const glow = eyes * (0.35 + 0.65 * dusk);
     if (glow > 0) { halo(c, TWO.right, 420, 900, '#ffc05c', 0.75 * glow, { grain: 0.35 }); halo(c, TWO.right - 120, TWO.y + 40, 900, '#ffcf80', 0.95 * glow, { flat: 0.12, grain: 0.5 }); }
-    const ink = mixHex('#7a3a74', '#ffdf9a', Math.round(12 * s2(lin(0.38, 0.66, dusk))) / 12);
-    'HELLO'.split('').forEach((letter, i) => {
-      const u = lin(i * 0.14, i * 0.14 + 0.44, word);
-      if (u > 0) type(c, letter, [716, 850, 966, 1068, 1180][i], 300 + 18 * dusk + 26 * (1 - bk(u, 1.6)) - 8 * greet * Math.sin(3 * t + i), { size: 212, align: 'center', color: ink, a: Math.min(1, 3 * u) });
-    });
+    // The word is dark on the bright wall and bright on the dark one. It never takes on the tone of the wall in between: the light of its eyes runs over it from the right, letter after letter
+    const edge = mix(1290, 620, lin(0.42, 0.68, dusk));
+    const inks = [[-60, edge, mixHex('#7a3a74', '#3d1452', Math.round(12 * lin(0, 0.5, dusk)) / 12)], [edge, W + 60, mixHex('#fff6d6', '#ffdf9a', Math.round(12 * lin(0.6, 1, dusk)) / 12)]];
+    for (const [from, to, ink] of dusk <= 0.42 ? [inks[0]] : dusk >= 0.68 ? [inks[1]] : inks) {
+      const word5 = (q) => 'HELLO'.split('').forEach((letter, i) => {
+        const u = lin(i * 0.14, i * 0.14 + 0.44, word);
+        if (u > 0) type(q, letter, [716, 850, 966, 1068, 1180][i], 300 + 18 * dusk + 26 * (1 - bk(u, 1.6)) - 8 * greet * Math.sin(3 * t + i), { size: 212, align: 'center', color: ink, a: Math.min(1, 3 * u) });
+      });
+      if (dusk > 0.42 && dusk < 0.68) within(c, [[from + (from === edge ? 24 : 0), 60], [to + (to === edge ? 24 : 0), 60], [to - (to === edge ? 24 : 0), 360], [from - (from === edge ? 24 : 0), 360]], word5);
+      else word5(c);
+    }
     for (const [x, h, w] of [[TWO.left, tall, 0.2], [TWO.right, small, 0.27]]) form(c, [[x - 0.7 * w * h, TWO.y - 3], [x + 0.7 * w * h, TWO.y - 3], [x + (x < 900 ? -0.5 : 0.6) * h * 0.8 + w * h, TWO.y + 200], [x + (x < 900 ? -0.5 : 0.6) * h * 0.8 - w * h, TWO.y + 200]], rgba('#6a2c62', 0.5 * (1 - 0.6 * dusk)), sh(0, TWO.y + 210, 0, TWO.y + 40, '#d98a5c', 0.9 * (1 - dusk)));
     const him = { t, yaw: 6, eyes: 0, l: 0.35 * (1 - dusk), r: 0.75, shade: 0.75 + 0.25 * dusk, ground: 1 };
     giant(c, TWO.left, TWO.y, tall, him);

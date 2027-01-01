@@ -1,5 +1,5 @@
 // Part 2b, 2.29 to 2.69: what stands in the pictures. A butler that comes in parts, two suitcases at your door, and everybody who would like to look inside.
-import { art, bk, blob, clamp, form, grain, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, ring, s2, scaled, sh, stage, trace, type, vignette, W, widthOf, withUnit, xo } from '../../../../bausatz/index.mjs';
+import { art, bk, blob, clamp, dress, form, grain, H, halo, limb, lin, memo, mix, mixHex, orb, P, personF, personS, plate, prng, rgba, ring, s2, scaled, sh, stage, trace, type, vignette, W, widthOf, withUnit, xo } from '../../../../bausatz/index.mjs';
 import { canvas } from '../../../../bausatz/index.mjs';
 import { handShape } from '../../../../bausatz/person-parts.mjs';
 import { hand, handAt, handPath, mixPose, POSE } from './hands.mjs';
@@ -8,7 +8,7 @@ import { sponge } from './hands_props.mjs';
 import * as home from './home.mjs';
 import * as flat from './flat.mjs';
 import { WHO } from './look.mjs';
-import { ARM, giant, giantAt, GIANT_STRIDE, giantHead, POSE as HIS, thread } from './robot.mjs';
+import { ARM, chestDoor, giant, giantAt, GIANT_STRIDE, giantHead, POSE as HIS, thread } from './robot.mjs';
 import { brush, brushHead, bucket, sock } from './things.mjs';
 import { foam, garland, nameTag, step16 } from './s1a_parts.mjs';
 import { coastSponge, FOUR, part, raised, rod, sprue, sprueAt } from './sprue.mjs';
@@ -434,6 +434,69 @@ const ARCH = (() => {
     return pointBetween(line[k - 1], line[k], (at - far[k - 1]) / (far[k] - far[k - 1]));
   });
 })();
+// The name of the show in letters made of bulbs. They hang in the arch on one wide curve
+const arc = (x, y, rx, ry, from, to, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = ((from + ((to - from) * i) / n) * Math.PI) / 180; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; });
+/** The strokes of each letter, 1 = its height */
+const STROKES = {
+  L: [[[0, 0], [0, 1], [0.58, 1]]],
+  G: [[...arc(0.42, 0.5, 0.42, 0.5, -42, -352, 28), [0.84, 0.56], [0.5, 0.56]]],
+  A: [[[0, 1], [0.39, 0], [0.78, 1]], [[0.24, 0.7], [0.54, 0.7]]],
+  S: [[...arc(0.33, 0.25, 0.3, 0.25, -32, -270), ...arc(0.33, 0.75, 0.34, 0.25, -90, 148).slice(1)]],
+  V: [[[0, 0], [0.39, 1], [0.78, 0]]],
+  E: [[[0.58, 0], [0, 0], [0, 1], [0.58, 1]], [[0.2, 0.5], [0.5, 0.5]]],
+};
+const LETTER = { high: 92, wide: 30, room: 28, apart: 16.5 }; // px: height, thickness of a stroke, edge around it, from bulb to bulb
+const wideAs = (name) => LETTER.high * Math.max(...STROKES[name].flat().map(([x]) => x));
+/** Bulbs along a stroke, the same way apart from its first to its last point */
+function bulbsOn(line) {
+  const far = [0];
+  for (let i = 1; i < line.length; i++) far.push(far[i - 1] + Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1]));
+  const n = Math.max(1, Math.round((far.at(-1) * LETTER.high) / LETTER.apart));
+  return Array.from({ length: n + 1 }, (_, i) => {
+    const at = (i / n) * far.at(-1);
+    const k = Math.max(1, far.findIndex((d) => d >= at - 1e-6));
+    return pointBetween(line[k - 1], line[k], (at - far[k - 1]) / (far[k] - far[k - 1]));
+  });
+}
+const letterPicture = (name, on) => still(`bulb letter ${name} ${on}`, (c) => {
+  c.translate(LETTER.room, LETTER.room);
+  c.lineCap = c.lineJoin = 'round';
+  const stroke = (colour, wide, dy = 0) => {
+    c.strokeStyle = colour;
+    c.lineWidth = wide;
+    for (const line of STROKES[name]) { c.beginPath(); line.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo'](x * LETTER.high, y * LETTER.high + dy)); c.stroke(); }
+  };
+  stroke('#070a30', LETTER.wide, 7); // its depth
+  stroke(on ? '#ffb765' : '#7f6fc0', LETTER.wide);
+  stroke(on ? '#7c2f52' : '#1a1d63', LETTER.wide - 7, 1);
+  for (const line of STROKES[name]) for (const [x, y] of bulbsOn(line)) put(c, bulb(on), x * LETTER.high, y * LETTER.high, 38);
+}, wideAs(name) + 2 * LETTER.room, LETTER.high + 2 * LETTER.room, 2);
+/** Where each letter hangs: its middle, how it leans, and which one of its word it is */
+const SHOW_NAME = (() => {
+  const [GAP, WORD, DOT, R, TOP] = [44, 78, 112, 1550, 172]; // px between letters, between words, around the bulb after LG, radius of the curve, its highest point
+  const letters = ['LG', 'LAS', 'VEGAS'].flatMap((word, w) => [...word].map((name, i) => ({ name, word: w, i, of: word.length, before: i ? GAP : [0, DOT, WORD][w] })));
+  const long = letters.reduce((sum, { name, before }) => sum + before + wideAs(name), 0);
+  const on = (at) => { const lean = (at - long / 2) / R; return { x: 960 + R * Math.sin(lean), y: TOP + R * (1 - Math.cos(lean)), lean }; };
+  let at = 0;
+  return letters.flatMap(({ before, ...letter }) => {
+    const dot = before === DOT ? [{ name: 'dot', word: 0, i: 1, of: 2, ...on(at + DOT / 2) }] : [];
+    const middle = at + before + wideAs(letter.name) / 2;
+    at += before + wideAs(letter.name);
+    return [...dot, { ...letter, ...on(middle) }];
+  });
+})();
+/** One letter of the sign, lit 0..1. It flares up when it goes on */
+function bulbLetter(ctx, { name, x, y, lean }, lit, t, i) {
+  const [w, h] = name === 'dot' ? [84, 84] : [wideAs(name) + 2 * LETTER.room, LETTER.high + 2 * LETTER.room];
+  const draw = (on) => (c) => c.drawImage(name === 'dot' ? bulb(on) : letterPicture(name, on), -w / 2, -h / 2, w, h);
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(lean);
+  if (lit > 0) halo(ctx, 0, 0, 150, '#ffae4a', s2(lit) * (0.34 + 0.3 * Math.sin(Math.PI * lit) + 0.04 * Math.sin(5 * t + i)), { grain: 0.3 });
+  draw(false)(ctx);
+  if (lit > 0) faded(ctx, s2(lit), draw(true));
+  ctx.restore();
+}
 const stageSet = () => still('stage', (c) => {
   c.drawImage(plate(W, H, (x, y) => 0.12 + 0.75 * Math.exp(-(((x - 960) / 560) ** 2) - ((y - 760) / 620) ** 2), [[0, '#0b0f3a'], [0.35, '#1f2a86'], [0.65, '#4a3f9c'], [0.88, '#8a63b0'], [1, '#d598b0']], { grain: 0.3, seed: 41 }), 0, 0);
   for (let i = 0; i < 19; i++) { // the curtain behind him
@@ -446,7 +509,7 @@ const stageSet = () => still('stage', (c) => {
   // the portal
   form(c, (q) => { q.rect(0, 0, W, 930); q.moveTo(1620, 930); for (const [x, y] of [...ARCH].reverse()) q.lineTo(960 + (x - 960) * 0.925, y + 34); q.lineTo(300, 930); q.closePath(); }, '#141a5e', orb(960, 540, 900, '#5a3f92', 0.9), sh(0, 930, 0, 500, '#0a0d3a', 0.6));
 });
-/** Two rows of heads in front of us, dark, with the light of the stage on their edges. Each of them moves a little */
+/** Two rows of heads in front of us, dark, with the light of the stage on their edges, and three of them so near that we see how they wear their hair. Each of them moves a little */
 function heads(ctx, t, { y = 1010, seed = 3 } = {}) {
   const random = prng(seed);
   for (const [row, tint, rim] of [[0, '#171b5e', '#c98fb0'], [1, '#090c34', '#8d6fae']]) {
@@ -461,6 +524,15 @@ function heads(ctx, t, { y = 1010, seed = 3 } = {}) {
       }, tint, sh(0, py - size * 1.02, 0, py - size * 0.4, rim, 0.85), sh(px - size * 2, 0, px + size * 2, 0, tint, 0.01));
     }
   }
+  aPage(ctx, (page, c) => {
+    c.setTransform(ctx.getTransform());
+    for (const [i, [x, h, hair, top]] of [[330, 900, 'bun', -38], [1000, 1000, 'curl', -12], [1590, 960, 'bob', 0]].entries()) {
+      const [px, py] = [x + 6 * Math.sin(t * 1.1 + 2 * i), y + 5 * Math.sin(t * 2 + 1.7 * i)];
+      personF(c, px, py + 1.02 * h - 78, h, { t, look: dress(['#171b5e', '#8d6fae', '#0a0d3a'], 'deep', { hair: '#15123f' }), hair, back: 1, arms: 'none', turn: 0.15 * Math.sin(t * 0.8 + i), l: 0.3, r: 0.3, shade: 0.9 });
+      halo(c, px - 14, py - 100 + top, 132, '#d99ab8', 1, { op: 'source-atop', grain: 0.5 });
+    }
+    layDown(ctx, page);
+  });
 }
 /** A chain of bulbs, one in `every` is out, and the gap wanders. It dims and lights up, it never snaps */
 const chase = (t, i, every) => { const d = ((t * 3.2 + i) % every + every) % every; return s2(clamp(Math.min(d, every - d) * 1.25 - 0.1)); };
@@ -470,30 +542,16 @@ export function legsAlone(ctx, t, { x, y = FLOOR, h = 1330, yaw = 0, ph = 0, amp
   giant(ctx, x, y, h, { only: ['legs'], yaw, ph, amp, wide: 0.12 * (1 - amp), crouch: 0.03 + 0.12 * kick, sway: kick * 0.4, l, r, shade, ground: 0, t, ...more });
 }
 /**
- * The show: legs = options of legsAlone · lights 0..1 how many bulbs burn · sign 0..1 the letters go on one after the other · spot = where the spotlight stands
+ * The show: legs = options of legsAlone · lights 0..1 how many bulbs burn · sign = how far LG, LAS and VEGAS burn, 0..1 each, letter after letter · spot = where the spotlight stands
  */
-export function showStage(ctx, t, { legs, lights = 1, sign = 1, spot = legs?.x ?? 960, shadow = legs ? { x: legs.x, a: 1 } : null, crowd = 1, cam = [0, 0, 1] } = {}) {
+export function showStage(ctx, t, { legs, lights = 1, sign = [1, 1, 1], spot = legs?.x ?? 960, shadow = legs ? { x: legs.x, a: 1 } : null, crowd = 1, cam = [0, 0, 1] } = {}) {
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     q.drawImage(stageSet(), 0, 0);
     ARCH.forEach(([x, y], i) => {
       twinkle(q, x, y, 84, clamp(lights * 73 - i) * chase(t, i, 4));
     });
     within(q, [[spot - 40, -40], [spot + 40, -40], [spot + 330, 860], [spot - 330, 860]], (c) => halo(c, spot, 300, 760, '#ffe3a8', 0.34, { flat: 0.3, grain: 0.4 }));
-    if (sign > 0) {
-      const text = 'LG  ·  LAS VEGAS';
-      const w = widthOf(q, text, { size: 88, font: 'sans', weight: 800, sp: 9 });
-      q.save();
-      q.translate(0, -300 * (1 - bk(clamp(sign * 3.2), 0.6)));
-      form(q, (c) => c.roundRect(960 - w / 2 - 60, 120, w + 120, 142, 71), '#0b0f3a', sh(0, 120, 0, 262, '#2c2f8a', 0.7));
-      halo(q, 960, 190, 520, '#ffb54e', 0.5 * clamp(sign * 2), { grain: 0.35 });
-      let x = 960 - w / 2;
-      [...text].forEach((letter, i) => {
-        const on = (sign - 0.25) / 0.75 * text.length > i;
-        type(q, letter, x, 222, { size: 88, font: 'sans', weight: 800, color: on ? '#ffe7a3' : '#4a3f7c' });
-        x += widthOf(q, letter, { size: 88, font: 'sans', weight: 800 }) + 9;
-      });
-      q.restore();
-    }
+    SHOW_NAME.forEach((letter, i) => bulbLetter(q, letter, clamp(sign[letter.word] * letter.of - letter.i), t, i));
     form(q, (c) => c.ellipse(spot, FLOOR + 6, 330, 42, 0, 0, 7), '#f3bf73', orb(spot, FLOOR, 250, '#fff0c4', 0.9), sh(0, FLOOR + 50, 0, FLOOR, '#c07f7a', 0.6));
     if (shadow) form(q, (c) => c.ellipse(shadow.x + 14, FLOOR + 8, 210, 24, 0, 0, 7), null, orb(shadow.x + 14, FLOOR + 8, 210, '#2a1c5c', 0.95 * shadow.a));
     if (legs) legsAlone(q, t, legs);
@@ -1594,54 +1652,90 @@ const hallFloor = () => still('hall floor', (c) => {
 });
 const HER_SKIN = ['#eadedb', '#fffaf0', '#a596b4'];
 const HER_SUIT = ['#93a2dc', '#dfe6ff', '#4a5598'];
-/** The figure from the maker of the hand. She sits as a dog sits, seen from her right. No face, no thread, nobody inside. x, y = floor under her, h = her height sitting. door 0..1 */
-export function companion(ctx, x, y, h, { door = 0, t = 0, flat = null, l = 0.4, r = 1 } = {}) {
+/** Where her little door sits, from the floor under her, in thousandths of her height: middle, width of the leaf */
+export const HER_DOOR = { x: 12, y: -446, w: 128 };
+/** What is behind it: a small cold room, and nobody */
+function nobodyThere(c, { w, h }, t) {
+  form(c, [[-w, -1.2 * h], [w, -1.2 * h], [w, 0.1 * h], [-w, 0.1 * h]], '#1492b6', orb(0, -0.56 * h, 0.62 * h, '#a8f6ff', 1), sh(0, 0.1 * h, 0, -0.3 * h, '#0a4a68', 0.8));
+  form(c, [[-0.5 * w, 0], [0.5 * w, 0], [0.3 * w, -0.13 * h], [-0.3 * w, -0.13 * h]], '#0a5674', sh(0, -0.14 * h, 0, 0, '#7be9fa', 0.7)); // its floor
+  for (let i = 0; i < 6; i++) { const u = (t * 0.45 + i / 6) % 1; form(c, (z) => z.roundRect(-0.32 * w + ((i * 23) % 52) * 0.01 * w, -0.16 * h - 0.76 * h * u, 0.16 * w, 0.03 * w, 1), rgba('#ecfcff', Math.sin(Math.PI * u))); }
+}
+/** Her head, looking up to the right. shine = from where to where the light falls on her cheek */
+function herHead(c, r, shine = [190, -60, 70, 0]) {
+  c.save();
+  c.translate(84, -838);
+  c.rotate(-0.46);
+  form(c, (q) => blob(q, [[-96, 40], [-104, -60], [-50, -138], [40, -142], [98, -80], [108, -14], [128, 14], [104, 34], [92, 82], [40, 112], [-40, 98]]), HER_SKIN[0], sh(-140, 0, 60, 0, HER_SKIN[2], 0.75), sh(...shine, HER_SKIN[1], r));
+  form(c, (q) => blob(q, [[-20, -8], [-22, 92], [-66, 158], [-146, 142], [-152, 10], [-138, -106], [-60, -176], [50, -176], [112, -110], [98, -76], [40, -92], [-4, -58]]), '#3a2f78', sh(130, -180, -40, -60, '#a48be0', r), sh(-160, 60, -60, 0, '#17143f', 0.8));
+  form(c, (q) => q.ellipse(66, 0, 7, 15, 0.1, 0, 7), '#23c1e6');
+  c.restore();
+}
+/** The figure from the maker of the hand seen from her right, as she sits among the others outside your door. x, y = floor under her, h = her height sitting */
+function companionBeside(ctx, x, y, h) {
   scaled(ctx, x, y, h / 1000, (c) => {
-    const skin = (path) => form(c, path, flat ?? HER_SKIN[0], ...(flat ? [] : [sh(-140, 0, 60, 0, HER_SKIN[2], 0.75), sh(260, -900, 90, -700, HER_SKIN[1], r)]));
-    const suit = (path, x0, x1) => form(c, path, flat ?? HER_SUIT[0], ...(flat ? [] : [sh(x0, 0, mix(x0, x1, 0.6), 0, HER_SUIT[2], 0.85), sh(x1, 0, mix(x1, x0, 0.5), 0, HER_SUIT[1], r)]));
+    const skin = (path) => form(c, path, HER_SKIN[0], sh(-140, 0, 60, 0, HER_SKIN[2], 0.75), sh(260, -900, 90, -700, HER_SKIN[1]));
+    const suit = (path, x0, x1) => form(c, path, HER_SUIT[0], sh(x0, 0, mix(x0, x1, 0.6), 0, HER_SUIT[2], 0.85), sh(x1, 0, mix(x1, x0, 0.5), 0, HER_SUIT[1]));
     // far arm
-    form(c, (q) => blob(q, limb([[86, -560], [140, -300], [176, -40]], [46, 38, 28], 16)), flat ?? HER_SUIT[2]);
-    form(c, (q) => blob(q, limb([[176, -40], [196, -16], [244, -12]], [26, 24, 16], 12)), flat ?? HER_SKIN[2]);
+    form(c, (q) => blob(q, limb([[86, -560], [140, -300], [176, -40]], [46, 38, 28], 16)), HER_SUIT[2]);
+    form(c, (q) => blob(q, limb([[176, -40], [196, -16], [244, -12]], [26, 24, 16], 12)), HER_SKIN[2]);
     // folded legs
     suit((q) => blob(q, limb([[-190, -60], [20, -52], [96, -70]], [44, 58, 60], 20)), -240, 140);
     skin((q) => blob(q, limb([[-178, -34], [-240, -30], [-292, -26]], [32, 30, 18], 12)));
     suit((q) => blob(q, limb([[-150, -150], [-20, -170], [92, -92]], [132, 104, 64], 24)), -280, 170);
     // body
     suit((q) => blob(q, [[-272, -140], [-250, -300], [-170, -470], [-70, -610], [10, -664], [92, -640], [128, -560], [96, -420], [40, -270], [-10, -120], [-140, -60]]), -280, 140);
-    // neck and head, looking up
     skin((q) => blob(q, limb([[20, -628], [62, -740]], [50, 44], 12)));
-    c.save();
-    c.translate(84, -838);
-    c.rotate(-0.46);
-    skin((q) => blob(q, [[-96, 40], [-104, -60], [-50, -138], [40, -142], [98, -80], [108, -14], [128, 14], [104, 34], [92, 82], [40, 112], [-40, 98]]));
-    form(c, (q) => blob(q, [[-20, -8], [-22, 92], [-66, 158], [-146, 142], [-152, 10], [-138, -106], [-60, -176], [50, -176], [112, -110], [98, -76], [40, -92], [-4, -58]]), flat ?? '#3a2f78', ...(flat ? [] : [sh(130, -180, -40, -60, '#a48be0', r), sh(-160, 60, -60, 0, '#17143f', 0.8)]));
-    if (!flat) form(c, (q) => q.ellipse(66, 0, 7, 15, 0.1, 0, 7), '#23c1e6');
-    c.restore();
-    if (door >= 0 && !flat) scaled(c, -78, -392, 1.3, (q) => {
-      const o = s2(door);
-      if (o > 0) halo(q, 40, 10, 330 * o, '#37d2f2', 0.85, { grain: 0.4 });
-      form(q, (z) => z.roundRect(-52, -78, 104, 156, 12), '#0a3a56', orb(0, 10, 96, '#8ff0ff', o), sh(0, 78, 0, 0, '#0f7f9f', 0.6));
-      if (o > 0.05) for (let i = 0; i < 5; i++) { const u = (t * 0.6 + i / 5) % 1; form(q, (z) => z.roundRect(-32 + ((i * 23) % 44), 56 - 118 * u, 18, 5, 2), rgba('#ecfcff', Math.sin(Math.PI * u))); }
-      const w = 104 * Math.cos(o * 1.9);
-      const leaf = w >= 0 ? [[-52, -78], [-52 + w, -78 - 12 * o], [-52 + w, 78 + 12 * o], [-52, 78]] : [[-52, -78], [-52 + w, -92], [-52 + w, 92], [-52, 78]];
-      form(q, leaf, '#7f8fd4', sh(-52, 0, -10, 0, '#dfe6ff', 0.8));
-    }, 0.34);
+    herHead(c, 1, [260, -900, 90, -700]);
     // near arm
     suit((q) => blob(q, limb([[44, -574], [78, -300], [96, -60]], [54, 44, 32], 18)), 10, 130);
     skin((q) => blob(q, limb([[96, -52], [116, -20], [176, -14]], [30, 28, 18], 14)));
   });
 }
-/** lit 0..1 = the lamp in your hall goes on · door 0..1 in her chest, without anybody behind it · sign 0..1 */
-export function lookingUp(ctx, t, { lit = 1, door = 0, sign = 0, swing = 0, cam = [0, 0, 1], her = true } = {}) {
+/**
+ * The figure from the maker of the hand. She sits as a dog sits, her chest turned to us, her head to you. No face, no thread, and behind the little door nobody.
+ * x, y = floor under her, h = her height sitting. door 0..1 · handle 0..1
+ */
+export function companion(ctx, x, y, h, { door = 0, handle = 0, t = 0, l = 0.4, r = 1 } = {}) {
+  scaled(ctx, x, y, h / 1000, (c) => {
+    const skin = (path, x0, x1) => form(c, path, HER_SKIN[0], sh(x0, 0, mix(x0, x1, 0.7), 0, HER_SKIN[2], 0.75), sh(x1, 0, mix(x1, x0, 0.5), 0, HER_SKIN[1], r));
+    const suit = (path, x0, x1, ...more) => form(c, path, HER_SUIT[0], sh(x0, 0, mix(x0, x1, 0.55), 0, HER_SUIT[2], 0.85), sh(x1, 0, mix(x1, x0, 0.42), 0, HER_SUIT[1], r), ...more);
+    const low = sh(0, 10, 0, -150, HER_SUIT[2], 0.9);
+    // knees to both sides, the shins are folded under her
+    skin((q) => blob(q, limb([[214, -34], [286, -30], [330, -24]], [32, 28, 16], 12)), 200, 340);
+    suit((q) => blob(q, limb([[70, -150], [176, -132], [252, -84]], [118, 96, 66], 24)), 40, 320, low);
+    skin((q) => blob(q, limb([[-236, -32], [-300, -28], [-352, -22]], [34, 30, 17], 12)), -360, -230);
+    suit((q) => blob(q, limb([[-70, -150], [-184, -132], [-262, -78]], [126, 108, 74], 24)), -350, 20, low);
+    // body: shoulders, waist, hips. She is turned a little to you, so the far shoulder is the narrower one
+    suit((q) => blob(q, [[-34, -672], [-128, -634], [-164, -574], [-146, -470], [-122, -350], [-142, -230], [-166, -130], [-110, -62], [20, -48], [130, -66], [164, -140], [144, -240], [132, -350], [158, -470], [176, -574], [146, -636], [66, -672]]), -190, 190, low);
+    form(c, (q) => blob(q, [[-26, -676], [20, -640], [76, -676], [58, -700], [-10, -700]]), HER_SUIT[2]); // the collar
+    // neck and head, looking up at you
+    skin((q) => blob(q, limb([[22, -656], [58, -752]], [48, 44], 12)), -20, 100);
+    herHead(c, r);
+    // both arms come down in front of her, the hands lie side by side on the boards as two paws
+    const arm = (side, [[x0, y0], [x1, y1], [x2, y2]], radii) => {
+      suit((q) => blob(q, limb([[x0, y0], [x1, y1], [x2, y2]], radii, 24)), Math.min(x0, x2) - 60, Math.max(x0, x1) + 50, low);
+      skin((q) => blob(q, limb([[x2, y2 + 12], [x2 + 8, y2 + 46], [x2 + 34, y2 + 62], [x2 + 66, y2 + 64]], [28, 30, 24, 13], 16)), x2 - 30, x2 + 80);
+    };
+    arm(1, [[150, -586], [176, -334], [118, -82]], [44, 37, 29]);
+    arm(-1, [[-138, -580], [-176, -320], [-82, -68]], [52, 43, 33]);
+    const o = s2(door); // when it opens it stands out from her chest, before the arm
+    const { x: dx, y: dy, w } = HER_DOOR;
+    if (o > 0) halo(c, dx, dy, 360, '#37d2f2', 0.62 * o, { grain: 0.4 });
+    chestDoor(c, dx, dy, w, { open: o, handle, hinge: 'left', inside: (q, size) => nobodyThere(q, size, t), tone: { base: HER_SUIT[0], light: HER_SUIT[1], dark: HER_SUIT[2], lit: HER_SUIT[1], joint: HER_SUIT[2] } });
+    if (o > 0) halo(c, dx, dy, 190, '#8ff0ff', 0.3 * o, { grain: 0.4 });
+  });
+}
+/** lit 0..1 = the lamp in your hall goes on · door, handle 0..1 in her chest, without anybody behind it · sign 0..1 */
+export function lookingUp(ctx, t, { lit = 1, door = 0, handle = 0, sign = 0, swing = 0, cam = [0, 0, 1], her = true } = {}) {
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     q.drawImage(hallFloor(), 0, 0);
     const { her: H1, dog: D1, you: Y1 } = SITTING;
-    for (const [{ x, y, h }, w] of [[H1, 0.34], [D1, 0.44]]) form(q, (c) => c.ellipse(x - 0.14 * h, y + 6, w * h * 1.3, 22, 0, 0, 7), rgba('#5a3038', 0.72), sh(x - h, 0, x, 0, '#2a1c50', 0.8));
-    if (her) companion(q, H1.x, H1.y, H1.h, { door, t });
-    home.dog(q, D1.x, D1.y, D1.h, { pose: 'sit', t, wag: 1, tilt: -0.22 + 0.08 * Math.sin(t * 2.1), pant: 0.6, l: null, r: '#ffe2a0' });
+    for (const [{ x, y, h }, w] of [[H1, 0.37], [D1, 0.34]]) form(q, (c) => c.ellipse(x - 0.07 * h, y + 6, w * h * 1.3, 24, 0, 0, 7), rgba('#5a3038', 0.72), sh(x - h, 0, x, 0, '#2a1c50', 0.8));
+    if (her) companion(q, H1.x, H1.y, H1.h, { door, handle, t });
+    home.dog(q, D1.x, D1.y, D1.h, { pose: 'before', t, wag: 1, tilt: -0.22 + 0.08 * Math.sin(t * 2.1), pant: 0.6, l: null, r: '#ffe2a0' });
     form(q, (c) => c.ellipse(Y1.x - 10, Y1.y - 4, 210, 24, 0, 0, 7), rgba('#0a1146', 0.75));
     personS(q, Y1.x, Y1.y, Y1.h, { t, ...WHO.you, flip: true, nod: 0.5 + 0.06 * Math.sin(t * 1.4), arms: 'down', l: 1, r: 0.2, shade: 0.7 });
-    if (door > 0) within(q, [[600, 560], [1300, 700], [1300, 960], [600, 960]], (c) => halo(c, 720, 660, 420, '#37d2f2', 0.24 * door, { grain: 0.4 }));
+    if (door > 0) halo(q, 585, 985, 330, '#37d2f2', 0.42 * s2(door), { flat: 0.3, grain: 0.4 }); // what comes out of the door falls on the boards before her
     halo(q, 800, 470, 780, '#ffcf7a', 0.2, { grain: 0.4 });
     if (sign > 0) foldingSign(q, 810, 86, 1120, 'PEOPLE NOT INCLUDED', { down: sign, swing, size: 82, h: 150, chains: 110 });
     veil(q, '#0a1244', 0.86 * (1 - lit));
@@ -1763,6 +1857,16 @@ const coneItself = () => still('cone itself', (c) => {
   form(c, [[860, -20], [1060, -20], [1660, 950], [260, 950]], '#3a57c4', sh(260, 0, 760, 0, '#1a2c84', 0.9), sh(1660, 0, 1160, 0, '#1a2c84', 0.9), sh(0, -60, 0, 640, '#cfe0ff', 0.7));
   form(c, (q) => q.ellipse(960, 950, 700, 104, 0, 0, 7), '#d9a866', orb(960, 940, 600, '#fff0c0', 1));
 });
+/** As much of the cone as the light has reached when it falls from the lamp, falls 0..1 */
+export const coneDown = (falls) => (c) => {
+  const y = mix(-20, 950, falls);
+  const half = mix(100, 700, falls);
+  c.moveTo(860, -20);
+  c.lineTo(1060, -20);
+  c.lineTo(960 + half, y);
+  c.ellipse(960, y, half, 0.1486 * half, 0, 0, Math.PI);
+  c.closePath();
+};
 /** Each part in the stack [x, y, k, rot] and when it lets go, and where it comes to lie */
 const TOWER = {
   legs: { at: [960, 948 - 262 * 0.86, 0.86, 0], lies: [700, 900, 0.86, -1.5], late: 0.16 },
@@ -1771,9 +1875,10 @@ const TOWER = {
   hand: { at: [1356, 470, 0.5, 0.0], lies: [1500, 900, 0.5, 1.5], late: 0 },
 };
 /** bow 0..1 · apart = seconds since he came apart (< 0: he stands) · cone 0..1 the light · tray = false: somebody else draws it. Returns nothing */
-export function lastBow(ctx, t, { bow = 0, apart = -1, cone = 1, spin = null, cam = [0, 0, 1], withTray = true, withHand = true } = {}) {
+export function lastBow(ctx, t, { bow = 0, apart = -1, cone = 1, spin = null, cam = [0, 0, 1], withTray = true, withHand = true, there = true } = {}) { // there = false: the dark stage without him
   placed(ctx, [960 + cam[0], 540 + cam[1]], cam[2], [960, 540], (q) => {
     q.drawImage(coneOnStage(), 0, 0);
+    if (!there) return;
     faded(q, cone, (c) => c.drawImage(coneItself(), 0, 0));
     const lean = 0.34 * s2(bow);
     const pivot = [960, 640];
@@ -1924,7 +2029,7 @@ const backView = (name) => art(`s2b back ${name}`, GROUP.w, GROUP.h, (c) => {
     hand(c, vx + 40, vy - 520, 190, { kind: 'robot', side: 'right', pose: POSE.open, yaw: 180, roll: 14, elbow: [vx - 70, vy - 330], ...toDoor, shade: 0.8 });
     vacuum(c, vx, vy, 480, { t: 0 });
   }
-  if (name === 'companion') { c.save(); c.translate(x - 30, y); c.scale(-1, 1); companion(c, 0, 0, h, { door: -1, l: 0.2, r: 1 }); c.restore(); }
+  if (name === 'companion') { c.save(); c.translate(x - 30, y); c.scale(-1, 1); companionBeside(c, 0, 0, h); c.restore(); }
   // against the light: the edge towards the door burns, the rest lies in the blue of the night, never black
   c.globalCompositeOperation = 'source-atop';
   c.fillStyle = name.startsWith('cleaner') ? rgba('#3450c4', 0.3) : rgba('#0c1450', 0.3);

@@ -1513,7 +1513,6 @@ function atWork(t, work, gone) {
   const breath = 5 * Math.sin(1.4 * t);
   const { point, lift } = bladeAt((work - gone) / CUT);
   const right = { ...lamps, side: 'right', pose: mixPose(POSE.knife, POSE.relaxed, open), yaw: 60, roll: -81 + 26 * open, pitch: -3, elbow: [3300 + 420 * start, 60 - 1750 * start], grip: { ...POSE.knife.grip, front: [0, -0.94, 0.34] } };
-  const here = handAt(0, 0, KNIFE_HAND, right);
   const held = handAt(0, 0, KNIFE_HAND, { ...right, pose: POSE.knife, roll: -81 });
   const tip = held.along(1228);
   const at = [point[0] - tip[0], point[1] - tip[1] + breath];
@@ -1522,9 +1521,15 @@ function atWork(t, work, gone) {
     open, lift, breath,
     left: { x: 342 - 40 * open - 2100 * start, y: 428 + breath + 60 * start, options: { ...lamps, side: 'left', pose: mixPose(POSE.clasp, POSE.relaxed, open), yaw: 150, roll: 62 - 14 * open, pitch: -3, elbow: [-900, 640] } },
     right: { x: at[0] + 50 * open + 420 * start, y: at[1] - 1750 * start, options: right },
-    wrist: [at[0] + 50 * open + 420 * start + here.wrist[0], at[1] - 1750 * start + here.wrist[1]],
     knife: { x: at[0] + middle[0], y: at[1] + middle[1], roll: held.grip.angle / DEGREE, turn: held.grip.turn, tilt: held.grip.tilt },
   };
+}
+/** The bangle on his left arm, the same side she wears hers: middle, direction up the arm, radius. slide 0..1 = it comes down to his wrist */
+function hisBangle({ left }, slide) {
+  const [x, y] = handAt(left.x, left.y, 600, left.options).wrist;
+  const angle = Math.atan2(left.options.elbow[1] - y, left.options.elbow[0] - x);
+  const along = mix(260, 58, bk(clamp(slide), 1.1));
+  return { at: [x + along * Math.cos(angle), y + along * Math.sin(angle)], angle, r: mix(140, 110, slide) };
 }
 /**
  * work = seconds since the first cut began · slide 0..1 = the bangle comes down to his wrist · slip = seconds since the knife slipped, null = not yet · pan = px the camera has gone after the mango
@@ -1536,7 +1541,8 @@ export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, gr
     c.drawImage(plate(W * 2, H, (x, y) => Math.max(1.02 - Math.hypot((x - 960) / 1000, (y - 330) / 640), 0.5 - Math.hypot((x - 2700) / 1500, (y - 500) / 900)), YELLOW_ROOM, { grain: 0.38, seed: 85 }), 0, 0);
     form(c, (q) => q.rect(0, 930, W * 2, 160), '#4a2850', sh(0, 926, 0, 1000, '#e79a4c', 0.75));
   }), -pan * 1, 0);
-  if (pan >= W) { escape(ctx, gone, pan, grab); return; }
+  const flung = () => hisBangle(atWork(t - gone + OFF_ARM, work - gone + OFF_ARM, OFF_ARM), 1);
+  if (pan >= W) { escape(ctx, gone, pan, grab, flung); return; }
   const cuts = (work - gone) / CUT;
   const hands = atWork(t, work, gone);
   ctx.save();
@@ -1544,10 +1550,14 @@ export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, gr
   const lamps = FRUIT_LIGHT;
   const [n, f] = [Math.floor(cuts), cuts % 1];
   const off = n + (f >= THROUGH ? 1 : 0); // so many slices are loose
-  const { left, right, wrist, lift, breath } = hands;
+  const { left, right, lift, breath } = hands;
   if (slip === null) mango(ctx, FRUIT.x, FRUIT.y + breath, FRUIT.size, { ripe: true, cut: shareAfter(off), roll: FRUIT.roll, ...lamps });
-  if (slip !== null) { ctx.restore(); escape(ctx, gone, pan, grab); ctx.save(); ctx.translate(-pan, 0); } // it falls behind his hand
+  if (slip !== null) { ctx.restore(); escape(ctx, gone, pan, grab, flung); ctx.save(); ctx.translate(-pan, 0); } // it falls behind his hand
+  const bangle = slide > 0 && gone < OFF_ARM ? hisBangle(hands, slide) : null;
+  if (bangle) ringOnArm(ctx, bangle.at, bangle.angle, bangle.r, false);
   if (gone < 0.9) hand(ctx, left.x, left.y, 600, left.options);
+  if (bangle) ringOnArm(ctx, bangle.at, bangle.angle, bangle.r, true);
+  if (slip !== null && gone < OVER_HAND) looseBangle(ctx, gone, pan, flung, Math.PI); // his hand slips out of it
   if (off > n && f < LOOSE) { // the slice lies on the blade, and the blade draws back under it
     const slides = SLIDES * lin(0.47, LOOSE, f) ** 1.6;
     const [a, b] = [330 - 370 * shareAfter(n + 1), 330 - 370 * shareAfter(n)];
@@ -1561,15 +1571,8 @@ export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, gr
     mango(ctx, 0, 0, 640, { ripe: true, leaf: false, cut: shareAfter(n), ...lamps });
     ctx.restore();
   }
-  // the bangle of hers comes down his arm
-  const angle = Math.atan2(right.options.elbow[1] - wrist[1], right.options.elbow[0] - wrist[0]);
-  const along = mix(560, 58, bk(clamp(slide), 1.1));
-  const at = [wrist[0] + along * Math.cos(angle), wrist[1] + along * Math.sin(angle)];
-  const worn = slide > 0 && gone < 0.1;
   if (slip !== null) knife(ctx, hands.knife.x + 880 * gone, hands.knife.y + 1700 * gone * gone, 1.5 * KNIFE_HAND, { roll: hands.knife.roll + 170 * gone, turn: mix(hands.knife.turn, 10, s2(clamp(gone * 2.4))), tilt: hands.knife.tilt * (1 - clamp(gone * 2)), l: 0.4, r: 0.4, top: 1, shade: 0.7 });
-  if (worn) ringOnArm(ctx, at, angle, mix(126, 99, slide), false);
   if (gone < 0.9) hand(ctx, right.x, right.y, KNIFE_HAND, { ...right.options, holds: slip === null ? knife.held({}) : null });
-  if (worn) ringOnArm(ctx, at, angle, mix(126, 99, slide), true);
   // her plate, and every slice falls into it
   steelPlate(ctx);
   const falls = [0, 1, 2].map((i) => work - (i + LOOSE) * CUT).map((since, i) => ({ since, i })).filter(({ since, i }) => since > 0 && i + LOOSE <= cuts);
@@ -1583,21 +1586,45 @@ export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, gr
   form(ctx, (c) => c.ellipse(985, 867, 9, 3.6, 0.35, 0, 7), P.g2, sh(980, 0, 992, 0, P.g0)); // the same bangle, so small
   ctx.restore();
 }
-/** The fruit slips out of his hand, flies over her head, jumps once and rolls away. The bangle falls too and rolls slowly after it */
-function escape(ctx, gone, pan, grab) {
-  const G = 1700; // half of what pulls everything down, px per second²
-  const fall = (from, up, floor, u) => { // up = px per second it starts with
-    const hit = (up + Math.sqrt(up * up + 4 * G * (floor - from))) / (2 * G);
-    return u < hit ? from - up * u + G * u * u : floor - Math.max(0, 560 * (u - hit) - G * (u - hit) ** 2);
-  };
+const OFF_ARM = 0.1; // seconds after the slip: the bangle flies off his arm
+const OVER_HAND = 0.27; // and here it has left his fingers too
+/** Its way to the right: it flies past behind her, lands, and rolls slower and slower after the mango. since = seconds since it flew off at x */
+function bangleRolls(x, since) {
+  const [lands, slow, speed] = [0.59, 1.1, 2000];
+  const late = 1700 + 930 * (1 - Math.exp(-0.36 * (since - 0.02)));
+  if (since >= slow) return late;
+  if (since < lands) return x + speed * since;
+  const [u, long, last] = [(since - lands) / (slow - lands), slow - lands, 1700 + 930 * (1 - Math.exp(-0.36 * (slow - 0.02)))];
+  return (2 * u ** 3 - 3 * u ** 2 + 1) * (x + speed * lands) + (u ** 3 - 2 * u ** 2 + u) * long * speed + (3 * u ** 2 - 2 * u ** 3) * last + (u ** 3 - u ** 2) * long * 227;
+}
+const PULL = 1700; // half of what pulls everything down, px per second²
+/** The height of what falls from `from` to the floor and jumps once. up = px per second it starts with, u = seconds since then */
+function drop(from, up, floor, u) {
+  const hit = (up + Math.sqrt(up * up + 4 * PULL * (floor - from))) / (2 * PULL);
+  return u < hit ? from - up * u + PULL * u * u : floor - Math.max(0, 560 * (u - hit) - PULL * (u - hit) ** 2);
+}
+/** The fruit slips out of his hand, flies over her head, jumps once and rolls away. The bangle flies off his arm and rolls slowly after it. flung() = the bangle as it was when it left the arm */
+function escape(ctx, gone, pan, grab, flung) {
   const caught = grab === null ? 0 : grab;
   const mx = FRUIT.x + 1400 * gone - 98.6 * gone * gone + (caught > 0 ? 1500 * caught ** 1.3 : 0) - pan;
-  if (mx < W + 700) mango(ctx, mx, fall(FRUIT.y, 300, 846, gone), mix(FRUIT.size, 480, s2(clamp(gone / 0.42))), { ripe: true, cut: shareAfter(3), roll: FRUIT.roll + 230 * gone, ...FRUIT_LIGHT });
-  const rolls = Math.max(0, gone - 0.12);
-  if (rolls > 0) {
-    const [bx, by] = [1700 + 930 * (1 - Math.exp(-0.36 * rolls)) - pan, fall(330, 0, 880, rolls)];
-    const spin = Math.abs(Math.cos(5 * gone)) * 0.75 + 0.15;
-    for (const [colour, wide, dy] of [[P.g4, 15, 4], [P.g2, 12, 0], [P.g0, 4, -3]]) { ctx.strokeStyle = colour; ctx.lineWidth = wide; ctx.beginPath(); ctx.ellipse(bx, by + dy, 52, 52 * spin, 3 * gone, 0, 7); ctx.stroke(); }
+  if (mx < W + 700) mango(ctx, mx, drop(FRUIT.y, 300, 846, gone), mix(FRUIT.size, 480, s2(clamp(gone / 0.42))), { ripe: true, cut: shareAfter(3), roll: FRUIT.roll + 230 * gone, ...FRUIT_LIGHT });
+  looseBangle(ctx, gone, pan, flung);
+}
+/** The bangle on its way from his arm to the floor and on. flung() = as it was when it left the arm · from = where its line begins: 0 the whole ring, Math.PI only the half before the hand */
+function looseBangle(ctx, gone, pan, flung, from = 0) {
+  const since = gone - OFF_ARM;
+  if (since < 0) return;
+  const { at, angle, r } = flung();
+  const free = s2(lin(0, 0.5, since)); // it turns from how it sat on the arm into its own tumbling, and gets smaller with the distance
+  const [x, y] = [bangleRolls(at[0], since) - pan, drop(at[1], 359, 880, since)];
+  const radius = mix(r, 52, free);
+  const spin = mix(0.26, Math.abs(Math.cos(5 * gone)) * 0.75 + 0.15, free);
+  for (const [colour, wide, dy] of [[P.g4, mix(26, 15, free), 4], [P.g2, mix(20, 12, free), 0], [P.g0, mix(6, 4, free), -3]]) {
+    ctx.strokeStyle = colour;
+    ctx.lineWidth = wide;
+    ctx.beginPath();
+    ctx.ellipse(x, y + dy, radius, radius * spin, mix(angle - Math.PI / 2, 3 * gone, free), from, 2 * Math.PI);
+    ctx.stroke();
   }
 }
 /** The strip of light that falls through a door ajar, somewhere on the right: its upper and its lower edge at x */

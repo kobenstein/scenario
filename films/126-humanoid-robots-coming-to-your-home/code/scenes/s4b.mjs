@@ -195,12 +195,14 @@ function bathroom(ctx, t, s, pane = null) {
   const [start, end] = [s.r('4.65'), s.r('4.66')];
   stillThere(ctx, t, { near: lin(start, end, t), behind(c) { pane?.(c); threadToHisBack(c, t, s2(lin(start - 0.1, start + 0.9, t)), said(s, '4.65', 'stood')); } });
 }
+/** Almost even, only soft at both ends: a light that goes out and lets you see it */
+const slowly = (u) => mix(u, s2(u), 0.35);
 /** 4.66 to 4.68: the giant and the small one, side by side */
 const twoAt = (t, s) => {
   const [one, different, hello, name] = [['4.66', 'one'], ['4.66', 'different'], ['4.67', 'hello'], ['4.68', 'Chifuyu']].map(([row, word]) => said(s, row, word));
   return {
     same: q4(lin(one - 0.1, different + 0.45, t)), greet: s2(lin(hello - 0.75, hello - 0.15, t)), eyes: lin(hello - 0.5, hello - 0.1, t), word: lin(hello - 0.12, hello + 0.55, t),
-    tags: lin(name - 0.2, name + 0.2, t), dusk: s2(lin(name - 0.1, name + 0.7, t)), near: creeps(s.r('4.66') + 0.3, name, t),
+    tags: lin(name - 0.2, name + 0.2, t), dusk: slowly(lin(name - 0.1, name + 0.7, t)), near: creeps(s.r('4.66') + 0.3, name, t),
   };
 };
 /** 4.69 and 4.70: out of the dark into the light under the lamp */
