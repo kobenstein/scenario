@@ -53,6 +53,17 @@ class Master(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         self.assertEqual(len(list(self.dir.glob('master-untertitel-*.jpg'))), 3)
 
+    def test_gold_and_letters_change_in_the_same_picture(self):
+        """The second word starts at 1.0 s, exactly on picture 30: it has to look like picture 31, with no word dark without its gold."""
+        run = self.master([(0.2, 1.8, 'One light.')])
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        cut = ['ffmpeg', '-v', 'error', '-i', self.dir / 'master.mov', '-vf', r'select=between(n\,30\,31),crop=iw:200:0:ih-200,format=gray', '-fps_mode', 'passthrough', '-f', 'rawvideo', '-']
+        both = subprocess.run(cut, capture_output=True, check=True).stdout
+        half = len(both) // 2
+        self.assertEqual(half, 1920 * 200)
+        changed = sum(abs(a - b) > 40 for a, b in zip(both[:half], both[half:]))
+        self.assertLess(changed, 50)
+
     def test_a_line_that_is_not_in_the_picture(self):
         run = self.master([(0.2, 1.2, 'One light.'), (1.4, 2.8, '')])
         self.assertEqual(run.returncode, 1)
