@@ -17,7 +17,7 @@ from mix import CLEAR, F, FAR, HUSH, N, PEAK, ROOM, TARGET, TENDER, measure, pow
 
 THIRDS = 120 * 2 ** (np.arange(21) / 3)
 LOUDEST, SOFTEST, STANDS_OUT, BANDS, TONE = -3, -20, 2, 5, .55        # dB against the voice, dB over the music, thirds of an octave, share of one tone
-SINGING = {'doorbell', 'drip', 'glow', 'horn', 'think', 'beep', 'string', 'lamp', 'gong', 'doorstep'}      # these may be one clear tone
+SINGING = {'doorbell', 'drip', 'glow', 'horn', 'think', 'beep', 'string', 'lamp', 'gong', 'doorstep', 'bells', 'blower', 'ball'}      # these may be one clear tone
 
 work = Path(sys.argv[1])
 voice, music, effects = (np.load(work / f'stems/{name}.npy', mmap_mode='r') for name in ('voice', 'music', 'effects'))

@@ -6,7 +6,7 @@
   {"on": "4.10 $ 0.04", "play": "paper", "with": {"dur": 0.5, "peak": 0.2, "size": 0.9, "stiff": 0.7}, "db": -9, "pan": 0.0, "see": "behind the small door lies a plan, it unfolds"},
   {"on": "4.12 $ 0.02", "play": "relay", "with": {"size": 0.6}, "db": -12, "pan": [-0.4, 0.4], "hits": [0, 0.13, 0.26], "see": "the signs of the plan light up one after the other"},
   {"on": "4.14 $ 0.03", "play": "knock", "with": {"material": "glass", "pitch": 820, "hard": 0.25, "ring": 0.12}, "db": -11, "pan": 0.1, "room": "flat", "see": "the empty plate"},
-  {"on": "4.15 $ 0.20", "play": "cloth", "with": {"dur": 0.28, "peak": 0.08, "size": 0.6, "stiff": 0.15}, "db": -9, "pan": [0.4, 0.0], "room": "bath", "see": "the towel comes to him"},
+  {"on": "4.15 $ 0.02", "play": "tap", "with": {"dur": 1.2, "hands": 0.6}, "db": -10, "pan": -0.3, "room": "bath", "fade": [0.03, 0.25], "see": "water runs, he rubs his hands under it"},
   {"on": "4.18 $ 0.06", "play": "limb", "with": {"dur": 0.45, "peak": 0.4, "size": 0.6, "pad": 0.3, "stop": 0.0}, "db": -10, "pan": [0.0, 0.2], "room": "flat", "see": "her wheelchair starts to roll towards the open door"},
   {"on": "4.20 $ -0.04", "play": "snow", "with": {"weight": 0.8}, "db": -8, "pan": 0.0, "see": "the wheel throws up fresh snow"},
   {"on": "4.21 $ 0.00", "play": "tile", "with": {"hard": 0.6}, "db": -9, "pan": 0.1, "room": "flat", "hits": [0, 0.14, 0.33], "gain": [0, -3, -1], "scatter": 0.3, "see": "mahjong tiles are set down"},
@@ -14,6 +14,6 @@
   {"on": "4.27 $ 0.02", "play": "step", "with": {"ground": "stone", "weight": 0.5}, "db": -10, "pan": [-0.2, 0.1], "room": "hall", "hits": [0, 0.29], "gain": [0, -2], "see": "the painted figures on the cave wall walk on"},
   {"on": "4.38 $ 0.00", "play": "latch", "with": {"size": 0.8}, "db": -9, "pan": 0.1, "room": "hall", "see": "the small door opens, she stands inside"},
   {"on": "4.39 $ -0.02", "play": "gurgle", "with": {"dur": 0.34, "peak": 0.3, "low": 200, "high": 700}, "db": -8, "pan": 0.2, "see": "behind the round door is the water of the aquarium"},
-  {"on": "4.40 $ 0.00", "play": "limb", "with": {"dur": 0.38, "peak": 0.3, "size": 0.4, "pad": 0.4, "stop": 0.3}, "db": -10, "pan": -0.3, "see": "the thin arm of the robot shows paper"},
+  {"on": "4.40 $ -0.97", "play": "limb", "with": {"dur": 0.3, "peak": 0.12, "size": 0.4, "pad": 0.4, "stop": 0.4}, "db": -9, "pan": [0.2, -0.3], "hits": [0, 0.44, 0.88], "gain": [0, 0, -1], "see": "diver and robot swing their fists three times: rock, paper, scissors"},
   {"on": "4.42 $ -0.04", "play": "gurgle", "with": {"dur": 0.5, "peak": 0.25, "low": 260, "high": 1300}, "db": -7, "pan": [0.2, 0.4], "see": "the diver turns upside down, bubbles rise"}
 ]}
