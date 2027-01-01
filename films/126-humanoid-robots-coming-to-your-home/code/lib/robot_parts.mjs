@@ -203,7 +203,7 @@ const onSlice = (cos, sin, wide, high) => [wide * Math.sign(cos) * Math.abs(cos)
 /** How near his chest is. Arms and head have to know whether they lie in front of it. */
 const nearOf = ({ pelvis, torso }) => Math.max(torso.at(0, -180, 0)[2] + 34, pelvis.origin[2] + 27);
 
-function trunkParts(pose, body, tone, chest) {
+function trunkParts(pose, body, tone, chest, neckSeen = 1) {
   const { see, pelvis, torso, head } = pose;
   const hips = outlineOf(see, stack(pelvis, HIPS));
   const waist = outlineOf(see, [...stack(pelvis, [[-46, 142, 4, 110, 2.4]]), ...stack(torso, [[-24, 146, 6, 112, 2.4]])]);
@@ -213,7 +213,7 @@ function trunkParts(pose, body, tone, chest) {
     c.save();
     c.translate(throat[0], throat[1]);
     c.scale(1.6, 0.5);
-    orb(10, 0, 76, tone.dark, 1, 0.7)(c);
+    orb(10, 0, 76, tone.dark, neckSeen, 0.7)(c);
     c.restore();
   };
   const paintBody = (c) => {
@@ -232,7 +232,7 @@ function trunkParts(pose, body, tone, chest) {
     { near: Math.min(belt, torso.at(0, -180, 0)[2]) - 12, kind: 'joint', lines: [waist], paint: (c) => rubber(c, waist, tone) },
     ...between({ kind: 'shell', lines: [hips], paint: (c) => shell(c, hips, tone, { along: along(see, pelvis.at(0, 0, 0), pelvis.at(0, 300, 0)), girth: 150, steps: [under(see, pelvis.at(0, -54, 0), pelvis.at(0, -16, 0), tone, 0.8)] }) }, belt + 26, near + 0.5, leaning),
     { near, kind: 'body', lines: [body], paint: paintBody },
-    ...neck.slice(0, collar > 0 ? 2 : 1).map((line, i) => ({ near: i ? near + 0.4 : near - 4, kind: 'joint', lines: [line], paint: (c) => rubber(c, line, tone) })),
+    ...neck.slice(0, collar > 0 ? 2 : 1).map((line, i) => ({ near: i ? near + 0.4 : near - 4, kind: 'joint', lines: [line], paint: i && neckSeen < 1 ? (c) => { c.save(); c.globalAlpha *= neckSeen; rubber(c, line, tone); c.restore(); } : (c) => rubber(c, line, tone) })),
   ].map((part) => ({ ...part, group: 'torso' }));
 }
 
@@ -489,7 +489,7 @@ export function partsOf(pose, options) {
   const thighs = options.close ? legs.filter(({ kind }) => kind !== 'joint').flatMap(({ lines }) => lines) : [];
   const parts = [
     ...legs,
-    ...trunkParts(pose, chest, tone, options.chest),
+    ...trunkParts(pose, chest, tone, options.chest, options.throat),
     ...headParts(pose, tone, options),
     ...pose.arms.flatMap((arm) => armParts(pose, { cover, body: chest, belly: outlineOf(see, stack(pose.pelvis, HIPS)), thighs }, arm, tone, farOf(arm.shoulder[2]))),
   ];

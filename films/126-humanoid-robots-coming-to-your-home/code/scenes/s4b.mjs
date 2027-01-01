@@ -1,6 +1,6 @@
 // Part 4b, 4.48 to 4.82: Aya in Tokyo, the eyes that light up, the one who said hello, and Henry with the little girl in his family.
 import { bk, clamp, form, lin, mix, q4, rgba, s2, sh, spoken, stage, W, H } from '../../../../bausatz/index.mjs';
-import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, blindGoesUp, cardToWindow, clipInField, clipToAttic, coneOfEyes, eyeAt, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onItsPage, onOneShoulder, onTheBall, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, screenField, SCREWED, screwToWheel, SHELF, shelfZoom, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
+import { ayaAtWindow, BALL_R, behindTheBall, besideTheLight, blindGoesUp, cardToWindow, clipInField, clipToAttic, coneOfEyes, eyeAt, EYES_CLOSE, fallingLetter, fighterHand, HENRY_VIEWS, HUB_AT, henryDay, hisLight, inRoom, intoTheHood, LET_GO, letterBoard, lightToPool, nameOnTheMast, onCounter, onOneShoulder, onTheBall, outOfHisChest, overTheRoofs, ownDoor, pastThePost, playedBack, rideAt, RIGHT_EYES, RING, saltToSign, saltWord, screenField, SCREWED, screwToWheel, SHELF, shelfZoom, sideBySide, SUN_FALL, someoneYouKnow, STAYS, sumoHall, threadToHisBack, throughTheGap, throughThePane, ticketAndCard, toyShelf, underLantern, underTheHem, underTheTowel, upTheMast, visitorAt } from '../lib/s4b_parts.mjs';
 import { betweenViews } from '../lib/henry.mjs';
 import { stillThere } from '../lib/hook_parts.mjs';
 import { box, faded, within } from '../lib/s4a_parts.mjs';
@@ -39,9 +39,10 @@ function sumo(ctx, t, s, salt = t > s.r('4.54') - 0.2 ? (c) => sumoSalt(c, t, s)
 }
 
 const doorAt = (t, s) => {
-  const [says, own] = [said(s, '4.55', 'says'), said(s, '4.55', 'own')];
+  const [robot, says, bought, own] = ['robot', 'says', 'bought', 'own'].map((word) => said(s, '4.55', word));
   const screwed = lin(says - 0.2, own - 0.15, t);
-  return { screwed, hum: Math.min(1, 8 * screwed) * Math.min(1, 10 * (1 - screwed)), away: lin(own + 0.05, own + 0.75, t) };
+  // she comes with her screwdriver, it runs, a little salt trickles out of the letters, and with "bought a home" all of it: MY OWN HOME stands there
+  return { screwed, hum: Math.min(1, 8 * screwed) * Math.min(1, 10 * (1 - screwed)), away: t < says - 0.2 ? 1 - s2(lin(robot - 0.45, says - 0.32, t)) : lin(own + 0.05, own + 0.75, t), salt: t - bought + 0.2 };
 };
 const shelfPush = (t, s) => creeps(s.r('4.56') - 0.6, s.r('4.57'), t); // up to the cut, the shelf never quite stands still
 const shelfAt = (t, s) => ({ sweep: lin(s.w('clever') - 0.75, s.we('toy') + 0.75, t), push: shelfPush(t, s) });
@@ -236,7 +237,7 @@ const boardAt = (t, s, away = 1) => {
 };
 const nameAt = (t, s) => {
   const [robot, called, name] = ['robot', 'called', 'Stretch'].map((word) => said(s, '4.81', word));
-  return { letters: 6 * lin(robot + 0.1, name + 0.25, t), bow: s2(lin(called - 0.25, name + 0.35, t)), hands: s2(lin(s.r('4.81') + 0.05, robot + 0.4, t)) * (1 - s2(lin(name + 0.4, name + 1, t))), swing: Math.sin(2.6 * t) * Math.exp(-0.6 * Math.max(0, t - name)), near: lin(s.r('4.81'), s.r('4.82'), t) };
+  return { letters: 6 * lin(robot + 0.1, name + 0.25, t), bow: s2(lin(called - 0.25, name + 0.35, t)), hands: s2(lin(s.r('4.81') + 0.05, robot + 0.4, t)) * (1 - s2(lin(name + 0.4, name + 1, t))), swing: Math.sin(2.6 * t) * Math.exp(-0.6 * Math.max(0, t - name)), near: lin(s.r('4.81'), s.r('4.82'), t), live: s2(lin(name + 0.6, name + 1, t)) };
 };
 
 /** Out of a clip: the camera goes back from the field [x, y, width] in which it was playing, and in the end the field is empty */
@@ -252,7 +253,7 @@ export default (T) => [
       const [out, job, name, tokyo] = [said(s, '4.48', 'out'), s.r('4.49'), said(s, '4.49', 'Aya'), said(s, '4.49', 'Tokyo')];
       ticketAndCard(ctx, t, {
         list: spoken(T, 'a day out', undefined, s.r('4.48')).map((word, i) => ({ ...word, w: ['ONE', 'DAY', 'OUT'][i] })),
-        sun: lin(s.a + 0.85, s.a + 2.2, t), tear: lin(out - 0.32, out + 0.62, t), turn: s2(lin(job - 0.12, job + 0.62, t)), hands: lin(job + 0.2, name + 0.62, t),
+        sun: lin(s.a + 0.85, s.a + 2.2, t), leap: lin(s.a + 1.2, s.a + 2.14, t), tear: lin(out - 0.32, out + 0.62, t), turn: s2(lin(job - 0.12, job + 0.62, t)), hands: lin(job + 0.2, name + 0.62, t),
         name: lin(name - 0.05, name + 0.3, t), job: lin(tokyo - 0.2, tokyo + 0.15, t), near: creeps(s.a + 0.83, s.b, t),
       });
     },
@@ -268,21 +269,7 @@ export default (T) => [
     },
     out: {
       k: 'fn', lead: 0.6, dur: 1.4,
-      fn(ctx, u, before, after, t, s) { // down into the amber hood of the rickshaw, and its hoops are the ribs of the lantern
-        const dive = lin(0, 0.54, u) ** 1.5;
-        const { x, y, turn } = rideAt(0, t - s.a);
-        if (u < 0.56) {
-          const at = [mix(x, 960, s2(dive)), mix(y, 540, s2(dive))];
-          ctx.save();
-          ctx.translate(...at);
-          ctx.rotate(-turn * s2(dive));
-          ctx.scale(17 ** dive, 17 ** dive);
-          ctx.translate(-x + 38 * Math.sin(turn) * dive, -y - 38 * Math.cos(turn) * dive);
-          before(ctx);
-          ctx.restore();
-        }
-        if (u > 0.42) onItsPage(ctx, s2(lin(0.42, 0.54, u)), (c) => underLantern(c, t, { ...lanternAt(t, s), down: s2(lin(0.46, 1, u)) }));
-      },
+      fn: (ctx, u, before, after, t, s) => intoTheHood(ctx, u, before, (c) => underLantern(c, t, { ...lanternAt(t, s), down: s2(lin(0.52, 1, u)) }), rideAt(0, t - s.a)), // its hoops are the ribs of the lantern
     },
   },
   // ── 4.51 · a lantern as large as a house ──
@@ -331,7 +318,7 @@ export default (T) => [
         form(ctx, box(-70, 0, 70, H), rgba('#2a1244', 0.4), sh(-90, 0, -10, 0, '#2a1244', 0.5));
         ownDoor(ctx, t, { ...doorAt(t, s), letters: s2(lin(0.86, 1, u)) });
         ctx.restore();
-        faded(ctx, s2(lin(0, 0.06, u)) * (1 - s2(lin(0.9, 1, u))), (c) => saltToSign(c, u));
+        faded(ctx, s2(lin(0, 0.06, u)), (c) => saltToSign(c, u));
       },
     },
   },
@@ -386,7 +373,7 @@ export default (T) => [
       const [stranger, somewhere, looking, robot] = [s.w('stranger'), s.w('somewhere'), s.w('looking'), s.w('robot')];
       overTheRoofs(ctx, t, {
         lamp: s2(lin(s.a + 0.2, s.a + 0.66, t)), glare: 1 - s2(lin(s.a + 0.6, s.a + 1.1, t)), out: q4(lin(stranger + 0.02, looking + 0.1, t)), line: lin(somewhere + 0.3, looking + 0.35, t), eyes: 0.35 + 0.65 * s2(lin(looking + 0.2, looking + 0.55, t)),
-        turn: -0.35 * (1 - s2(lin(looking - 0.2, looking + 0.4, t))), nod: 0.06 * Math.sin(1.4 * t), second: s2(lin(robot + 0.15, s.b + 0.1, t)),
+        turn: -0.35 * (1 - s2(lin(looking - 0.2, looking + 0.4, t))), nod: 0.06 * Math.sin(1.4 * t), second: s2(lin(robot + 0.05, robot + 1, t)),
       });
     },
     out: { k: 'fn', lead: 0.5, dur: 1, fn: besideOnTheLeft },
@@ -516,6 +503,6 @@ export default (T) => [
     draw(ctx, t, s) {
       nameOnTheMast(ctx, t, nameAt(t, s));
     },
-    out: { k: 'fn', lead: 0.5, dur: 0.91, fn: (ctx, u, before, clip, t, s) => clipInField(ctx, screenField(nameAt(t, s).near), 1 - q4(u), lin(0, 0.05, u), before, clip) }, // into the screen, the clip is on it already
+    out: { k: 'fn', lead: 0.5, dur: 0.91, fn: (ctx, u, before, clip, t, s) => clipInField(ctx, screenField(nameAt(t, s).near), 1 - q4(u), s2(lin(0, 0.3, u)), before, clip) }, // into the screen. It is only light by now, and the clip comes out of it
   },
 ];

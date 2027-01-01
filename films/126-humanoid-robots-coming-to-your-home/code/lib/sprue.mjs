@@ -45,8 +45,9 @@ const holes = (() => {
 })();
 const hair = (() => { const random = prng(33); return even([...COAST, COAST[0]].map(([x, y]) => [x, y]), 1300).map(([x, y]) => [x + 64 * (random() - 0.5), y + 64 * (random() - 0.5), 6.3 * random(), 5 + 8 * random(), random()]); })();
 const SPONGE_PAGE = 1240;
-/** The sponge as a picture. thick = how far the scouring side stands out behind, wet 0..1 */
-const sponge = (thick, wet) => art(`s2b sponge ${thick.join()} ${wet}`, SPONGE_PAGE, SPONGE_PAGE, (c) => {
+/** The sponge as a picture. thick = how far the scouring side stands out behind, wet 0..1, fine = for a sponge as high as the picture: its thick edge without steps */
+const sponge = (thick, wet, fine = false) => art(`s2b sponge ${thick.join()} ${wet}${fine ? ' fine' : ''}`, SPONGE_PAGE, SPONGE_PAGE, (c) => {
+  const between = (from, to) => (fine ? Array.from({ length: 21 }, (_, i) => from + ((to - from) * i) / 20) : Array.from({ length: 5 }, (_, i) => from + ((to - from) * i) / 4));
   c.translate(SPONGE_PAGE / 2, SPONGE_PAGE / 2);
   const copies = (...shares) => (q) => { for (const share of shares) blob(q, COAST.map(([px, py, corner]) => [px + thick[0] * share, py + thick[1] * share, corner]), { k: 0.4 }); };
   const strokes = (q, which, colour, width) => {
@@ -54,8 +55,8 @@ const sponge = (thick, wet) => art(`s2b sponge ${thick.join()} ${wet}`, SPONGE_P
     for (const [x, y, turn, long, luck] of hair) if (which(luck)) { q.moveTo(x + thick[0] * 0.86, y + thick[1] * 0.86); q.lineTo(x + thick[0] * 0.86 + long * Math.cos(turn), y + thick[1] * 0.86 + long * Math.sin(turn)); }
     q.strokeStyle = colour; q.lineWidth = width; q.lineCap = 'round'; q.stroke();
   };
-  form(c, copies(1, 0.9, 0.8, 0.7, 0.6), FOAM.pad, sh(620, 260, 60, 0, FOAM.padDark, 0.9), sh(-640, -200, -150, 0, FOAM.padLit, 0.55), (q) => { strokes(q, (luck) => luck < 0.55, FOAM.padDark, 2.4); strokes(q, (luck) => luck >= 0.7, FOAM.padLit, 1.9); });
-  form(c, copies(0.52, 0.42, 0.32, 0.22, 0.12), FOAM.side, sh(640, 420, 40, 40, FOAM.sideDark, 0.85), (q) => {
+  form(c, copies(...between(1, 0.6)), FOAM.pad, sh(620, 260, 60, 0, FOAM.padDark, 0.9), sh(-640, -200, -150, 0, FOAM.padLit, 0.55), (q) => { strokes(q, (luck) => luck < 0.55, FOAM.padDark, 2.4); strokes(q, (luck) => luck >= 0.7, FOAM.padLit, 1.9); });
+  form(c, copies(...between(0.52, 0.12)), FOAM.side, sh(640, 420, 40, 40, FOAM.sideDark, 0.85), (q) => {
     form(q, (z) => { for (const [x, y, turn, long, luck] of hair) if (luck < 0.24) { z.moveTo(x, y); z.ellipse(x + thick[0] * 0.34, y + thick[1] * 0.34, 1.4 + 0.3 * long, 1.2 + 0.16 * long, turn, 0, 7); } }, FOAM.sideDark);
   });
   form(c, copies(0), FOAM.base, sh(640, 560, -40, 0, FOAM.dark, 0.8), sh(-620, -560, -60, 40, FOAM.lit, 0.95), (q) => {
@@ -66,15 +67,15 @@ const sponge = (thick, wet) => art(`s2b sponge ${thick.join()} ${wet}`, SPONGE_P
     if (wet > 0) for (const [px, py, r, k] of [[-300, -330, 90, 1], [-240, -150, 60, 0.7], [-110, 100, 70, 0.8], [60, 260, 66, 0.8]]) halo(q, px, py, r * 1.6, '#fffdf0', 0.5 * wet * k, { op: 'source-over', rot: 0.8, flat: 0.45 });
   });
 }, 1);
-/** A sponge in the shape of California, h = its height, light from the left. squeeze 0..1 · wet 0..1 = glossier · thick = how far the green side stands out behind, in units of 1000 */
-export function coastSponge(ctx, x, y, h, { squeeze = 0, wet = 0, thick = [46, 34], rot = 0, flat = null } = {}) {
+/** A sponge in the shape of California, h = its height, light from the left. squeeze 0..1 · wet 0..1 = glossier · thick = how far the green side stands out behind, in units of 1000 · fine: true = its edge without steps, for a very big one */
+export function coastSponge(ctx, x, y, h, { squeeze = 0, wet = 0, thick = [46, 34], rot = 0, flat = null, fine = false } = {}) {
   scaled(ctx, x, y, h / 1000, (c) => {
     if (flat) {
       const outline = coast(squeeze);
       for (const [dx, dy] of [thick, [0, 0]]) form(c, (q) => blob(q, outline.map(([px, py, corner]) => [px + dx, py + dy, corner]), { k: 0.4 }), flat);
       return;
     }
-    const page = sponge(thick, Math.round(wet * 8) / 8);
+    const page = sponge(thick, Math.round(wet * 8) / 8, fine);
     const half = SPONGE_PAGE / 2;
     if (!squeeze) { c.drawImage(page, -half, -half, SPONGE_PAGE, SPONGE_PAGE); return; }
     const row = 2.5; // pressed together row by row

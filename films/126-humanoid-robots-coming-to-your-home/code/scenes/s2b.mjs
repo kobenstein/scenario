@@ -6,7 +6,7 @@ import {
   twoBaths, dashedGuest, HAND_BAR, lastBow, likeAJewel, lookingUp, OUTLINE, ROOMMATE, SITTING, SOFT_AT, softHandScene, STACK_TRAY, tray, WAITING,
   winterStreet, overTheCarpet, pillar, showStage, crateScene, CROWBAR, crowbar, curtain, faded, KIT, placed, pointBetween, TAKEN, veil, framed, cornered,
   BACK_OF, bothWays, coin, coinSlot, DOOR_CIRCLE, doorbell, EYEPIECE, flatStrip, FRESH, GREETER, inHisVisor, LAST_DOOR, LOOK_IN, newWallpaper,
-  asPicture, foldingSign, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, rolledTray, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW, windowSeen,
+  asPicture, foldingSign, INCLUDED, onItsPage, outWithHim, paperRoll, peeking, telescopes, throughYourHouse, rolledTray, TRAY_STOP, trayNow, YOUR_BED, YOUR_WINDOW, windowSeen,
 } from '../lib/s2b_parts.mjs';
 import { foam, through, tipOver } from '../lib/s1a_parts.mjs';
 import { LYING } from '../lib/hands_together.mjs';
@@ -62,13 +62,13 @@ function poster(ctx, t, s, more = {}) {
   const [harder, over, lg] = [s.r('2.37'), said(s, '2.37', 'over'), said(s, '2.37', 'LG')];
   const out = lin(harder - 0.75, harder + 0.35, t);
   const near = 1 - s2(lin(harder - 0.95, harder + 0.1, t));
-  lastYear(ctx, t, { out, push: t - over + 0.02, stand: s2(lin(over + 0.1, over + 0.6, t)), words: lin(lg - 0.1, lg + 0.6, t), curl: 0.8, cam: [near * 420, near * 60, 1 + 0.32 * near + 0.02 * Math.sin(t * 0.7)], ...more });
+  lastYear(ctx, t, { out, push: t - over + 0.02, stand: s2(lin(over + 0.1, over + 0.6, t)), words: lin(lg - 0.1, lg + 0.6, t), curl: 0.8, cam: [near * 352, near * 16, 1 + 0.13 * near + 0.02 * Math.sin(t * 0.7)], ...more }); // the whole poster is in the picture, its line of type above the subtitles
 }
 
 /** 2.38: letter by letter, and one rail stays empty */
 function noDate(ctx, t, s, more = {}) {
-  const [it, announced, your] = [s.r('2.38'), said(s, '2.38', 'announced'), said(s, '2.38', 'for')];
-  marquee(ctx, t, { rows: [1, xo(lin(announced - 0.35, announced + 0.65, t)), xo(lin(your - 0.1, your + 0.6, t))], cam: [osc(t, 6, 1), 0, mix(1, 1.05, s2(lin(it, s.r('2.39'), t)))], ...more });
+  const [it, announced, but] = [s.r('2.38'), said(s, '2.38', 'announced'), said(s, '2.38', 'but')]; // the last line hangs by the word "date", so that one sees the empty rail while the voice says "for your home"
+  marquee(ctx, t, { rows: [1, xo(lin(announced - 0.35, announced + 0.65, t)), xo(lin(but - 0.1, but + 0.55, t))], cam: [osc(t, 6, 1), 0, mix(1, 1.05, s2(lin(it, s.r('2.39'), t)))], ...more });
 }
 
 /** 2.39, 2.40: the arm is for sale. A vacuum rolls under it, it is snipped off, turns over and clicks in, and now it picks up socks */
@@ -86,7 +86,7 @@ function arm(ctx, t, s, more = {}) {
 function sponge(ctx, t, s, more = {}) {
   const [cal, cleaning, met] = [s.r('2.41'), said(s, '2.41', 'cleaning'), s.r('2.42')];
   const press = Math.max(...[cleaning - 0.08, cleaning + 0.8, met + 1.0].map((at) => (t < at ? 0 : s2(lin(at, at + 0.35, t)) * (1 - 0.8 * s2(lin(at + 0.5, at + 0.95, t))))));
-  californiaSponge(ctx, t, { squeeze: press, grown: lin(cleaning - 0.02, cleaning + 0.85, t), pile: lin(cleaning + 0.25, met + 0.45, t), crew: lin(met - 0.1, met + 0.75, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
+  californiaSponge(ctx, t, { squeeze: press, drips: t - cleaning + 0.08, grown: lin(cleaning - 0.02, cleaning + 0.85, t), pile: lin(cleaning + 0.25, met + 0.45, t), crew: lin(met - 0.36, met + 0.44, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
 }
 
 const signSwing = (t, s) => { const since = t - s.r('2.44') - 0.45; return 0.12 * Math.exp(-3 * Math.max(0, since)) * Math.sin(12 * since) * lin(-0.05, 0.05, since); };
@@ -396,7 +396,7 @@ export default (T) => [
         const [turn, open] = [s2(lin(0, 0.45, u)), s2(lin(0.36, 1, u))];
         for (const side of [-1, 1]) framed(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
         if (open > 0) framed(ctx, (c) => c.rect(960 - 980 * open, -10, 1960 * open, H + 20), (c) => after(c));
-        if (u > 0 && u < 1) cornered(ctx, (page) => faded(page, 1 - lin(0.88, 1, u), (wall) => scaled(wall, 960, mix(635, 621, turn), 1, (c) => {
+        if (u > 0 && u < 1) cornered(ctx, (page) => faded(page, 1 - lin(0.88, 1, u), (wall) => scaled(wall, INCLUDED.x, mix(INCLUDED.y, 621, turn), 1, (c) => {
           const [w, h] = [mix(900, 830, turn), mix(150, 60, turn)];
           const sway = signSwing(t, s);
           c.transform(1, 0, sway * (1 - turn), 1, 75 * sway * (1 - turn), 0); // the wall swings with the sign that lies on it
@@ -656,7 +656,7 @@ export default (T) => [
         const v = s2(lin(0.16, 0.62, u)); // the visor closes round its glass first, then it shrinks and ends exactly as the pane
         const go = s2(lin(0.1, 0.52, u));
         const [cx, cy] = [mix(960, glass.x, go), mix(512, glass.y, go)];
-        const open = 1 + 1.6 * (1 - s2(lin(0, 0.2, u)));
+        const open = 1 + 0.8 * (1 - s2(lin(0, 0.24, u))); // from just outside the corners of the picture, so one sees the rim go
         const [hw, hh] = [[715, glass.w], [385, glass.h]].map(([from, to]) => Math.exp(mix(Math.log(from * open), Math.log(to), v)));
         const k = Math.max(hw / 715, hh / 385) / open;
         const alpha = 1 - lin(0.62, 0.76, u);
@@ -675,9 +675,9 @@ export default (T) => [
   },
   { // 2.67: a look inside is worth money
     id: '2.67', draw: slot,
-    out: { // the round rim lies down and is the circle that your door draws on the floor
+    out: { // in the same glass your door is to be seen from above, and we go in through its rim
       k: 'fn', lead: 0.12, dur: 1.1,
-      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => onItsPage(c, (q) => slot(q, t, s)), (c) => onItsPage(c, (q) => swing(q, t, s)), { from: LOOK_IN, to: DOOR_CIRCLE, flat: 0.4, edge: '#ffe3a0' }); },
+      fn(ctx, u, before, after, t, s) { through(ctx, u, (c) => onItsPage(c, (q) => slot(q, t, s)), (c) => onItsPage(c, (q) => swing(q, t, s)), { from: LOOK_IN, to: DOOR_CIRCLE, edge: '#141f68', fill: 0.3 }); },
     },
   },
   { // 2.68: the door swings both ways

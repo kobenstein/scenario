@@ -8,7 +8,7 @@ const CLIPS = {
   C4: { row: '1.58', lead: 5 },
   C7: { row: '2.10', lead: 30, named: [6.85] }, // until then the broadcaster's own tag says who she is, and its first subtitle reaches up to ours
   C3: { row: '4.17' },
-  C2: { row: '4.47', lead: 30 },
+  C2: { row: '4.47', lead: 30, named: [4.85] }, // she is the voice in the robot: her name must not stand beside her sister's face, it comes with the robot after the second cut
   C8: { row: '4.63', lead: 5, named: [0, 5.8] }, // Chifuyu is the voice in the robot; after the cut we see the visitor from behind
   C1: { row: '4.82', first: 4, name: 620, named: [3.6, 6.7] }, // the source flashes three foreign frames; his name only while he sits in the picture
 };

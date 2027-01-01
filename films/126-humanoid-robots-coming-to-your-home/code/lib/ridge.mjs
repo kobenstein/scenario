@@ -6,6 +6,7 @@
 // Options   tilt −1..1 · grow 0..1 = behind the ridge the last peak rises until it leaves the picture at the top (BEING THERE) · light 0 = evening gold … 1 = cold blue, warm only at the summits
 //           labels { can, people } 0..1 = the two signs of 1.59 · names { dishes, laundry, bathroom, being } 0..1 = the signs of 5.12 on their hills
 //           hikers 0..1 = how many of them are there, false = none · cam { x, y, z } = where the camera is (px, zoom), {} = still · over(c) = more, painted in front of the slope and behind the grass
+//           calm = true: 5.12, a quiet night: far ranges of which none is like the other, soft folds in the slope, light only on the tips of the grass
 // Points    ridgeAt(x, o) → { x, y, angle } on the crest under px x, o = the same options · summit(o) → { x, y } the highest point of the ridge · peak(o) → { x, y } the top of BEING THERE:
 //           there sit the two of 5.12, its warm light is the start of the golden ring in 5.14 · crest(o) → [[x, y], …] the whole line, 97 points from left to right:
 //           for the way in of 5.12 morph the folds of the empty glove into it with morph(fold, crest(o), u) · slope(u, o) = a place on the way up to BEING THERE, u 0..1, with the angle of the ground: there the giant of 5.13 walks
@@ -64,7 +65,7 @@ export function slope(u, o = {}) {
   return { x: mix(a[0], b[0], place - i), y: mix(a[1], b[1], place - i), angle: Math.atan2(b[1] - a[1], b[0] - a[0]) };
 }
 /** The options of 5.12 and 5.13 */
-export const HOME = (grow = 0) => ({ tilt: 1, light: 1, grow, hikers: false, low: 0.42 });
+export const HOME = (grow = 0) => ({ tilt: 1, light: 1, grow, hikers: false, low: 0.42, calm: true });
 
 // ── painting ──
 const sky = (light) => art(`ridge sky ${light}`, W + 240, H + 60, (c) => {
@@ -81,8 +82,21 @@ const range = (n, light) => art(`ridge range ${n} ${light}`, W + 480, 620, (c) =
   const tone = light ? ['#5d7fbe', '#4166a8', '#2f4f93'][n] : ['#e39a78', '#bd718a', '#8a548f'][n];
   form(c, (q) => { q.moveTo(-20, 640); for (const [x, y] of points.slice(1, -1)) q.lineTo(x, y); q.lineTo(W + 500, 640); q.closePath(); }, tone, sh(0, 640, 0, 330 + 80 * n, light ? '#a9b8d8' : '#ffd08a', 0.7), sh(0, 120 + n * 90, 0, 330 + n * 90, light ? '#ffe2a6' : '#ffe9b0', 0.55));
 });
-/** A mountain body under a line of points: its lit side looks to the sun, facets run down from the crest */
-function mountain(c, line, { base, dark, lit, ground = H + 60, facets = 8, sun = 1130, seed = 5 }) {
+/** The same ranges with peaks of every width and height, long shoulders between them */
+const quietRange = (n) => art(`ridge quiet range ${n}`, W + 480, 620, (c) => {
+  const r = prng(640 + 7 * n);
+  const points = [];
+  for (let x = -60, up = n % 2; x < W + 560; up = 1 - up) {
+    const big = r() ** 1.6;
+    points.push([x, 250 + n * 88 + (up ? -26 - (128 - 22 * n) * big : 22 + 30 * r())]);
+    if (r() > 0.45) points.push([x + 40 + 40 * r(), points.at(-1)[1] + (up ? 26 + 34 * r() : 8 - 26 * r())]); // a shoulder
+    x = points.at(-1)[0] + 52 + 150 * r() * (0.5 + big);
+  }
+  const tone = ['#5d7fbe', '#4166a8', '#2f4f93'][n];
+  form(c, (q) => { q.moveTo(-60, 640); for (const [x, y] of points) q.lineTo(x, y); q.lineTo(W + 700, 640); q.closePath(); }, tone, sh(0, 640, 0, 330 + 80 * n, '#a9b8d8', 0.7), sh(0, 96 + n * 90, 0, 316 + n * 90, '#ffe2a6', 0.5));
+});
+/** A mountain body under a line of points: its lit side looks to the sun, facets run down from the crest. spurs 0..1 = how hard they stand out */
+function mountain(c, line, { base, dark, lit, ground = H + 60, facets = 8, sun = 1130, seed = 5, spurs = 1 }) {
   const top = Math.min(...line.map(([, y]) => y));
   const outline = (q) => { q.moveTo(line[0][0], ground); for (const point of line) q.lineTo(...point); q.lineTo(line.at(-1)[0], ground); q.closePath(); };
   form(c, outline, base, sh(0, ground, 0, mix(top, ground, 0.25), dark, 0.9), sh(0, top - 10, 0, top + 300, lit, 0.35));
@@ -98,8 +112,8 @@ function mountain(c, line, { base, dark, lit, ground = H + 60, facets = 8, sun =
     const spur = [[x, y], [x + 0.25 * lean + 16, y + 0.24 * reach], [x + 0.5 * lean - 14, y + 0.52 * reach], [x + lean + 8, y + reach]];
     const side = (d) => { const [ex, ey] = line[clamp(i + d * Math.ceil(0.52 * facets), 0, line.length - 1)]; return [...spur, [mix(ex, spur[2][0], 0.12), mix(ey, spur[2][1], 0.8)], [ex, ey]]; };
     const toSun = x < sun ? 1 : -1;
-    form(c, side(-toSun), rgba(dark, 0.34), sh(x, y, x - toSun * 170, y + 0.5 * reach, dark, 0.3));
-    form(c, side(toSun), rgba(lit, 0.1), sh(x, y, x + toSun * 60, y + 0.75 * reach, lit, 0.5));
+    form(c, side(-toSun), rgba(dark, 0.34 * spurs), sh(x, y, x - toSun * 170, y + 0.5 * reach, dark, 0.3 * spurs));
+    form(c, side(toSun), rgba(lit, 0.1 * spurs), sh(x, y, x + toSun * 60, y + 0.75 * reach, lit, 0.5 * spurs));
   }
   c.restore();
   // the edge of light on the crest
@@ -185,7 +199,7 @@ const PALETTE = [
 ];
 /** The whole picture, see the top of the file */
 export function ridge(ctx, t, options = {}) {
-  const { tilt = -1, grow = 0, light = 0, labels = {}, names = {}, hikers = 1, cam = {}, over = null, low = 0 } = options;
+  const { tilt = -1, grow = 0, light = 0, labels = {}, names = {}, hikers = 1, cam = {}, over = null, low = 0, calm = false } = options;
   const { x: cx = 0, y: cy = 0, z = 1 } = cam;
   const cold = light > 0.5 ? 1 : 0;
   const colours = PALETTE[cold];
@@ -200,7 +214,7 @@ export function ridge(ctx, t, options = {}) {
     ctx.save();
     ctx.translate(W / 2 - (0.16 + 0.1 * n) * cx, 640 - (0.16 + 0.1 * n) * cy);
     ctx.rotate(-board * (0.3 + 0.35 * n));
-    ctx.drawImage(range(n, cold), -W / 2 - 240 + 8 * Math.sin(0.05 * t + n), -250 + 40 * n);
+    ctx.drawImage(calm ? quietRange(n) : range(n, cold), -W / 2 - 240 + 8 * Math.sin(0.05 * t + n), -250 + 40 * n);
     ctx.restore();
   }
   ctx.translate(-cx, -cy);
@@ -211,7 +225,7 @@ export function ridge(ctx, t, options = {}) {
     halo(ctx, top.x, top.y + 40, 520, '#ffc768', 0.6 * s2(grow), { grain: 0.2 });
   }
   const line = low > 0 ? crest(options).map(([x, y]) => [x, mix(y, FOOT + 40, low)]) : crest(options);
-  mountain(ctx, line, { ...colours, sun: 1130 });
+  mountain(ctx, line, { ...colours, sun: 1130, spurs: calm ? 0.42 : 1 });
   if (hikers) walkers(ctx, t, options);
   over?.(ctx);
   // grass in front, quite near
@@ -221,7 +235,9 @@ export function ridge(ctx, t, options = {}) {
     const x = -60 + 30 * i + 14 * r();
     const y = 985 + 22 * Math.sin(i) + 30 * r();
     const bend = 9 * Math.sin(1.1 * t + 0.5 * i) + 10 * (r() - 0.3);
-    form(ctx, limb([[x, y + 30], [x + 0.4 * bend, y - 16], [x + bend, y - 44 - 26 * r()]], [4, 3, 0.8]), i % 3 ? colours.grass : mixHex(colours.grass, colours.lit, 0.4));
+    const blade = limb([[x, y + 30], [x + 0.4 * bend, y - 16], [x + bend, y - 44 - 26 * r()]], [4, 3, 0.8]);
+    if (calm) form(ctx, blade, colours.grass, i % 3 === 0 && sh(0, y - 70, 0, y - 4, colours.lit, 0.6)); // its foot stays as dark as the ground it grows out of
+    else form(ctx, blade, i % 3 ? colours.grass : mixHex(colours.grass, colours.lit, 0.4));
   }
   const rise = (tilt + 1) / 2;
   sign(ctx, 1270, 1010, 'WHAT IT CAN DO', { size: 52, share: labels.can ?? 0, arrow: 'right', high: 136, turn: 0.015 });

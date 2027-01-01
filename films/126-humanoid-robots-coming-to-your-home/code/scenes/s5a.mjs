@@ -4,7 +4,7 @@ import { joins } from '../lib/joins.mjs';
 import { into, SHAPES } from '../lib/s3_parts.mjs';
 import { intoTheLight } from '../lib/s4b_parts.mjs';
 import {
-  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, fistOpens, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, mothLeads, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, squeezesBack, stripesAreSlats, sunStrip, twoWords, wallTurns,
+  atTheFence, bedside, blindOpens, bothSides, boxTips, closedDoors, doorBetween, family, FAR_POINT, fistOpens, foldsAreHills, fromYourBed, goodAnswer, intoTheCave, LEAP, letterIsFinger, lightRings, noBiggerJob, onTheChain, onTheMat, outToTheMat, PEEP, personLeaves, settles, smallChange, SPARE, squeezesBack, stripesAreSlats, sunStrip, twoWords, upToHim, wallTurns,
 } from '../lib/s5a_parts.mjs';
 
 const way = (lead, dur, fn) => ({ k: 'fn', lead, dur, fn });
@@ -21,7 +21,8 @@ function lamp(t, s) {
     room: s2(lin(he - 0.18, he + 0.56, t)),
     way: s2(lin(he, took + 0.35, t)),
     open: s2(lin(took - 0.05, took + 0.55, t)),
-    roll: s2(lin(took + 0.05, let_ + 0.08, t)),
+    wakes: s2(lin(took - 0.75, took - 0.42, t)),
+    roll: s2(lin(took - 0.55, let_ + 0.1, t)),
     warm: s2(lin(let_ - 0.22, let_ + 0.16, t)),
   };
 }
@@ -84,7 +85,7 @@ function change(t, s) {
   const [from, then, to, costs, wait] = [s.r('5.24'), s.r('5.25'), s.r('5.26'), said(s, '5.24', 'costs'), said(s, '5.25', 'wait')];
   return {
     rise: 1 - s2(lin(then - 0.02, then + 0.5, t)), open: s2(lin(from - 0.05, from + 0.5, t)), toss: t - costs - 0.06,
-    fly: t - then + 0.3, until: to - then - 0.03, sharp: s2(lin(then - 0.05, then + 0.42, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(from, to, t),
+    fly: t - then + 0.3, until: to - then - 0.26, sharp: s2(lin(then - 0.05, then + 0.42, t)), wiggle: Math.sin(13 * (t - wait)) * Math.sin(Math.PI * lin(wait - 0.1, wait + 0.5, t)), near: lin(from, to, t),
   };
 }
 
@@ -95,7 +96,7 @@ function answer(t, s) {
   const count = 10 * lin(good + 0.25, tells - 0.62, t);
   const signs = [steering + 0.1, nobody, breaks].map((time) => bk(lin(time - 0.06, time + 0.26, t)));
   return {
-    count, ten: lin(0.2, 1.2, count), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
+    count, ten: lin(0.2, 1.2, count), title: s2(lin(steering - 0.06, steering + 0.28, t)), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,
     near: 0.17 * lin(good - 0.4, steering - 0.3, t) + 0.63 * s2(lin(steering - 0.45, steering + 0.4, t)) + 0.2 * lin(steering + 0.2, steering + 5, t), away: lin(steering - 0.35, steering + 0.2, t), landed: t - s.r('5.26') - 0.36,
     light: 0.35 * lin(name, name + 0.3, t) + 0.21 * signs.reduce((sum, sign) => sum + clamp(sign), 0),
     open: glide(t, [[steering, 0], [steering + 0.8, 0.44], [breaks, 0.47], [breaks + 0.7, 0.52]]), greets: s2(lin(breaks + 0.35, breaks + 0.95, t)),
@@ -156,10 +157,10 @@ export default () => [
     id: '5.16', out: way(0.45, 1.05, (ctx, u, a, b) => wallTurns(ctx, u, a, b)),
     draw(ctx, t, s) { const [time, stay, are] = [said(s, '5.16', 'time'), said(s, '5.16', 'stay'), said(s, '5.16', 'are')]; bothSides(ctx, t, { reach: s2(lin(time + 0.05, stay - 0.1, t)) * (1 - s2(lin(stay + 0.12, are - 0.2, t))), near: lin(s.a, s.b, t) }); },
   },
-  { id: '5.17', out: way(0.35, 1.2, (ctx, u, a, b, t, s) => outToTheMat(ctx, u, a, b, t, doors(t, s))), draw: (ctx, t, s) => closedDoors(ctx, t, doors(t, s)) },
+  { id: '5.17', out: way(0.35, 1.2, (ctx, u, a, b, t, s) => outToTheMat(ctx, u, a, b, t, doors(t, s), lin(s.r('5.20'), s.r('5.21'), t))), draw: (ctx, t, s) => closedDoors(ctx, t, doors(t, s)) },
   {
-    id: '5.20', out: way(0.45, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [...FAR_POINT, 11], to: [...PEEP, 48], shape: SHAPES.oval(1, 1), open: [0.12, 0.97], glow: '#ffc860' })),
-    draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t) }); },
+    id: '5.20', out: way(0.45, 1.1, (ctx, u, a, b) => into(ctx, u, a, b, { from: [...FAR_POINT, 11], to: [...PEEP, 48], shape: SHAPES.oval(1, 1), open: [0.12, 0.97], glow: '#ffc860', spare: SPARE })),
+    draw(ctx, t, s) { const [person, entirely] = [said(s, '5.20', 'person'), said(s, '5.20', 'entirely')]; personLeaves(ctx, t, { gone: glide(t, [[person - 0.2, 0], [person + 0.3, 0.14], [entirely + 0.35, 1]]), near: lin(s.a, s.b, t), here: s2(lin(s.a + 0.5, s.a + 0.62, t)) }); },
   },
   {
     id: '5.21', out: way(0.02, 1.32, (ctx, u, a, b, t, s) => letterIsFinger(ctx, lin(0.15, 1, u), a, b, t, s.T.G('in', undefined, 937.5) + 0.04 - t, lin(s.a, s.b, t))), // the question stands a moment longer than it is said
@@ -170,7 +171,7 @@ export default () => [
     draw: (ctx, t, s) => atTheFence(ctx, t, fence(t, s)),
   },
   {
-    id: '5.24', out: way(0.33, 0.85, (ctx, u, a, b, t, s) => mothLeads(ctx, u, a, b, t, t - s.r('5.25') + 0.3)),
+    id: '5.24', out: way(0.56, 1.1, settles((ctx, u, a, b, t, s) => upToHim(ctx, u, a, b, t, t - s.r('5.25') + 0.3, change(t, s), answer(t, s)))),
     draw: (ctx, t, s) => smallChange(ctx, t, change(t, s)),
   },
   {

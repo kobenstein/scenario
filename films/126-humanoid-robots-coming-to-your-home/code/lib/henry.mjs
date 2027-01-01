@@ -326,9 +326,10 @@ const OVERHEAD = [
 ];
 /**
  * His ceiling, seen from the pillow: always the same corner, the same stain, the same glow of the lamp from below. which = 0 … 3, may lie between two lamps: the old one drops out of the picture, the next one swings in
+ * swap: 'turn' = instead it stays in its place and turns once round its cable, and from behind it is the next one. turned = seconds since then, it still sways
  * letters(ctx) = what stands on the plaster
  */
-export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = null, zoom = 1 } = {}) {
+export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, swap = 'drop', turned = 9, letters = null, zoom = 1 } = {}) {
   const L = palette(hour);
   const corner = [1330, 640];
   scaled(ctx, 960, 540, zoom, (c) => {
@@ -353,9 +354,10 @@ export function henryCeiling(ctx, t, { hour = 0, lamp = 1, which = 0, letters = 
     const n = Math.floor(which);
     const u = which - n;
     const swing = 0.03 * Math.sin(1.7 * t);
-    const show = (i, drop, turn) => { if (!OVERHEAD[i]) return; c.save(); c.translate(560, 300 + drop); c.rotate(turn); OVERHEAD[i](c, 0); c.restore(); };
+    const show = (i, drop, turn, face = 1) => { if (!OVERHEAD[i]) return; c.save(); c.translate(560, 300 + drop); c.rotate(turn); if (face < 1) c.scale(face, 1); OVERHEAD[i](c, 0); c.restore(); };
     form(c, (q) => q.ellipse(560, 196, 30, 12, 0, 0, 7), L.linen[2]);
-    if (u === 0) show(n, 0, swing);
+    if (swap === 'turn') { const face = Math.cos(Math.PI * s2(u)); show(face < 0 ? n + 1 : n, 0, swing + 0.13 * Math.exp(-4.5 * turned) * Math.sin(11 * turned), Math.max(0.05, Math.abs(face))); }
+    else if (u === 0) show(n, 0, swing);
     else { show(n, 1400 * lin(0, 0.55, u) ** 2, swing + 0.5 * lin(0, 0.5, u)); show(n + 1, -620 * (1 - s2(lin(0.3, 1, u))), swing + 0.22 * (1 - lin(0.3, 1, u))); }
   });
 }
