@@ -9,7 +9,7 @@ import { ARM, giant, GIANT_STRIDE, giantAt, pilot, pole, thread, threadAt } from
 import { betweenViews, HENRY, henryLamp, henryRoom, lampCamera } from './henry.mjs';
 import { doorOn } from './robot_door.mjs';
 import { tones } from './robot_skin.mjs';
-import { faded, framed, onItsPage, veil, within } from './s2b_parts.mjs';
+import { asPicture, faded, framed, onItsPage, veil, within } from './s2b_parts.mjs';
 import { motes } from './s1a_parts.mjs';
 import { childCurtain } from './s2a_parts.mjs';
 import { ball, girl, toys } from './s4b_parts.mjs';
@@ -21,7 +21,7 @@ import { crest, HOME, peak, ridge, sign as trailSign, slope } from './ridge.mjs'
 import { brush, bucket } from './things.mjs';
 import { messyBed } from './hook_bed.mjs';
 import { cleaner } from './hook_parts.mjs';
-import { hand, handInHand, handPath, mixPose as mixHand, POSE as HAND } from './hands.mjs';
+import { hand, handAt, handInHand, handPath, mixPose as mixHand, POSE as HAND } from './hands.mjs';
 
 // ═════════════════════════ tools ═════════════════════════
 /** A drawing that is painted once: still(name, draw(c), width, height, density) */
@@ -558,6 +558,7 @@ const HELD = [[366, 566], [800, 548], [806, 900], [352, 918]];
 const TOSSED = [[560, 520], [1330, 250], [1440, 470], [640, 690]];
 const LAID = [[654, 700], [1620, 700], [1690, 962], [540, 962]];
 const WALLED = [[0, 0], [W, 0], [W, H], [0, H]];
+const LANDED = 690; // how high your hip is when you lie on it
 const between4 = (from, to, u) => from.map((p, i) => p.map((v, j) => mix(v, to[i][j], u)));
 /**
  * 5.08: froze = second at which he stops · drop 0..1 = the wallpaper falls into your hands and is your blanket · leap = seconds since your knees bent, null before · look 0..1 = you look from him down to your bed · near 0..1 = we go a little closer to him
@@ -595,20 +596,20 @@ export function fromYourBed(ctx, t, { froze, drop = 1, leap = -1, look = 0, wall
   const crouch = Math.sin(Math.PI * lin(0, 0.42, u));
   const h = 486;
   const give = 34 * Math.exp(-6 * down) * Math.sin(16 * down);
-  const hip = [mix(262, 1070, flies ** 0.85), mix(985 - 0.5 * h, 690, flies) - 250 * Math.sin(Math.PI * flies) + 34 * crouch + give];
+  const hip = [mix(262, 1070, flies ** 0.85), mix(985 - 0.5 * h, LANDED, flies) - 250 * Math.sin(Math.PI * flies) + 34 * crouch + give];
   const turn = 1.46 * s2(lin(0.05, 0.9, flies)) + 0.12 * crouch;
   const body = (dx0, dy0) => [hip[0] + dx0 * Math.cos(turn) - dy0 * Math.sin(turn), hip[1] + dx0 * Math.sin(turn) + dy0 * Math.cos(turn)];
   const cloth = drop < 1 ? between4(WALLED, HELD, s2(drop)) : u <= 0 ? HELD : u < 0.55 ? between4(HELD, TOSSED, s2(u / 0.55)) : between4(TOSSED, LAID, s2(lin(0.55, 1, u)));
   const air = 90 * Math.sin(Math.PI * lin(0.2, 1, u)) - give * 0.8;
-  const mine = (q) => {
+  const mine = (q, worn = WHO.you.look) => {
     if (flies < 0.35) form(q, [[214, 992], [296, 1004], [40, 1092], [-90, 1092], [-90, 1070]].map(([px, py]) => [px - 60 * flies, py]), rgba('#070b33', 0.6 * (1 - flies / 0.35))); // the light comes from his door
     q.save();
     q.translate(...hip);
     q.rotate(turn);
-    personS(q, 0, 0.5 * h, h, { t, ...WHO.you, arms: 'none', turn: mix(0.95, 1, look), nod: mix(0.45, -0.75, look) * (1 - flies) + 0.8 * lin(0.6, 1, flies), away: 0.45 * (1 - look), bow: 0.35 * crouch, wind: 0.8 * Math.sin(Math.PI * flies), l: 0.3, r: 1, shade: 0.6 });
+    personS(q, 0, 0.5 * h, h, { t, ...WHO.you, look: worn, arms: 'none', turn: mix(0.95, 1, look), nod: mix(0.45, -0.75, look) * (1 - flies) + 0.8 * lin(0.6, 1, flies), away: 0.45 * (1 - look), bow: 0.35 * crouch, wind: 0.8 * Math.sin(Math.PI * flies), l: 0.3, r: 1, shade: 0.6 });
     q.restore();
   };
-  const arm = (q, far) => {
+  const arm = (q, far, worn = WHO.you.look) => {
     const shoulder = body(far ? 26 : 2, -0.262 * h);
     const on = cloth[0];
     const near = cloth[3];
@@ -621,10 +622,10 @@ export function fromYourBed(ctx, t, { froze, drop = 1, leap = -1, look = 0, wall
     const to = reach > most ? shoulder.map((v, i) => v + ((p[i] - v) * most) / reach) : p;
     const bend = Math.sqrt(Math.max(0, (most / 2) ** 2 - (Math.min(reach, most) / 2) ** 2));
     const mid = [(shoulder[0] + to[0]) / 2, (shoulder[1] + to[1]) / 2 + bend];
-    const [coat, lit, deep] = WHO.you.look.coat;
+    const [coat, lit, deep] = worn.coat;
     const long = Math.hypot(to[0] - mid[0], to[1] - mid[1]) || 1;
     const tip = to.map((v, i) => v + ((v - mid[i]) / long) * mix(0.024, 0.062, lin(0, 0.4, flies)) * h); // the hand goes on where the forearm points: a fist on the hem, stretched out in the leap
-    form(q, limb([to, tip], [0.03 * h, 0.026 * h], 12), WHO.you.look.skin?.[0] ?? '#b67d57', sh(tip[0] + 14, tip[1] - 14, to[0] - 4, to[1], '#f4c18b', 0.8));
+    form(q, limb([to, tip], [0.03 * h, 0.026 * h], 12), worn.skin[0], sh(tip[0] + 14, tip[1] - 14, to[0] - 4, to[1], worn.flat ? worn.skin[0] : '#f4c18b', 0.8));
     form(q, limb([shoulder, mid, to], [0.047 * h, 0.042 * h, 0.031 * h], 30), coat, sh(to[0] + 60, to[1] - 40, mid[0], mid[1], lit, far ? 0.3 : 0.7), sh(shoulder[0] - 40, shoulder[1] + 50, mid[0], mid[1] - 6, deep, far ? 0.9 : 0.6));
   };
   const spread = (q) => {
@@ -634,6 +635,13 @@ export function fromYourBed(ctx, t, { froze, drop = 1, leap = -1, look = 0, wall
   if (drop < 1) { arm(ctx, true); mine(ctx); arm(ctx, false); spread(ctx); faded(ctx, lin(0.66, 0.86, drop), (q) => arm(q, false)); return; }
   if (u < 0.3) { arm(ctx, true); spread(ctx); mine(ctx); arm(ctx, false); return; }
   spread(ctx);
+  const close = s2(lin(0.82, 1, u));
+  if (close > 0) within(ctx, cloth, (c) => asPicture(c, [0, 0, W, H], 0.5 * close, (q) => { // your shadow waits for you on the blanket, towards us: the light comes from his door
+    const dark = flatLook('#0f1450');
+    q.translate(-14, LANDED + 20 - hip[1]);
+    arm(q, true, dark);
+    mine(q, dark);
+  }));
   arm(ctx, true);
   mine(ctx);
   arm(ctx, false);
@@ -1463,9 +1471,12 @@ function knocks(ctx, i, s, since, share) {
   const cloth = sleeve ? [sleeve, mixHex(sleeve, '#ffe6b8', 0.6), mixHex(sleeve, '#140f3c', 0.6)] : look.skin;
   const size = 430 * s * (1 - 0.05 * hit);
   const options = { side: side > 0 ? 'right' : 'left', look: { ...look, coat: cloth }, pose: HAND.knock, yaw: 150, roll: side * -30, elbow: [x + side * 640 * s, y + 860 * s], l: side > 0 ? 0.9 : 0.4, r: side > 0 ? 0.4 : 0.9, top: 0.7, shade: 0.7, sleeve: sleeve ? (cuff ? 90 : 40) : false };
+  if (since > 0 && since < 0.7) { // the sound runs out over the door from where the knuckles met it, so it comes out from under the fist
+    const met = handAt(EYE[0] + s * at[0], EYE[1] + 454 * s + s * at[1], 430 * s, options);
+    goldRing(ctx, met.index[0], (met.knuckles.index[1] + met.index[1]) / 2, s * (60 + 420 * xo(since / 0.7)), 0.5 * (1 - since / 0.7), 20 * s);
+  }
   form(ctx, handPath(x - side * 34 * s, y + 40 * s, size, options), rgba('#140f3c', 0.42 * share));
   hand(ctx, x, y, size, options);
-  if (since > 0 && since < 0.7) goldRing(ctx, EYE[0] + s * at[0] * 0.9, EYE[1] + 454 * s + s * (at[1] - 150), s * (60 + 420 * xo(since / 0.7)), 0.5 * (1 - since / 0.7), 20 * s);
 }
 
 // ═════════════════════════ 5.19 · whoever knocked was whoever stood there ═════════════════════════

@@ -195,11 +195,11 @@ const rolling = (t, s) => 2 * Math.PI * lin(s.r('4.20') - 0.28, s.r('4.20') + 1.
 const tilesAt = (t, s) => {
   const start = s.a + 0.1;
   const last = said(s, '4.21', 'get');
-  return { set: (i, side) => clamp((t - start - 0.085 * i - (side > 0 ? 0.05 : 0)) / 0.3), rest: [lin(start + 0.78, start + 1.24, t), lin(start + 0.66, start + 1.12, t)], last: bk(clamp((t - last + 0.5) / 0.52), 1.1), cam: s2(lin(s.a, s.b + 0.3, t)) };
+  return { set: (i, side) => clamp((t - start - 0.085 * i - (side > 0 ? 0.05 : 0)) / 0.3), rest: [lin(start + 0.78, start + 1.24, t), lin(start + 0.66, start + 1.12, t)], last: bk(clamp((t - last + 0.5) / 0.52), 1.1), come: 1 - (1 - lin(last - 0.72, last - 0.42, t)) ** 3, cam: s2(lin(s.a, s.b + 0.3, t)) };
 };
 const queueAt = (t, s) => {
   const [comes, robot, gets, out] = [said(s, '4.23', 'comes'), s.r('4.24'), said(s, '4.24', 'gets'), said(s, '4.24', 'out')];
-  return { arms: mix(0.5, 1, s2(lin(s.a + 0.25, said(s, '4.23', 'watching') + 0.1, t))), step: s2(lin(s.a, comes + 0.4, t)), part: s2(lin(robot + 0.25, gets + 0.1, t)), go: lin(robot + 0.35, out + 1.25, t) };
+  return { arms: mix(0.5, 1, s2(lin(s.a + 0.25, said(s, '4.23', 'watching') + 0.1, t))), step: s2(lin(s.a, comes + 0.4, t)), part: s2(lin(robot + 0.25, gets + 0.1, t)), go: lin(robot + 0.35, out + 1.25, t), aside: lin(robot + 0.12, robot + 0.9, t) };
 };
 const bodyAt = (t, s) => ({ walk: s2(lin(s.a + 0.2, said(s, '4.25', 'body') + 0.2, t)), press: lin(said(s, '4.25', 'body') + 0.05, said(s, '4.25', 'keeps') + 0.05, t), feel: Math.max(0, t - said(s, '4.25', 'keeps')) });
 const riverAt = (t, s) => ({ name: s2(lin(s.a + 0.64, s.a + 1.04, t)), dark: mix(0.55, 1, s2(lin(said(s, '4.36', 'shoulders') - 0.7, said(s, '4.36', 'shoulders') + 0.2, t))), turn: -0.3 * Math.sin(Math.PI * lin(s.a + 0.6, s.b, t)) });
@@ -503,7 +503,8 @@ export default () => [
     draw(ctx, t, s) {
       const [seven, things] = [said(s, '4.12', 'twenty-seven'), said(s, '4.12', 'things')];
       const n = lin(seven - 0.35, things + 0.45, t) * 27;
-      placed(ctx, PLAN_EYE, toThePlan(t, s), PLAN_EYE, (c) => planRoom(c, t, { ...planAt(t, s.a), lit: (i) => clamp((n - i) * 0.7), count: s2(lin(seven - 0.3, seven, t)), counted: Math.max(1, Math.min(27, Math.ceil(n))) }));
+      const number = lin(seven - 0.35, things - 0.08, t) * 27; // it says 27 when the voice has said it, and stands until the camera leaves; the last signs still go on
+      placed(ctx, PLAN_EYE, toThePlan(t, s), PLAN_EYE, (c) => planRoom(c, t, { ...planAt(t, s.a), lit: (i) => clamp((n - i) * 0.7), count: s2(lin(seven - 0.3, seven, t)), counted: Math.max(1, Math.min(27, Math.ceil(number))) }));
     },
     out: { // the first stop: its little picture opens like a round window, behind it is the box itself
       k: 'fn', lead: 0.5, dur: 1,

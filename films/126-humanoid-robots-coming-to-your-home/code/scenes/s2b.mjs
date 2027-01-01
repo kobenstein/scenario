@@ -60,10 +60,10 @@ function vegas(ctx, t, s, more = {}) {
 
 /** 2.36, 2.37: last year's poster, then the base rolls out of it and you try to knock it over */
 function poster(ctx, t, s, more = {}) {
-  const [harder, over, lg] = [s.r('2.37'), said(s, '2.37', 'over'), said(s, '2.37', 'LG')];
+  const [harder, over] = [s.r('2.37'), said(s, '2.37', 'over')];
   const out = lin(harder - 0.75, harder + 0.35, t);
   const near = 1 - s2(lin(harder - 0.95, harder + 0.1, t));
-  lastYear(ctx, t, { out, push: t - over + 0.02, stand: s2(lin(over + 0.1, over + 0.6, t)), words: lin(lg - 0.1, lg + 0.6, t), curl: 0.8, cam: [near * 352, near * 16, 1 + 0.13 * near + 0.02 * Math.sin(t * 0.7)], ...more }); // the whole poster is in the picture, its line of type above the subtitles
+  lastYear(ctx, t, { out, push: t - over + 0.02, stand: s2(lin(over + 0.1, over + 0.6, t)), words: lin(over, over + 0.7, t), curl: 0.8, cam: [near * 352, near * 16, 1 + 0.13 * near + 0.02 * Math.sin(t * 0.7)], ...more }); // the whole poster is in the picture, its line of type above the subtitles. The words on the wall come with the push, so that they stand for a second before we go on
 }
 
 /** 2.38: letter by letter, and one rail stays empty */
@@ -90,14 +90,14 @@ function sponge(ctx, t, s, more = {}) {
   californiaSponge(ctx, t, { squeeze: press, drips: t - cleaning + 0.08, grown: lin(cleaning - 0.02, cleaning + 0.85, t), pile: lin(cleaning + 0.25, met + 0.45, t), crew: lin(met - 0.36, met + 0.44, t), cam: [-22 * lin(cal, met + 1.2, t), 0, 1 + 0.03 * s2(lin(cal, met + 1.2, t))], ...more });
 }
 
-const signSwing = (t, s) => { const since = t - s.r('2.44') - 0.45; return 0.12 * Math.exp(-3 * Math.max(0, since)) * Math.sin(12 * since) * lin(-0.05, 0.05, since); };
+const signSwing = (t, s) => { const since = t - s.r('2.44') - 0.17; return 0.12 * Math.exp(-3 * Math.max(0, since)) * Math.sin(12 * since) * lin(-0.05, 0.05, since); };
 /** 2.43, 2.44: by invitation only. Two of them, fifty dollars an hour, and the people inside */
 function invited(ctx, t, s, more = {}) {
   const [two, will, fifty, people] = [said(s, '2.43', 'two'), said(s, '2.43', 'will'), said(s, '2.43', 'fifty'), s.r('2.44')];
   const sprung = (at) => (t < at ? 0 : 1 - Math.exp(-7 * (t - at)) * Math.cos(15 * (t - at)));
   byInvitation(ctx, t, {
     near: 1 - s2(lin(will - 0.2, will + 1.15, t)), steps: [lin(two - 0.5, two + 0.45, t), lin(two - 0.3, two + 0.65, t)], meters: [sprung(fifty - 0.12), sprung(fifty + 0.1)],
-    dollars: 50 * xo(lin(fifty, fifty + 0.55, t)), lean: lin(people - 0.35, people + 0.35, t), sign: lin(people + 0.12, people + 0.5, t), swing: signSwing(t, s), ...more,
+    dollars: 50 * xo(lin(fifty, fifty + 0.55, t)), lean: lin(people - 0.35, people + 0.35, t), sign: lin(people - 0.12, people + 0.22, t), swing: signSwing(t, s), ...more, // it is open while "people" is said, so that one can read it before it turns into the wall
   });
 }
 
@@ -136,8 +136,8 @@ const jewel = (ctx, t, s, more = {}) => likeAJewel(ctx, t, { turned: s2(lin(s.r(
 function company(ctx, t, s, more = {}) {
   const [included, you] = [said(s, '2.54', 'included'), said(s, '2.53', 'you')];
   const near = s2(lin(you, included + 0.3, t));
-  const after = Math.max(0, t - included - 0.3);
-  lookingUp(ctx, t, { door: lin(included, included + 0.3, t), handle: s2(lin(included - 0.14, included - 0.02, t)) * (1 - s2(lin(included + 0.1, included + 0.3, t))), sign: lin(included - 0.15, included + 0.25, t), swing: 0.1 * Math.exp(-3 * after) * Math.sin(12 * after), cam: [60 * near, 6 * near, 1 + 0.06 * near], ...more });
+  const after = Math.max(0, t - included - 0.16);
+  lookingUp(ctx, t, { door: lin(included, included + 0.3, t), handle: s2(lin(included - 0.14, included - 0.02, t)) * (1 - s2(lin(included + 0.1, included + 0.3, t))), sign: lin(included - 0.28, included + 0.12, t), swing: 0.1 * Math.exp(-3 * after) * Math.sin(12 * after), cam: [60 * near, 6 * near, 1 + 0.06 * near], ...more });
 }
 
 /** 2.55 to 2.57: thirteen thousand orders, not one chore. You press, nothing presses back */
@@ -392,7 +392,7 @@ export default (T) => [
   { // 2.43, 2.44: the invitation
     id: '2.43', draw: invited,
     out: { // the sign folds up and is the wall between two baths, which push the porch aside
-      k: 'fn', lead: 0.3, dur: 1.05,
+      k: 'fn', lead: 0.2, dur: 0.95,
       fn(ctx, u, before, after, t, s) {
         const [turn, open] = [s2(lin(0, 0.45, u)), s2(lin(0.36, 1, u))];
         for (const side of [-1, 1]) framed(ctx, (c) => c.rect(side < 0 ? -10 : 960 + open * 980, -10, side < 0 ? 970 - open * 980 : 980, H + 20), (c) => { c.translate(side * open * 980, 0); invited(c, t, s, u > 0 ? { sign: 0 } : {}); });
@@ -562,7 +562,7 @@ export default (T) => [
         const [px, py, w] = [mix(old.x, x, v), mix(old.y, 810, v), mix(STACK_TRAY.w, 152, v)];
         const inHall = px - W * (1 - pan) > w; // from here on it rolls behind you
         const itself = (z) => {
-          form(z, (c) => c.ellipse(px, mix(956, 938, v), mix(40 + 110 * Math.abs(Math.cos(old.turn)), 74, v), mix(16, 13, v), 0, 0, 7), rgba(mixHex('#4a2c48', '#060a2c', v), mix(0.6, 0.75, v)));
+          form(z, (c) => c.ellipse(px, mix(956, 884, v), mix(40 + 110 * Math.abs(Math.cos(old.turn)), 74, v), mix(16, 13, v), 0, 0, 7), rgba(mixHex('#4a2c48', '#060a2c', v), mix(0.6, 0.75, v)));
           if (v < 1) coin(z, px, py, w, mix(0.08, x / 76 - 6 * Math.PI, v), turn); else rolledTray(z, px, py, w, x / 76);
         };
         placed(ctx, [960 - W * pan, 540], 1, [960, 540], (c) => butler(c, t, s, { withTray: false }));

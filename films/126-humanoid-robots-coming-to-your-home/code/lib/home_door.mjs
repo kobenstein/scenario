@@ -213,14 +213,15 @@ function drawNumber(ctx, S, L, text) {
   type(ctx, text, x, y, { size, color: mixHex(base, bright, 0.35) });
 }
 
-/** The outdoor lamp: bracket on the wall, globe of milk glass. on 0..1 */
-function drawLamp(ctx, S, L, on) {
+/** The outdoor lamp: bracket on the wall, globe of milk glass. on 0..1. bracket false = only its glow */
+function drawLamp(ctx, S, L, on, bracket = true) {
   const k = S.k(WALL_Z);
   const [dark, base, bright] = L.brass;
   const [x, y] = S.pt(LAMP.x, LAMP.y, LAMP.Z);
   const r = LAMP.r * S.k(LAMP.Z);
   const [wx, wy] = S.pt(LAMP.x, LAMP.y + 0.5, WALL_Z);
   if (on > 0) halo(ctx, x, y, r * 6, P.g3, 0.5 * on);
+  if (!bracket) return;
   form(ctx, (q) => q.roundRect(wx - 0.085 * k, wy - 0.02 * k, 0.17 * k, 0.4 * k, 0.05 * k), dark, sh(0, wy + 0.42 * k, 0, wy + 0.05 * k, bright));
   form(ctx, (q) => blob(q, limb([[wx, wy + 0.12 * k], [wx, wy - 0.12 * k], [mix(wx, x, 0.7), wy - 0.2 * k], [x, y - r * 1.2]], [0.032 * k, 0.03 * k, 0.03 * k, 0.03 * k], 30)), dark, sh(0, y, 0, wy - 0.2 * k, base));
   form(ctx, (q) => q.arc(x, y, r, 0, 7), mixHex(L.white[1], '#fff6d8', on), orbIn(x, y, r * 1.02, mixHex(L.white[0], P.g2, on), 0.95, 1.1));
@@ -228,14 +229,14 @@ function drawLamp(ctx, S, L, on) {
 }
 
 /**
- * frontDoor({ view, cam, light, open, handle, press, rung, inside, glow, lamp, number, plant })
+ * frontDoor({ view, cam, light, open, handle, press, rung, inside, glow, lamp, bracket, number, plant })
  * view: 'front' H.20, door left of the middle, wall for type on the right · 'middle' calm wall on both sides · 'door' the leaf as high as the picture · 'mat' low above the mat, wide as a stage · 'bell' the bell as big as a plate right of the middle, the edge of the door on the left
  * light: see bath() · open 0..1 inwards · handle 0..1 pressed · press 0..1 the bell button · rung = seconds since it was pressed, golden rings run over the wall
- * inside 0..1 light in the hall, glow its colour: 'gold' | 'amber' | 'moon' | 'cyan' | 'dark' · lamp 0..1 (burns in the evening and at night) · number '2027' · plant false = no bush
+ * inside 0..1 light in the hall, glow its colour: 'gold' | 'amber' | 'moon' | 'cyan' | 'dark' · lamp 0..1 (burns in the evening and at night), bracket false = only its light, for when somebody stands in front of it · number '2027' · plant false = no bush
  * → { S, L, at, back(ctx, t, through), shadow(ctx, who, draw), front(ctx) }. through(ctx) draws who stands behind the threshold, in front of the hall and clipped to the opening.
  *   at.giant, at.you { x, y, h } · at.bell { x, y, r } · at.lamp, at.number, at.handle, at.peephole, at.threshold { x, y, k } · at.door, at.mat { x0, y0, x1, y1 } · at.onLeaf(u, v) metres from the hinge and the floor → [x, y]
  */
-export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 0, handle = 0, press = 0, rung = null, inside = 1, glow = 'gold', lamp = null, number = '', plant = true } = {}) {
+export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 0, handle = 0, press = 0, rung = null, inside = 1, glow = 'gold', lamp = null, bracket = true, number = '', plant = true } = {}) {
   const room = openRoom('front door', VIEWS, { view, cam, light });
   const { S, L, point, figure } = room;
   const on = lamp ?? L.lamp ?? 0;
@@ -330,7 +331,7 @@ export function frontDoor({ view = 'front', cam = {}, light = 'evening', open = 
       }
       if (number) drawNumber(ctx, S, L, number);
       bell(ctx, bx, by, BELL.r * k, { press, brass: L.brass, light: -1.2 });
-      drawLamp(ctx, S, L, on);
+      drawLamp(ctx, S, L, on, bracket);
       if (green) green.draw(ctx);
     },
     /** The shadow of whoever stands in the light that falls out of the open door: call it after back(), who = at.giant or at.you, draw(ctx) = the same figure once more */

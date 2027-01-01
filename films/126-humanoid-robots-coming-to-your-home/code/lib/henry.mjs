@@ -124,16 +124,17 @@ function henryInBed(c, t, L, { nod = 0, lit = 1, him = true, neat = false } = {}
 }
 
 /**
- * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun, neat })
+ * henryRoom({ view, hour, lamp, door, him, nod, inDoor, sun, neat, evenMoon })
  * view: 'side' (default) the bed from the side, lens low · 'room' the whole room · 'floor' from the carpet · { x, h, d, yh, f } any camera, see lampCamera([930, 425, 60]) and betweenViews(a, b, u)
  *       The two looks out of his own eyes are henryPillow() and henryCeiling().
  * hour: 0 night … 0.25 dusk … 1 bright day · lamp: 0..1, burns (it always does in this film) · door: 0 shut … 1 wide open, inDoor(ctx, { x, y, k }) paints who stands in it: origin of px as in the picture, x, y = middle of the threshold, k = px per metre
  * him: false = the bed is empty · nod: −1..1 his head · sun: null or 0..1 = the patch of sun has wandered from the foot to his head
  * → { S, at, back(ctx, t), bed(ctx, t), dark(ctx, share, t) }
  * neat: true = the sheet is only a narrow hem on the blanket, so his pyjamas reach down to it, and the bed throws its shadow away from the lamp (false: a wide sheet, an oval on the floor)
+ * evenMoon: true = the moonlight on the floor starts on a whole row of pixels. Otherwise its solid and its stippled part leave a thin dark line between them that comes and goes while the camera moves
  *   at.lamp { x, y, w, h } the shade in px · at.head, at.hand, at.foot, at.blanket { x, y, k } · at.door { x0, y0, x1, y1 } · at.cave { x0, x1, y, k } the free floor left of the bed · at.floor(X, Z) { x, y, k }
  */
-export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = true, nod = 0, inDoor = null, sun = null, neat = false } = {}) {
+export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = true, nod = 0, inDoor = null, sun = null, neat = false, evenMoon = false } = {}) {
   const cam = VIEWS[view] ?? view;
   if (typeof cam === 'string') throw new Error(`Henry's room has no view '${view}'. Known: ${Object.keys(VIEWS)}`);
   const S = stage(cam);
@@ -226,9 +227,10 @@ export function henryRoom({ view = 'side', hour = 0, lamp = 1, door = 0, him = t
       for (let x = HENRY.left; x < HENRY.right; x += 0.34) form(ctx, [fall(x, Z), fall(x + 0.012, Z), fall(x + 0.012, near), fall(x, near)], rgba(L.floor[2], 0.55));
       const slide = -1.5; // the light comes in from the right
       const front = (2.75 - near) / 1.3;
+      const solid = evenMoon ? Math.round(S.Y(0, 0.2)) : S.Y(0, 0.2);
       for (const i of [0, 1, 2]) {
         const [u0, u1] = [mix(wx0, wx1, i / 3 + 0.02), mix(wx0, wx1, (i + 1) / 3 - 0.02)];
-        form(ctx, [fall(u0 + slide * 0.2, 2.5), fall(u1 + slide * 0.2, 2.5), fall(u1 + slide * front, 2.75 - 1.3 * front), fall(u0 + slide * front, 2.75 - 1.3 * front)], rgba(L.moon, mix(0.3, 0.55, L.day)), sh(S.X(slide, 1), S.Y(0, 0.2), S.X(slide, 1), S.Y(0, 2.6), L.moon, 0.7));
+        form(ctx, [fall(u0 + slide * 0.2, 2.5), fall(u1 + slide * 0.2, 2.5), fall(u1 + slide * front, 2.75 - 1.3 * front), fall(u0 + slide * front, 2.75 - 1.3 * front)], rgba(L.moon, mix(0.3, 0.55, L.day)), sh(S.X(slide, 1), solid, S.X(slide, 1), S.Y(0, 2.6), L.moon, 0.7));
       }
       // what the lamp gives to wall and floor
       if (lamp > 0) {

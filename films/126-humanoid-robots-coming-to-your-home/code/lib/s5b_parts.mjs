@@ -14,6 +14,8 @@ import { SHELL, WHO } from './look.mjs';
 import { worn } from './hands_together.mjs';
 import * as home from './home.mjs';
 import { CHAIN } from './home_hall.mjs';
+import { LEAF } from './home_door.mjs';
+import { breath, handShape, joint } from '../../../../bausatz/person-parts.mjs';
 import { humanInside, productSign } from './s1a_parts.mjs';
 import { bellOf, bellPlate, endlessWall, plateButton, styleAt } from './doorwall.mjs';
 import { youInside } from './s3_parts.mjs';
@@ -248,22 +250,23 @@ function nameTape(ctx, laid, sewn, line, stuck) {
   }
   ctx.restore();
 }
+const TOE = [1589, 811]; // the edge of the wool at the height of your knuckles
 /** You in front of the toe. knocks = seconds of the film at which your knuckles touch */
 function youKnock(ctx, t, knocks) {
-  const [x, y, h] = [1712, 962, 214];
-  const near = Math.max(0, ...knocks.map((at) => 1 - Math.abs(t - at) / 0.11));
+  const [x, y, h] = [1664, 962, 214];
+  const near = s2(Math.min(1, 1.3 * Math.max(0, ...knocks.map((at) => 1 - Math.abs(t - at) / 0.11)))); // for one picture at least the fist lies on the wool
   personS(ctx, x, y, h, { t, ...WHO.you, flip: true, arms: 'none', turn: 1, nod: 0.45, l: 1, r: 0.35, shade: 0.7 });
   const k = h / 1000;
   const shoulder = [x - 20 * k, y - 770 * k];
-  const fist = [x - mix(196, 262, s2(near)) * k, y - (720 + 26 * s2(near)) * k];
-  const elbow = [x - mix(120, 150, near) * k, y - mix(560, 600, near) * k];
+  const fist = pointBetween([x - 222 * k, y - 738 * k], [TOE[0] + 45 * k, TOE[1] + 4 * k], near);
+  const elbow = pointBetween([x - 134 * k, y - 562 * k], [x - 184 * k, y - 600 * k], near);
   form(ctx, limb([shoulder, elbow, fist], [44 * k, 38 * k, 26 * k], 20), WHO.you.look.coat[0], sh(fist[0] - 20, fist[1] - 20, elbow[0] + 10, elbow[1] + 8, '#fff0b0', 0.6), sh(elbow[0], elbow[1] + 40 * k, elbow[0], elbow[1] - 20 * k, WHO.you.look.coat[2], 0.8));
   form(ctx, (c) => c.arc(fist[0] - 14 * k, fist[1] - 4 * k, 32 * k, 0, 7), WHO.you.look.skin[0]);
   for (const at of knocks) { // it rings through the wool
     const u = (t - at) / 0.7;
     if (u <= 0 || u >= 1) continue;
     const r = mix(12, 250, 1 - (1 - u) ** 2);
-    within(ctx, (q) => blob(q, [[1060, 960, 1], [1060, 610], [1200, 610], [1380, 672], [1530, 775], [1610, 870], [1628, 960, 1]]), (c) => { c.strokeStyle = rgba('#fff6dc', 0.85 * (1 - u) ** 1.3); c.lineWidth = 9 * (1 - u) + 1.5; c.beginPath(); c.arc(fist[0] - 40 * k, fist[1], r, Math.PI * 0.6, Math.PI * 1.45); c.stroke(); });
+    within(ctx, (q) => blob(q, [[1060, 960, 1], [1060, 610], [1200, 610], [1360, 672], [1440, 709], [1520, 755], [1577, 802], [1609, 842], [1626, 882], [1635, 930], [1633, 960, 1]]), (c) => { c.strokeStyle = rgba('#fff6dc', 0.85 * (1 - u) ** 1.3); c.lineWidth = 9 * (1 - u) + 1.5; c.beginPath(); c.arc(...TOE, r, Math.PI * 0.6, Math.PI * 1.45); c.stroke(); });
   }
 }
 /** knocks = seconds · asked = [list of spoken words, t] · rise 0..1 = the camera goes up from the toe to his shin, down 0..1 = and back to the cuff · lit 0..1, sec = the hands in his shin · laid, sewn, line, stuck 0..1 = the tape */
@@ -1843,14 +1846,15 @@ const mother = (t, sec, room = true) => (c, { w, h }) => {
   scaled(c, 0, -0.018 * h, tall / 1000, (q) => {
     q.scale(1.1, 1); // she is no slim pilot
     const arm = (at, palm, elbow) => ({ at, fingers: [-1, 0, 0.3], palm, elbow, hand: 'flat' });
-    const how = { t, glow: 0, hair: 'bun', glasses: 0, knit: 1, wear: MUM, pose: { nod: 0.14 + 0.1 * (1 - high), tilt: 0.12, left: arm([-30, -590, 150], [0, -1, 0.1], [1, 0.9, -0.3]), right: arm([6, -650 - 104 * high, 172], [0, 1, 0.1], [1, 0.5, 0]) } };
+    const carries = (under) => ({ t, glow: 0, hair: 'bun', glasses: 0, knit: 1, wear: MUM, pose: { nod: 0.14 + 0.1 * (1 - high), tilt: 0.12, left: arm([-30, -590 + under, 150], [0, -1, 0.1], [1, 0.9, -0.3]), right: arm([6, -650 - 104 * high, 172], [0, 1, 0.1], [1, 0.5, 0]) } });
+    const how = carries(50); // her forearm and her open hand lie under the towel, in sight
     const { head } = pilotAt(0, 0, 1000, how);
     const grey = (path) => form(q, path, MUM.hair, sh(head.x - 90, head.y - 60, head.x + 30, head.y, '#fff6e0', 0.85), sh(head.x + 100, head.y + 60, head.x + 10, head.y, '#6d5f94', 0.8));
     grey((z) => z.ellipse(head.x + 6, head.y - 1.32 * head.r, 0.42 * head.r, 0.36 * head.r, 0, 0, 7)); // her bun
     grey((z) => z.ellipse(head.x, head.y - 0.14 * head.r, 0.94 * head.r, 0.98 * head.r, 0, 0, 7));
     pilot(q, 0, 0, 1000, how);
     form(q, (z) => blob(z, [[-84, -486, 1], [84, -486, 1], [112, -330], [134, -170, 1], [0, -158], [-134, -170, 1], [-112, -330]]), '#6a3f86', sh(-150, 0, -10, 0, '#ffcf8a', 0.75), sh(150, 0, 20, 0, '#2f2358', 0.85)); // a skirt
-    const [, y] = pilotAt(0, 0, 1000, how).hands.left;
+    const [, y] = pilotAt(0, 0, 1000, carries(0)).hands.left;
     const [x0, w0, thick] = [0, 256, 70];
     const top = y - 0.5 * thick - 8;
     form(q, (z) => blob(z, [[x0 - w0 / 2, top, 1], [x0 - 30, top + 9 * Math.max(0, dent)], [x0 + w0 / 2 - 20, top], [x0 + w0 / 2, top + thick / 2], [x0 + w0 / 2 - 20, top + thick], [x0 - w0 / 2, top + thick, 1]]), '#efe5f0', sh(0, top, 0, top + 0.5 * thick, '#ffffff', 0.7), sh(0, top + thick, 0, top + 0.45 * thick, '#8f7cb8', 0.75));
@@ -1902,13 +1906,30 @@ export const sheAlone = (c, t, { near, pats }) => {
   const { foot: [x, y], right, down } = hisDoorway();
   withUnit(zoom, () => placed(c, at, zoom, from, (q) => { q.transform(right[0] - x, right[1] - y, down[0] - x, down[1] - y, x, y); mother(t, pats, false)(q, { w: 100, h: 177 }); }));
 };
+/** The left arm of personF() from behind: where it starts, how it hangs, and its two bones, the second one as far as the palm */
+const LEFT_ARM = { shoulder: [-98, -768], hangs: { elbow: [-138, -606], angle: 1.547 }, upper: 167, fore: 166 };
+/**
+ * Your left arm while you open up, drawn like the arms of personF() and in its units. up 0..1 = from your side to the lock · at = what the hand takes hold of, fingers = how far before the palm it lies · l, shade as there
+ */
+function armAtLock(c, { coat: [coat, coatLit, coatDark], ...look }, { up, at, fingers, l, shade }) {
+  const { shoulder, hangs, upper, fore } = LEFT_ARM;
+  const longer = Math.max(1, (Math.hypot(at[0] - shoulder[0], at[1] - shoulder[1]) + 3) / (upper + fore + fingers));
+  const bent = joint(shoulder, at, upper * longer, (fore + fingers) * longer);
+  const there = (Math.atan2(at[1] - bent[1], at[0] - bent[0]) + 2 * Math.PI) % (2 * Math.PI);
+  const [elbow, angle, long] = [pointBetween(hangs.elbow, bent, up), mix(hangs.angle, there, up), fore * mix(1, longer, up) * (1 - 1.1 * up * (1 - up))]; // it swings out to the side, and away from us to the door
+  const along = (way) => [elbow[0] + way * Math.cos(angle), elbow[1] + way * Math.sin(angle)];
+  const sleeve = limb([shoulder, elbow, along(long - 26)], [47, 45, 31 - 2 * up]);
+  const outer = Math.min(...sleeve.map(([x]) => x));
+  form(c, sleeve, coat, sh(-40, -640, -160, -640, coatDark, 0.9 * shade), sh(outer - 22, elbow[1], outer + 44, elbow[1] + 10, coatLit, l));
+  handShape(c, look, ...along(long), angle, -1, 1, up);
+}
 /**
  * rings = seconds since somebody rang, a list · comes 0..1 = you walk past us to the door, touch 0..1 = and lay your hand and forehead on it · words 0..1 = three words glow on the wood
  * early 0..1 = light round the shut door as in 5.41: somebody is out there
- * chain, swing, handle, open as for hall() · step 0..1 = you go back from the door · him 0..1 = he goes down on his knees before you · eyes 0..1 = somebody is in there
+ * chain, swing, handle, open as for hall() · lock = [up, lever, press], each 0..1: your left hand goes to the chain, from there to the lever, and presses it · step 0..1 = you go back from the door · him 0..1 = he goes down on his knees before you · eyes 0..1 = somebody is in there
  * ajar 0..1 = his little door goes open, pats = seconds of pat() · coat 0..1 = the light on you · near 0..1 = the camera goes to that door · voice = [0..1, 0..1]
  */
-export function itsMe(ctx, t, { rings = [], comes = 1, touch = 1, words = [0, 0], early = 0, rim = 0.6, chain = 1, swing = 0, handle = 0, open = 0, step = 0, him = 0, eyes = 0, ajar = 0, pats = -1, coat = 0, near = 0, voice = [0, 0] }) {
+export function itsMe(ctx, t, { rings = [], comes = 1, touch = 1, words = [0, 0], early = 0, rim = 0.6, chain = 1, swing = 0, handle = 0, open = 0, lock: [up, lever, press] = [0, 0, 0], step = 0, him = 0, eyes = 0, ajar = 0, pats = -1, coat = 0, near = 0, voice = [0, 0] }) {
   const { zoom, at, from } = atTheDoor(near);
   const inHall = (draw) => withUnit(zoom, () => placed(ctx, at, zoom, from, draw));
   hallOnTheWay(ctx, t, near, { chain, swing, handle, open, rim: rim * (1 - Math.min(1, 5 * open)) }, (q) => withUnit(zoom, () => {
@@ -1947,7 +1968,16 @@ export function itsMe(ctx, t, { rings = [], comes = 1, touch = 1, words = [0, 0]
     const hand = mix(mix(0.04, 0.56, touch), 0.05 + 0.2 * coat, s2(lin(0, 0.6, step))); // half up on the way, on the wood, and then it greets
     if (open > 0) form(c, [[x - 0.1 * h, y], [x + 0.1 * h, y], [x + 0.02 * h, y + 260], [x - 0.36 * h, y + 260]], rgba('#0d0c38', 0.55 * open), sh(0, y + 260, 0, y, rgba('#0d0c38', 0), 0.1));
     if (coat > 0) halo(c, x, y - 0.5 * h, 0.7 * h, '#ffdc80', 0.5 * coat, { grain: 0.3 });
-    if (comes > 0) personF(c, x, y, h, { t, ...WHO.you, back: 1, ph: 2.5 * comes, amp: 0.9 * lin(1, 0.88, comes), arms: 'reach', raise: hand, nod: mix(-0.12, 0.42, touch * (1 - step)), turn: 0.18 * step, l: mix(0.25, 0.5, coat), r: 1, shade: mix(0.8, 0.45, coat), away: 0.9 });
+    const light = { l: mix(0.25, 0.5, coat), r: 1, shade: mix(0.8, 0.45, coat) };
+    const you = (q, arms) => personF(q, x, y, h, { t, ...WHO.you, back: 1, ph: 2.5 * comes, amp: 0.9 * lin(1, 0.88, comes), arms, raise: hand, nod: mix(-0.12, 0.42, touch * (1 - step)), turn: 0.18 * step, ...light, away: 0.9 });
+    if (up > 0) { // your left hand takes the chain off and presses the lever
+      const { knob, onLeaf } = NIGHT_HALL({ chain, open: Math.min(open, 0.05) }).at; // it lets go before the door is far
+      const turn = 0.62 * press;
+      const [px, py] = pointBetween([knob.x, knob.y], onLeaf(LEAF.width - 0.2 - 0.21 * Math.cos(turn), LEAF.handle - 0.21 * Math.sin(turn), 0.07), lever);
+      you(c, 'none');
+      scaled(c, x, y, h / 1000, (q) => { q.translate(0, -breath(t)); armAtLock(q, WHO.you.look, { ...light, up, at: [((px - x) * 1000) / h, ((py - y) * 1000) / h + breath(t)], fingers: mix(16, 4, lever) }); });
+      framed(c, [[-78, -1200], [400, -1200], [400, 100], [0, 100], [0, -735], [-78, -735]].map(([a, b]) => [x + (a * h) / 1000, y + (b * h) / 1000]), (q) => you(q, 'reach')); // the other arm, and the hood over the shoulder
+    } else if (comes > 0) you(c, 'reach');
     // the answer stands where the question stood, over the middle of a door, and in the same light
     const size = 58;
     [['“It’s', -1.58], ['me.”', -0.055]].forEach(([word, far], i) => type(c, word, CLOSE_BY.from[0] + far * size, CLOSE_BY.from[1] - 108 + 5 * (1 - voice[i]), { size, color: '#ffe7a8', a: voice[i] }));

@@ -893,11 +893,12 @@ function brushHand([x, y], angle, size, { yaw = 180, end = false }) {
   return { roll, x: x - long * Math.cos(angle) - grip.x, y: y - long * Math.sin(angle) - grip.y };
 }
 /** His hand with the brush. loose 0..1 = the head sits crooked, off = the head is gone, bare = it is the end of the handle that lies at `tip` */
-export function armBrush(ctx, tip, angle, size, { yaw = 180, loose = 0, off = false, bare = off, elbow = [900, -520], open = 0, only, ...light } = {}) {
+export function armBrush(ctx, tip, angle, size, { yaw = 180, loose: crooked = 0, off = false, bare = off, elbow = [900, -520], open = 0, only, ...light } = {}) {
   const at = brushHand(tip, angle, size, { yaw, end: bare });
+  const loose = Math.max(crooked, 1e-4); // brush() draws the pin between handle and head only for a loose one: without it the wall shows through the joint
   if (open > 0) { // it still stands there by itself, the hand comes and closes round it
     const back = 0.8056 * size; // exactly where the closed hand will hold it
-    brush(ctx, tip[0] - back * Math.cos(angle), tip[1] - back * Math.sin(angle), 2.29 * size, { roll: angle / D, tilt: 8.713, turn: -180, shade: 0.6, l: 1, r: 0.35, ...light });
+    brush(ctx, tip[0] - back * Math.cos(angle), tip[1] - back * Math.sin(angle), 2.29 * size, { roll: angle / D, tilt: 8.713, turn: -180, loose, shade: 0.6, l: 1, r: 0.35, ...light });
     hand(ctx, at.x + 0.75 * size * open, at.y - 0.3 * size * open, size, { kind: 'robot', pose: { ...mixPose(ROBOT.grip, ROBOT.reach, s2(lin(0.05, 0.7, open))), ...towardsUs(yaw) }, yaw, roll: at.roll, elbow: [at.x + elbow[0], at.y + elbow[1]], shade: 0.6, l: 1, r: 0.35, ...light });
     return at;
   }
@@ -950,6 +951,7 @@ function brushCup(c, front) {
   }
   form(c, (q) => { q.moveTo(x - 92, y0); q.bezierCurveTo(x - 92, y0 + 27, x + 92, y0 + 27, x + 92, y0); q.lineTo(x + 108, y1 - 18); q.quadraticCurveTo(x + 106, y1, x + 84, y1); q.lineTo(x - 84, y1); q.quadraticCurveTo(x - 106, y1, x - 108, y1 - 18); q.closePath(); },
     '#b4dade', sh(x - 116, 760, x + 40, 830, SEA.white, 0.95), sh(x + 122, 860, x - 10, 800, '#2f7f92', 0.8));
+  form(c, (q) => { q.ellipse(x, y0, 92, 20, 0, 0, Math.PI); q.lineTo(x - 80, y0 + 2); q.ellipse(x, y0 + 2, 80, 14, 0, Math.PI, 0, true); q.closePath(); }, '#d5ebec'); // the near half of the rim: what stands in the holder is behind it
 }
 const NEAR_UP = 150; // so much wall is painted above the picture, the camera looks up when he lifts the brush out
 const nearRoom = () => still('near room', (c) => {
@@ -1920,6 +1922,11 @@ export function laundress(ctx, t, { comes, throws, takes, shuts, leaves, gone, d
   const S = size * k;
   const small = 0.56;
   const hangs = (c, info) => { c.scale(small, small); const line = sock.held({ foot: 48, fat: 0.7, sway: 5 * Math.sin(8 * (t - comes)) * Math.exp(-3 * Math.max(0, t - comes)) })(c, info); return Array.isArray(line) ? line.map(([a, b]) => [a * small, b * small]) : line; };
+  if (opens < 0.3) { // while it is closed nothing of the drum shows between its fingers: a shade of skin lies behind them
+    const { thumb, index, knuckles } = handAt(x, y, S, o);
+    const bent = [mix(knuckles.index[0], index[0], 0.6) - 0.08 * S, mix(knuckles.index[1], index[1], 0.6)];
+    form(ctx, [knuckles.index, bent, index, thumb, knuckles.thumb].map(([px, py]) => [px, py]), mixHex(look.skin[0], look.skin[2], 0.6));
+  }
   if (t <= throws) return hand(ctx, x, y, S, { ...o, holds: hangs });
   const near = s2(lin(takes, shuts, t)) * (1 - s2(lin(leaves, leaves + 0.2, t))); // its shadow, when it lies on the glass: the lamp of the drum is behind, so it falls to us and to the right
   if (near > 0) form(ctx, handPath(x + 26 * k, y + 30 * k, S, o), rgba('#0a1250', 0.42 * near));

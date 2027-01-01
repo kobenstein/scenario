@@ -93,7 +93,7 @@ function change(t, s) {
 function answer(t, s) {
   const at = (word, after) => s.T.G(word, undefined, after);
   const [good, tells, name, steering, nobody, breaks] = [at('good', 946.3), at('tells', 948.9), at('name', 949.3), at('steering', 950.2), at('nobody', 951.2), at('break', 953)];
-  const count = 10 * lin(good + 0.25, tells - 0.62, t);
+  const count = 10 * lin(good + 0.25, tells - 0.9, t); // all ten are up while the voice says it, and stay long enough to be read
   const signs = [steering + 0.1, nobody, breaks].map((time) => bk(lin(time - 0.06, time + 0.26, t)));
   return {
     count, ten: lin(0.2, 1.2, count), title: s2(lin(steering - 0.06, steering + 0.28, t)), points: lin(tells - 0.12, tells + 0.4, t), name: s2(lin(name - 0.08, name + 0.18, t)), signs,

@@ -101,19 +101,18 @@ function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#
 
 // ── 2.03: a towel becomes a technical drawing ──
 const INK = '#3557c4';
-/** One line on the cloth between two places, drawn as far as `on` 0..1. dash = [line, gap] in shares of its length */
+/** One line on the cloth between two places, drawn as far as `on` 0..1. dash = [line, gap] in shares of its whole length: one dash comes after the other, they do not grow together */
 function inkLine(ctx, at, from, to, { on = 1, width = 5, colour = INK, dash = null, alpha = 1 } = {}) {
   if (on <= 0) return;
-  const cut = [mix(from[0], to[0], on), mix(from[1], to[1], on)];
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.strokeStyle = colour;
   ctx.lineWidth = width;
   ctx.lineCap = 'butt';
-  const parts = dash ? Array.from({ length: Math.ceil(1 / (dash[0] + dash[1])) }, (_, i) => [i * (dash[0] + dash[1]), i * (dash[0] + dash[1]) + dash[0]]).filter(([a]) => a < 1) : [[0, 1]];
+  const parts = dash ? Array.from({ length: Math.ceil(1 / (dash[0] + dash[1])) }, (_, i) => [i * (dash[0] + dash[1]), i * (dash[0] + dash[1]) + dash[0]]).filter(([a]) => a < on) : [[0, on]];
   for (const [a, b] of parts) {
     ctx.beginPath();
-    line(at, [mix(from[0], cut[0], a), mix(from[1], cut[1], a)], [mix(from[0], cut[0], Math.min(1, b)), mix(from[1], cut[1], Math.min(1, b))], 10).forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+    line(at, [mix(from[0], to[0], a), mix(from[1], to[1], a)], [mix(from[0], to[0], Math.min(on, b)), mix(from[1], to[1], Math.min(on, b))], 10).forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
     ctx.stroke();
   }
   ctx.restore();
@@ -654,7 +653,7 @@ function chalk(ctx, text, x, y, size, u = 1, colour = P.cream) {
 }
 /** Where the clip opens: the field with the chalk on it, [x, y, width] in 16:9 */
 export const CHALK_FIELD = [520, 292, 880];
-const RING = { x: 960, y: 520, rx: 640, ry: 396 };
+const RING = { x: 960, y: 504, rx: 640, ry: 380 }; // its lowest slices end above the subtitles
 export const ringSpot = (i) => {
   const angle = -Math.PI / 2 + (i / 60) * 2 * Math.PI;
   return [RING.x + RING.rx * Math.cos(angle), RING.y + RING.ry * Math.sin(angle), angle + Math.PI / 2];
@@ -1588,14 +1587,16 @@ export function ownHands(ctx, t, { work = 0, slide = 0, slip = null, pan = 0, gr
 }
 const OFF_ARM = 0.1; // seconds after the slip: the bangle flies off his arm
 const OVER_HAND = 0.27; // and here it has left his fingers too
-/** Its way to the right: it flies past behind her, lands, and rolls slower and slower after the mango. since = seconds since it flew off at x */
+/** Its way to the right: it flies past behind her, lands, rolls after the mango without ever touching it, and runs out. since = seconds since it flew off at x */
 function bangleRolls(x, since) {
-  const [lands, slow, speed] = [0.59, 1.1, 2000];
-  const late = 1700 + 930 * (1 - Math.exp(-0.36 * (since - 0.02)));
-  if (since >= slow) return late;
+  const [lands, slow, stops, speed, rolls, left, there] = [0.59, 1.1, 1.95, 2000, 1300, 520, 1960];
   if (since < lands) return x + speed * since;
-  const [u, long, last] = [(since - lands) / (slow - lands), slow - lands, 1700 + 930 * (1 - Math.exp(-0.36 * (slow - 0.02)))];
-  return (2 * u ** 3 - 3 * u ** 2 + 1) * (x + speed * lands) + (u ** 3 - 2 * u ** 2 + u) * long * speed + (3 * u ** 2 - 2 * u ** 3) * last + (u ** 3 - u ** 2) * long * 227;
+  if (since >= slow) {
+    const u = clamp((since - slow) / (stops - slow));
+    return there + left * (stops - slow) * (u - 0.5 * u * u);
+  }
+  const [u, long] = [(since - lands) / (slow - lands), slow - lands];
+  return (2 * u ** 3 - 3 * u ** 2 + 1) * (x + speed * lands) + (u ** 3 - 2 * u ** 2 + u) * long * rolls + (3 * u ** 2 - 2 * u ** 3) * there + (u ** 3 - u ** 2) * long * left;
 }
 const PULL = 1700; // half of what pulls everything down, px per second²
 /** The height of what falls from `from` to the floor and jumps once. up = px per second it starts with, u = seconds since then */
@@ -1607,23 +1608,55 @@ function drop(from, up, floor, u) {
 function escape(ctx, gone, pan, grab, flung) {
   const caught = grab === null ? 0 : grab;
   const mx = FRUIT.x + 1400 * gone - 98.6 * gone * gone + (caught > 0 ? 1500 * caught ** 1.3 : 0) - pan;
+  const onTable = gone > 0.7; // there the bangle rolls behind the fruit
+  if (onTable) looseBangle(ctx, gone, pan, flung);
   if (mx < W + 700) mango(ctx, mx, drop(FRUIT.y, 300, 846, gone), mix(FRUIT.size, 480, s2(clamp(gone / 0.42))), { ripe: true, cut: shareAfter(3), roll: FRUIT.roll + 230 * gone, ...FRUIT_LIGHT });
-  looseBangle(ctx, gone, pan, flung);
+  if (!onTable) looseBangle(ctx, gone, pan, flung);
 }
-/** The bangle on its way from his arm to the floor and on. flung() = as it was when it left the arm · from = where its line begins: 0 the whole ring, Math.PI only the half before the hand */
+const LIES_AT = { y: 966, down: 0.31 }; // where the loose bangle touches the table, and how steeply we look down on it (sine)
+/** How the loose bangle stands on the table: stand = the sine of its tilt, 1 on its rim, 0 flat. way = the direction it faces, [right, up, to us], side = across that, level. It rolls on its rim, then it goes round like a dropped coin and lies down */
+function bangleTilt(since) {
+  const down = lin(1.15, 2.05, since);
+  const tilt = (Math.PI / 2) * (1 - down) ** 0.62;
+  const round = 1.02 + 0.16 * Math.sin(4.2 * since) * (1 - down) + 3 * Math.PI * (0.35 * down + 0.65 * down * down);
+  return { stand: Math.sin(tilt), side: [-Math.sin(round), Math.cos(round)], way: [Math.sin(tilt) * Math.cos(round), Math.cos(tilt), Math.sin(tilt) * Math.sin(round)] };
+}
+/** The bangle on its way from his arm to the table and on. flung() = as it was when it left the arm · from = where its line begins: 0 the whole ring, Math.PI only the half before the hand */
 function looseBangle(ctx, gone, pan, flung, from = 0) {
   const since = gone - OFF_ARM;
   if (since < 0) return;
   const { at, angle, r } = flung();
   const free = s2(lin(0, 0.5, since)); // it turns from how it sat on the arm into its own tumbling, and gets smaller with the distance
-  const [x, y] = [bangleRolls(at[0], since) - pan, drop(at[1], 359, 880, since)];
   const radius = mix(r, 52, free);
-  const spin = mix(0.26, Math.abs(Math.cos(5 * gone)) * 0.75 + 0.15, free);
+  const level = Math.sqrt(1 - LIES_AT.down ** 2);
+  const { stand, side, way } = bangleTilt(since);
+  const height = Math.max(0, 880 - drop(at[1], 359, 880, since)); // over the table
+  const [x, y] = [bangleRolls(at[0], since) - pan, drop(at[1], 359, 880, since) + s2(lin(0.1, 0.6, since)) * (LIES_AT.y - radius * stand * level - 880)];
+  // what it does in the air turns into how it stands on the table: both as the direction the ring faces, seen from here
+  const [spun, flat] = [mix(angle - Math.PI / 2, 3 * gone, free) + Math.PI / 2, mix(0.26, Math.abs(Math.cos(5 * gone)) * 0.75 + 0.15, free)];
+  const air = [Math.sqrt(1 - flat * flat) * Math.cos(spun), Math.sqrt(1 - flat * flat) * Math.sin(spun), flat];
+  const table = [way[0], way[2] * LIES_AT.down - way[1] * level, way[1] * LIES_AT.down + way[2] * level];
+  const rest = s2(lin(0.24, 0.58, since));
+  const seen = air.map((v, i) => mix(v, table[i], rest));
+  const [turn, spin] = [Math.atan2(seen[1], seen[0]) - Math.PI / 2, Math.abs(seen[2]) / Math.hypot(...seen)];
+  const close = rest * clamp(1 - height / 150);
+  if (close > 0) { // its shadow on the table, away from the lamp on the left
+    const up = [way[1] * side[1], way[2] * side[0] - way[0] * side[1], -way[1] * side[0]];
+    ctx.strokeStyle = rgba('#160a2e', 0.5 * close);
+    ctx.lineWidth = 11;
+    ctx.beginPath();
+    for (let i = 0; i <= 48; i++) {
+      const [c, q] = [radius * Math.cos((i * Math.PI) / 24), radius * Math.sin((i * Math.PI) / 24)];
+      const over = radius * stand + height + q * up[1];
+      ctx.lineTo(x + 4 + c * side[0] + q * up[0] + 0.5 * over, LIES_AT.y + 5 + (c * side[1] + q * up[2] - 0.34 * over) * LIES_AT.down);
+    }
+    ctx.stroke();
+  }
   for (const [colour, wide, dy] of [[P.g4, mix(26, 15, free), 4], [P.g2, mix(20, 12, free), 0], [P.g0, mix(6, 4, free), -3]]) {
     ctx.strokeStyle = colour;
     ctx.lineWidth = wide;
     ctx.beginPath();
-    ctx.ellipse(x, y + dy, radius, radius * spin, mix(angle - Math.PI / 2, 3 * gone, free), from, 2 * Math.PI);
+    ctx.ellipse(x, y + dy, radius, radius * spin, turn, from, 2 * Math.PI);
     ctx.stroke();
   }
 }
@@ -1873,7 +1906,8 @@ function smoke(ctx, x, y, since, seed) {
   if (since <= 0) return;
   const high = 300 * (1 - Math.exp(-1.6 * since));
   const line = Array.from({ length: 33 }, (_, i) => i / 32).map((u) => [x + (8 + 26 * u) * Math.sin(6 * u - 2.1 * since + seed) - 8 * Math.sin(seed - 2.1 * since) * (1 - u), y - high * u]);
-  form(ctx, (c) => blob(c, limb(line, line.map((_, i) => 1.5 + 4.5 * Math.sin((Math.PI * i) / 34.4)), 8)), rgba('#c3c6ea', 0.4 * clamp(since * 4) * (1 - lin(1.4, 2.6, since))));
+  const bends = Math.round(mix(8, 44, clamp((high - 60) / 200))); // the longer the thread, the more points: with 8 it has corners
+  form(ctx, (c) => blob(c, limb(line, line.map((_, i) => 1.5 + 4.5 * Math.sin((Math.PI * i) / 34.4)), bends)), rgba('#c3c6ea', 0.4 * clamp(since * 4) * (1 - lin(1.4, 2.6, since))));
 }
 /** The table of the test, on which the two last matches burn. It lies at 1 : 1 behind the glasses as they are in the beginning, and it is larger than the picture: x −140 … 2560, y −20 … 1520 */
 const BENCH = { x: -140, y: -20, w: 2700, h: 1540, from: [840, 470, 1.32], sticks: [494, 1186] };

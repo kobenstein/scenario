@@ -439,7 +439,7 @@ const NICKS = (() => { // the torn line between ticket and corner, from the uppe
   const { w, h, corner } = TICKET;
   return Array.from({ length: 27 }, (_, i) => { const u = i / 26; const off = i % 26 === 0 ? 0 : (i % 2 ? 7 : -5) + 4 * (r() - 0.5); return [w / 2 - corner * (1 - u) + 0.7 * off, -h / 2 + corner * u - 0.7 * off]; });
 })();
-const ticketShape = () => { const { w, h } = TICKET; const left = Array.from({ length: 9 }, (_, i) => i); return (q) => { q.moveTo(-w / 2, -h / 2); trace(q, [[-w / 2, -h / 2], ...NICKS, [w / 2, h / 2], [-w / 2, h / 2]], false); for (const i of left) { const y = h / 2 - ((i + 0.5) * h) / 9; q.lineTo(-w / 2, y + 17); q.arc(-w / 2, y, 17, Math.PI / 2, -Math.PI / 2, true); } q.closePath(); }; };
+const ticketShape = (edge) => { const { w, h } = TICKET; const left = Array.from({ length: 9 }, (_, i) => i); return (q) => { q.moveTo(-w / 2, -h / 2); trace(q, [[-w / 2, -h / 2], ...edge, [w / 2, h / 2], [-w / 2, h / 2]], false); for (const i of left) { const y = h / 2 - ((i + 0.5) * h) / 9; q.lineTo(-w / 2, y + 17); q.arc(-w / 2, y, 17, Math.PI / 2, -Math.PI / 2, true); } q.closePath(); }; };
 const PETROL = '#1c6b76';
 function ticketPrint(c) {
   const { w, h, field } = TICKET;
@@ -448,16 +448,18 @@ function ticketPrint(c) {
   c.strokeRect(-w / 2 + 44, -h / 2 + 34, w - 88, h - 68);
   const [fx, fy, fw, fh] = [field[0] - 960, field[1] - 475, field[2], field[2] * 0.5625];
   form(c, box(-w / 2 + 58, -h / 2 + 48, w - 116, h - 96), PETROL, sh(-w / 2, -h / 2, 0, 60, '#4fa3a0', 0.75));
-  for (const side of [-1, 1]) for (let i = 0; i < 9; i++) for (const r of [30, 19, 8]) form(c, (q) => { const [x, y] = [side * (w / 2 - 96), h / 2 - 78 - i * 58]; q.arc(x, y, r, Math.PI, 0); q.arc(x, y, r - 5, 0, Math.PI, true); q.closePath(); }, '#cfe6d6');
+  for (const side of [-1, 1]) for (let i = 0; i < 9; i++) for (const r of [30, 19, 8]) form(c, (q) => { const [x, y] = [side * (w / 2 - 96), h / 2 - 78 - i * 56]; q.arc(x, y, r, Math.PI, 0); q.arc(x, y, r - 5, 0, Math.PI, true); q.closePath(); }, '#cfe6d6');
   form(c, rr(fx, fy, fw, fh, 12), CREAM[1], sh(fx + fw + 60, fy + fh + 40, fx + 0.62 * fw, fy + 0.5 * fh, CREAM[0], 0.9));
 }
-const ticketArt = () => art('s4b ticket', TICKET.w + 40, TICKET.h + 40, (c) => {
+const ticketLight = () => sh(-TICKET.w / 2, -TICKET.h / 2, 100, 60, CREAM[1], 0.8);
+/** whole = as it is before anybody tears at it: in one piece, or the line of the tear would be there from the start */
+const ticketArt = (whole) => art(whole ? 's4b ticket whole' : 's4b ticket', TICKET.w + 40, TICKET.h + 40, (c) => {
   c.translate(TICKET.w / 2 + 20, TICKET.h / 2 + 20);
-  form(c, ticketShape(), CREAM[0], sh(-TICKET.w / 2, -TICKET.h / 2, 100, 60, CREAM[1], 0.8), ticketPrint);
+  form(c, ticketShape(whole ? [[TICKET.w / 2, -TICKET.h / 2]] : NICKS), CREAM[0], ticketLight(), ticketPrint);
 });
 const cornerArt = () => art('s4b ticket corner', TICKET.w + 40, TICKET.h + 40, (c) => {
   c.translate(TICKET.w / 2 + 20, TICKET.h / 2 + 20);
-  form(c, poly([...NICKS, [TICKET.w / 2, -TICKET.h / 2]]), CREAM[0], sh(200, -300, 500, -100, CREAM[1], 0.8), ticketPrint);
+  form(c, poly([...NICKS, [TICKET.w / 2, -TICKET.h / 2]]), CREAM[0], ticketLight(), ticketPrint); // in the same light, so nobody sees the moment when it becomes a piece of its own
 });
 const EVENING = [[220, 230, 120, 0], [560, 150, 92, 1], [880, 100, 74, 0], [1230, 96, 78, 1], [1560, 150, 98, 0], [1920, 250, 128, 0], [90, 700, 170, 2], [2060, 760, 180, 2], [420, 1010, 120, 3], [1700, 1040, 130, 3]];
 /** A whole picture out of focus. It is painted beyond the edges of the picture, because a blur fades out at its own */
@@ -551,7 +553,7 @@ export function ticketAndCard(ctx, t, { list, leap = 0, sun = 1, tear = 0, turn 
     c.save();
     c.scale(Math.max(0.012, Math.abs(flip)), 1);
     if (flip > 0) {
-      c.drawImage(ticketArt(), -TICKET.w / 2 - 20, -TICKET.h / 2 - 20);
+      c.drawImage(ticketArt(tear < TEARS), -TICKET.w / 2 - 20, -TICKET.h / 2 - 20);
       if (list) words(c, t, list, 0, 62, { size: 142, align: 'center', color: '#5a2f6e' });
       const rise = 36 * (1 - s2(lin(0, 0.55, sun)));
       if (rise < 36) within(c, box(-60, -140, 120, 44), (q) => form(q, (e) => e.arc(0, -96 + rise, 34, 0, 7), '#e08a2e', sh(-40, -140, 10, -96, '#ffd889', 0.9)));
@@ -571,20 +573,22 @@ export function ticketAndCard(ctx, t, { list, leap = 0, sun = 1, tear = 0, turn 
     c.restore();
     if (held > 0) for (const side of [-1, 1]) { c.save(); c.translate(side * come * 0.5, come); ayaHand(c, side, 'before'); c.restore(); }
     if (tear > 0 && tear < 1 && flip > 0) tearOff(c, tear);
-    else if (tear === 0 && flip > 0) c.drawImage(cornerArt(), -TICKET.w / 2 - 20, -TICKET.h / 2 - 20);
   });
 }
+const TEARS = 0.34; // of `tear`: the hand has hold of the corner and pulls
 /** A hand takes the corner and goes with it, out of the picture at the upper right */
 function tearOff(c, u) {
-  const pull = s2(lin(0.34, 1, u));
+  const pull = s2(lin(TEARS, 1, u));
   const come = 1 - s2(lin(0, 0.3, u));
   const middle = [TICKET.w / 2 - 70, -TICKET.h / 2 + 70];
   const [dx, dy] = [720 * pull ** 1.5 + 40 * pull, -620 * pull ** 1.5 + 30 * pull];
-  c.save();
-  c.translate(middle[0] + dx, middle[1] + dy);
-  c.rotate(0.5 * pull);
-  c.save(); c.translate(-middle[0], -middle[1]); c.drawImage(cornerArt(), -TICKET.w / 2 - 20, -TICKET.h / 2 - 20); c.restore();
-  c.restore();
+  if (u >= TEARS) {
+    c.save();
+    c.translate(middle[0] + dx, middle[1] + dy);
+    c.rotate(0.5 * pull);
+    c.save(); c.translate(-middle[0], -middle[1]); c.drawImage(cornerArt(), -TICKET.w / 2 - 20, -TICKET.h / 2 - 20); c.restore();
+    c.restore();
+  }
   hand(c, middle[0] + dx + 128 + 760 * come, middle[1] + dy - 96 - 640 * come, 420, { side: 'left', look: WHO.wife.look, pose: POSE.pinch, yaw: 40, roll: -128, elbow: [middle[0] + dx + 900, middle[1] + dy - 760], l: 0.9, r: 0.2, shade: 0.55 });
 }
 
@@ -845,7 +849,7 @@ export function underLantern(ctx, t, { down = 1, title = 1, ph = 0, guest = true
     halo(c, -40, 330, 760, '#ffe2a0', 0.2 + 0.1 * flame, { grain: 0.2 });
     c.translate(0, LANTERN.foot - LANTERN.y);
     c.drawImage(lanternFoot(), -550, -130);
-    if (title > 0) arched(c, 'ASAKUSA, TOKYO', 0, 74, 460, 100, { size: 58, a: title });
+    if (title > 0) arched(c, 'OLD TOKYO', 0, 74, 460, 100, { size: 68, sp: 17, a: title }); // the source names no district
     c.restore();
     if (down > 0) gatePosts(c, 0, 1.1 * fall); // before that they stand outside the picture
   });

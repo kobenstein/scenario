@@ -1058,9 +1058,9 @@ const FOOTWEAR = {
     for (let i = 0; i < 4; i++) { const [x, y] = [8 + i * 11, -62 + i * 5]; c.beginPath(); c.moveTo(x - 6, y - 4); c.lineTo(x + 6, y + 8); c.stroke(); }
   },
 };
-/** A pair is set down: down 0..1, one after the other */
-function pair(c, kind, x, down) {
-  for (const [dx, y, u] of [[34, -9, down * 1.25 - 0.25], [-34, 8, down * 1.25]]) {
+/** A pair is set down: down 0..1, one after the other. wide = how far it moves apart under the feet that come into it */
+function pair(c, kind, x, down, wide = 0) {
+  for (const [dx, y, u] of [[34 + wide, -9, down * 1.25 - 0.25], [-34 - wide, 8, down * 1.25]]) {
     const v = clamp(u);
     const high = v < 0.7 ? 420 * (1 - (v / 0.7) ** 2) : 16 * Math.sin((Math.PI * (v - 0.7)) / 0.3);
     if (v <= 0) continue;
@@ -1068,20 +1068,21 @@ function pair(c, kind, x, down) {
     scaled(c, x + dx, y - high, 1, FOOTWEAR[kind], v < 0.7 ? 0.12 * (1 - v / 0.7) : 0);
   }
 }
-/** The big wrench of the plumber, standing against nothing: it lies on the mat. in 0..1 */
-function wrench(c, x, y) {
+const TOOL_FALL = 380; // from how high the tools come down
+/** The big wrench of the plumber, standing against nothing: it lies on the mat. high = how far it still has to fall, its shade waits on the mat */
+function wrench(c, x, y, high = 0) {
   const steel = ['#8f97c9', '#fff3cc', '#333272'];
-  scaled(c, x, y, 1, (q) => {
-    form(q, (k) => k.ellipse(20, 3, 120, 7, 0, 0, 7), rgba('#17103c', 0.55));
+  form(c, (q) => q.ellipse(x + 20, y + 3, 120, 7, 0, 0, 7), rgba('#17103c', 0.55 * (1 - high / TOOL_FALL)));
+  scaled(c, x, y - high, 1, (q) => {
     form(q, limb([[-100, -9], [30, -13]], [9, 11]), '#4f8f86', sh(0, 0, 0, -16, '#1b3f56', 0.8), sh(0, -26, 0, -14, '#f2ffdc', 0.8));
     form(q, (k) => blob(k, [[24, -4, 1], [28, -28, 1], [66, -34], [104, -58], [122, -46], [104, -30], [84, -20], [104, -12], [124, -8], [110, 0], [60, 0]]), steel[0], ...shoeLight(24, 124, -58, 2, steel));
     form(q, (k) => k.roundRect(42, -40, 22, 40, 4), '#4a4e90', sh(40, 0, 56, 0, '#fff3cc', 0.8));
   });
 }
-/** A picture book on edge, a bear on its cover */
-function pictureBook(c, x, y) {
-  scaled(c, x, y, 1, (q) => {
-    form(q, (k) => k.ellipse(10, 2, 84, 7, 0, 0, 7), rgba('#17103c', 0.55));
+/** A picture book on edge, a bear on its cover. high as in wrench() */
+function pictureBook(c, x, y, high = 0) {
+  form(c, (q) => q.ellipse(x + 10, y + 2, 84, 7, 0, 0, 7), rgba('#17103c', 0.55 * (1 - high / TOOL_FALL)));
+  scaled(c, x, y - high, 1, (q) => {
     form(q, [[-52, -4], [58, 0], [58, -128], [-52, -124]], '#3f5fb8', sh(60, 0, -10, -100, '#1b2560', 0.7), sh(-54, 0, -20, 0, '#ffe2a8', 0.8));
     form(q, [[-62, -8], [-52, -4], [-52, -124], [-62, -122]], '#f7ecd2', sh(-66, 0, -50, 0, '#9a83a8', 0.5));
     form(q, circlePts(4, -58, 27, 30), '#f3c98a');
@@ -1097,21 +1098,38 @@ const badge = (c, x, y, text, w) => {
   form(c, (q) => q.roundRect(x - w / 2, y - 34, w, 58, 8), '#fff6df', sh(0, y + 28, 0, y - 8, '#c9a0a0', 0.6));
   type(c, text, x, y + 12, { size: 44, font: 'sans', weight: 700, sp: 2, color: INK, align: 'center' });
 };
+/** Where the trousers of the two end when they stand in their shoes, from right to left: [x, y, half their width] */
+const IN_SHOES = [[417, -76, 32], [331, -59, 32], [13, -123, 37], [-81, -106, 37]];
 /** The two who came with a face and a name. there 0..1 = they drop into their shoes */
-function visitors(c, t, there) {
+function visitors(ctx, t, there) {
   if (there <= 0) return;
   const high = 1100 * (1 - s2(there));
-  scaled(c, 0, -high, 1, (q) => {
+  const [sheet, c] = page('s1b visitors', ctx.canvas.width, ctx.canvas.height); // painted first and cut once: a clip inside a clip can fail for a frame
+  c.setTransform(ctx.getTransform());
+  scaled(c, -34, -high, 1, (q) => {
     personF(q, 0, 0, 1010, { t, look: JOE, hair: 'short', short: 1, arms: 'down', turn: 0.2, nod: 0.1, l: 0.8, r: 0.6, shade: 0.35 });
     // bib of his overalls
     form(q, (k) => blob(k, [[-72, -706, 1], [72, -706, 1], [82, -470, 1], [-82, -470, 1]]), '#22386f', sh(0, -460, 0, -640, '#101c48', 0.8), sh(-86, 0, -30, 0, '#ffe6b4', 0.5));
     for (const s of [-1, 1]) form(q, limb([[s * 62, -700], [s * 74, -770], [s * 64, -812]], [12, 12, 11]), '#22386f');
     badge(q, 0, -630, 'JOE', 122);
   });
-  scaled(c, 430, -high * 1.1, 1, (q) => {
+  scaled(c, 374, -high * 1.1, 1, (q) => {
     personF(q, 0, 0, 940, { t: t + 2, look: ANNA, hair: 'curl', arms: 'pocket', turn: -0.3, nod: 0.1, l: 0.9, r: 0.5, shade: 0.35 });
     badge(q, 0, -596, 'ANNA', 158);
   });
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-3000, -4000);
+  ctx.lineTo(4000, -4000);
+  IN_SHOES.forEach(([x, y, r], i) => {
+    ctx.lineTo(i ? (IN_SHOES[i - 1][0] + x) / 2 : 4000, y);
+    ctx.ellipse(x, y, r, 0.24 * r, 0, 0, Math.PI);
+    ctx.lineTo(i < 3 ? (IN_SHOES[i + 1][0] + x) / 2 : -3000, y);
+  });
+  ctx.clip();
+  ctx.resetTransform();
+  ctx.drawImage(sheet, 0, 0);
+  ctx.restore();
 }
 /** A label pinned to his sock at the big toe. turned 0..1 = it turns round on its string: first you see its empty back */
 function toeTag(c, t, turned) {
@@ -1214,11 +1232,12 @@ export function doormat(ctx, t, { cam, edge = null, shoes = [1, 1], tools = [1, 
   form(ctx, box(X(MAT_ENDS[0]), y1, X(end), y2), '#e6cfae', sh(0, y2 + 4, 0, y1 - 6, '#8a6a8e', 0.7), sh(0, y1 - 3, 0, y1 + 9 * k, '#fff8e2', 0.9), night(1500, 3100, '#3b3278', 0.94));
   if (X(760) > 0) for (const [text, x, on] of [['PLUMBER', 14, tools[0]], ['BABYSITTER', 440, tools[1]]]) type(ctx, text, X(x), mix(y1, y2, 0.5) + 9.4 * k, { size: 27 * k, font: 'sans', weight: 700, sp: 2.4 * k, color: INK, align: 'center', a: s2(on) * (1 - s2(there)) });
   if (X(760) > 0) scaled(ctx, X(0), floor, k, (c) => {
+    const stepped = s2(lin(0.6, 0.95, there));
+    if (shoes[0] > 0) pair(c, 'boot', -20, shoes[0], 13 * stepped);
+    if (shoes[1] > 0) pair(c, 'sneaker', 400, shoes[1], 9 * stepped);
     visitors(c, t, there);
-    if (shoes[0] > 0) pair(c, 'boot', -20, shoes[0]);
-    if (shoes[1] > 0) pair(c, 'sneaker', 400, shoes[1]);
-    if (tools[0] > 0) wrench(c, 178, 6 - 380 * (1 - Math.min(1, tools[0] * 1.6)) ** 2);
-    if (tools[1] > 0) pictureBook(c, 570, 2 - 380 * (1 - Math.min(1, tools[1] * 1.6)) ** 2);
+    if (tools[0] > 0) wrench(c, 178, 6, TOOL_FALL * (1 - Math.min(1, tools[0] * 1.6)) ** 2);
+    if (tools[1] > 0) pictureBook(c, 570, 2, TOOL_FALL * (1 - Math.min(1, tools[1] * 1.6)) ** 2);
   });
   for (const [x, on] of [[1660, 1], [2860, 0]]) {
     if (X(x) < -700 * k - 200 || X(x) > W + 700 * k) continue;
@@ -1415,8 +1434,9 @@ function filling(ctx, t, [x, y, h], { mended = 0, level = 0, think = 0, door = 0
   const { x: hx, y: hy, r } = spots.head;
   if (think > 0) for (let i = 0; i < 3; i++) {
     const on = think * (0.55 + 0.45 * Math.sin(5 * t - 1.1 * i));
-    halo(ctx, hx + (i - 0.8) * 0.42 * r, hy - 0.3 * r, 0.5 * r, P.c2, 0.8 * on);
-    form(ctx, circlePts(hx + (i - 0.8) * 0.42 * r, hy - 0.3 * r, 0.1 * r, 20), rgba(P.c0 ?? '#e6fbff', on));
+    const [px, py] = [hx + (i - 0.28) * 0.42 * r, hy - 0.47 * r]; // in the glass of his visor, all three
+    halo(ctx, px, py, 0.5 * r, P.c2, 0.8 * on);
+    form(ctx, circlePts(px, py, 0.1 * r, 20), rgba(P.c0 ?? '#e6fbff', on));
   }
   if (door <= 0) return;
   scaled(ctx, spots.chest.x, spots.chest.y, h / 838, (c) => { // his door and the ladder, in units of a robot 838 high
@@ -2793,7 +2813,7 @@ export function harp(ctx, t, { reach = 0, lift = 0, sag = 0, harp: many = 0, onl
   }
   const { tub, him } = lifting(t, { reach, lift, sag, risen: seen?.risen });
   const { back } = giantAt(...him);
-  const from = [back.x - 26, back.y];
+  const from = [back.x + 5, back.y - 16]; // in the middle of his vents: he is drawn over it, so every thread ends in his back
   const place = [onFloor(SEAT) - 40, STAGE, 260];
   const end = pilotAt(...place, SITTING(t)).hands.right;
   if (many > 0) {

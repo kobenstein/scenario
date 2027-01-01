@@ -23,7 +23,7 @@ function whoRunsIt(ctx, t, s) {
   const knocks = [-0.02, 0.24, 0.5].map((late) => said(s, '5.31', 'anyway') + late);
   atHisSock(ctx, t, {
     knocks, rise: run(t, taught - 0.1, taught + 0.5), down: run(t, owns - 0.3, owns + 0.3), lit: lin(taught - 0.1, taught + 0.75, t), sec: Math.max(0, t - taught), laid: lin(owns - 0.55, owns + 0.02, t), sewn: lin(owns, owns + 0.54, t), stuck: run(t, owns + 0.5, owns + 0.72), line: run(t, owns + 0.34, owns + 0.64),
-    ask: (c) => ["WHO’S", 'IN THERE?'].forEach((line, i) => type(c, line, 1405, 250 + 112 * i + 14 * (1 - run(t, knocks[i] - 0.05, knocks[i] + 0.25)), { size: 104, color: '#fff3da', a: run(t, knocks[i] - 0.08, knocks[i] + 0.1) * (1 - run(t, taught - 0.05, taught + 0.15)) })),
+    ask: (c) => ["WHO’S", 'IN THERE?'].forEach((line, i) => type(c, line, 1418, 250 + 112 * i + 14 * (1 - run(t, knocks[i] - 0.05, knocks[i] + 0.25)), { size: 104, color: '#fff3da', a: run(t, knocks[i] - 0.08 * (1 + i), knocks[i] + 0.1 - 0.08 * i) * (1 - run(t, taught - 0.03, taught + 0.13)) })), // the second line is there with its knock, and gone before the camera takes it to the edge
   });
 }
 
@@ -97,10 +97,10 @@ function openForWhom(ctx, t, s) {
 
 /** 5.44: the mountains are in your phone, and it is a shut door */
 function shutDoor(ctx, t, s) {
-  const [how] = [said(s, '5.44', 'ask')];
+  const [how, leaves] = [said(s, '5.44', 'ask'), s.r('5.45')];
   onThePhone(ctx, t, {
     back: run(t, s.a - 0.35, s.a + 0.75), rays: run(t, s.a + 0.35, s.a + 0.85), tips: (i) => lin(how + 0.1 + 0.07 * i, how + 0.4 + 0.07 * i, t), picture: (c) => mountains(c, t, 9),
-    say: (c) => type(c, 'HOW ARE YOU?', 960, 873, { size: 100, align: 'center', color: '#2a1a5c', a: run(t, how - 0.15, how + 0.15) }),
+    say: (c) => type(c, 'HOW ARE YOU?', 960, 873, { size: 100, align: 'center', color: '#2a1a5c', a: run(t, how - 0.15, how + 0.15) * (1 - run(t, leaves - 0.2, leaves + 0.02)) }), // gone before the way out takes it through the subtitles
   });
 }
 
@@ -150,6 +150,7 @@ function voiceAtTheDoor(t, s) {
   return {
     early: 0.8 * run(t, bell, your + 0.35), rings: [t - bell, t - ring], comes: 1 - (1 - lin(s.r('5.52') + 0.3, s.r('5.52') + 1.6, t)) ** 1.5, touch: run(t, s.r('5.52') + 1.45, s.r('5.52') + 1.95), words: [run(t, ask - 0.12, ask + 0.14), run(t, your - 0.1, your + 0.18)].map((a) => a * (1 - run(t, off + 0.28, off + 0.52))),
     chain: mix(1, 0.35, run(t, off - 0.15, off + 0.15)) * (1 - run(t, off + 0.15, off + 0.4)), swing: Math.exp(-2 * Math.max(0, t - off - 0.4)) * Math.sin(8 * (t - off - 0.4)) * lin(off + 0.4, off + 0.5, t), handle: run(t, off + 0.2, off + 0.4) * (1 - run(t, off + 0.6, off + 0.8)),
+    lock: [run(t, off - 0.72, off - 0.2) * (1 - run(t, off + 0.56, off + 1.02)), run(t, off + 0.11, off + 0.27), run(t, off + 0.2, off + 0.4)],
     open: run(t, off + 0.42, voice + 0.95) ** 1.3, step: run(t, off + 0.3, voice + 0.9), him: run(t, voice + 0.55, will + 0.1), eyes: run(t, voice + 0.55, voice + 0.85),
     near: run(t, voice + 0.2, will + 0.95) + 0.025 * lin(will + 0.8, s.r('5.54') + 1, t), ajar: bk(run(t, will - 0.2, will + 0.6), 0.5), coat: run(t, will, will + 0.7), voice: [run(t, its - 0.08, its + 0.12), run(t, me - 0.06, me + 0.16)].map((a) => a * (1 - run(t, s.r('5.54') + 0.1, s.r('5.54') + 0.42))), pats: t - me - PATS,
   };
