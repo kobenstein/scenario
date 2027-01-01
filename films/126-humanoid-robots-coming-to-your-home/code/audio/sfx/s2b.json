@@ -7,6 +7,8 @@
   {"on": "2.36 $ -0.02", "play": "tires", "with": {"dur": 0.38}, "db": -11, "pan": [0.0, 0.4], "see": "last year's robot rolls out of its poster on wheels"},
   {"on": "2.37 knock 0.27", "play": "pad", "with": {"size": 1.5}, "db": -7, "pan": 0.1, "room": "street", "see": "you run your shoulder into him, he does not fall"},
   {"on": "2.39 $ 0.00", "play": "limb", "with": {"dur": 0.3, "peak": 0.3, "size": 0.4, "pad": 0.3, "stop": 0.1}, "db": -10, "pan": [0.7, 0.3], "room": "flat", "see": "a vacuum cleaner drives in under the arm for sale"},
+  {"on": "2.39 $ 0.42", "play": "latch", "with": {"size": 0.6}, "db": -8, "pan": 0.0, "room": "flat", "see": "the shears close, the arm is cut out of the frame"},
+  {"on": "2.39 $ 0.71", "play": "clip_on", "with": {"pitch": 430}, "db": -7, "pan": 0.0, "room": "flat", "see": "the arm clicks onto the vacuum cleaner, its light goes on"},
   {"on": "2.42 $ 0.18", "play": "foam", "with": {"dur": 0.45}, "db": -7, "pan": 0.0, "room": "bath", "see": "foam rises over the whole crew"},
   {"on": "2.45 about 0.05", "play": "knock", "with": {"material": "wood", "pitch": 260, "hard": 0.35, "ring": 0.5}, "db": -7, "pan": 0.0, "room": "bath", "hits": [0, 0.17], "gain": [0, -7], "see": "the plate ABOUT THE SAME PRICE drops onto the beam and settles"},
   {"on": "2.45 $ 0.55", "play": "door", "with": {"dur": 0.36, "peak": 0.2, "size": 0.9, "squeak": 0.1, "shut": 0.5}, "db": -9, "pan": [0.3, 0.0], "room": "bath", "see": "the bathroom door falls shut behind the two people"},

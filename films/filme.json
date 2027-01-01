@@ -892,5 +892,17 @@
   ],
   "thumbnail_quelle": "films/130-one-trillion-planet/verpackung/thumbs (f130-a-one-trillion = Upload, f130-b-vs-climate-change, f130-c-wanne)",
   "code_herkunft": "films/130-one-trillion-planet/code"
+ },
+ {
+  "nr": 126,
+  "ordner": "126-humanoid-robots-coming-to-your-home",
+  "titel": "Humanoid Robots Coming to Your Home in 2027",
+  "video": "W9Crmg7RIMk",
+  "veroeffentlicht": "2027-01-04T16:00:00Z",
+  "skript_quellen": [
+   "films/126-humanoid-robots-coming-to-your-home/skript"
+  ],
+  "thumbnail_quelle": "drive:#126/2 Thumbnails (f126-a-human-inside = Upload, f126-b-at-your-door, f126-c-roommate)",
+  "code_herkunft": "films/126-humanoid-robots-coming-to-your-home/code"
  }
 ]

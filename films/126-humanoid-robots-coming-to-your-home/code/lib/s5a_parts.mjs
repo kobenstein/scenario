@@ -205,7 +205,7 @@ export function bedside(ctx, t, { near = 0, back = 1, hug = null, him = null, le
     const [x, y] = [mix(place.S.X(KNEELS.X, KNEELS.Z), door.x - 58 * k, run.way), mix(place.S.Y(0, KNEELS.Z), door.y + 9 * k, run.way)];
     form(ctx, (c) => c.ellipse(x - 5 * kr, y, 22 * kr, 3.2 * kr, 0, 0, 7), null, orb(x - 5 * kr, y, 22 * kr, '#05071f', 0.8 * (1 - run.holds)));
     const reach = run.holds > 0 ? [mix(x + 14 * k, door.x - 33 * k, run.holds), mix(y - 26 * k, door.y - 60 * k, run.holds)] : null;
-    girl(ctx, x, y, 84 * kr, { pose: 'stand', yaw: mix(-88, 25, run.turned), ph: run.ph, amp: run.amp, lean: 26 * clamp(run.amp), reach, hood: 0, t, l: mix(0.5, 0.4, run.way), r: 0.6 + 0.4 * warm, shade: 0.55, leaves: true });
+    girl(ctx, x, y, 84 * kr, { pose: 'stand', yaw: mix(-88, 25, run.turned), ph: run.ph, amp: run.amp, lean: 26 * clamp(run.amp), reach, hood: 0, t, l: mix(0.5, 0.4, run.way), r: 0.6 + 0.4 * warm, shade: 0.55, leaves: true, face: true });
   }
   if (!inIt && !behind) machine(ctx);
   herGuests(ctx, door, k, t, warm);

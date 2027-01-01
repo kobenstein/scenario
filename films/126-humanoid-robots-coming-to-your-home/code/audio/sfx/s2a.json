@@ -3,6 +3,7 @@
   {"on": "2.01 $ -0.04", "play": "paper", "with": {"dur": 0.42, "peak": 0.16, "size": 1.6, "stiff": 0.3}, "db": -8, "pan": [-0.1, 0.4], "room": "room", "see": "a roll of wallpaper runs across the wall"},
   {"on": "2.02 $ 0.22", "play": "cloth", "with": {"dur": 0.7, "peak": 0.16, "size": 1.2, "stiff": 0.2}, "db": -8, "pan": 0.0, "room": "room", "see": "a big white towel falls through the picture onto her table"},
   {"on": "2.03 $ -0.14", "play": "cloth", "with": {"dur": 0.5, "peak": 0.22, "size": 0.8, "stiff": 0.2}, "db": -8, "pan": [0.2, -0.2], "room": "room", "see": "she folds it again"},
+  {"on": "2.03 $ 0.29", "play": "air", "with": {"dur": 0.42, "peak": 0.18, "low": 80, "high": 340, "edge": 0.3}, "db": -11, "pan": [0.7, -0.7], "room": "room", "hits": [0, 0.87, 1.79], "gain": [-2, -1, 0], "see": "the blades of the ceiling fan sweep past, huge"},
   {"on": "2.05 $ -1.28", "play": "crowd", "with": {"dur": 0.45, "peak": 0.14, "many": 22}, "db": -10, "room": "hall", "see": "a whole hall of robots holds its towels up"},
   {"on": "2.07 1.50", "play": "knife", "db": -8, "pan": 0.2, "room": "flat", "hits": [0, 1.15], "gain": [0, -2], "see": "two slices of the mango, the knife meets the board"},
   {"on": "2.08 $ 0.48", "play": "coin", "with": {"dur": 0.42, "peak": 0.2, "rate": 16, "size": 1.3}, "db": -11, "pan": [0.1, 0.5], "see": "the slices of mango run on as a string of coins"},

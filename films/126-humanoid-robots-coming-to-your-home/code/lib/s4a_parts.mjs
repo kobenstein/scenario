@@ -1880,11 +1880,16 @@ function callerNow(c, i, t, gone, whisper) {
   const push = wait * 7 * Math.sin(1.7 * t + 0.5 * i);
   return { x: mix(c.head[0] - (at.x * c.h) / 1000, gx, u) + push * 0.4, y: mix(c.head[1] - (at.y * c.h) / 1000, gy, u) + hop + push * 0.5, h, Z: mix(0.3 + (7 - Math.min(7, Math.floor(c.head[1] / 90))) * 0.2, Z, u), options: out, u };
 }
-/** One arm of yours, seen from behind, in units of a body of 1000. to = the wrist · palm up = the hand stands upright against somebody */
-function yourArm(c, side, to, { stop = 0, t = 0 } = {}) {
-  const [coat, lit, dark] = WHO.you.look.coat;
+/** The joints of your arm, seen from behind. lifted 0 = it hangs and the elbow points away from your back, 1 = the elbow is below the arm */
+function yourJoints(side, to, lifted) {
   const from = [side * 92, -762];
   const { elbow, wrist } = bent(from, to, 178, 176, side);
+  return { from, wrist, elbow: pointBetween([side * 139, -592], elbow, s2(lin(0, 0.6, lifted))) };
+}
+/** One arm of yours, seen from behind, in units of a body of 1000. to = the wrist · lifted as in yourJoints() · palm up = the hand stands upright against somebody */
+function yourArm(c, side, to, { stop = 0, lifted = 1, t = 0 } = {}) {
+  const [coat, lit, dark] = WHO.you.look.coat;
+  const { from, elbow, wrist } = yourJoints(side, to, lifted);
   const along = Math.atan2(wrist[1] - elbow[1], wrist[0] - elbow[0]);
   const turned = mix(along + Math.PI / 2, side * 0.12, stop);
   hand(c, wrist[0] + Math.sin(turned) * 40, wrist[1] - Math.cos(turned) * 40, 92, { side: side < 0 ? 'left' : 'right', yaw: 180, roll: (turned * 180) / Math.PI, pose: mixPose(POSE.relaxed, POSE.spread, stop), look: WHO.you.look, elbow, t, l: 0.5, r: 0.5, top: 0.6, shade: 0.5 });
@@ -1914,8 +1919,9 @@ function youInTheDoor(ctx, t, { arms = 1, aside = 0, look = 0, wave = 0, flat = 
       const a = pointBetween(down, spread, s2(arms));
       const to = pointBetween(a, hello, s2(up));
       to[0] += side * 200 * Math.sin(Math.PI * s2(up)) ** 2; // out and round, not across the back
-      if (flat) form(c, limb([[side * 92, -762], bent([side * 92, -762], to, 178, 176, side).elbow, to], [56, 47, 38]), flat);
-      else yourArm(c, side, to, { stop: Math.max(arms, up), t });
+      const lifted = Math.max(s2(arms), s2(up));
+      if (flat) form(c, limb([[side * 92, -762], yourJoints(side, to, lifted).elbow, to], [56, 47, 38]), flat);
+      else yourArm(c, side, to, { stop: Math.max(arms, up), lifted, t });
     }
   });
 }

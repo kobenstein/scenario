@@ -266,6 +266,7 @@ export default (T) => [
     draw(ctx, t, s) {
       throughFan(ctx, t, { clicks: [0, 1, 2].map((i) => s.a + FAN.first + FAN.every * i), turn: fanTurn(t, s.a), pace: FAN_PACE, say: 1 });
     },
+    fast: (s) => [[s.a, s.b]], // the blades sweep through all of it, as blurred as the first one
     out: { // it gets dark, only the light of the recording stays. It becomes many, and each one lights up the pupil on whose wrist it lands
       k: 'fn', lead: 0.36, dur: 1.15,
       fn(ctx, u, before, after, t, s) {
@@ -396,7 +397,7 @@ export default (T) => [
       const pop = spring(t - towel + 0.12, 1.7, 5.5);
       bathTowel(ctx, t, { over: lin(strange + 0.35, strange + 1.35, t), up: lin(remember + 0.05, remember + 1.0, t), near: s2(lin(remember - 0.3, fold, t)), flat: s2(lin(towel - 0.5, towel - 0.12, t)), hood: t > towel - 0.12 ? Math.max(0.01, pop) : 0 });
       const [gave, manual] = [said(s, '2.12', 'gave'), said(s, '2.12', 'manual')];
-      leaflet(ctx, t, { out: lin(s.r('2.12') - 0.42, gave - 0.2, t), open: s2(lin(gave - 0.32, gave + 0.08, t)), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.4 });
+      leaflet(ctx, t, { out: lin(s.r('2.12') - 0.42, gave - 0.2, t), open: s2(lin(gave - 0.32, gave + 0.08, t)), reach: lin(manual - 0.1, manual + 0.06, t), hat: lin(manual + 0.06, manual + 0.48, t), there: t < s.b - 0.4 });
     },
     out: { // the paper hat slides past us, huge, and lands on your head. Behind it the window gets bright
       k: 'fn', lead: 0.55, dur: HAT_LANDS + 0.55,

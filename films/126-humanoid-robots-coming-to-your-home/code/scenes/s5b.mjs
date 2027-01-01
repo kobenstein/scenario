@@ -23,7 +23,10 @@ function whoRunsIt(ctx, t, s) {
   const knocks = [-0.02, 0.24, 0.5].map((late) => said(s, '5.31', 'anyway') + late);
   atHisSock(ctx, t, {
     knocks, rise: run(t, taught - 0.1, taught + 0.5), down: run(t, owns - 0.3, owns + 0.3), lit: lin(taught - 0.1, taught + 0.75, t), sec: Math.max(0, t - taught), laid: lin(owns - 0.55, owns + 0.02, t), sewn: lin(owns, owns + 0.54, t), stuck: run(t, owns + 0.5, owns + 0.72), line: run(t, owns + 0.34, owns + 0.64),
-    ask: (c) => ["WHO’S", 'IN THERE?'].forEach((line, i) => type(c, line, 1418, 250 + 112 * i + 14 * (1 - run(t, knocks[i] - 0.05, knocks[i] + 0.25)), { size: 104, color: '#fff3da', a: run(t, knocks[i] - 0.08 * (1 + i), knocks[i] + 0.1 - 0.08 * i) * (1 - run(t, taught - 0.03, taught + 0.13)) })), // the second line is there with its knock, and gone before the camera takes it to the edge
+    ask: (c) => ["WHO’S", 'IN THERE?'].forEach((line, i) => {
+      const from = knocks[0] - 0.1 + 0.03 * i; // all of it is there with the first knock and stands for 0.8 s, and it is gone before the camera takes it to the edge
+      type(c, line, 1418, 250 + 112 * i + 14 * (1 - run(t, from, from + 0.25)), { size: 104, color: '#fff3da', a: run(t, from, from + 0.1) * (1 - run(t, taught - 0.03, taught + 0.13)) });
+    }),
   });
 }
 
@@ -102,7 +105,7 @@ function phoneCall(ctx, t, s, more = {}) {
   onThePhone(ctx, t, {
     back: run(t, s.a - 0.35, s.a + 0.65), call: run(t, s.a + 0.2, s.a + 0.78), talk: run(t, how, how + 0.1) * (1 - run(t, are + 0.15, are + 0.3)) * (0.5 + 0.5 * Math.sin(17 * (t - how))),
     hers: run(t, how - 0.42, how + 0.06), yours: run(t, touch - 0.36, touch) * (1 - run(t, leaves, leaves + 0.3)), met: t - touch,
-    ask: [how - 0.14, how + 0.12].map((from) => run(t, from, from + 0.2) * (1 - run(t, leaves - 0.06, leaves + 0.14))),
+    ask: [how - 0.14, how - 0.1].map((from) => run(t, from, from + 0.14) * (1 - run(t, leaves - 0.06, leaves + 0.14))), // all of it stands for 0.8 s
     picture: (c) => mountains(c, t, 9), kitchen: (c, only) => secondPair(c, t, s, { only }), ...more,
   });
 }

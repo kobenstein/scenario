@@ -72,6 +72,7 @@ Was davor nicht mitgeschrieben wurde, steht als „nicht erfasst“. Die ersten 
 | Zuschauerwünsche Station 1 und 2a | Bau | Opus 5.6 | high | 257.960 |
 | Zuschauerwünsche Station 2b bis 4a | Bau | Opus 5.6 | high | 231.018 |
 | Zuschauerwünsche Station 5 und Endbild | Bau | Opus 5.6 | high | 258.245 |
+| Letzter Blick auf die neuen Bilder, mit Ausbessern | Kritiker | Opus 5.6 | max | 292.627 |
 
 Hauptsitzung seit 24.12., etwa 11:47 Wien auf Denkstufe max. Die Agenten vom 30. und 31.12. haben ihr Modell im Bericht genannt: claude-opus-5-6. Bei den acht Agenten vom Nachmittag des 31.12. zählt der Verbrauch nur ab dem letzten Neustart der Umgebung, tatsächlich war es mehr.
 

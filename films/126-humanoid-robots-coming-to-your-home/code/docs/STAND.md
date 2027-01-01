@@ -1,6 +1,6 @@
 # Film 126 · Stand zum Fortsetzen
 
-**1. Jänner 2027, 9:30 Wien: IM BAU, letzter Abschnitt.** Alle Bilder und Töne stehen. Die Schlusskritik über den ganzen Film ist durch (jeder Teil frei, 8,5 bis 9 nach dem Ausbessern), ein Testzuschauer gab Bindung 8, Staunen 9, Neuheit 8, seine Wünsche sind in 17 Bildern umgesetzt. Es fehlen: ein kurzer Kritiker nur über diese neuen Stellen, der Master mit Untertiteln, Upload, Einplanen, Studio. Termin: **Mo 4. Jänner 2027, 17:00 Wien** (Koordinator 31.12. abends: am 5.1. steht schon #129 von Konto B. Jakob weiß davon und kann einen anderen Tag sagen. Direkt vor dem Einplanen per API prüfen, ob der Termin frei ist). Ziel für den Upload: spätestens Sa 2.1. abends. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
+**1. Jänner 2027, 13:30 Wien: FERTIG, hochgeladen und eingeplant.** YouTube `W9Crmg7RIMk`, erscheint **Mo 4. Jänner 2027, 17:00 Wien**. Am Film ist nichts mehr zu bauen. Studio ist komplett gesetzt und nach dem Neuladen abgelesen, Einzelheiten und der Rest bis nach dem Erscheinen stehen in `verpackung/playlist.md`, Abschnitt YouTube. Schlusskritik: jeder Teil frei mit 8,5 bis 9, Testzuschauer Bindung 8, Staunen 9, Neuheit 8, die 17 danach neu gezeichneten Bilder 9,0. Der Film gehört Konto A, Branch `claude/project-thread-2yv8ye`.
 
 Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.md`, `shots.md`. Was jeder Agent zusätzlich bekommt: `AUFTRAG-BAU.md`, `AUFTRAG-KRITIK.md`. Agenten immer mit `model: "opus"`: Animation mit `effort: "high"`, Skript und Kritik mit `effort: "max"`. Im Bericht die Modell-ID nennen lassen.
 
@@ -13,7 +13,7 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 - **Feste Figuren, Räume, Hände** (`code/lib/`), Anleitung in `FIGUREN.md`.
 - **Musik:** neun Stücke, `audio/music/prompts.json` (Briefe, Längen, Einsatzzeilen). Die Tondateien liegen unter `/mnt/project-files/scenario/film-126-home-robots/musik/`, geprüft auf Stimmen (gemessen, nicht gehört).
 - **Alle Stationen und das Endbild** gebaut (siehe Tabelle).
-- **Mischung, Untertitel und Geräusche** für den ganzen Film (213 Geräusche, −14,0 LUFS, −1,2 dBTP, gemessen, nicht gehört). Ein Aufruf in `audio/README.md`.
+- **Mischung, Untertitel und Geräusche** für den ganzen Film (218 Geräusche, −14,0 LUFS, gemessen, nicht gehört). Ein Aufruf in `audio/README.md`.
 - **Feinschliff vom 1.1.:** 13 Stellen neu gezeichnet (1.27, 2.19 bis 2.21, 2.35, 2.54, 2.58, 3.16, 4.37 bis 4.39, 4.68, 5.17 bis 5.19, 5.30, 5.40, 5.42/5.43, 5.47/5.48), dazu Kleinigkeiten in 1.64, 3.18, 3.31 und 5.56.
 - **Faktenblick vom 1.1.** (`skript/faktencheck.md`, letzter Abschnitt): kein Satz muss geändert werden.
 
@@ -31,21 +31,22 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 | s5a | 5.01 bis 5.29 | 14:37 bis 16:00 | **frei**, Schlusskritik 8,5 |
 | s5b | 5.30 bis 5.61 und Endbild | 16:00 bis 17:41 | **frei**, Schlusskritik 8,5 |
 | Ton | Geräusche, Mischung, Untertitel | ganzer Film | fertig. Nach jeder Änderung am Bild die Geräusche dieser Stelle gegen das Bild prüfen |
-| alles | Schlusskritik über den ganzen Film in 1080p | 0:00 bis 17:41 | fertig. Danach 17 Bilder nach dem Testzuschauer neu (Liste in `motion-kritik.md`), die prüft noch ein kurzer Kritiker |
+| alles | Schlusskritik über den ganzen Film in 1080p | 0:00 bis 17:41 | fertig. Danach 17 Bilder nach dem Testzuschauer neu (Liste in `motion-kritik.md`), auch sie sind geprüft (8,8, danach 9,0) |
 
 Höchstens drei Bau-Agenten zugleich und höchstens sechs Agenten insgesamt (mit acht startete die Umgebung dreimal neu), jeder Teil mit eigener Kritik (frei ab 8 ohne offenen Muss-Punkt, höchstens drei Runden). Die Noten stehen in `motion-kritik.md`, die Berichte in `kritik/`. Kritiker öffnen beides erst, wenn ihre eigenen Noten stehen.
 
 **So geht es weiter, wenn hier jemand neu einsteigt:** Kritiker arbeiten in Kopien unter `/tmp/claude-0/f126/kritik/<teil>-r<runde>/` und geben ein Diff ab, das in `code/` eingespielt wird (`patch -p1`, vorher `--dry-run`). Bauer schreiben direkt in `scenes/` und `lib/`. Was sie an Bausteinen und Fallen gefunden haben, steht in `FIGUREN.md`, Abschnitte F, G und H.
 
 ## Danach
-1. Endrender 2 (Notiz in `render-job.json`) auf den GitHub-Rechnern holen: `CLIP_FRAMES=… node tools/cloud_render.mjs fetch <code-Ordner> <aus.mp4>`, darüber `bausatz/pruefen.py` und der kurze Kritiker.
-2. Hat er etwas geändert: Notiz in `render-job.json` ändern, hochladen, noch einmal holen. Immer den ganzen Film neu rendern, nicht nur Strecken.
-3. `bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte audio/timing.json`, Lautheit messen, drei Bilder mit Untertiteln und beide Bilder an jeder Werbepause ansehen.
-4. Privat hochladen, Urheberrechts-Prüfung, einplanen, Studio-Schritte, Master sichern, Archiv. Der Vergleich mit den letzten zehn Filmen steht in `verpackung/letzte-zehn.md`.
+1. **Mo 4.1. mittags:** die Punkte unter „Kurz vor dem Release neu prüfen“ ansehen.
+2. **Mo 4.1. ab 17:00:** Liste in `verpackung/playlist.md`, Abschnitt YouTube.
+3. **Di 5.1. abends:** nach den Presseterminen von Samsung und LG nachsehen, ob ein Satz im Film überholt ist.
 
-**Google Drive ist voll** (31.12.: 73 von 60 GB belegt, über 75 GB wird das Konto schreibgeschützt). Den Master nicht nach Drive laden, bis Jakob den Speicher erweitert hat, sondern auf dem MacBook ablegen, nie nur in `/tmp`.
+Müsste doch noch ein Bild geändert werden: Notiz in `render-job.json` ändern, hochladen, `CLIP_FRAMES=… node tools/cloud_render.mjs fetch <code-Ordner> <aus.mp4>` (immer der ganze Film), `bausatz/pruefen.py` darüber, dann `bausatz/master.py film.mp4 ton.m4a untertitel.ass master.mp4 --worte audio/timing.json` und neu hochladen.
 
-Werbepausen in Studio-Zeit: 2:31:03 · 4:34:17 · 8:05:07 · 10:11:18 · 13:07:12 (Minuten:Sekunden:Bilder, genau auf dem Bildschnitt, davor ist es still. Vor dem Einstellen beide Bilder im fertigen Film ansehen).
+**Google Drive ist voll** (31.12.: 73 von 60 GB belegt, über 75 GB wird das Konto schreibgeschützt). Der Master liegt deshalb auf dem MacBook, nicht in Drive.
+
+Werbepausen in Studio-Zeit: 2:31:03 · 4:34:17 · 8:05:07 · 10:11:18 · 13:07:12 (Minuten:Sekunden:Bilder, genau auf dem Bildschnitt, davor ist es still. Beide Bilder am fertigen Film angesehen und so im Studio gesetzt).
 
 ## Kurz vor dem Release neu prüfen
 Neo (Auslieferung), Tau (Einladung, Preis), Roborock, UBTECH U1, ISO 13482, Samsung (Pressetermin 5.1., 4:00 Wien) und LG (Pressetermin 5.1., 17:00 Wien): Beide liegen jetzt **nach** dem Erscheinen am 4.1., 17:00. Der Film darf also nichts als gezeigt hinstellen, was erst dort kommt. Danach einmal nachsehen, ob ein Satz im Film überholt ist, und das im angepinnten Kommentar oder in der Beschreibung ergänzen. `lgnewsroom.com` nie verlinken.

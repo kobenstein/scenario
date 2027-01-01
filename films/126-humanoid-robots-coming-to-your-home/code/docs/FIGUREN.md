@@ -149,6 +149,6 @@ Neu heißt hier immer: eine Option, ohne die alles aussieht wie vorher.
   - `littleAt(x, y, h, options)` gibt `{ eyes: [[x, y], [x, y]], eyeSize: [rx, ry], chest: { x, y, scale } }` zurück, damit andere darauf zielen können.
   - `twoEyes(ctx, x, y, w, { glow, inside(ctx, i) })`: nur seine zwei Augen, groß. `x, y` ist die Mitte zwischen ihnen, `w` der Abstand ihrer Mitten. In 4.57 ist `w` 680, also Mitten bei (620, 460) und (1300, 460). `inside` malt in das Auge `i`.
 - `lib/s4b_parts.mjs`
-  - `girl(ctx, x, y, h, { pose, yaw, reach, hood, t, l, r, shade, flat })`: das Mädchen in Flieder, `pose` ist 'stand', 'sit', 'push', 'hide' oder 'hold'. `hood` 0 bis 1 ist das Tuch mit den Ohren aus `lib/s2a_parts.mjs`.
+  - `girl(ctx, x, y, h, { pose, yaw, reach, hood, t, l, r, shade, flat })`: das Mädchen in Flieder, `pose` ist 'stand', 'sit', 'push', 'hide' oder 'hold'. `hood` 0 bis 1 ist das Tuch mit den Ohren aus `lib/s2a_parts.mjs`. `face: true` gibt ihm Augen, Wangen und Lächeln, auch von der Seite (für alle Einstellungen, in denen der Kopf groß wird).
   - `toys(ctx, x, y, s, { t, which, fall })`: die drei Stofftiere. `ball(ctx, x, y, r, { turn })`: der Ball.
 - `lib/joins.mjs`: `joins['5.29']` schreibt 5b (Kette wird Faden), 5a benutzt es. Pixel in `MOTION.md`, „Nähte“.

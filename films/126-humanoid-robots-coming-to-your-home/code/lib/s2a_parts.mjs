@@ -56,18 +56,19 @@ function clothOn(S, { x = 0, half, z0, z1, y = 0, over = 0, up = 0, wave = 0, cu
   return { at, over, up };
 }
 const line = (at, from, to, steps = 14) => Array.from({ length: steps + 1 }, (_, i) => at(mix(from[0], to[0], i / steps), mix(from[1], to[1], i / steps)));
-/** Paints it. face, back = its three colours on both sides · print(c, at, [u0, u1]) prints on its upper side, through() shows on its back · between(c) = what lies on it under the flap, a hand for example */
-function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#7d6ca6'], print = null, through = null, between = null } = {}) {
+/** Paints it. face, back = its three colours on both sides · print(c, at, [u0, u1]) prints on its upper side, through() shows on its back · between(c) = what lies on it under the flap, a hand for example · sides = true: of the half that goes up each strip has the colour of the side that we see of it */
+function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#7d6ca6'], print = null, through = null, between = null, sides = false } = {}) {
   const { at, over, up } = cloth;
   const box = (points) => points.reduce(([x0, y0, x1, y1], [px, py]) => [Math.min(x0, px), Math.min(y0, py), Math.max(x1, px), Math.max(y1, py)], [1e9, 1e9, -1e9, -1e9]);
-  const part = ([u0, v0], [u1, v1], turned, colours, strips, along, before = null) => {
+  const part = ([u0, v0], [u1, v1], turned, colours, strips, along, before = null, seen = null) => {
     const outline = [...line(at, [u0, v0], [u1, v0]), ...line(at, [u1, v0], [u1, v1]), ...line(at, [u1, v1], [u0, v1]), ...line(at, [u0, v1], [u0, v0])];
     const [base, lit, dark] = colours;
     for (let i = 0; i < strips; i++) { // a cloth in the air is painted from its fold outwards, so it covers itself the right way
       const [a, b] = along === 'u' ? [[mix(u0, u1, i / strips), v0], [mix(u0, u1, Math.min(1, (i + 1.15) / strips)), v1]] : [[u0, mix(v0, v1, i / strips)], [u1, mix(v0, v1, Math.min(1, (i + 1.15) / strips))]];
       const quad = [...line(at, a, [b[0], a[1]], 3), ...line(at, [b[0], a[1]], b, 6), ...line(at, b, [a[0], b[1]], 3), ...line(at, [a[0], b[1]], a, 6)];
       const lift = strips > 1 ? clamp(turned(i / strips)) : 0;
-      form(ctx, quad, lift > 0 ? mixHex(base, dark, 0.55 * Math.round(lift * 12) / 12) : base);
+      const own = seen ? seen(mix(v0, v1, (i + 0.5) / strips)) : colours;
+      form(ctx, quad, lift > 0 ? mixHex(own[0], own[2], 0.55 * Math.round(lift * 12) / 12) : own[0]);
     }
     const own = box(outline);
     const [x0, y0, x1, y1] = before ? before[0].map((v, i) => mix(v, own[i], s2(clamp(4 * before[1])))) : own; // while it begins to fold, its light is still that of the whole cloth
@@ -94,7 +95,8 @@ function paintCloth(ctx, cloth, { face = TERRY, back = ['#dccfca', '#fff3da', '#
   const whole = [[Math.min(half[0], end[0]), end[1], Math.max(half[2], end[2]), half[3] + 1.25 * (half[3] - end[1])], up];
   part([0, 0.5], [1, 1], () => 0, back, 1, 'v', whole);
   if (through) through(ctx, at, [0, 1], [0.5, 1]);
-  const flap = part([0, 0.5], [1, 0], moving(up), up > 0.45 ? face : back, up < 1 ? 16 : 1, 'v', whole);
+  const rises = (v) => (at(0.5, v - 0.01)[1] <= at(0.5, v + 0.005)[1] ? face : back); // it goes up away from us, so we see what was below
+  const flap = part([0, 0.5], [1, 0], moving(up), up > 0.45 ? face : back, up < 1 ? 16 : 1, 'v', whole, sides && up < 1 ? rises : null);
   if (through && up <= 0.45) through(ctx, at, [0, 1], [0, 0.5]); // until it has turned over, the half that goes up still shows the same side
   return flap;
 }
@@ -972,7 +974,7 @@ function folded(ctx, S, over, up) {
       form(c, Array.from({ length: 14 }, (_, k) => at(u + 0.035 * Math.cos((k / 14) * 2 * Math.PI), v + 0.026 * Math.sin((k / 14) * 2 * Math.PI))), '#fff4dc');
     }
   };
-  paintCloth(ctx, cloth, up > 0 ? { back: OLDER, face: CHILD_TOWEL, through: dots } : { back: OLDER, print: bands, through: over > 0.45 ? dots : null });
+  paintCloth(ctx, cloth, up > 0 ? { back: OLDER, face: CHILD_TOWEL, through: dots, sides: true } : { back: OLDER, print: bands, through: over > 0.45 ? dots : null });
   if (up > 0.5) { // the last side is the child's: the same stitched hem as in turning()
     const [a, b, c, d] = [[0.04, 0.03], [0.96, 0.03], [0.96, 0.47], [0.04, 0.47]];
     ctx.save();
@@ -997,8 +999,8 @@ export function paperHat(ctx, x, y, w, { tilt = 0, l = 0.8, r = 0.8, shade = 0.6
   }, tilt);
 }
 const SHEET_AT = [960, 560];
-/** The leaflet: out 0..1 = it slips out of the hood, open 0..1 = it unfolds, hat 0..1 = two small hands make a hat of it · there: false = the hat has left them */
-export function leaflet(ctx, t, { out = 0, open = 0, hat = 0, there = true } = {}) {
+/** The leaflet: out 0..1 = it slips out of the hood, open 0..1 = it unfolds, reach 0..1 = two small hands come for its edges, hat 0..1 = they make a hat of it · there: false = the hat has left them */
+export function leaflet(ctx, t, { out = 0, open = 0, reach = 0, hat = 0, there = true } = {}) {
   if (out <= 0) return;
   const [cx, cy] = [SHEET_AT[0], mix(420, SHEET_AT[1], s2(out))];
   const [w, h] = [900, 610];
@@ -1033,7 +1035,7 @@ export function leaflet(ctx, t, { out = 0, open = 0, hat = 0, there = true } = {
     paperHat(ctx, cx, cy + 60, mix(560, 620, lin(0.62, 1, hat)), { l: 1, r: 0.3 });
     ctx.restore();
   }
-  const near = s2(lin(0, 0.3, hat));
+  const near = s2(reach);
   if (near > 0) {
     for (const s of [-1, 1]) {
       const span = mix(440, 270, s2(lin(0.1, 0.62, hat)));

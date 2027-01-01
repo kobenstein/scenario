@@ -42,8 +42,9 @@ const GIRL = {
  * lean  units her upper body goes further forward, only from the side
  * hood  0..1: the towel with the ears. 0 = none, on the way it slides up over her head. nod, turn −1..1 her head · ph, amp = she walks (one cycle = .32 h)
  * l, r 0..1 light from the left and right, shade 0..1, flat = a colour, only her silhouette · leaves = true: with cloth and satchel, see CLOAK
+ * face = true: eyes, cheeks and a smile as in the close picture of 5.01
  */
-export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood = 1, t = 0, l = 0.8, r = 0.3, shade = 0.6, flat = null, nod = 0, turn = 0, lean = 0, ph = 0, amp = 0, turning = false, leaves = false } = {}) {
+export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood = 1, t = 0, l = 0.8, r = 0.3, shade = 0.6, flat = null, nod = 0, turn = 0, lean = 0, ph = 0, amp = 0, turning = false, leaves = false, face = false } = {}) {
   const way = GIRL[pose];
   if (!way) throw new Error(`the girl has no pose '${pose}', only ${Object.keys(GIRL).join(', ')}`);
   const facing = ((((yaw + 180) % 360) + 360) % 360) - 180;
@@ -61,7 +62,7 @@ export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood
     const down = way.drop + bob;
     const step = amp * Math.sin(2 * Math.PI * ph);
     const headTurn = clamp(turn + (side || back ? 0 : facing / 60), -1, 1);
-    const parts = { c, colours, lit, li, ri, shade, t, flat, down, step, amp, headTurn, nod, goal, reach, pose, forward: lean, hood: clamp(hood), sits: way.sits, spin: turning && !side ? facing / 45 : 0, legsOut: turning ? Math.sin(Math.abs(facing) * RAD) / Math.sin(80 * RAD) : 1, turning, leaves };
+    const parts = { c, colours, lit, li, ri, shade, t, flat, down, step, amp, headTurn, nod, goal, reach, pose, forward: lean, hood: clamp(hood), sits: way.sits, spin: turning && !side ? facing / 45 : 0, legsOut: turning ? Math.sin(Math.abs(facing) * RAD) / Math.sin(80 * RAD) : 1, turning, leaves, face: face && !flat };
     if (side) return void fromSide(parts);
     if (!turning) return void fromFront(parts, back);
     if (way.sits) legsRound(parts, facing * RAD, false);
@@ -77,8 +78,21 @@ export function girl(ctx, x, y, h, { pose = 'stand', yaw = 0, reach = null, hood
 /** Her neck, short and in the shadow of her chin. Only without the towel can it be seen */
 const neck = ({ c, colours, hood, flat }, from, to) => { if (hood < 1) form(c, limb([from, to], [46, 42], 10), flat ?? mixHex(colours.skin[0], colours.skin[2], 0.55)); };
 const HOODED = 0.155; // radius of her head
+/** Her eyes at [x, y], the cheeks below them, a hint of a nose and her smile as [from, over, to] */
+function herFeatures(c, { skin }, eyes, nose, [from, over, to]) {
+  for (const [x, y] of eyes) form(c, (q) => q.ellipse(x + 8 * Math.sign(x - over[0]), y + 42, 32, 25, 0, 0, 7), null, orb(x + 8 * Math.sign(x - over[0]), y + 42, 34, '#f08a78', 0.7));
+  for (const [x, y] of eyes) form(c, (q) => q.ellipse(x, y, 13, 19, 0, 0, 7), '#3a2038');
+  if (nose) form(c, (q) => q.ellipse(...nose, 12, 9, 0, 0, 7), mixHex(skin[0], skin[2], 0.45));
+  c.strokeStyle = '#a0494e';
+  c.lineWidth = 9;
+  c.lineCap = 'round';
+  c.beginPath();
+  c.moveTo(...from);
+  c.quadraticCurveTo(...over, ...to);
+  c.stroke();
+}
 /** Cloth, hair, face, ears: what sits on her neck. Origin = middle of her head. back = we see it from behind */
-function headOf({ c, colours, lit, li, ri, shade, t, flat, headTurn, hood, spin = 0 }, back, layer) {
+function headOf({ c, colours, lit, li, ri, shade, t, flat, headTurn, hood, face, spin = 0 }, back, layer) {
   const R = HOODED * 1000;
   const [base, clothLit, dark] = flatten(CHILD_TOWEL, flat);
   const up = s2(hood);
@@ -102,6 +116,7 @@ function headOf({ c, colours, lit, li, ri, shade, t, flat, headTurn, hood, spin 
   const gaze = 30 * headTurn + 26 * spin;
   form(c, (q) => blob(q, [[0, -R - 8], [R + 2, -60], [R + 12, 70], [R - 6, 118], [-R + 6, 118], [-R - 12, 70], [-R - 2, -60]]), hair, ...lit(sh(-R - 20, 0, -60, 0, hairLit, li), sh(R + 20, 0, 80, 0, hairLit, ri))); // bob
   form(c, (q) => blob(q, [[gaze, -118], [gaze + 104, -66], [gaze + 112, 30], [gaze + 66, 118], [gaze, 142], [gaze - 66, 118], [gaze - 112, 30], [gaze - 104, -66]]), colours.skin[0], ...lit(sh(-150 + gaze, 60, 30 + gaze, 10, colours.skin[1], 0.95 * li), sh(150 + gaze, 60, 30 + gaze, 10, colours.skin[1], ri), sh(0, -150, 0, -40, colours.skin[2], 0.55 * shade)));
+  if (face) herFeatures(c, colours, [[gaze - 52, 16], [gaze + 52, 16]], [gaze + 4, 52], [[gaze - 33, 82], [gaze + 3, 116], [gaze + 38, 80]]);
   form(c, (q) => blob(q, [[gaze - 120, -40], [gaze - 96, -120], [gaze, -164], [gaze + 96, -120], [gaze + 120, -40], [gaze + 84, -52], [gaze + 34, -68], [gaze - 10, -56], [gaze - 60, -62]]), hair, ...lit(sh(-140 + gaze, -120, -20 + gaze, -60, hairLit, 0.8 * li), sh(0, -30, 0, -100, hairDark, 0.5 * shade))); // fringe
   if (hood > 0) { // the rim of the hood, open in front
     const rim = [[0, -226 + slide], [146, -172 + slide], [206, -30 + 0.7 * slide], [196, 118], [128, 176], [104, 138], [136, 60 + 0.3 * slide], [134, -56 + 0.8 * slide], [88, -138 + slide], [0, -166 + slide], [-88, -138 + slide], [-134, -56 + 0.8 * slide], [-136, 60 + 0.3 * slide], [-104, 138], [-128, 176], [-196, 118], [-206, -30 + 0.7 * slide], [-146, -172 + slide]];
@@ -261,6 +276,7 @@ function fromSide(g) {
   c.rotate(-0.16 * nod + (pose === 'push' ? 0.1 : 0));
   const [hair, hairLit, hairDark] = colours.hair;
   form(c, (q) => blob(q, [[20, -128], [96, -92], [122, -20], [140, 22], [128, 44], [118, 92], [66, 138], [-10, 134], [-70, 80], [-80, -40]]), colours.skin[0], ...lit(sh(170, 30, 60, 10, colours.skin[1], 0.9 * ri), sh(-90, 60, 20, 30, colours.skin[2], 0.5 * shade), sh(60, 160, 40, 80, colours.skin[2], 0.6 * shade)));
+  if (g.face) herFeatures(c, colours, [[84, 4]], null, [[122, 62], [106, 84], [84, 66]]);
   form(c, (q) => blob(q, [[-20, -168], [70, -146], [116, -84], [104, -44], [60, -66], [26, -30], [34, 40], [10, 116], [-96, 122], [-158, 60], [-166, -40], [-112, -134]]), hair, ...lit(sh(-190, -60, -60, -20, hairLit, li), sh(20, 140, -20, 30, hairDark, shade)));
   c.restore();
   if (hood > 0) { // the cloth from her forehead over her back
@@ -2096,7 +2112,7 @@ export function underTheTowel(ctx, t, { x = 1240, lean = 0, up = 0, she = true, 
     c.restore();
     if (she && past < 1) placed(c, [1330 - pan, 620], 1 + 1.7 * past, [1330, 620], (q) => {
       form(q, (e) => e.ellipse(560, 1016, 330, 34, 0, 0, 7), rgba('#6a2358', 0.6));
-      girl(q, 560, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1 });
+      girl(q, 560, 1052, 1010, { t, pose: 'sit', yaw: 78, hood: 0, turn: look, nod: 0.1 + 0.25 * look, l: 0, r: 1, shade: 1, face: true });
     });
   });
 }
