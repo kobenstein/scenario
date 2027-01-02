@@ -25,6 +25,10 @@ Konto B hat die Schritte über Chrome am MacBook gesetzt, danach neu geladen und
 - In der Beschreibung steht online zusätzlich Simons Kanal-Link, hier nachgetragen.
 - Filmtabelle auf „online“, `films/belegung/117.json` gelöscht.
 
+## Messpunkte (öffentlicher Zähler)
+- 24 Stunden (1.1., 17:00 Uhr): 8.736 Aufrufe, 136 Likes.
+- 48 Stunden (2.1., 17:05 Uhr): 13.351 Aufrufe, damit Treffer nach REGELN (ab 10.000). Die Analytics-Werte für Tag 1 und 2 lagen da noch nicht vor.
+
 ## Offen
-1. **1.1., 17:00 Uhr:** Klickrate lesen.
+1. **Klickrate:** am 1.1. und 2.1. nicht gelesen, Chrome am MacBook war nicht verbunden. Nur lesen, solange der Thumbnail-Test läuft (bis etwa 14.1.).
 2. **Kopie der Originaldatei:** noch nicht in Drive „1 Film“ und nicht auf „Jakob - 6A“. Sie liegt in Teilen mit geprüfter Prüfsumme im Projektordner von Konto B (`film-117/master/`, Anleitung in `LIES-MICH.txt`).
