@@ -88,3 +88,4 @@ Die 3D-Fassung des Hooks ist verworfen und gelöscht. Übernommen sind nur die T
 | Stimme, 27 Aufnahmen und neue Versuche (ElevenLabs v4 über fal) | rund 1,40 $ |
 | Musik, neun Stücke (Lyria 3.5 über fal, 31.12.). M4 brauchte eine zweite Beschreibung, die erste lehnte der Inhaltsfilter ohne Ergebnis ab | 0,90 $ |
 | Stimmen-Prüfung der neun Stücke (Demucs über fal, 31.12.), geschätzt nach Film 120 | höchstens 0,90 $ |
+| Tonspuren auf Deutsch und Spanisch, 2.1.2027 (gleiche Stimme, ElevenLabs v4 über fal, samt Proben, zweiten Stimmen für die Clips und Korrekturen) | rund 2,92 $ |

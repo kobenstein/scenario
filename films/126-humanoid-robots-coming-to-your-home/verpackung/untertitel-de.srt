@@ -1,0 +1,1608 @@
+1
+00:00:00,640 --> 00:00:04,620
+In deinem Bad steht ein Roboter,
+und gerade ist er eingefroren.
+
+2
+00:00:04,850 --> 00:00:08,257
+Humanoide Roboter putzen
+inzwischen echte Wohnungen.
+
+3
+00:00:08,370 --> 00:00:10,690
+Vor einer Stunde klingelte einer bei dir.
+
+4
+00:00:10,730 --> 00:00:13,060
+Für einen Menschen hättest du aufgeräumt.
+
+5
+00:00:13,100 --> 00:00:15,688
+Beim Roboter blieb sogar
+das Bett ungemacht.
+
+6
+00:00:15,740 --> 00:00:19,320
+Die Tabletten liegen offen da,
+nebenan schläft deine Tochter.
+
+7
+00:00:19,360 --> 00:00:20,455
+Sieht ja keiner.
+
+8
+00:00:20,970 --> 00:00:25,060
+Ist ja nur eine Maschine.
+Jetzt steht er da, einen Arm in der Luft.
+
+9
+00:00:25,100 --> 00:00:27,260
+Du winkst zurück.
+Du suchst den Stecker.
+
+10
+00:00:27,300 --> 00:00:30,430
+Aber dem Roboter geht's gut.
+Ihm fehlt nur sein Mensch.
+
+11
+00:00:30,470 --> 00:00:33,090
+Irgendwo, in einem Raum,
+den du nie siehst,
+
+12
+00:00:33,130 --> 00:00:35,030
+ist jemandem die Technik überhitzt.
+
+13
+00:00:35,070 --> 00:00:38,510
+Jemandem, der diese Hände führt.
+Der das Bett gesehen hat.
+
+14
+00:00:38,550 --> 00:00:40,867
+Die Tabletten.
+Die Tür deiner Tochter.
+
+15
+00:00:41,020 --> 00:00:44,910
+So ein Aussetzer ist wirklich passiert,
+bei jemandem in San Francisco.
+
+16
+00:00:44,950 --> 00:00:48,010
+2027 könnte es bei dir klingeln.
+
+17
+00:00:48,220 --> 00:00:53,080
+Wenn also ein Roboter durch deine Tür
+kommt: Wen lässt du da wirklich rein?
+
+18
+00:00:53,120 --> 00:00:55,800
+Eine Reporterin hat einfach mal
+einen gefragt.
+
+19
+00:00:56,150 --> 00:00:59,091
+Ich steuere ihn
+aus einem anderen Raum im Gebäude.
+
+20
+00:00:59,444 --> 00:01:01,100
+Und wie heißt du?
+
+21
+00:01:01,150 --> 00:01:04,530
+Turing.
+Turing ist nicht der Roboter.
+
+22
+00:01:04,570 --> 00:01:06,660
+Turing ist der Mensch, der ihn steuert.
+
+23
+00:01:06,700 --> 00:01:08,850
+Auf die Frage kämst du wohl nie.
+
+24
+00:01:08,890 --> 00:01:12,218
+Haushaltsroboter, das klingt
+nach besserer Spülmaschine.
+
+25
+00:01:12,400 --> 00:01:13,790
+Du willst wissen, was er kann.
+
+26
+00:01:13,830 --> 00:01:16,523
+Aber keine Spülmaschine hat je ausgelöst,
+
+27
+00:01:16,563 --> 00:01:19,328
+was dieser Mensch
+in San Francisco gefühlt hat.
+
+28
+00:01:19,670 --> 00:01:22,650
+Bei einem späteren Besuch putzt
+ein Roboter das Klo.
+
+29
+00:01:22,690 --> 00:01:25,665
+Das dauert.
+Der Roboter nimmt die Klobürste,
+
+30
+00:01:25,775 --> 00:01:28,810
+fängt an zu schrubben,
+und der Bürstenkopf fällt ab.
+
+31
+00:01:28,850 --> 00:01:30,438
+Er fummelt ihn wieder dran.
+
+32
+00:01:30,660 --> 00:01:33,530
+Er schrubbt weiter,
+und der Kopf fällt wieder ab.
+
+33
+00:01:33,570 --> 00:01:35,158
+Er fummelt ihn wieder dran.
+
+34
+00:01:35,420 --> 00:01:37,330
+Der Kopf fällt zum dritten Mal ab.
+
+35
+00:01:37,370 --> 00:01:39,280
+Er fummelt ihn wieder dran.
+
+36
+00:01:39,370 --> 00:01:40,890
+Das müsste doch nerven.
+
+37
+00:01:41,170 --> 00:01:46,075
+Aber dieser Mensch schaut ihm beim Wischen
+zu und spürt „liebevolle Dankbarkeit“.
+
+38
+00:01:46,480 --> 00:01:48,960
+So fühlt keiner für eine Spülmaschine.
+
+39
+00:01:49,000 --> 00:01:51,040
+Nur für jemanden, der sich Mühe gibt.
+
+40
+00:01:51,080 --> 00:01:52,988
+Und da gab sich jemand Mühe.
+
+41
+00:01:53,130 --> 00:01:57,210
+Jemand hatte dieses Klo geputzt,
+ohne die Wohnung je zu betreten.
+
+42
+00:01:57,400 --> 00:02:00,665
+Vor Kurzem hätte dieser Satz
+noch keinen Sinn ergeben.
+
+43
+00:02:00,930 --> 00:02:03,530
+Und dieser Jemand arbeitet nicht allein.
+
+44
+00:02:03,640 --> 00:02:07,500
+Wenn zwei dieser Roboter putzen,
+sitzen zwei Menschen am Steuer.
+
+45
+00:02:07,540 --> 00:02:08,880
+Einer fährt sie hin.
+
+46
+00:02:08,920 --> 00:02:10,400
+Einer hilft an der Tür.
+
+47
+00:02:10,440 --> 00:02:12,110
+Einer beantwortet Nachrichten.
+
+48
+00:02:12,150 --> 00:02:14,603
+Und jemand wäscht die Socken.
+
+49
+00:02:14,660 --> 00:02:16,730
+Die Roboter tragen Socken.
+
+50
+00:02:17,020 --> 00:02:20,000
+Bisher sind es rund 25 Besuche pro Woche.
+
+51
+00:02:20,280 --> 00:02:22,180
+Die Firma will auf 1.000 kommen.
+
+52
+00:02:22,650 --> 00:02:24,250
+Ganz schön viele Socken.
+
+53
+00:02:24,520 --> 00:02:26,390
+Du dachtest, da kommt eine Maschine.
+
+54
+00:02:26,430 --> 00:02:27,990
+Es kam ein ganzes Team.
+
+55
+00:02:28,030 --> 00:02:29,390
+Wieso wusstest du das nicht?
+
+56
+00:02:31,080 --> 00:02:34,231
+Hinter Robotern verstecken sich
+schon lange Menschen.
+
+57
+00:02:34,470 --> 00:02:36,950
+Moskau, 1959.
+
+58
+00:02:36,990 --> 00:02:40,630
+Ein mechanisches Hausmädchen wischt
+den Boden, ganz allein.
+
+59
+00:02:40,670 --> 00:02:43,529
+Hinter einem Spiegel
+steuert es jemand per Funk.
+
+60
+00:02:43,670 --> 00:02:46,340
+Damals war der Mensch dahinter
+ein Geheimnis.
+
+61
+00:02:46,460 --> 00:02:49,720
+Zu den humanoiden Robotern
+in San Francisco gehört ein Vertrag,
+
+62
+00:02:49,760 --> 00:02:53,891
+und da steht es schwarz auf weiß:
+„Ein Mensch steuert ihn.“
+
+63
+00:02:54,120 --> 00:02:58,030
+Du hast das Bad angehakt,
+nach unten gescrollt und zugestimmt.
+
+64
+00:02:58,070 --> 00:02:59,970
+Diesmal hat also keiner gelogen.
+
+65
+00:03:00,010 --> 00:03:02,870
+Du hattest einen Fremden
+im Haus, schriftlich.
+
+66
+00:03:02,910 --> 00:03:06,150
+Fremde waren natürlich schon öfter da.
+Der Klempner.
+
+67
+00:03:06,190 --> 00:03:09,842
+Der Babysitter.
+Aber die kamen mit Gesicht und Namen.
+
+68
+00:03:09,890 --> 00:03:12,320
+Der hier kommt mit einem Satz im Vertrag.
+
+69
+00:03:12,360 --> 00:03:14,290
+Der nächste vielleicht sogar ohne.
+
+70
+00:03:14,330 --> 00:03:16,690
+Ach, noch ein paar Jahre, denkst du.
+
+71
+00:03:16,730 --> 00:03:20,610
+Künstliche Intelligenz wird besser,
+und der Mensch geht nach Hause.
+
+72
+00:03:20,650 --> 00:03:23,090
+Ein Roboter wirkt wie der Beweis dafür.
+
+73
+00:03:23,170 --> 00:03:27,052
+Er fährt auf Rädern und hat schon
+bei 20 Familien Wäsche gefaltet.
+
+74
+00:03:27,960 --> 00:03:30,480
+Nach Angaben der Firma war in 8 Stunden
+
+75
+00:03:30,520 --> 00:03:33,340
+nur etwa eine Minute lang
+ein Mensch am Steuer.
+
+76
+00:03:34,400 --> 00:03:37,280
+Der Mensch ist also praktisch schon
+zur Tür raus.
+
+77
+00:03:37,320 --> 00:03:41,388
+Aber dieselbe Firma sagt auch:
+Über 1.000 Leute sind nur dazu da,
+
+78
+00:03:41,428 --> 00:03:43,001
+ihm alles beizubringen.
+
+79
+00:03:43,110 --> 00:03:47,060
+Ein Reporter, der die Putzroboter
+ausprobiert hat, kennt ein Wort dafür.
+
+80
+00:03:47,550 --> 00:03:50,053
+Selbst wenn sie eines Tages
+ganz autonom sind,
+
+81
+00:03:50,093 --> 00:03:53,156
+verdanken wir das Unmengen
+von menschlicher Arbeit.
+
+82
+00:03:54,630 --> 00:03:59,710
+Man sollte meinen: Je mehr ein Roboter
+kann, desto weniger Menschen braucht er.
+
+83
+00:03:59,750 --> 00:04:01,810
+Bei dir zu Hause ist es umgekehrt.
+
+84
+00:04:01,890 --> 00:04:04,275
+Der Sauger unterm Sofa hat
+eine kleine Aufgabe,
+
+85
+00:04:04,315 --> 00:04:06,360
+und es steckt keiner drin.
+
+86
+00:04:06,560 --> 00:04:10,854
+Der Wäscheroboter hat eine schwerere,
+und ab und zu übernimmt ein Mensch.
+
+87
+00:04:11,130 --> 00:04:13,050
+Der im Bad muss mit allem klarkommen,
+
+88
+00:04:13,090 --> 00:04:15,730
+was da so liegt,
+und ihn steuert ein Mensch.
+
+89
+00:04:16,200 --> 00:04:18,385
+Denn irgendwann schläft
+eine Katze in der Wanne,
+
+90
+00:04:18,425 --> 00:04:20,610
+und die Maschine weiß nicht weiter.
+
+91
+00:04:21,510 --> 00:04:24,380
+Je größer die Aufgabe, desto mehr Mensch.
+
+92
+00:04:24,430 --> 00:04:26,450
+Und das ist nur der, der steuert.
+
+93
+00:04:26,550 --> 00:04:31,090
+Wenn ein Roboter allein ein Hemd faltet,
+haben ihm das Menschenhände beigebracht.
+
+94
+00:04:31,130 --> 00:04:32,785
+Wessen Hände sind das also?
+
+95
+00:04:34,540 --> 00:04:37,955
+In Indien gibt es eine Wohnung,
+in der niemand wohnt.
+
+96
+00:04:38,070 --> 00:04:40,658
+Immer mal wieder wechselt jemand
+die Tapete.
+
+97
+00:04:41,060 --> 00:04:45,472
+Eine Ingenieurin faltet dort ein Handtuch,
+und dann faltet sie es noch mal.
+
+98
+00:04:45,570 --> 00:04:47,800
+Rund 90 Videos am Tag.
+
+99
+00:04:47,880 --> 00:04:50,680
+Sie ist Lehrerin,
+und ihre Schüler sind Roboter.
+
+100
+00:04:50,720 --> 00:04:54,840
+Von der neuen Tapete lernen sie:
+Nicht jede Wohnung sieht gleich aus.
+
+101
+00:04:55,070 --> 00:04:57,020
+Eine andere Frau, in der Stadt Chennai,
+
+102
+00:04:57,060 --> 00:05:01,440
+filmt sich beim Mangoschneiden,
+damit ein Roboter es vom Zusehen lernt.
+
+103
+00:05:01,680 --> 00:05:03,300
+Warum macht man so was?
+
+104
+00:05:03,410 --> 00:05:05,588
+Es gibt rund 2,50 Dollar die Stunde,
+
+105
+00:05:05,628 --> 00:05:08,472
+und eine der Lehrerinnen
+hat nachgerechnet.
+
+106
+00:05:09,600 --> 00:05:14,605
+Wer gibt dir schon 250 Rupien die Stunde,
+nur für deine eigene Hausarbeit?
+
+107
+00:05:14,645 --> 00:05:16,690
+Niemand gibt dir dafür Geld.
+
+108
+00:05:17,700 --> 00:05:19,750
+Aber hier verdienst du welches.
+
+109
+00:05:23,050 --> 00:05:24,334
+Klingt seltsam,
+
+110
+00:05:24,468 --> 00:05:27,960
+bis dir einfällt, wie du selbst
+das Handtuchfalten gelernt hast.
+
+111
+00:05:28,000 --> 00:05:29,690
+Eine Anleitung gab dir keiner.
+
+112
+00:05:29,730 --> 00:05:33,203
+Du standst neben jemandem
+und hast auf die Hände geschaut.
+
+113
+00:05:33,270 --> 00:05:37,094
+In ein paar Jahren faltet ein Roboter
+ein Handtuch in deinem Bad.
+
+114
+00:05:37,160 --> 00:05:40,042
+Am Ende gibt er dem Handtuch
+einen kleinen Klaps.
+
+115
+00:05:40,250 --> 00:05:42,270
+Den hat keiner programmiert.
+
+116
+00:05:42,310 --> 00:05:45,892
+Irgendwo auf der Welt faltet
+jemand Handtücher genau so.
+
+117
+00:05:46,290 --> 00:05:50,060
+Die Frau mit den Mangos will
+vielleicht selbst mal einen Roboter.
+
+118
+00:05:50,100 --> 00:05:53,590
+Wenn das klappt, sieht sie vielleicht
+ihren eigenen Händen zu.
+
+119
+00:05:53,630 --> 00:05:57,135
+Falls es klappt.
+Zusehen reicht vielleicht nicht.
+
+120
+00:05:57,370 --> 00:05:59,390
+Zünd nur mal ein Streichholz an.
+
+121
+00:05:59,900 --> 00:06:03,135
+Mit betäubten Fingerspitzen dauert
+das viermal so lang.
+
+122
+00:06:03,780 --> 00:06:06,590
+Die Augen sind okay.
+Nur das Gefühl ist weg.
+
+123
+00:06:06,830 --> 00:06:09,245
+In deiner Hand
+sitzen Tausende Tastsensoren,
+
+124
+00:06:09,285 --> 00:06:11,695
+und keine Roboterhand kommt da ran.
+
+125
+00:06:12,140 --> 00:06:14,500
+Was deine Hand tut, kann man kopieren.
+
+126
+00:06:14,540 --> 00:06:17,280
+Was sie fühlt, kann keine Kamera filmen.
+
+127
+00:06:17,700 --> 00:06:19,210
+Na schön, denkst du.
+
+128
+00:06:19,250 --> 00:06:21,280
+Hauptsache, er putzt das Bad.
+
+129
+00:06:21,320 --> 00:06:25,380
+Und was kriegst du 2027 wirklich?
+Einen Butler.
+
+130
+00:06:25,420 --> 00:06:27,750
+In Einzelteilen.
+Montage erforderlich.
+
+131
+00:06:27,790 --> 00:06:31,843
+Die Beine hat LG,
+und vorgeführt werden sie in Las Vegas.
+
+132
+00:06:31,890 --> 00:06:34,440
+Vor einem Jahr hatte
+ihr Heimroboter noch Räder.
+
+133
+00:06:34,480 --> 00:06:36,770
+Die kippen nicht so leicht, sagte LG.
+
+134
+00:06:36,810 --> 00:06:40,850
+Im Dezember kündigte LG doch Beine an,
+aber keinen Termin für dich.
+
+135
+00:06:40,890 --> 00:06:42,240
+Den Arm gibt's zu kaufen.
+
+136
+00:06:42,280 --> 00:06:45,010
+Er sitzt auf einem Sauger
+und hebt Socken auf.
+
+137
+00:06:45,050 --> 00:06:47,901
+Das Putzen hat Kalifornien.
+Das Team kennst du.
+
+138
+00:06:47,980 --> 00:06:50,526
+Mit Einladung putzen
+zwei Humanoide dein Bad,
+
+139
+00:06:50,566 --> 00:06:54,330
+für je bis zu 50 Dollar die Stunde.
+Menschen inklusive.
+
+140
+00:06:54,370 --> 00:06:58,605
+Zwei Menschen ohne Roboter kosten
+etwa dasselbe und sind schneller.
+
+141
+00:06:58,790 --> 00:07:03,515
+Für 20.000 Dollar soll ein Humanoider
+namens Neo in einem Stück kommen.
+
+142
+00:07:03,740 --> 00:07:05,170
+Den kennst du auch schon.
+
+143
+00:07:05,210 --> 00:07:06,860
+Am Steuer saß Turing.
+
+144
+00:07:06,900 --> 00:07:09,340
+Jetzt sitzt da keiner mehr,
+sagt die Firma.
+
+145
+00:07:09,380 --> 00:07:12,820
+Die ersten gingen im Dezember raus,
+an Freunde und Familie.
+
+146
+00:07:12,860 --> 00:07:14,390
+Alle anderen warten noch.
+
+147
+00:07:14,870 --> 00:07:16,310
+Und die Hand hat China.
+
+148
+00:07:16,750 --> 00:07:19,590
+Der Humanoide dazu soll dir
+Gesellschaft leisten.
+
+149
+00:07:19,630 --> 00:07:21,190
+Menschen nicht inklusive.
+
+150
+00:07:21,260 --> 00:07:22,540
+Zum Start zählte
+
+151
+00:07:22,580 --> 00:07:27,690
+der Hersteller über 13.000 Bestellungen,
+für eine Hand, die keine Hausarbeit kann.
+
+152
+00:07:27,730 --> 00:07:30,150
+Du kannst sie halten.
+Sie drückt nicht zurück.
+
+153
+00:07:30,190 --> 00:07:32,550
+Es wird also nicht das Jahr des Butlers.
+
+154
+00:07:33,240 --> 00:07:34,910
+Es wird das Jahr der Klingel.
+
+155
+00:07:34,950 --> 00:07:36,780
+Und aufmachen musst du selbst.
+
+156
+00:07:37,120 --> 00:07:41,180
+All diesen Robotern fehlt eine Sache.
+Dein Zuhause.
+
+157
+00:07:41,220 --> 00:07:44,950
+Die leere Wohnung in Indien kann
+jeden Tag neue Tapeten kriegen.
+
+158
+00:07:44,990 --> 00:07:49,288
+Aber deine Treppe, deinen Hund,
+dein ungemachtes Bett hat sie nie.
+
+159
+00:07:49,410 --> 00:07:52,910
+Jedes echte Zuhause könnte
+einen Roboter etwas besser machen.
+
+160
+00:07:52,950 --> 00:07:56,210
+Darum würden die meisten Hersteller deins
+zu gern sehen.
+
+161
+00:07:56,250 --> 00:07:58,368
+Ein Blick hinein ist also Geld wert.
+
+162
+00:07:58,520 --> 00:08:01,860
+Und die Tür, die du öffnest,
+geht in beide Richtungen auf.
+
+163
+00:08:01,900 --> 00:08:03,440
+Was nimmt der Roboter mit?
+
+164
+00:08:05,330 --> 00:08:08,335
+Letzten Sommer schrieb
+der Putzdienst in San Francisco noch,
+
+165
+00:08:08,375 --> 00:08:10,434
+dass er deine Daten nicht verkauft.
+
+166
+00:08:11,510 --> 00:08:13,465
+Ende November war es umgekehrt.
+
+167
+00:08:14,120 --> 00:08:17,840
+Jetzt kann die Firma sie „auch verkaufen
+oder lizenzieren“.
+
+168
+00:08:18,040 --> 00:08:21,830
+Der Roboter geht, und ein Stück
+deines Zuhauses vielleicht mit ihm.
+
+169
+00:08:21,870 --> 00:08:23,680
+Die Treppe.
+Der Hund.
+
+170
+00:08:23,740 --> 00:08:25,300
+Die Tabletten im Bad.
+
+171
+00:08:25,420 --> 00:08:27,180
+Wegschicken kannst du ihn immer.
+
+172
+00:08:27,220 --> 00:08:29,420
+Aber das stoppt nur das nächste Bild.
+
+173
+00:08:29,460 --> 00:08:32,920
+Was aus dem Rest wird, steht da,
+wo du vorbeigescrollt bist.
+
+174
+00:08:32,960 --> 00:08:36,510
+Nächstes Mal liest du das zuerst.
+Dann mach die Tür auf.
+
+175
+00:08:36,720 --> 00:08:37,720
+Oder auch nicht.
+
+176
+00:08:37,840 --> 00:08:41,170
+Humanoide Roboter klingeln
+an einer Tür nach der anderen.
+
+177
+00:08:41,210 --> 00:08:43,550
+Superintelligenz wird an allen klingeln.
+
+178
+00:08:43,590 --> 00:08:47,370
+Dieser Kanal will, dass das ein guter Tag
+wird, hinter jeder Tür.
+
+179
+00:08:47,410 --> 00:08:49,080
+Bist du dabei?
+Dann abonniere.
+
+180
+00:08:49,120 --> 00:08:51,370
+Willst du lernen, solche Filme zu machen?
+
+181
+00:08:51,410 --> 00:08:52,860
+Bald teile ich, was ich weiß.
+
+182
+00:08:52,900 --> 00:08:55,380
+Die Warteliste steht
+im angepinnten Kommentar.
+
+183
+00:08:55,420 --> 00:08:58,827
+Na ja, wenigstens
+im Staubsauger steckt keiner.
+
+184
+00:08:59,190 --> 00:09:03,270
+Ein Mann wollte seinen selbst steuern,
+mit einem PlayStation-Controller.
+
+185
+00:09:03,310 --> 00:09:06,680
+Und plötzlich
+kam er an rund 7.000 andere ran.
+
+186
+00:09:06,720 --> 00:09:11,539
+Fremde Sauger, in fremden Wohnungen,
+mit laufenden Kameras und Mikrofonen.
+
+187
+00:09:11,590 --> 00:09:14,440
+In 24 Ländern.
+Kein Einbruch.
+
+188
+00:09:14,480 --> 00:09:17,360
+Die Tür stand einfach offen.
+Inzwischen ist sie zu.
+
+189
+00:09:17,400 --> 00:09:20,780
+In Europa muss so ein Gerät
+per Gesetz abgesichert sein.
+
+190
+00:09:20,820 --> 00:09:23,060
+In Amerika hängt das vom Bundesstaat ab.
+
+191
+00:09:23,100 --> 00:09:25,960
+Aber gegen die Schwerkraft hilft
+kein Gesetz.
+
+192
+00:09:26,000 --> 00:09:28,970
+Eine nasse Fliese,
+und es zieht dir die Füße weg.
+
+193
+00:09:29,010 --> 00:09:31,598
+Eine halbe Sekunde lang
+bist du in der Luft.
+
+194
+00:09:31,670 --> 00:09:34,846
+Das kann auch einem Roboter
+auf zwei Beinen passieren.
+
+195
+00:09:34,900 --> 00:09:37,700
+Und Henry Evans sorgt sich
+um den, der drunterliegt.
+
+196
+00:09:37,740 --> 00:09:41,814
+Drück bei einem Roboter mit Rädern
+den Not-Aus, und er bleibt stehen.
+
+197
+00:09:41,890 --> 00:09:43,612
+Drück ihn bei einem, der läuft, sagt er,
+
+198
+00:09:43,652 --> 00:09:47,759
+und der „stürzt auf alles unter ihm,
+auch auf den Patienten“.
+
+199
+00:09:48,010 --> 00:09:49,705
+Der Patient wäre Henry.
+
+200
+00:09:49,900 --> 00:09:52,255
+Seit über 20 Jahren ist er gelähmt.
+
+201
+00:09:52,490 --> 00:09:54,220
+Er kann nicht ausweichen.
+
+202
+00:09:54,260 --> 00:09:56,145
+Sein Roboter zu Hause hat Räder.
+
+203
+00:09:56,620 --> 00:09:58,100
+Die Beine können warten.
+
+204
+00:09:58,140 --> 00:10:00,728
+Am Steuer sitzt also vielleicht
+ein Fremder.
+
+205
+00:10:00,790 --> 00:10:02,630
+In den Händen stecken Fremde.
+
+206
+00:10:02,670 --> 00:10:04,970
+Im schlimmsten Fall auch hinter den Augen.
+
+207
+00:10:05,010 --> 00:10:07,420
+Und wenn das Ding fällt,
+fällt es auf dich.
+
+208
+00:10:07,460 --> 00:10:09,870
+Warum in aller Welt solltest du aufmachen?
+
+209
+00:10:11,580 --> 00:10:14,065
+Frag Brenda Marquis in New Hampshire.
+
+210
+00:10:14,180 --> 00:10:15,505
+Sie ist im Rollstuhl unterwegs,
+
+211
+00:10:15,545 --> 00:10:19,355
+und ihr Mann Brian lebt
+mit einer Hirnverletzung und Demenz.
+
+212
+00:10:19,560 --> 00:10:24,445
+Beide brauchen Pflege, und auf dem Papier
+bekommen sie 112 Stunden pro Woche.
+
+213
+00:10:24,840 --> 00:10:27,170
+Das ist fast jede wache Stunde.
+
+214
+00:10:27,290 --> 00:10:30,290
+Doch selbst für 20 finden
+die beiden kaum jemanden.
+
+215
+00:10:30,600 --> 00:10:32,505
+Der Rest der Hilfe klingelt nie.
+
+216
+00:10:33,160 --> 00:10:36,613
+Also steht jetzt ein Roboter
+in ihrer Wohnung, auf Probe.
+
+217
+00:10:36,740 --> 00:10:38,250
+Ein Filmstar ist er nicht.
+
+218
+00:10:38,290 --> 00:10:39,990
+Eher ein Kleiderständer.
+
+219
+00:10:40,030 --> 00:10:41,840
+Und wer steckt hinter dem hier?
+
+220
+00:10:41,880 --> 00:10:45,550
+Er folgt einem Plan für Brian,
+und der hängt bei ihnen an der Wand,
+
+221
+00:10:45,590 --> 00:10:49,360
+für jeden lesbar.
+27 Dinge macht er für ihn.
+
+222
+00:10:49,530 --> 00:10:52,620
+Er denkt an die Medizin.
+Er achtet aufs Mittagessen.
+
+223
+00:10:52,660 --> 00:10:55,719
+Und geht Brian ins Bad,
+erinnert er ihn ans Waschen.
+
+224
+00:10:55,840 --> 00:10:57,720
+Frag ihn, was das geändert hat.
+
+225
+00:10:58,850 --> 00:11:01,390
+Mit Technik hatte ich nie was am Hut.
+
+226
+00:11:02,600 --> 00:11:07,188
+Und dann merkte ich: Ich vergesse, mir
+das Gesicht und die Achseln zu waschen.
+
+227
+00:11:07,600 --> 00:11:10,970
+Also, das hat mich schon
+irgendwie befreit, fast.
+
+228
+00:11:12,880 --> 00:11:13,980
+Und Brenda?
+
+229
+00:11:14,020 --> 00:11:17,030
+Das Beste, was er für sie tut,
+passiert an der Haustür.
+
+230
+00:11:17,070 --> 00:11:18,330
+Und raus ist sie.
+
+231
+00:11:18,370 --> 00:11:20,870
+Endlich
+schafft sie es zu ihrer Mahjong-Runde.
+
+232
+00:11:20,910 --> 00:11:25,330
+Wer mal jemanden zu Hause gepflegt hat,
+weiß, was solche Stunden wert sind.
+
+233
+00:11:25,590 --> 00:11:28,190
+Die ganze Zeit hast du geschaut,
+wer reinkommt.
+
+234
+00:11:28,230 --> 00:11:31,710
+Aber ein Roboter kann auch der Grund
+sein, dass jemand rauskommt.
+
+235
+00:11:31,750 --> 00:11:34,300
+Und wenn dein eigener Körper dich
+drinnen hält?
+
+236
+00:11:34,340 --> 00:11:36,710
+Eine Regel ist so alt wie die Menschheit.
+
+237
+00:11:36,750 --> 00:11:39,456
+Willst du irgendwo sein,
+muss dein Körper mit.
+
+238
+00:11:39,520 --> 00:11:42,380
+Manches hast du so verpasst.
+Eine Hochzeit.
+
+239
+00:11:42,420 --> 00:11:43,360
+Einen Abschied.
+
+240
+00:11:43,400 --> 00:11:46,576
+Wolltest du jemandem die Hand halten,
+musstest du hin.
+
+241
+00:11:46,760 --> 00:11:49,360
+Dann ließ das Telefon
+deine Stimme allein raus.
+
+242
+00:11:49,400 --> 00:11:51,110
+Der Bildschirm dein Gesicht.
+
+243
+00:11:51,150 --> 00:11:52,990
+Deine Hände blieben zu Hause.
+
+244
+00:11:53,030 --> 00:11:56,160
+Und kam dein Körper nicht raus,
+dann kamst du nicht raus.
+
+245
+00:11:56,200 --> 00:11:59,470
+Georgena Moran ist
+von den Schultern abwärts gelähmt.
+
+246
+00:11:59,510 --> 00:12:03,690
+Ihre Schwestern sind im Museum
+in San Francisco, sie ist in Portland.
+
+247
+00:12:03,730 --> 00:12:06,970
+Aber sie ist auch da,
+als Roboter, direkt neben ihnen.
+
+248
+00:12:07,080 --> 00:12:09,190
+Sogar ihre Frau darf mal ans Steuer.
+
+249
+00:12:09,230 --> 00:12:13,320
+Die spielt Schere, Stein, Papier
+gegen einen Taucher im Museumsaquarium.
+
+250
+00:12:13,360 --> 00:12:16,831
+Der Roboter verliert.
+Der Taucher schlägt einen Purzelbaum.
+
+251
+00:12:16,920 --> 00:12:19,950
+Wer war an dem Tag also
+bei ihren Schwestern im Museum?
+
+252
+00:12:19,990 --> 00:12:22,780
+Eine Maschine?
+Ihr Körper blieb in Portland.
+
+253
+00:12:22,820 --> 00:12:24,015
+Georgena nicht.
+
+254
+00:12:25,100 --> 00:12:28,688
+Ich wusste, das Leben ist
+mit einer Behinderung nicht vorbei.
+
+255
+00:12:29,300 --> 00:12:32,410
+Man muss sich nur ein bisschen
+mehr einfallen lassen.
+
+256
+00:12:33,440 --> 00:12:35,885
+Für Georgena war es ein Ausflug.
+
+257
+00:12:35,930 --> 00:12:38,735
+Für Aya Kaji in Tokio ist es ein Job.
+
+258
+00:12:39,270 --> 00:12:42,960
+Sie ist 39 und kann
+seit Jahren nicht mehr gehen.
+
+259
+00:12:43,230 --> 00:12:46,450
+Jetzt geht sie mit Fremden
+durch die Altstadt spazieren.
+
+260
+00:12:46,490 --> 00:12:49,107
+Als Roboter, groß wie ein Papagei,
+
+261
+00:12:49,200 --> 00:12:52,850
+sitzt sie ihnen auf der Schulter
+und führt sie herum, von zu Hause aus.
+
+262
+00:12:52,890 --> 00:12:54,760
+Von dem Geld geht sie zum Sumo.
+
+263
+00:12:54,800 --> 00:12:57,065
+„Ganz egoistisch“, sagt sie.
+
+264
+00:12:57,150 --> 00:13:01,640
+Eine andere Pilotin hat sich laut
+ihrer Firma ein eigenes Zuhause gekauft.
+
+265
+00:13:01,680 --> 00:13:05,670
+Aber woher weißt du, dass da jemand drin
+ist und nicht nur ein schlaues Spielzeug?
+
+266
+00:13:07,400 --> 00:13:10,940
+Manche Roboter in Tokio beantworten
+das ohne ein Wort.
+
+267
+00:13:10,980 --> 00:13:13,686
+Ihre Augen leuchten nur,
+wenn jemand drin ist.
+
+268
+00:13:13,880 --> 00:13:15,675
+Dunkle Augen: ein Ding.
+
+269
+00:13:16,000 --> 00:13:17,960
+Helle Augen: ein Jemand.
+
+270
+00:13:18,210 --> 00:13:22,391
+So siehst du, sagt die Firma,
+„wann eine Seele darin ist“.
+
+271
+00:13:22,460 --> 00:13:24,754
+Und dann spricht dieser Jemand mit dir.
+
+272
+00:13:26,300 --> 00:13:30,124
+Ich habe eine Kamera auf der Stirn,
+darum sehe ich dich sehr gut.
+
+273
+00:13:31,600 --> 00:13:35,012
+Ich steuere diesen Roboter
+von zu Hause, mit einem Laptop.
+
+274
+00:13:36,540 --> 00:13:41,400
+Das ist eine Fremde, ganz woanders,
+die dich aus einem Roboter heraus ansieht.
+
+275
+00:13:41,440 --> 00:13:43,606
+Genau so was stand in deinem Bad.
+
+276
+00:13:43,870 --> 00:13:46,040
+Warum fühlt sich das hier so anders an?
+
+277
+00:13:46,080 --> 00:13:49,500
+Weil sie Hallo gesagt hat.
+Sie heißt Chifuyu.
+
+278
+00:13:49,760 --> 00:13:52,130
+Wer sich versteckt, ist ein Eindringling.
+
+279
+00:13:52,170 --> 00:13:54,590
+Wer seinen Namen sagt, ist ein Gast.
+
+280
+00:13:54,630 --> 00:13:57,336
+Und manchmal ist
+der da drin gar kein Fremder.
+
+281
+00:13:58,290 --> 00:14:02,870
+Henry Evans, der nicht ausweichen kann,
+hat ein kleines Mädchen in der Familie.
+
+282
+00:14:02,910 --> 00:14:04,970
+Als Kleinkind hat sie ihn ignoriert.
+
+283
+00:14:05,010 --> 00:14:09,380
+Sprechen kann er auch nicht, und kleine
+Kinder spielen mit dem, der mitspielt.
+
+284
+00:14:09,420 --> 00:14:10,490
+Henry konnte nicht.
+
+285
+00:14:10,530 --> 00:14:14,150
+Dann, vor ein paar Jahren,
+rollte ein Roboter auf sie zu.
+
+286
+00:14:14,190 --> 00:14:18,910
+Ein schlichtes Ding auf Rädern mit Tablet,
+und darauf ein Gesicht, das sie kannte.
+
+287
+00:14:18,950 --> 00:14:20,055
+Es wollte spielen.
+
+288
+00:14:20,470 --> 00:14:21,470
+Es war Henry.
+
+289
+00:14:21,630 --> 00:14:25,080
+Den Rest erzählt er selbst,
+mit der Stimme seines Computers.
+
+290
+00:14:25,120 --> 00:14:26,900
+Der Roboter heißt Stretch.
+
+291
+00:14:28,175 --> 00:14:31,935
+Sie fing an, mit Stretch zu spielen
+und direkt mit mir zu reden.
+
+292
+00:14:31,975 --> 00:14:33,869
+Seitdem nimmt sie mich mehr wahr,
+
+293
+00:14:33,909 --> 00:14:36,910
+und sie umarmt mich inzwischen sogar
+zum Abschied.
+
+294
+00:14:37,930 --> 00:14:40,150
+Ihn.
+Nicht den Roboter.
+
+295
+00:14:40,190 --> 00:14:42,060
+Er war die ganze Zeit da.
+
+296
+00:14:42,100 --> 00:14:43,800
+Erst ein Roboter ließ ihn rein.
+
+297
+00:14:43,840 --> 00:14:45,980
+Vielleicht gibt es so jemanden
+auch bei dir.
+
+298
+00:14:46,020 --> 00:14:49,970
+Noch da, und doch unerreichbar.
+Da ist jemand drin.
+
+299
+00:14:50,090 --> 00:14:54,260
+Als der Roboter einfror, hast du dich
+bei dem Gedanken noch fürs Bett geschämt.
+
+300
+00:14:54,300 --> 00:14:57,125
+Und genau das ist das Beste
+an diesen Maschinen.
+
+301
+00:14:57,470 --> 00:15:00,560
+In ein paar Jahren drückt die Hand
+aus China vielleicht sogar zurück,
+
+302
+00:15:00,600 --> 00:15:01,745
+ganz von selbst.
+
+303
+00:15:02,530 --> 00:15:04,630
+Aber dann hält niemand deine Hand.
+
+304
+00:15:04,980 --> 00:15:08,393
+Die größte Aufgabe zu Hause ist,
+für jemanden da zu sein.
+
+305
+00:15:08,539 --> 00:15:10,150
+Die nimmt dir keine Maschine ab.
+
+306
+00:15:10,190 --> 00:15:13,555
+Sie kann nur den tragen, der es tut.
+Es klingelt.
+
+307
+00:15:13,720 --> 00:15:17,350
+Da steht der Roboter wieder auf der Matte,
+in Socken, startklar.
+
+308
+00:15:17,390 --> 00:15:20,210
+Aber diesmal bleibst du genau da,
+wo du bist.
+
+309
+00:15:20,460 --> 00:15:22,145
+Seit Jahrtausenden rufen Menschen
+
+310
+00:15:22,185 --> 00:15:25,015
+durch geschlossene Türen
+dieselben drei Wörter.
+
+311
+00:15:25,680 --> 00:15:26,680
+Wer ist da?
+
+312
+00:15:26,940 --> 00:15:30,500
+Das reichte, denn wer klopfte,
+der stand auch da.
+
+313
+00:15:31,120 --> 00:15:35,560
+Jetzt kann der Körper auf deiner Matte
+stehen, und der Mensch ist ganz woanders.
+
+314
+00:15:35,600 --> 00:15:38,730
+Also brauchst du ein Wort mehr.
+Wer ist da drin?
+
+315
+00:15:39,000 --> 00:15:40,715
+Ein bisschen albern ist das schon,
+
+316
+00:15:40,755 --> 00:15:43,170
+an der eigenen Tür
+eine Maschine zu fragen.
+
+317
+00:15:43,210 --> 00:15:46,205
+Mehr kostet es dich nicht.
+Und dann wartest du.
+
+318
+00:15:46,430 --> 00:15:48,970
+Eine gute Antwort dauert 10 Sekunden.
+
+319
+00:15:49,010 --> 00:15:50,500
+Jemand sagt dir seinen Namen.
+
+320
+00:15:50,540 --> 00:15:54,834
+Er steuert, sonst schaut keiner zu,
+und geht was kaputt, zahlt die Firma.
+
+321
+00:15:55,610 --> 00:15:59,786
+Aber ein Roboter, der nicht sagen kann,
+wer drin ist, kommt nicht rein.
+
+322
+00:16:00,340 --> 00:16:03,465
+Eines Tages sitzt vielleicht
+wirklich niemand am Steuer,
+
+323
+00:16:03,505 --> 00:16:07,540
+nur eine künstliche Intelligenz,
+klüger als alle, die du kennst.
+
+324
+00:16:07,830 --> 00:16:10,380
+Frag trotzdem.
+Jemand war ihr Lehrer.
+
+325
+00:16:10,420 --> 00:16:11,750
+Jemandem gehört sie.
+
+326
+00:16:11,790 --> 00:16:15,340
+Jemand entscheidet, was mit allem
+passiert, was sie bei dir sieht.
+
+327
+00:16:15,380 --> 00:16:16,975
+Da ist immer jemand drin.
+
+328
+00:16:17,330 --> 00:16:19,610
+Jede Firma kann diese Antwort einbauen.
+
+329
+00:16:19,650 --> 00:16:21,910
+Eine in Tokio tat es mit zwei Augen.
+
+330
+00:16:21,950 --> 00:16:24,110
+Jede Regierung kann sie vorschreiben.
+
+331
+00:16:24,150 --> 00:16:25,800
+Bis dahin liegt es an dir.
+
+332
+00:16:26,190 --> 00:16:29,780
+Ein Haushaltsroboter,
+den keiner reinlässt, ist nichts wert.
+
+333
+00:16:29,870 --> 00:16:33,365
+Und es ist deine Tür.
+Wem würdest du sie also öffnen?
+
+334
+00:16:33,520 --> 00:16:36,638
+Vielleicht deiner Mutter,
+die viel zu weit weg wohnt.
+
+335
+00:16:36,710 --> 00:16:38,940
+Am Telefon fragt sie, wie es dir geht.
+
+336
+00:16:38,980 --> 00:16:42,580
+Da drin könnte sie wieder neben dir stehen
+und ein Handtuch falten.
+
+337
+00:16:42,620 --> 00:16:45,561
+Am Ende gibt sie dem Handtuch
+einen kleinen Klaps.
+
+338
+00:16:45,790 --> 00:16:48,180
+Deinem Vater,
+der deine Treppe nicht mehr schafft
+
+339
+00:16:48,220 --> 00:16:51,250
+und zu deinem neuen Regal
+einiges zu sagen hätte.
+
+340
+00:16:51,690 --> 00:16:53,253
+Deiner großen Liebe,
+
+341
+00:16:53,310 --> 00:16:56,016
+die an deinem Geburtstag
+im Krankenhaus liegt.
+
+342
+00:16:56,240 --> 00:16:58,652
+Anfangs werden vor allem Fremde klingeln.
+
+343
+00:16:58,820 --> 00:17:00,500
+Frag also nicht, was er kann.
+
+344
+00:17:00,540 --> 00:17:02,260
+Frag, wen er reinlässt.
+
+345
+00:17:02,300 --> 00:17:05,580
+Denn es wird wieder klingeln,
+und du stellst deine Frage.
+
+346
+00:17:05,620 --> 00:17:09,920
+Und eine Stimme, die du dein Leben
+lang kennst, sagt: „Ich bin's.“
+
+347
+00:17:10,160 --> 00:17:12,400
+Auch dieser Kanal hat eine Frage.
+
+348
+00:17:12,440 --> 00:17:14,675
+Wen lässt die Superintelligenz rein?
+
+349
+00:17:14,840 --> 00:17:18,245
+Die Antwort sollte sein: alle.
+Finden wir raus, wie?
+
+350
+00:17:18,310 --> 00:17:21,750
+Dann abonniere.
+Willst du lernen, solche Filme zu machen?
+
+351
+00:17:21,790 --> 00:17:23,390
+Bald teile ich, was ich weiß.
+
+352
+00:17:23,430 --> 00:17:26,136
+Die Warteliste steht
+im angepinnten Kommentar.
