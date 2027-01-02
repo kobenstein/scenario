@@ -12,3 +12,16 @@ Builds a foreign-language audio track that fits an already published film: same 
 7. `srt.py <lang>/timing.json <out.srt>`: subtitles in the dubbed language.
 
 Cost: about 0.80 $ of TTS per language for a 12-minute film.
+
+## Newer way: film #126 (Jan 2, 2027)
+
+For a film built with our own timing files, start from `films/126-humanoid-robots-coming-to-your-home/synchro/` instead (German README with every step). What is better there:
+
+- The voice is recorded in longer takes and a speech recogniser gives the time of every word, so a sentence starts within a quarter of a second of its picture (97 % German, 95 % Spanish) without guessing from pauses.
+- Interview clips get a second voice over the quiet original, as in a documentary. Without it, a listener cannot follow the sentence after the clip.
+- Music and effects are mixed again around the new voice (`DUB=<timing.json>`), not cut out of the finished film.
+- `subs.py` writes subtitles that break where the sentence breathes.
+
+Cost for 17:41: about 2.92 $ for both languages, trials and fixes included.
+
+Upload to YouTube Studio without anybody at the Mac: see the skill copy `regeln/skills/good-takeoff-upload/SKILL.md`, section 3, "Tonspuren in anderen Sprachen". The 10 MB limit only applies to a Remote Control session.
