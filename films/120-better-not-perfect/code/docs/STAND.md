@@ -1,5 +1,7 @@
 # Film #120 „The Future of AI Is Better, Not Perfect“
 
+**Seit Sa 2.1.2027, 17:00 Wien online (`BVluEqHaGuw`).** Release-Check und was noch offen ist: [playlist.md](../../verpackung/playlist.md). Alles darunter ist der Bauverlauf davor.
+
 Stand 31.12.2026. **Konto A baut** (Branch `claude/project-thread-rh5eyn`, Auftrag Jakob 30.12.: „Bitte produziere Film #120 … komplett“). Vor dem Hochladen sieht Lino den fertigen Film. Lino hat das Skript am 30.12. für gut befunden und will den Film im anderen Konto produzieren lassen („protopia vom anderen account produzieren lassen?script is ganz gut eignetlich“). Danach wurden nur noch abgegriffene Bilder ersetzt, siehe unten.
 
 **Gültig ist [vo-v18.txt](../../skript/vo-v18.txt)** (rund 2.580 Wörter, etwa 16 Minuten), zum Lesen [skript-v18.md](../../skript/skript-v18.md). Sie ist die freigegebene v17 mit zehn geänderten Stellen, siehe „Änderung v17 zu v18“. Die Fassungen v10 bis v17 sind Zwischenstände. **`skript/alt-v1-v9/` ist ein anderer, verworfener Film und wird nicht gebaut.**

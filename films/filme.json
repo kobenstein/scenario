@@ -904,5 +904,17 @@
   ],
   "thumbnail_quelle": "drive:#126/2 Thumbnails (f126-a-human-inside = Upload, f126-b-at-your-door, f126-c-roommate)",
   "code_herkunft": "films/126-humanoid-robots-coming-to-your-home/code"
+ },
+ {
+  "nr": 120,
+  "ordner": "120-better-not-perfect",
+  "titel": "The Future of AI Is Better, Not Perfect",
+  "video": "BVluEqHaGuw",
+  "veroeffentlicht": "2027-01-02T16:00:00Z",
+  "skript_quellen": [
+   "films/120-better-not-perfect/skript"
+  ],
+  "thumbnail_quelle": "films/120-better-not-perfect/verpackung (f120-a-tuer = Upload, f120-b-kugel, f120-c-hand)",
+  "code_herkunft": "films/120-better-not-perfect/code"
  }
 ]
