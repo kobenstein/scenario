@@ -1,0 +1,73 @@
+Los robots humanoides ya empezaron a limpiar casas, y en 2027 uno podría tocar tu timbre. Pero dentro del robot que friega tu baño quizá haya una persona: alguien a quien nunca verás, que mueve sus manos y ve tu cama sin tender. Entonces, ¿a quién dejas entrar en realidad?
+
+✨ 🤝 ¿Quieres patrocinar una película? Más información: https://passionfroot.me/the-good-takeoff
+
+✨ 🎬 ¿Quieres aprender cómo se hacen estas películas? Pronto compartiré lo que sé: https://aistronauts.at/film-course
+
+En esta película ves qué traen de verdad los robots domésticos en 2027, desde una aspiradora con brazo hasta Neo, un humanoide de 20 mil dólares. Conoces a quienes los manejan y a quienes les enseñan. Descubres qué sale de tu casa con el robot y por qué algunas familias se alegran de haber abierto. Y te llevas una pregunta para cualquier robot que toque tu timbre.
+
+Cada animación se creó con código para esta película: sin videos de archivo, sin imágenes ni videos de IA. Los clips marcados como ORIGINAL FOOTAGE son grabaciones reales, fuentes abajo. Todas las voces en español son sintéticas, también en las entrevistas. ¿Viste un error? Cuéntalo en los comentarios.
+
+CAPÍTULOS
+0:00 Un robot humanoide en tu baño
+1:02 ¿Quién maneja tu robot doméstico?
+2:31 Personas escondidas detrás de robots, desde 1959
+4:34 Quién enseña las tareas de la casa a los robots
+6:17 Robots domésticos en 2027: LG, Neo y limpieza en equipo
+8:05 Qué pasa con las imágenes de tu casa
+8:55 Una aspiradora hackeada y un robot que se cae
+10:11 Un robot cuidador que deja salir a la gente
+11:31 Estar en otra parte, en cuerpo de robot
+13:07 ¿Hay alguien ahí adentro?
+14:37 La única pregunta para cualquier robot
+16:00 ¿A quién le abrirías la puerta?
+
+FUENTES (2026, salvo otra indicación)
+
+Los robots de limpieza
+• El robot congelado y el cepillo del inodoro: https://www.technologyreview.com/2026/11/06/1148090/i-watched-a-humanoid-robot-clean-my-apartment-it-felt-like-a-taste-of-the-future/
+• Chofer, ayudante, calcetines: https://read.corematter.com/p/tau-robotics-humanoid-house-cleaning-review-san-francisco
+• «Una persona lo está controlando»: https://www.tau-robotics.com/service-terms
+• «También puede venderlos o licenciarlos»: https://www.tau-robotics.com/service-privacy
+• Planes para 2027: https://www.cbsnews.com/news/tau-robotics-humanoid-ai-cleaning-robots-san-francisco/
+
+Manos ocultas
+• Moscú, 1959: https://www.pcworld.com/article/3315239/til-robot-vacuums-were-once-american-cold-war-propaganda.html
+• Ropa doblada en 20 casas: https://www.sunday.ai/blog/beta
+• El apartamento en la India: https://www.dawn.com/news/2006842
+• Los mangos: https://www.aljazeera.com/gallery/2026/6/11/photos-indias-workers-are-training-ai-robots-to-take-their-jobs
+• El fósforo: https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/
+
+Robots domésticos en 2027
+• Las piernas de LG: https://www.koreajoongangdaily.com/business/lg-to-unveil-twolegged-humanoid-cloid-at-ces-2027/12998994
+• La aspiradora con brazo: https://us.roborock.com/products/roborock-saros-z70
+• Primeras entregas de Neo, 29 de diciembre: https://www.1x.tech/discover/1x-delivery-update
+• La mano de China: https://hellochinatech.com/p/ubtech-u1-companion-robot
+
+Seguridad
+• 7 mil aspiradoras: https://www.theverge.com/tech/879088/dji-romo-hack-vulnerability-remote-control-camera-access-mqtt
+• Henry Evans sobre robots que caminan: https://spectrum.ieee.org/stretch-4-home-robot
+
+Las personas de adentro
+• Brenda y Brian Marquis: https://www.wbur.org/news/2026/06/01/robot-home-care-aging-new-hampshire
+• Georgena Moran: https://hello-robot.com/people-stories-georgena-and-sharon/
+• Aya Kaji: https://www.cnn.com/2026/11/23/business/robot-tour-guide-operated-by-people-with-disabilities-spc
+• Ojos que se encienden: https://youtu.be/XGbkRuzN0uo
+• Henry y Jane Evans: https://hello-robot.com/people-stories-henry-and-jane-evans/
+
+GRABACIONES ORIGINALES
+• Joanna Stern y «Turing», The Wall Street Journal, 2025: https://youtu.be/f3c4mQty_so
+• Jesse Orrall, CNET: https://youtu.be/II2kmeTeijM
+• Una trabajadora en Chennai, AFP: https://youtu.be/JQoPoLUJWic
+• Brian Marquis, AP Archive: https://youtu.be/nglGJhGTT1I
+• Georgena Moran, Hello Robot: https://youtu.be/zk2C3KJeuto (sin música)
+• Chifuyu, DamiLee, 2025: https://youtu.be/-iLcOLvNfz0
+• Henry Evans, Hello Robot, 2023: https://youtu.be/GsdRvu-2nZ4 (sin música)
+
+BUENO SABERLO (2 enero 2027)
+• El robot congelado es real. La cama, las pastillas y la hija son una escena inventada.
+• Turing manejó a Neo en 2025. Según el fabricante, hoy funciona sin operadores, pero no da una tasa de éxito.
+• Un minuto de cada ocho horas, 25 visitas por semana, 13 mil pedidos: cifras de las empresas.
+• Moscú, 1959: el recuerdo de un solo diseñador.
+
+Aviso: Claude, una IA de Anthropic, ayudó con la investigación, el texto y la traducción.

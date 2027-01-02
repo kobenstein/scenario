@@ -17,6 +17,9 @@ Lesen in dieser Reihenfolge: diese Seite, `BAUBRIEF.md`, `FIGUREN.md`, `MOTION.m
 - **Feinschliff vom 1.1.:** 13 Stellen neu gezeichnet (1.27, 2.19 bis 2.21, 2.35, 2.54, 2.58, 3.16, 4.37 bis 4.39, 4.68, 5.17 bis 5.19, 5.30, 5.40, 5.42/5.43, 5.47/5.48), dazu Kleinigkeiten in 1.64, 3.18, 3.31 und 5.56.
 - **Faktenblick vom 1.1.** (`skript/faktencheck.md`, letzter Abschnitt): kein Satz muss geändert werden.
 
+## Tonspuren auf Deutsch und Spanisch (2.1.2027)
+Test für Jakob ab der Veröffentlichung. Beide Tonspuren und beide Untertitel sind in Studio hochgeladen (Video > Sprachen), das Bild mit den englischen Untertiteln bleibt. Texte, Ablauf, Messwerte und Lehren: `synchro/README.md`. Was in Studio steht und was offen ist: `verpackung/playlist.md`. **Ändert sich am englischen Ton oder an der Länge noch etwas, müssen auch beide Tonspuren neu gemischt werden.**
+
 ## Bau
 | Teil | Zeilen | Zeit im Film | Stand |
 |---|---|---|---|

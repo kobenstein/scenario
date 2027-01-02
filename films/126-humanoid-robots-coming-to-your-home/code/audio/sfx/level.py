@@ -1,5 +1,6 @@
 """What render.py, all.py, mix.py and check.py share: sound files, loudness as the ear weighs it (ITU-R BS.1770), and the times of the narration."""
 import json
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -56,10 +57,16 @@ def windows(x, seconds=.1):
 
 class Film:
     """Rows with the end of their last word, spoken phrases, clips, ad breaks. A time is written as text:
-    'H.05 -.4' = before the first word of the row · 'H.05 $ .1' = after its last word · 'H.01 froze .1' = from the start of a word · 'H.01 the#1 0' = its second "the"."""
+    'H.05 -.4' = before the first word of the row · 'H.05 $ .1' = after its last word · 'H.01 froze .1' = from the start of a word · 'H.01 the#1 0' = its second "the".
+
+    A dubbed film: DUB=<timing.json of ../../synchro/place.py> in the environment. Then the sentences are the dubbed ones, and a silence around a row lasts from the earlier to the later of both
+    languages. Pictures, tracks, clips and ad breaks stay where they are, and so do single words ('H.01 froze'), because they stand for something in the picture."""
 
     def __init__(self):
         t = json.loads((AUDIO / 'timing.json').read_text())
+        dub = {}
+        for w in json.loads(Path(os.environ['DUB']).read_text())['words'] if os.environ.get('DUB') else []:
+            dub.setdefault(w['row'], []).append(w)
         self.length, self.words = t['duration'], t['words']
         self.clips = [(c['start'], c['end'], c['id']) for c in t['clips']]
         self.rows, self.sentences, self.phrases = {}, [], []
@@ -67,9 +74,12 @@ class Film:
         for row, after in zip(rows, [r['start'] for r in rows[1:]] + [t['end_screen']['start']]):
             said = [w for w in self.words if row['start'] - .02 <= w['s'] < after - .02]
             end = said[-1]['e'] if said else next((b for a, b, _ in self.clips if row['start'] <= a < after), after)
-            self.rows[row['id']] = {**row, 'end': end, 'after': after, 'words': said}
+            self.rows[row['id']] = {**row, 'first': row['start'], 'end': end, 'after': after, 'words': said}
+            if dub and said:
+                said = dub[row['id']]
+                self.rows[row['id']].update(first=min(row['start'], said[0]['s']), end=max(end, said[-1]['e']))
             if said:
-                self.sentences.append((row['id'], row['start'], end))
+                self.sentences.append((row['id'], said[0]['s'] if dub else row['start'], said[-1]['e'] if dub else end))
             while said:
                 k = next((i + 1 for i, (w, v) in enumerate(zip(said, said[1:])) if v['s'] - w['e'] >= PAUSE), len(said))
                 self.phrases.append((row['id'], said[0]['s'], said[k - 1]['e']))
@@ -81,7 +91,7 @@ class Film:
         row, *word, dt = text.split()
         row = self.rows[row]
         if not word:
-            return row['start'] + float(dt)
+            return row['first'] + float(dt)
         if word[0] == '$':
             return row['end'] + float(dt)
         word, _, nth = word[0].partition('#')
